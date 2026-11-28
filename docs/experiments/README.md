@@ -161,5 +161,7 @@ The current frozen benchmark is documented separately in
 
 - [0099 — Layout-shift formal block](0099-layout-shift-formal/summary.md) — negative on H2; CNN base 0.967; large/random gaps 0.015/−0.017; no freeze.
 
+- [0100 — Stochastic fault detection](0100-stochastic-fault/summary.md) — positive; MLP 0.823 balanced, ECE 0.012; `factory-v0.8` candidate, no freeze.
+
 The `factory-v0.3` freeze review is in
 [`benchmarks/factory-v0.3/freeze-review.md`](../../benchmarks/factory-v0.3/freeze-review.md).

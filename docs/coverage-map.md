@@ -71,6 +71,7 @@ This document is a map, not a commitment to implement every row.
 | sequential crew repair | control/multi-agent | shared crew state | challenge in `factory-v0.6`; H1 +21.6, H2 1.00; BC 9.2/0.20 |
 | crew communication | control/communication | local views + reports | negative; no-report 28.4/0.92 vs report 17.2/0.72 |
 | layout-shift | regression | padded grid / layout summary | formal H2 fail; CNN base 0.967, shifts 0.952/0.984/0.798; diagnostic |
+| stochastic fault detection | detection/calibration | noisy sensor window | pilot positive; MLP 0.823 balanced, ECE 0.012; candidate |
 
 ### Current baselines
 
@@ -363,8 +364,8 @@ production grammar (`factory-v0.7`) and stochastic faults/POMDP
 (`factory-v0.8`); see RFC 0033 / ADR 0044. The seeded formal spatial block (0099) fails the registered H2 on the
 large/random shifts: CNN base 0.967; shifts 0.952/0.984/0.798; gaps
 0.015/−0.017; the obstacle gap is 0.169. `factory-v0.7` is not frozen; the task
-is a diagnostic/challenge candidate. `factory-v0.8` fault/POMDP is pending; the
-0.8.0 package release waits.
+is a diagnostic/challenge candidate. The fault tier's detection slice (0100) is positive: MLP balanced 0.823, ECE
+0.012; POMDP maintenance is next. The 0.8.0 package release waits.
 
 ### P0 progress
 

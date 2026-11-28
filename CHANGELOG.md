@@ -16,6 +16,10 @@ are pinned separately; see [`benchmarks/factory-v0.6/card.md`](benchmarks/factor
   OOD gate (0099): CNN base 0.967; large/random gaps 0.015/−0.017. No
   `factory-v0.7` freeze; `factory-v0.8` stochastic faults/POMDP is next.
 
+- Add the stochastic fault detection slice (0100); it is positive and calibrated
+  (MLP 0.823 balanced, ECE 0.012, hidden sensor view). No `factory-v0.8` freeze
+  yet; POMDP maintenance is next.
+
 ## [0.7.0] — 2026-11-28
 
 0.7.0 is the sequential-crew challenge release. It freezes `factory-v0.6` beside

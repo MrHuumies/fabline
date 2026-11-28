@@ -56,3 +56,7 @@ control task. The expected summary is in `factory-v0.6/expected/summary.json`.
 The 0.8.0 spatial candidate is the layout-shift task. The seeded formal block
 (0099) failed the registered large/random OOD gate, so `factory-v0.7` is **not
 frozen**. The `factory-v0.8` stochastic faults/POMDP tier remains next.
+
+The `factory-v0.8` fault tier's detection slice is positive (0100: MLP balanced
+0.823, ECE 0.012, hidden sensor view); POMDP maintenance is next. No fault
+benchmark is frozen yet.

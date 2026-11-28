@@ -95,6 +95,24 @@ class FactoryWorld:
     def repair_entity(self, entity: Entity) -> bool:
         return repair_state_entity(self.state, self.config, entity)
 
+    def fail_entity(self, entity: Entity) -> bool:
+        """Inject a fault at the task layer (opt-in stochastic faults).
+
+        The default fault mechanics never call this; deterministic wear still
+        faults through ``_wear``. This method is for task-layer onset schedules.
+        """
+        if not self.faults.enabled or entity.faulted:
+            return False
+        entity.faulted = True
+        entity.repair_progress = 0
+        entity.wear = max(entity.wear, self.faults.fault_threshold)
+        self._sensor_impulse(entity, "acoustic", 80)
+        self._emit(
+            "fault_started",
+            {"entity_id": entity.id, "type": entity.type.name},
+        )
+        return True
+
     def clone(self, keep_events: bool = False) -> FactoryWorld:
         clone = object.__new__(FactoryWorld)
         clone.config = self.config

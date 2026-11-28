@@ -269,6 +269,11 @@ from fabline.harness.sequential_crew import (
     write_sequential_crew_report,
 )
 from fabline.harness.shared_suite import SharedSuiteConfig, run_shared_suite
+from fabline.harness.stochastic_fault import (
+    StochasticFaultConfig,
+    run_stochastic_fault,
+    write_stochastic_fault_report,
+)
 from fabline.harness.suite import SuiteConfig, run_suite
 from fabline.harness.wire_repair import (
     run_wire_repair,
@@ -733,6 +738,37 @@ def cmd_layout_shift(args: argparse.Namespace) -> int:
             {
                 "report": str(path),
                 "dataset": report["dataset"],
+                "gates": report["gates"],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_stochastic_fault(args: argparse.Namespace) -> int:
+    report = run_stochastic_fault(
+        StochasticFaultConfig(
+            episodes=args.episodes,
+            seed_start=args.seed_start,
+            noise=args.noise,
+            horizon=args.horizon,
+            window=args.window,
+            fault_time_min=args.fault_time_min,
+            fault_time_max=args.fault_time_max,
+            target_type=args.target_type,
+            repair_ticks=args.repair_ticks,
+            fault_threshold=args.fault_threshold,
+        )
+    )
+    path = write_stochastic_fault_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "samples": report["samples"],
+                "positive_rate": report["positive_rate"],
                 "gates": report["gates"],
             },
             indent=2,
@@ -3420,6 +3456,29 @@ def build_parser() -> argparse.ArgumentParser:
     layout_shift.add_argument("--cnn-epochs", type=int, default=50)
     layout_shift.add_argument("--cnn-hidden", type=int, default=32)
     layout_shift.set_defaults(func=cmd_layout_shift)
+
+    stochastic_fault = subparsers.add_parser(
+        "stochastic-fault",
+        help="run stochastic fault detection under noisy sensors",
+    )
+    stochastic_fault.add_argument(
+        "--out", type=str, default="results/stochastic-fault"
+    )
+    stochastic_fault.add_argument("--episodes", type=int, default=60)
+    stochastic_fault.add_argument("--seed-start", type=int, default=60000)
+    stochastic_fault.add_argument("--noise", type=float, default=0.10)
+    stochastic_fault.add_argument("--horizon", type=int, default=20)
+    stochastic_fault.add_argument("--window", type=int, default=4)
+    stochastic_fault.add_argument("--fault-time-min", type=int, default=200)
+    stochastic_fault.add_argument("--fault-time-max", type=int, default=420)
+    stochastic_fault.add_argument(
+        "--target-type",
+        choices=("furnace", "assembler", "miner"),
+        default="furnace",
+    )
+    stochastic_fault.add_argument("--repair-ticks", type=int, default=30)
+    stochastic_fault.add_argument("--fault-threshold", type=int, default=20)
+    stochastic_fault.set_defaults(func=cmd_stochastic_fault)
 
     crew_communication = subparsers.add_parser(
         "crew-communication",

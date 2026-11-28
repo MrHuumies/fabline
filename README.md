@@ -109,8 +109,9 @@ coverage suite, `factory-v0.3` the 12-task core; earlier benchmarks remain
 immutable.
 
 A spatial layout-shift candidate did not pass its seeded formal large/random
-OOD gate, so `factory-v0.7` is **not frozen**. The `factory-v0.8` stochastic
-faults/POMDP tier is next. The `factory-v0.5` **assembly suite** and
+OOD gate, so `factory-v0.7` is **not frozen**. The `factory-v0.8` fault tier's
+stochastic detection slice is positive (0100: MLP 0.823 balanced, ECE 0.012);
+POMDP maintenance is next. The `factory-v0.5` **assembly suite** and
 `factory-v0.4` **coverage suite** are also available:
 
 ```bash

@@ -17,8 +17,9 @@ Run the current challenge benchmark with:
 ```
 
 A spatial layout-shift candidate did not pass its seeded formal large/random
-OOD gate (0099), so `factory-v0.7` is **not frozen**. The `factory-v0.8`
-stochastic faults/POMDP tier is the next 0.8.0 surface.
+OOD gate (0099), so `factory-v0.7` is **not frozen**. The `factory-v0.8` fault
+tier's detection slice is positive (0100: MLP 0.823 balanced, ECE 0.012); POMDP
+maintenance is next.
 
 The `factory-v0.5` assembly suite and `factory-v0.4` coverage suite remain
 available. The `factory-v0.4` coverage suite adds an eight-task tier plus public
