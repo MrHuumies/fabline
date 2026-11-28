@@ -5,6 +5,13 @@ are pinned separately; see [`benchmarks/factory-v0.7/card.md`](benchmarks/factor
 
 ## [Unreleased]
 
+## [0.9.1] — 2026-11-29
+
+0.9.1 is a CI-only patch. It fixes the `factory-v0.7` tag-triggered check by
+installing the optional CPU Torch extra before the spatial benchmark. No
+benchmark assets, results, expected summaries, or source behavior changed;
+`factory-v0.7` remains frozen and `v0.9.0` assets are unchanged.
+
 ## [0.9.0] — 2026-11-29
 
 0.9.0 is the spatial-tier release. It freezes `factory-v0.7` beside the
