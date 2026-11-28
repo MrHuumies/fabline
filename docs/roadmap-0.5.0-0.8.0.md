@@ -1,6 +1,6 @@
 # FABLINE roadmap — 0.5.0 to 0.8.0
 
-- **Status:** active; 0.5.0–0.7.0 released; `factory-v0.6` challenge frozen; Phase 2 communication retired; 0.8.0 scope accepted: spatial grammar + stochastic faults/POMDP; `factory-v0.7` not frozen (0099 H2 fail); spatial diagnostic; `factory-v0.8` fault tier frozen (detection standard 0100, POMDP challenge 0101); 0.8.0 package release
+- **Status:** active; 0.5.0–0.9.0 released; `factory-v0.6` challenge frozen; Phase 2 communication retired; 0.8.0 scope accepted: spatial grammar + stochastic faults/POMDP; `factory-v0.7` spatial tier frozen (path-shift standard 0102, merge-topology challenge); `factory-v0.8` fault tier frozen (detection standard 0100, POMDP challenge 0101); 0.9.0 package release
 - **Date:** 2026-11-27
 - **Theme:** coverage first, then structural mechanics
 - **Inputs:** [`coverage-analysis-2026-11-26.md`](coverage-analysis-2026-11-26.md),
@@ -108,7 +108,7 @@ explicit in every card.
 | 0.5.0 | `factory-v0.4` | Coverage suite, challenge tier, public baselines, methodology | new frozen coverage benchmark |
 | 0.6.0 | `factory-v0.5` | Production tree: assembly edge + demand uncertainty | new frozen benchmark |
 | 0.7.0 | `factory-v0.6` | Sequential crews (Phase 1, challenge); stochastic faults deferred | frozen challenge benchmark |
-| 0.8.0 | `factory-v0.7` + `factory-v0.8` | Spatial grammar + stochastic faults/POMDP (independent tiers) | `factory-v0.7` not frozen (H2 fail); `factory-v0.8` frozen: detection standard, POMDP challenge |
+| 0.8.0 / 0.9.0 | `factory-v0.7` + `factory-v0.8` | Spatial grammar + stochastic faults/POMDP (independent tiers) | `factory-v0.7` frozen in 0.9.0 (path standard, merge challenge); `factory-v0.8` frozen in 0.8.0 (detection standard, POMDP challenge) |
 | 0.9.0+ stretch | — | Generative layout/recipe, only if the grammar audit passes | diagnostic or frozen, not both |
 
 `factory-v0.1`, `v0.2`, and `v0.3` stay immutable. A new benchmark version may
@@ -554,21 +554,19 @@ stochastic-fault tasks and gates described in §7.3 are moved to the
 `factory-v0.8` second tier. The spatial pilot (0097) was mixed under tabular models. The padded-grid CNN
 follow-up (0098) was positive but unseeded. The seeded formal block (0099) gives
 CNN base 0.967; large/random/obstacle shifts 0.952/0.984/0.798; the registered
-H2 on large/random fails (0.015/−0.017). `factory-v0.7` is not frozen; the task
-is a diagnostic/challenge candidate. A harder spatial shift is a new
-pre-registration.
+H2 on large/random fails (0.015/−0.017). The 0099 task is superseded. The 0102 redesign froze `factory-v0.7` with two
+independent tasks: path-shift standard (CNN base 0.973, bent/wall 0.832, gap
+0.140; entity MPNN retention 0.988) and merge-topology challenge (best learned
+mean shift R² −86.5; queue reference 0.131).
 
 The fault tier is frozen as `factory-v0.8`: detection (0100) is standard (MLP
 balanced 0.823, ECE 0.012), and POMDP maintenance (0101) is a challenge (belief
 filter 176.0/0.60 vs periodic 176.8/0.95; +10 gate fails by 0.8; oracle +17.5).
-The 0.8.0 package release follows the independent fault-tier freeze; the
-spatial tier remains unfrozen.
+The 0.9.0 package release follows the spatial and fault freezes.
 
-The [full coverage review](coverage-review-0.8.0.md) consolidates the whole
-surface after 0.8.0. It recommends the spatial/OOD redesign as the next
-**coverage** slice; an inspection-aware POMDP policy is a separate, optional
-method experiment. The spatial tier remains unfrozen and must not be mixed with
-the fault tier.
+The [full coverage review](coverage-review-0.8.0.md) consolidated the post-0.8.0
+surface and recommended the spatial/OOD redesign. 0102 closed that coverage
+gap; the merge topology remains a challenge. The two tiers must not be mixed.
 
 ### 8.1 Goal
 

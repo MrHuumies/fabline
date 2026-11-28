@@ -93,11 +93,16 @@ Current tasks:
   counterfactual effect task; frozen in `factory-v0.5`; GBDT R² 0.944.
 - [Sequential crew repair](crew-sequential.md) — 0.7.0 challenge; frozen in
   `factory-v0.6`.
-- [Stochastic fault detection](stochastic-fault-detection.md) — 0.8.0 fault-tier
-  candidate; pilot positive (MLP 0.823 balanced, ECE 0.012); not frozen.
+- [Stochastic fault detection](stochastic-fault-detection.md) — frozen in
+  `factory-v0.8` as a **standard** task (MLP 0.823 balanced, ECE 0.012).
 - [POMDP maintenance](pomdp-maintenance.md) — 0.8.0 fault tier; frozen in
   `factory-v0.8` as a **challenge** (belief filter ties periodic maintenance;
   learned Q far below).
+- [Path-shift throughput](path-shift.md) — 0.9.0 spatial tier; frozen in
+  `factory-v0.7` as a **standard** (MPNN 0.988 shift R² vs CNN 0.832).
+- [Merge-topology throughput](merge-topology.md) — 0.9.0 spatial tier; frozen in
+  `factory-v0.7` as a **challenge** (learned shift R² −86.5; queue reference
+  0.131).
 - [Order control](order-control.md) — draft 0.4.0 order-control candidate.
 - [View arrival](view-arrival.md) — generic multiview contract and
   episode-grouped view-arrival task.

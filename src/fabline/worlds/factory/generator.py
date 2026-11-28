@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import random
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from .config import FactoryConfig
@@ -33,6 +34,7 @@ class Scenario:
     twin_line: bool = False
     line_count: int = 1
     spread_lines: bool = False
+    topology: str | None = None
 
 
 SCENARIOS: dict[str, Scenario] = {
@@ -67,6 +69,26 @@ SCENARIOS: dict[str, Scenario] = {
         randomize_line=True,
         line_count=3,
         spread_lines=False,
+    ),
+    "bend_gear": Scenario(
+        "bend_gear",
+        include_assembler=True,
+        topology="bend",
+    ),
+    "wall_gear": Scenario(
+        "wall_gear",
+        include_assembler=True,
+        topology="wall",
+    ),
+    "merge_gear": Scenario(
+        "merge_gear",
+        include_assembler=True,
+        topology="merge",
+    ),
+    "merge_furnace_gear": Scenario(
+        "merge_furnace_gear",
+        include_assembler=True,
+        topology="merge_furnace",
     ),
 }
 
@@ -108,30 +130,20 @@ def _line_types(
     return line
 
 
-def generate_state(
+def _default_entity_specs(
     config: FactoryConfig,
-    seed: int,
-    scenario: Scenario | None = None,
-    power: PowerConfig | None = None,
-) -> WorldState:
-    """Generate a layout, entities, and an initial state for a seed."""
+    scenario: Scenario | None,
+    rng: random.Random,
+    set_tile: Callable[[int, int, TileType], None],
+    reserved: set[tuple[int, int]],
+) -> tuple[
+    list[tuple[EntityType, int, int, Direction]],
+    list[int],
+    tuple[int, int],
+]:
+    """Place the original straight-line layouts."""
 
-    rng = random.Random(seed)
     width, height = config.width, config.height
-    tiles = [TileType.EMPTY] * (width * height)
-    reserved: set[tuple[int, int]] = set()
-    ore_patches = (
-        config.ore_patches if scenario is None or scenario.ore_patches is None
-        else scenario.ore_patches
-    )
-    rock_density = (
-        config.rock_density if scenario is None or scenario.rock_density is None
-        else scenario.rock_density
-    )
-
-    def set_tile(x: int, y: int, tile: TileType) -> None:
-        tiles[y * width + x] = tile
-
     if scenario is not None and scenario.line_count > 1:
         line_count = scenario.line_count
     else:
@@ -192,6 +204,165 @@ def generate_state(
         entity_specs.append((EntityType.DEPOT, depot_x, depot_y, Direction.EAST))
 
     line_rows = [line_y for _, line_y, _ in line_specs]
+    fallback_ore = (
+        (line_specs[0][2], line_specs[0][1]) if line_specs else (2, 2)
+    )
+    return entity_specs, line_rows, fallback_ore
+
+
+def _topology_entity_specs(
+    config: FactoryConfig,
+    seed: int,
+    scenario: Scenario,
+    set_tile: Callable[[int, int, TileType], None],
+    reserved: set[tuple[int, int]],
+) -> tuple[
+    list[tuple[EntityType, int, int, Direction]],
+    list[int],
+    tuple[int, int],
+]:
+    """Place an unseen production topology.
+
+    These layouts are opt-in. They use the existing entity types and cardinal
+    belt directions; no new world physics is introduced.
+    """
+
+    if config.width < 16 or config.height < 12:
+        raise RuntimeError("topology layouts require at least a 16x12 map")
+    rng = random.Random(seed * 7919 + 17)
+    width, height = config.width, config.height
+    specs: list[tuple[EntityType, int, int, Direction]] = []
+
+    def place(
+        entity_type: EntityType,
+        x: int,
+        y: int,
+        direction: Direction,
+    ) -> None:
+        if not (1 <= x < width - 1 and 1 <= y < height - 1):
+            raise RuntimeError("topology entity is outside the buildable area")
+        if (x, y) in reserved:
+            raise RuntimeError("topology entity overlaps another cell")
+        if entity_type is EntityType.MINER:
+            set_tile(x, y, TileType.ORE)
+        elif entity_type is EntityType.DEPOT:
+            set_tile(x, y, TileType.DEPOT)
+        reserved.add((x, y))
+        specs.append((entity_type, x, y, direction))
+
+    topology = scenario.topology
+    if topology in ("bend", "wall"):
+        max_x0 = width - 8
+        if max_x0 < 1:
+            raise RuntimeError("map is too narrow for a bent production line")
+        x0 = rng.randrange(1, min(4, max_x0) + 1)
+        y0 = rng.randrange(3, height - 2)
+        bend_path = (
+            (EntityType.MINER, x0, y0, Direction.NORTH),
+            (EntityType.BELT, x0, y0 - 1, Direction.NORTH),
+            (EntityType.BELT, x0, y0 - 2, Direction.EAST),
+            (EntityType.BELT, x0 + 1, y0 - 2, Direction.EAST),
+            (EntityType.FURNACE, x0 + 2, y0 - 2, Direction.EAST),
+            (EntityType.BELT, x0 + 3, y0 - 2, Direction.EAST),
+            (EntityType.ASSEMBLER, x0 + 4, y0 - 2, Direction.EAST),
+            (EntityType.BELT, x0 + 5, y0 - 2, Direction.EAST),
+            (EntityType.DEPOT, x0 + 6, y0 - 2, Direction.EAST),
+        )
+        for entity_type, x, y, direction in bend_path:
+            place(entity_type, x, y, direction)
+        if topology == "wall":
+            wall_x = x0 + 1
+            for y in range(1, height - 1):
+                if y == y0 - 2:
+                    continue
+                if (wall_x, y) in reserved:
+                    continue
+                set_tile(wall_x, y, TileType.ROCK)
+                reserved.add((wall_x, y))
+    elif topology == "merge_furnace":
+        max_x0 = width - 8
+        if max_x0 < 1:
+            raise RuntimeError("map is too narrow for a merged furnace")
+        x0 = rng.randrange(1, min(4, max_x0) + 1)
+        y0 = rng.randrange(4, height - 3)
+        merge_furnace_path = (
+            (EntityType.MINER, x0 + 2, y0 - 1, Direction.SOUTH),
+            (EntityType.MINER, x0 + 2, y0 + 1, Direction.NORTH),
+            (EntityType.FURNACE, x0 + 2, y0, Direction.EAST),
+            (EntityType.BELT, x0 + 3, y0, Direction.EAST),
+            (EntityType.ASSEMBLER, x0 + 4, y0, Direction.EAST),
+            (EntityType.BELT, x0 + 5, y0, Direction.EAST),
+            (EntityType.DEPOT, x0 + 6, y0, Direction.EAST),
+        )
+        for entity_type, x, y, direction in merge_furnace_path:
+            place(entity_type, x, y, direction)
+    elif topology == "merge":
+        max_x0 = width - 10
+        if max_x0 < 1:
+            raise RuntimeError("map is too narrow for a merged production cell")
+        x0 = rng.randrange(1, min(4, max_x0) + 1)
+        y0 = rng.randrange(4, height - 3)
+        merge_path = (
+            # Branch A: miner -> furnace -> merges into the assembler from west.
+            (EntityType.MINER, x0, y0 - 2, Direction.EAST),
+            (EntityType.BELT, x0 + 1, y0 - 2, Direction.EAST),
+            (EntityType.BELT, x0 + 2, y0 - 2, Direction.EAST),
+            (EntityType.FURNACE, x0 + 3, y0 - 2, Direction.EAST),
+            (EntityType.BELT, x0 + 4, y0 - 2, Direction.EAST),
+            (EntityType.BELT, x0 + 5, y0 - 2, Direction.SOUTH),
+            (EntityType.BELT, x0 + 5, y0 - 1, Direction.SOUTH),
+            (EntityType.BELT, x0 + 5, y0, Direction.EAST),
+            # Shared assembler and output.
+            (EntityType.ASSEMBLER, x0 + 6, y0, Direction.EAST),
+            (EntityType.BELT, x0 + 7, y0, Direction.EAST),
+            (EntityType.DEPOT, x0 + 8, y0, Direction.EAST),
+            # Branch B: miner -> furnace -> merges from south.
+            (EntityType.MINER, x0, y0 + 2, Direction.EAST),
+            (EntityType.BELT, x0 + 1, y0 + 2, Direction.EAST),
+            (EntityType.BELT, x0 + 2, y0 + 2, Direction.EAST),
+            (EntityType.FURNACE, x0 + 3, y0 + 2, Direction.EAST),
+            (EntityType.BELT, x0 + 4, y0 + 2, Direction.EAST),
+            (EntityType.BELT, x0 + 5, y0 + 2, Direction.EAST),
+            (EntityType.BELT, x0 + 6, y0 + 2, Direction.NORTH),
+            (EntityType.BELT, x0 + 6, y0 + 1, Direction.NORTH),
+        )
+        for entity_type, x, y, direction in merge_path:
+            place(entity_type, x, y, direction)
+    else:
+        raise ValueError(f"unknown spatial topology: {topology}")
+
+    line_rows = sorted({y for _, _, y, _ in specs})
+    return specs, line_rows, (2, 2)
+
+
+def _assemble_state(
+    config: FactoryConfig,
+    seed: int,
+    scenario: Scenario | None,
+    rng: random.Random,
+    tiles: list[TileType],
+    entity_specs: list[tuple[EntityType, int, int, Direction]],
+    reserved: set[tuple[int, int]],
+    line_rows: list[int],
+    fallback_ore: tuple[int, int],
+    power: PowerConfig | None,
+) -> WorldState:
+    """Shared ore/rock/entity/power assembly after layout placement."""
+
+    width, height = config.width, config.height
+    ore_patches = (
+        config.ore_patches
+        if scenario is None or scenario.ore_patches is None
+        else scenario.ore_patches
+    )
+    rock_density = (
+        config.rock_density
+        if scenario is None or scenario.rock_density is None
+        else scenario.rock_density
+    )
+
+    def set_tile(x: int, y: int, tile: TileType) -> None:
+        tiles[y * width + x] = tile
 
     # Ore patches away from the lines.
     for _ in range(ore_patches):
@@ -222,13 +393,15 @@ def generate_state(
 
     # Guarantee at least one ore tile.
     if TileType.ORE not in tiles:
-        x, y = (line_specs[0][2], line_specs[0][1]) if line_specs else (2, 2)
+        x, y = fallback_ore
         set_tile(x, y, TileType.ORE)
         reserved.add((x, y))
 
     entities: dict[int, Entity] = {}
     occupancy: dict[tuple[int, int], int] = {}
-    for entity_id, (entity_type, x, y, direction) in enumerate(entity_specs, start=1):
+    for entity_id, (entity_type, x, y, direction) in enumerate(
+        entity_specs, start=1
+    ):
         if (x, y) in occupancy:
             raise RuntimeError(f"generator placed two entities at {(x, y)}")
         entity = Entity(
@@ -327,6 +500,44 @@ def generate_state(
         power_wires=power_wires,
         power_load_factors=load_factors,
         power_capacity_factors=capacity_factors,
+    )
+
+
+def generate_state(
+    config: FactoryConfig,
+    seed: int,
+    scenario: Scenario | None = None,
+    power: PowerConfig | None = None,
+) -> WorldState:
+    """Generate a layout, entities, and an initial state for a seed."""
+
+    rng = random.Random(seed)
+    width, height = config.width, config.height
+    tiles = [TileType.EMPTY] * (width * height)
+    reserved: set[tuple[int, int]] = set()
+
+    def set_tile(x: int, y: int, tile: TileType) -> None:
+        tiles[y * width + x] = tile
+
+    if scenario is not None and scenario.topology is not None:
+        entity_specs, line_rows, fallback_ore = _topology_entity_specs(
+            config, seed, scenario, set_tile, reserved
+        )
+    else:
+        entity_specs, line_rows, fallback_ore = _default_entity_specs(
+            config, scenario, rng, set_tile, reserved
+        )
+    return _assemble_state(
+        config,
+        seed,
+        scenario,
+        rng,
+        tiles,
+        entity_specs,
+        reserved,
+        line_rows,
+        fallback_ore,
+        power,
     )
 
 

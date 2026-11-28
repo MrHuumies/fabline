@@ -1,6 +1,6 @@
 PY ?= .venv/bin/python
 
-.PHONY: test lint smoke dataset benchmark suite shared-suite benchmark-v02 benchmark-v02-check benchmark-v03 benchmark-v03-check benchmark-v08 benchmark-v08-check wizard planning-transition planning-transition-ensemble planning-transition-two-step generative-audit efficiency production-mix order-planning order-control order-rl sequential-crew crew-communication layout-shift stochastic-fault pomdp-maintenance replay-browser task-cards maintenance-calibration crew-decentralized-compact crew-decentralized-ctde render-install render play demo human-bc fault-benchmark fault-recovery fault-power power-benchmark power-allocation power-allocation-stochastic perf
+.PHONY: test lint smoke dataset benchmark suite shared-suite benchmark-v02 benchmark-v02-check benchmark-v03 benchmark-v03-check benchmark-v07 benchmark-v07-check benchmark-v08 benchmark-v08-check wizard planning-transition planning-transition-ensemble planning-transition-two-step generative-audit efficiency production-mix order-planning order-control order-rl sequential-crew crew-communication layout-shift stochastic-fault pomdp-maintenance spatial-v07 replay-browser task-cards maintenance-calibration crew-decentralized-compact crew-decentralized-ctde render-install render play demo human-bc fault-benchmark fault-recovery fault-power power-benchmark power-allocation power-allocation-stochastic perf
 
 test:
 	$(PY) -m pytest -q
@@ -80,6 +80,15 @@ stochastic-fault:
 
 pomdp-maintenance:
 	$(PY) -m fabline pomdp-maintenance --out results/pomdp-maintenance
+
+spatial-v07:
+	$(PY) -m fabline spatial-v07 --out results/factory-v0.7
+
+benchmark-v07:
+	$(PY) -m fabline spatial-v07 --out results/factory-v0.7
+
+benchmark-v07-check:
+	$(PY) -m fabline spatial-v07 --out results/factory-v0.7 --check-expected benchmarks/factory-v0.7/expected/summary.json
 
 benchmark-v08:
 	$(PY) -m fabline benchmark-v08 --out results/factory-v0.8

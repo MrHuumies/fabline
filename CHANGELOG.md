@@ -1,9 +1,30 @@
 # Changelog
 
 All notable changes to FABLINE are recorded here. World and benchmark versions
-are pinned separately; see [`benchmarks/factory-v0.6/card.md`](benchmarks/factory-v0.6/card.md).
+are pinned separately; see [`benchmarks/factory-v0.7/card.md`](benchmarks/factory-v0.7/card.md).
 
 ## [Unreleased]
+
+## [0.9.0] — 2026-11-29
+
+0.9.0 is the spatial-tier release. It freezes `factory-v0.7` beside the
+immutable `factory-v0.8`; the spatial tier was delayed after the 0099 H2
+failure and then redesigned around unseen path geometry and merge topology.
+
+- Add opt-in spatial topologies: bent lines, wall-gap paths, a shared-furnace
+  merge, and a shared-assembler merge. The default world hash is unchanged.
+- Freeze **path-shift** as a standard task: train on straight lines, test on
+  bent/wall layouts. The CNN drops 0.140 mean R² (0.973 → 0.832); the entity
+  MPNN retains 0.988 (0.987/0.989). The best tabular model reaches 0.423.
+- Freeze **merge-topology** as a challenge: train on straight lines, test on
+  shared-furnace/shared-assembler merges. All learned models miss the new
+  bottleneck; the best learned mean shift R² is −86.5. A scripted steady-state
+  queueing reference reaches max relative MAE 0.131, so the task is solvable.
+- Add the `spatial-v07` runner, compact expected summary, and tag-triggered CI
+  check. The expected-summary check reports zero mismatches.
+- Supersede the 0099 large/random layout-shift candidate: those shifts kept the
+  same straight-line production graph and did not create a real OOD gap.
+- `factory-v0.8` (fault tier) and earlier benchmarks remain immutable.
 
 ## [0.8.0] — 2026-11-28
 

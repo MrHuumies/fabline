@@ -285,6 +285,13 @@ from fabline.harness.sequential_crew import (
     write_sequential_crew_report,
 )
 from fabline.harness.shared_suite import SharedSuiteConfig, run_shared_suite
+from fabline.harness.spatial_v07 import (
+    SpatialV07Config,
+    run_spatial_v07,
+)
+from fabline.harness.spatial_v07 import (
+    build_expected_summary as build_spatial_expected,
+)
 from fabline.harness.stochastic_fault import (
     StochasticFaultConfig,
     run_stochastic_fault,
@@ -744,6 +751,90 @@ def cmd_layout_shift(args: argparse.Namespace) -> int:
             base_config,
             observation=args.observation,
             normalize_target=args.normalize_target,
+            cnn_epochs=args.cnn_epochs,
+            cnn_hidden=args.cnn_hidden,
+        )
+    )
+    path = write_layout_shift_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "dataset": report["dataset"],
+                "gates": report["gates"],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_spatial_v07(args: argparse.Namespace) -> int:
+    config = SpatialV07Config(
+        path=(
+            LayoutShiftConfig.spatial_v2_path()
+            if args.pilot
+            else LayoutShiftConfig.spatial_v2_path_formal()
+        ),
+        merge=(
+            LayoutShiftConfig.spatial_v2_merge()
+            if args.pilot
+            else LayoutShiftConfig.spatial_v2_merge_formal()
+        ),
+    )
+    result = run_spatial_v07(args.out, config)
+    summary = build_spatial_expected(result)
+    payload: dict[str, object] = {
+        "out": str(args.out),
+        "status": result["status"],
+        "challenge_tasks": result["challenge_tasks"],
+        "tasks": {
+            name: task["gates"]
+            for name, task in result["tasks"].items()
+        },
+    }
+    if args.check_expected:
+        try:
+            expected = json.loads(
+                Path(args.check_expected).read_text(encoding="utf-8")
+            )
+        except (OSError, json.JSONDecodeError) as exc:
+            print(
+                f"error: could not read expected summary "
+                f"{args.check_expected}: {exc}",
+                file=sys.stderr,
+            )
+            return 2
+        mismatches = compare_expected_summary(expected, summary)
+        payload["check"] = {
+            "ok": not mismatches,
+            "mismatches": mismatches[:50],
+            "mismatch_count": len(mismatches),
+        }
+        print(json.dumps(payload, indent=2, sort_keys=True))
+        return 0 if not mismatches else 1
+    print(json.dumps(payload, indent=2, sort_keys=True))
+    return 0
+
+
+def cmd_topology_shift(args: argparse.Namespace) -> int:
+    base_config = (
+        LayoutShiftConfig.spatial_v2_formal()
+        if args.formal
+        else LayoutShiftConfig.spatial_v2()
+    )
+    report = run_layout_shift(
+        replace(
+            base_config,
+            observation=args.observation,
+            gate_model=(
+                "cnn"
+                if args.observation == "padded-grid"
+                else "mpnn"
+                if args.observation == "entities"
+                else ""
+            ),
             cnn_epochs=args.cnn_epochs,
             cnn_hidden=args.cnn_hidden,
         )
@@ -3629,6 +3720,42 @@ def build_parser() -> argparse.ArgumentParser:
     layout_shift.add_argument("--cnn-epochs", type=int, default=50)
     layout_shift.add_argument("--cnn-hidden", type=int, default=32)
     layout_shift.set_defaults(func=cmd_layout_shift)
+
+    topology_shift = subparsers.add_parser(
+        "topology-shift",
+        help="run the spatial topology-shift experiment",
+    )
+    topology_shift.add_argument(
+        "--out", type=str, default="results/topology-shift"
+    )
+    topology_shift.add_argument(
+        "--formal",
+        action="store_true",
+        help="use the fresh formal topology seeds",
+    )
+    topology_shift.add_argument(
+        "--observation",
+        choices=("layout-summary", "padded-grid", "entities"),
+        default="padded-grid",
+    )
+    topology_shift.add_argument("--cnn-epochs", type=int, default=50)
+    topology_shift.add_argument("--cnn-hidden", type=int, default=32)
+    topology_shift.set_defaults(func=cmd_topology_shift)
+
+    spatial_v07 = subparsers.add_parser(
+        "spatial-v07",
+        help="run the factory-v0.7 spatial grammar benchmark",
+    )
+    spatial_v07.add_argument(
+        "--out", type=str, default="results/factory-v0.7"
+    )
+    spatial_v07.add_argument(
+        "--pilot",
+        action="store_true",
+        help="use the pilot spatial seeds",
+    )
+    spatial_v07.add_argument("--check-expected", type=str, default=None)
+    spatial_v07.set_defaults(func=cmd_spatial_v07)
 
     stochastic_fault = subparsers.add_parser(
         "stochastic-fault",

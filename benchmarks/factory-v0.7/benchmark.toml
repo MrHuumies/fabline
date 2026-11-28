@@ -1,0 +1,57 @@
+# factory-v0.7 benchmark specification.
+
+[benchmark]
+name = "factory-v0.7"
+status = "frozen"
+tier = "spatial"
+version = "0.7.0"
+date = "2026-11-29"
+world_version = "factory-0.1.0"
+plan = "spatial-v0.7"
+target_release = "0.9.0"
+command = ".venv/bin/python -m fabline spatial-v07 --out results/factory-v0.7"
+expected = "benchmarks/factory-v0.7/expected/summary.json"
+check = ".venv/bin/python -m fabline spatial-v07 --out results/factory-v0.7 --check-expected benchmarks/factory-v0.7/expected/summary.json"
+
+[task.path-shift]
+id = "factory.throughput.path-shift.v1"
+status = "standard"
+episode_ticks = 500
+warmup_ticks = 200
+horizon = 100
+sample_interval = 10
+target = "score_per_miner"
+train_seed_start = 600000
+train_seeds = 16
+validation_seed_start = 600016
+validation_seeds = 6
+test_seed_start = 600022
+test_seeds = 6
+shift_seed_starts = [630000, 640000]
+shift_seeds = 10
+models = ["cnn", "mpnn", "linear", "gbdt", "mlp"]
+gates = ["H1_base_skill", "H2_cnn_path_gap", "H3_mpnn_retention", "H4_model_ordering", "H5_no_seed_leakage", "H6_metrics_complete"]
+
+[task.merge-topology]
+id = "factory.throughput.merge-topology.v1"
+status = "challenge"
+episode_ticks = 500
+warmup_ticks = 200
+horizon = 100
+sample_interval = 10
+target = "score_per_miner"
+train_seed_start = 600000
+train_seeds = 16
+validation_seed_start = 600016
+validation_seeds = 6
+test_seed_start = 600022
+test_seeds = 6
+shift_seed_starts = [610000, 620000]
+shift_seeds = 10
+models = ["cnn", "mpnn", "linear", "gbdt", "mlp"]
+reference = "steady-state queueing throughput"
+gates = ["H1_base_skill", "H2_topology_gap", "H3_no_seed_leakage", "H4_queue_reference", "H5_metrics_complete"]
+
+[expected]
+rtol = 0.03
+atol = 0.02

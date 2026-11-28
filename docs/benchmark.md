@@ -3,26 +3,24 @@
 This document defines how methods are compared on FABLINE. The benchmark is a
 contract: frozen tasks, frozen splits, fixed budgets, standard reports.
 
-**Current package release:** `factory-v0.8` — see
-[`benchmarks/factory-v0.8/card.md`](../benchmarks/factory-v0.8/card.md). It is
-the 0.8.0 fault tier with two independent tasks:
+**Current package release:** `factory-v0.7` — see
+[`benchmarks/factory-v0.7/card.md`](../benchmarks/factory-v0.7/card.md). It is
+the spatial tier with two independent tasks:
 
-- stochastic fault detection (standard): MLP 0.823 balanced, ECE 0.012 on a
-  hidden sensor view;
-- POMDP preventive maintenance (challenge): the belief filter scores
-  176.0/0.60 vs periodic 176.8/0.95; the +10 control-gain gate fails by 0.8.
-  H3/H4 are not lowered.
+- path-shift (standard): CNN base 0.973, bent/wall mean 0.832 (gap 0.140);
+  entity MPNN retention 0.988;
+- merge-topology (challenge): all learned models miss the shared-furnace/shared-
+  assembler bottleneck; best learned mean shift R² −86.5; queue reference max
+  relative MAE 0.131. The learned gate is not lowered.
 
-Run the fault-tier benchmark with:
+Run the spatial benchmark with:
 
 ```bash
-.venv/bin/python -m fabline benchmark-v08 --out results/factory-v0.8
+.venv/bin/python -m fabline spatial-v07 --out results/factory-v0.7
 ```
 
-A spatial layout-shift candidate did not pass its seeded formal large/random
-OOD gate (0099), so `factory-v0.7` is **not frozen**; it remains a separate
-diagnostic/challenge candidate. `factory-v0.6` (sequential-crew challenge) and
-earlier benchmarks remain immutable.
+The 0.8.0 fault tier (`factory-v0.8`) remains frozen and immutable. `factory-v0.6`
+(sequential-crew challenge) and earlier benchmarks remain immutable.
 
 The `factory-v0.5` assembly suite and `factory-v0.4` coverage suite remain
 available. The `factory-v0.4` coverage suite adds an eight-task tier plus public

@@ -45,7 +45,7 @@ not be the release headline.
 | `factory-v0.4` | frozen coverage | 8 (7 pass, wired-cascade diagnostic) | CVaR +17.62; partial-throughput R² 0.897; triage 456 vs 378 | broad coverage tier |
 | `factory-v0.5` | frozen assembly | 4/4 | assembly control Q 460; planning CEM 428/430; BOM R² 0.503; intervention R² 0.944 | assembly edge |
 | `factory-v0.6` | frozen challenge | 1 | H1 +21.6, H2 1.00; BC 9.2/0.20, Q 0.0 | sequential crews |
-| `factory-v0.7` | **not frozen** | 1 diagnostic | CNN base 0.967; shifts 0.952/0.984/0.798; H2 fail | spatial/OOD open |
+| `factory-v0.7` | not frozen at 0.8.0; frozen in 0.9.0 (0102) | 1 diagnostic at 0.8.0 | 0099 H2 fail; redesigned as path-shift standard + merge-topology challenge | spatial/OOD closed for path geometry |
 | `factory-v0.8` | frozen fault tier | 2 | detection 0.823/0.012; POMDP 176.0/0.60 vs 176.8/0.95 | fault tier; POMDP challenge |
 
 The frozen versions are not additive: `factory-v0.2` and `factory-v0.3` reuse
@@ -278,7 +278,7 @@ ridge family.
 - `v0.8.0` is published; `factory-v0.8` is frozen with detection standard and
   POMDP maintenance challenge.
 - `factory-v0.6` remains the sequential-crew challenge; v0.1–v0.5 are immutable.
-- `factory-v0.7` is not frozen; the spatial diagnostic is independent.
+- `factory-v0.7` was not frozen at 0.8.0; it is frozen in 0.9.0 (0102) with path-shift standard and merge-topology challenge.
 - Public/private CI, the full expected-summary checks, ruff, mypy, and pytest
   are green.
 - The POMDP expected-summary check reports zero mismatches.
@@ -289,3 +289,13 @@ Update the [coverage map](coverage-map.md) and the roadmap when the next
 mechanic passes or fails. Do not add a new benchmark version until a
 pre-registration has a gate result. This review is the decision record for the
 post-0.8.0 scope choice.
+
+## Postscript (2026-11-29)
+
+Experiment 0102 implemented the recommended spatial/OOD redesign. `factory-v0.7`
+is frozen with a standard **path-shift** task (CNN gap 0.140; entity MPNN
+retention 0.988) and a challenge **merge-topology** task (best learned mean
+shift R² −86.5; queue reference max relative MAE 0.131). The spatial coverage
+gap is closed for path geometry; the merge bottleneck remains a method
+challenge. The POMDP follow-up is still an optional method experiment, not a
+new coverage slice.

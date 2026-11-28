@@ -53,9 +53,12 @@ shared observation. The task is valid (H1 +21.6, H2 1.00) but the learned
 baselines fail (BC 9.2/0.20, Q 0.0/0.00), so it is a challenge, not a solved
 control task. The expected summary is in `factory-v0.6/expected/summary.json`.
 
-The 0.8.0 spatial candidate is the layout-shift task. The seeded formal block
-(0099) failed the registered large/random OOD gate, so `factory-v0.7` is **not
-frozen** and remains a separate diagnostic/challenge candidate.
+The 0.9.0 spatial release is [`factory-v0.7`](factory-v0.7/spec.md), frozen on
+2026-11-29. It has two independent tasks: **path-shift** is standard (CNN mean
+gap 0.140; entity MPNN retains 0.988), and **merge-topology** is a challenge
+(best learned mean shift R² −86.5; queue reference max relative MAE 0.131). The
+0099 large/random candidate was superseded because it kept the same straight-line
+production graph.
 
 The 0.8.0 fault tier is [`factory-v0.8`](factory-v0.8/spec.md), frozen on
 2026-11-28 with two independent tasks: stochastic fault detection (standard) and

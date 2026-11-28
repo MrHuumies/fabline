@@ -1,7 +1,7 @@
 # Coverage map — model families, benchmarks, and mechanics
 
 - **Status:** living design document
-- **Date:** 2026-11-28
+- **Date:** 2026-11-29
 - **Purpose:** choose world mechanics and benchmarks because they expose a
   specific model weakness, not because they add content or serve one consumer.
 - **Related:** [`testbed.md`](testbed.md), [`research-axes.md`](research-axes.md),
@@ -71,7 +71,9 @@ This document is a map, not a commitment to implement every row.
 | order planning | planning | order set | CEM = oracle 292.4; EDF 263.8 |
 | sequential crew repair | control/multi-agent | shared crew state | challenge in `factory-v0.6`; H1 +21.6, H2 1.00; BC 9.2/0.20 |
 | crew communication | control/communication | local views + reports | negative; no-report 28.4/0.92 vs report 17.2/0.72 |
-| layout-shift | regression | padded grid / layout summary | formal H2 fail; CNN base 0.967, shifts 0.952/0.984/0.798; diagnostic |
+| layout-shift (0099) | regression | padded grid / layout summary | superseded; large/random shifts kept the straight graph; diagnostic |
+| path-shift | regression | padded grid / entity graph | frozen standard in `factory-v0.7`; CNN gap 0.140; MPNN retention 0.988 |
+| merge-topology | regression | padded grid / entity graph | frozen challenge in `factory-v0.7`; best learned R² −86.5; queue reference 0.131 |
 | stochastic fault detection | detection/calibration | noisy sensor window | frozen standard in `factory-v0.8`; MLP 0.823 balanced, ECE 0.012 |
 | POMDP maintenance | control/belief state | noisy sensor history | frozen challenge in `factory-v0.8`; filter 176.0/0.60 vs periodic 176.8/0.95; H3 fails |
 
@@ -363,16 +365,17 @@ only 0095 (5 targets) is frozen. Local views and a budgeted report action were
 tested in 0096 and are negative on this layout; the report action is retired.
 The 0.8.0 scope is accepted as two independent benchmarks: the spatial
 production grammar (`factory-v0.7`) and stochastic faults/POMDP
-(`factory-v0.8`); see RFC 0033 / ADR 0044. The seeded formal spatial block (0099) fails the registered H2 on the
-large/random shifts: CNN base 0.967; shifts 0.952/0.984/0.798; gaps
-0.015/−0.017; the obstacle gap is 0.169. `factory-v0.7` is not frozen; the task
-is a diagnostic/challenge candidate. `factory-v0.8` is frozen as the fault
-tier: detection (0100) is standard (MLP 0.823 balanced, ECE 0.012), POMDP
-maintenance (0101) is a challenge (filter 176.0/0.60 vs periodic 176.8/0.95;
-H3 fails by 0.8; oracle +17.5). 0.8.0 is published. The
-[full coverage review](coverage-review-0.8.0.md) consolidates the surface and
-recommends the spatial/OOD redesign as the next coverage slice; the POMDP
-follow-up is a method experiment, not a new benchmark.
+(`factory-v0.8`); see RFC 0033 / ADR 0044. The 0099 large/random candidate was
+superseded: those shifts kept the same straight-line graph.
+
+`factory-v0.7` is frozen in 0.9.0 (0102) with path-shift standard (CNN base
+0.973, bent/wall 0.832, gap 0.140; entity MPNN retention 0.988) and
+merge-topology challenge (best learned mean shift R² −86.5; queue reference max
+relative MAE 0.131). `factory-v0.8` is frozen as the fault tier: detection (0100)
+is standard (MLP 0.823 balanced, ECE 0.012), POMDP maintenance (0101) is a
+challenge (filter 176.0/0.60 vs periodic 176.8/0.95; H3 fails by 0.8; oracle
++17.5). 0.9.0 is published. The [full coverage review](coverage-review-0.8.0.md)
+recommended the spatial/OOD redesign; 0102 implemented it.
 
 ### P0 progress
 

@@ -165,5 +165,7 @@ The current frozen benchmark is documented separately in
 
 - [0101 — POMDP preventive maintenance](0101-pomdp-maintenance/summary.md) — mixed/negative on control gain; belief filter 176.0/0.60 vs periodic 176.8/0.95; frozen as a `factory-v0.8` challenge.
 
+- [0102 — Spatial path-shift and merge-topology](0102-spatial-v07/summary.md) — path-shift standard (CNN gap 0.140, MPNN retention 0.988); merge-topology challenge (learned R² −86.5; queue reference 0.131); frozen as `factory-v0.7`.
+
 The `factory-v0.3` freeze review is in
 [`benchmarks/factory-v0.3/freeze-review.md`](../../benchmarks/factory-v0.3/freeze-review.md).

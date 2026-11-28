@@ -1,0 +1,590 @@
+{
+  "benchmark": "factory-v0.7",
+  "challenge_tasks": [
+    "merge-topology"
+  ],
+  "date": "2026-11-29",
+  "plan": "spatial-v0.7",
+  "status": "frozen",
+  "tasks": {
+    "merge-topology": {
+      "challenge": true,
+      "gates": {
+        "H1_base_skill": true,
+        "H2_topology_gap": true,
+        "H3_no_seed_leakage": true,
+        "H4_queue_reference": true,
+        "H5_metrics_complete": true,
+        "best_learned_shift_r2": -86.4527422464628,
+        "queue_max_relative_mae": 0.13146551940302223
+      },
+      "results": {
+        "cnn": {
+          "base": {
+            "mae": 0.6865835982914258,
+            "r2": 0.972599756305512,
+            "rmse": 0.8267120360593884
+          },
+          "dataset": {
+            "features": 14,
+            "shape": [
+              24,
+              32,
+              14
+            ],
+            "shift": {
+              "merge-assembler-24x20": 210,
+              "merge-furnace-24x20": 210
+            },
+            "test": 378,
+            "train": 1008,
+            "val": 378
+          },
+          "gates": {
+            "H1_base_skill": true,
+            "H2_ood_gap": true,
+            "H3_no_seed_leakage": true,
+            "H4_metrics_complete": true,
+            "base_model": "cnn",
+            "base_r2": 0.972599756305512,
+            "gaps": {
+              "merge-assembler-24x20": 101.41488719824143,
+              "merge-furnace-24x20": 121.54496674436558
+            },
+            "primary_gap": 111.47992697130351,
+            "primary_gaps": [
+              121.54496674436558,
+              101.41488719824143
+            ]
+          },
+          "shifts": {
+            "merge-assembler-24x20": {
+              "mae": 22.63514907086643,
+              "r2": -100.44228744193592,
+              "rmse": 22.75000419846742
+            },
+            "merge-furnace-24x20": {
+              "mae": 27.457447664621213,
+              "r2": -120.57236698806007,
+              "rmse": 27.533694435920214
+            }
+          }
+        },
+        "mpnn": {
+          "base": {
+            "mae": 0.05697595282922201,
+            "r2": 0.9997724053502145,
+            "rmse": 0.07534563062053319
+          },
+          "dataset": {
+            "features": 16,
+            "shape": [
+              32,
+              16
+            ],
+            "shift": {
+              "merge-assembler-24x20": 210,
+              "merge-furnace-24x20": 210
+            },
+            "test": 378,
+            "train": 1008,
+            "val": 0
+          },
+          "gates": {
+            "H1_base_skill": true,
+            "H2_ood_gap": true,
+            "H3_no_seed_leakage": true,
+            "H4_metrics_complete": true,
+            "base_model": "mpnn",
+            "base_r2": 0.9997724053502145,
+            "gaps": {
+              "merge-assembler-24x20": 57.79120505075873,
+              "merge-furnace-24x20": 117.11382425286732
+            },
+            "primary_gap": 87.45251465181302,
+            "primary_gaps": [
+              117.11382425286732,
+              57.79120505075873
+            ]
+          },
+          "shifts": {
+            "merge-assembler-24x20": {
+              "mae": 16.881012577487954,
+              "r2": -56.79143264540851,
+              "rmse": 17.171320513893498
+            },
+            "merge-furnace-24x20": {
+              "mae": 26.841801123153875,
+              "r2": -116.1140518475171,
+              "rmse": 27.02411967855043
+            }
+          }
+        },
+        "queue_reference": {
+          "base": {
+            "metrics": {
+              "mae": 7.261904761904762,
+              "r2": -2.114204545454546,
+              "rmse": 8.813544770895048
+            }
+          },
+          "shifts": {
+            "merge-assembler-24x20": {
+              "mean_label": 38.57143020629883,
+              "metrics": {
+                "mae": 3.0952393668038503,
+                "r2": -1.8777793206112117,
+                "rmse": 3.831781250820411
+              },
+              "relative_mae": 0.08024694314545766
+            },
+            "merge-furnace-24x20": {
+              "mean_label": 27.619047164916992,
+              "metrics": {
+                "mae": 3.630952380952381,
+                "r2": -2.1142045454545464,
+                "rmse": 4.406772385447524
+              },
+              "relative_mae": 0.13146551940302223
+            }
+          }
+        },
+        "tabular": {
+          "gbdt": {
+            "base": {
+              "mae": 0.024229242781048082,
+              "r2": 0.9996688575109528,
+              "rmse": 0.09088338668993876
+            },
+            "dataset": {
+              "features": 25,
+              "shape": [
+                25
+              ],
+              "shift": {
+                "merge-assembler-24x20": 210,
+                "merge-furnace-24x20": 210
+              },
+              "test": 378,
+              "train": 1008,
+              "val": 378
+            },
+            "gates": {
+              "H1_base_skill": true,
+              "H2_ood_gap": true,
+              "H3_no_seed_leakage": true,
+              "H4_metrics_complete": true,
+              "base_model": "linear",
+              "base_r2": 0.6702980676771093,
+              "gaps": {
+                "merge-assembler-24x20": 380.15428184046885,
+                "merge-furnace-24x20": 418.2088923342215
+              },
+              "primary_gap": 399.1815870873452,
+              "primary_gaps": [
+                418.2088923342215,
+                380.15428184046885
+              ]
+            },
+            "shifts": {
+              "merge-assembler-24x20": {
+                "mae": 16.157866860743066,
+                "r2": -55.37987681415534,
+                "rmse": 16.960319357998017
+              },
+              "merge-furnace-24x20": {
+                "mae": 27.68550346642739,
+                "r2": -122.87519469602903,
+                "rmse": 27.793243172007138
+              }
+            }
+          },
+          "linear": {
+            "base": {
+              "mae": 2.293963243048044,
+              "r2": 0.6702980676771093,
+              "rmse": 2.8677269260408456
+            },
+            "dataset": {
+              "features": 25,
+              "shape": [
+                25
+              ],
+              "shift": {
+                "merge-assembler-24x20": 210,
+                "merge-furnace-24x20": 210
+              },
+              "test": 378,
+              "train": 1008,
+              "val": 378
+            },
+            "gates": {
+              "H1_base_skill": true,
+              "H2_ood_gap": true,
+              "H3_no_seed_leakage": true,
+              "H4_metrics_complete": true,
+              "base_model": "linear",
+              "base_r2": 0.6702980676771093,
+              "gaps": {
+                "merge-assembler-24x20": 380.15428184046885,
+                "merge-furnace-24x20": 418.2088923342215
+              },
+              "primary_gap": 399.1815870873452,
+              "primary_gaps": [
+                418.2088923342215,
+                380.15428184046885
+              ]
+            },
+            "shifts": {
+              "merge-assembler-24x20": {
+                "mae": 40.64725222168725,
+                "r2": -379.48398377279176,
+                "rmse": 44.05955986125264
+              },
+              "merge-furnace-24x20": {
+                "mae": 51.050342723305725,
+                "r2": -417.5385942665444,
+                "rmse": 51.08751848295261
+              }
+            }
+          },
+          "mlp": {
+            "base": {
+              "mae": 4.585642062797748,
+              "r2": -0.011126080635706082,
+              "rmse": 5.022034641785564
+            },
+            "dataset": {
+              "features": 25,
+              "shape": [
+                25
+              ],
+              "shift": {
+                "merge-assembler-24x20": 210,
+                "merge-furnace-24x20": 210
+              },
+              "test": 378,
+              "train": 1008,
+              "val": 378
+            },
+            "gates": {
+              "H1_base_skill": true,
+              "H2_ood_gap": true,
+              "H3_no_seed_leakage": true,
+              "H4_metrics_complete": true,
+              "base_model": "linear",
+              "base_r2": 0.6702980676771093,
+              "gaps": {
+                "merge-assembler-24x20": 380.15428184046885,
+                "merge-furnace-24x20": 418.2088923342215
+              },
+              "primary_gap": 399.1815870873452,
+              "primary_gaps": [
+                418.2088923342215,
+                380.15428184046885
+              ]
+            },
+            "shifts": {
+              "merge-assembler-24x20": {
+                "mae": 22.26879617600214,
+                "r2": -100.60521238954075,
+                "rmse": 22.768266090393507
+              },
+              "merge-furnace-24x20": {
+                "mae": 29.257993934268043,
+                "r2": -137.62654324488886,
+                "rmse": 29.40155154726524
+              }
+            }
+          }
+        }
+      },
+      "status": "challenge",
+      "summary": {
+        "best_learned_shift_r2": -86.4527422464628,
+        "best_tabular_shift_r2": -89.12753575509218,
+        "cnn_shift_r2": -110.50732721499799,
+        "mpnn_gap": 87.45251465181302,
+        "mpnn_shift_r2": -86.4527422464628
+      },
+      "task": "factory.throughput.merge-topology.v1"
+    },
+    "path-shift": {
+      "challenge": false,
+      "gates": {
+        "H1_base_skill": true,
+        "H2_cnn_path_gap": true,
+        "H3_mpnn_retention": true,
+        "H4_model_ordering": true,
+        "H5_no_seed_leakage": true,
+        "H6_metrics_complete": true
+      },
+      "results": {
+        "cnn": {
+          "base": {
+            "mae": 0.6865835982914258,
+            "r2": 0.972599756305512,
+            "rmse": 0.8267120360593884
+          },
+          "dataset": {
+            "features": 14,
+            "shape": [
+              24,
+              32,
+              14
+            ],
+            "shift": {
+              "bend-24x20": 210,
+              "wall-24x20": 210
+            },
+            "test": 378,
+            "train": 1008,
+            "val": 378
+          },
+          "gates": {
+            "H1_base_skill": true,
+            "H2_ood_gap": true,
+            "H3_no_seed_leakage": true,
+            "H4_metrics_complete": true,
+            "base_model": "cnn",
+            "base_r2": 0.972599756305512,
+            "gaps": {
+              "bend-24x20": 0.1426968188357608,
+              "wall-24x20": 0.13752677846383843
+            },
+            "primary_gap": 0.1401117986497996,
+            "primary_gaps": [
+              0.1426968188357608,
+              0.13752677846383843
+            ]
+          },
+          "shifts": {
+            "bend-24x20": {
+              "mae": 1.5605196407185271,
+              "r2": 0.8299029374697512,
+              "rmse": 2.0409905310117344
+            },
+            "wall-24x20": {
+              "mae": 1.5405353993286488,
+              "r2": 0.8350729778416736,
+              "rmse": 2.0097335928131033
+            }
+          }
+        },
+        "mpnn": {
+          "base": {
+            "mae": 0.05697595282922201,
+            "r2": 0.9997724053502145,
+            "rmse": 0.07534563062053319
+          },
+          "dataset": {
+            "features": 16,
+            "shape": [
+              32,
+              16
+            ],
+            "shift": {
+              "bend-24x20": 210,
+              "wall-24x20": 210
+            },
+            "test": 378,
+            "train": 1008,
+            "val": 0
+          },
+          "gates": {
+            "H1_base_skill": true,
+            "H2_ood_gap": false,
+            "H3_no_seed_leakage": true,
+            "H4_metrics_complete": true,
+            "base_model": "mpnn",
+            "base_r2": 0.9997724053502145,
+            "gaps": {
+              "bend-24x20": 0.013047344358132262,
+              "wall-24x20": 0.010512810738475431
+            },
+            "primary_gap": 0.011780077548303847,
+            "primary_gaps": [
+              0.013047344358132262,
+              0.010512810738475431
+            ]
+          },
+          "shifts": {
+            "bend-24x20": {
+              "mae": 0.4010446657020134,
+              "r2": 0.9867250609920822,
+              "rmse": 0.5701758913990309
+            },
+            "wall-24x20": {
+              "mae": 0.35858117475283163,
+              "r2": 0.9892595946117391,
+              "rmse": 0.5128648321332261
+            }
+          }
+        },
+        "tabular": {
+          "gbdt": {
+            "base": {
+              "mae": 0.024229242781048082,
+              "r2": 0.9996688575109528,
+              "rmse": 0.09088338668993876
+            },
+            "dataset": {
+              "features": 25,
+              "shape": [
+                25
+              ],
+              "shift": {
+                "bend-24x20": 210,
+                "wall-24x20": 210
+              },
+              "test": 378,
+              "train": 1008,
+              "val": 378
+            },
+            "gates": {
+              "H1_base_skill": true,
+              "H2_ood_gap": true,
+              "H3_no_seed_leakage": true,
+              "H4_metrics_complete": true,
+              "base_model": "linear",
+              "base_r2": 0.6702980676771093,
+              "gaps": {
+                "bend-24x20": 44.94013325432415,
+                "wall-24x20": 44.94013327514862
+              },
+              "primary_gap": 44.94013326473639,
+              "primary_gaps": [
+                44.94013325432415,
+                44.94013327514862
+              ]
+            },
+            "shifts": {
+              "bend-24x20": {
+                "mae": 1.5412352332335417,
+                "r2": 0.42132006110540654,
+                "rmse": 3.7645389632173925
+              },
+              "wall-24x20": {
+                "mae": 1.5561795760749073,
+                "r2": 0.4255919948082658,
+                "rmse": 3.7506179252253973
+              }
+            }
+          },
+          "linear": {
+            "base": {
+              "mae": 2.293963243048044,
+              "r2": 0.6702980676771093,
+              "rmse": 2.8677269260408456
+            },
+            "dataset": {
+              "features": 25,
+              "shape": [
+                25
+              ],
+              "shift": {
+                "bend-24x20": 210,
+                "wall-24x20": 210
+              },
+              "test": 378,
+              "train": 1008,
+              "val": 378
+            },
+            "gates": {
+              "H1_base_skill": true,
+              "H2_ood_gap": true,
+              "H3_no_seed_leakage": true,
+              "H4_metrics_complete": true,
+              "base_model": "linear",
+              "base_r2": 0.6702980676771093,
+              "gaps": {
+                "bend-24x20": 44.94013325432415,
+                "wall-24x20": 44.94013327514862
+              },
+              "primary_gap": 44.94013326473639,
+              "primary_gaps": [
+                44.94013325432415,
+                44.94013327514862
+              ]
+            },
+            "shifts": {
+              "bend-24x20": {
+                "mae": 32.791931061344606,
+                "r2": -44.26983518664704,
+                "rmse": 33.296381559849884
+              },
+              "wall-24x20": {
+                "mae": 32.7919310691207,
+                "r2": -44.26983520747151,
+                "rmse": 33.29638156750818
+              }
+            }
+          },
+          "mlp": {
+            "base": {
+              "mae": 4.585642062797748,
+              "r2": -0.011126080635706082,
+              "rmse": 5.022034641785564
+            },
+            "dataset": {
+              "features": 25,
+              "shape": [
+                25
+              ],
+              "shift": {
+                "bend-24x20": 210,
+                "wall-24x20": 210
+              },
+              "test": 378,
+              "train": 1008,
+              "val": 378
+            },
+            "gates": {
+              "H1_base_skill": true,
+              "H2_ood_gap": true,
+              "H3_no_seed_leakage": true,
+              "H4_metrics_complete": true,
+              "base_model": "linear",
+              "base_r2": 0.6702980676771093,
+              "gaps": {
+                "bend-24x20": 44.94013325432415,
+                "wall-24x20": 44.94013327514862
+              },
+              "primary_gap": 44.94013326473639,
+              "primary_gaps": [
+                44.94013325432415,
+                44.94013327514862
+              ]
+            },
+            "shifts": {
+              "bend-24x20": {
+                "mae": 5.079852749052502,
+                "r2": -0.6151635182756883,
+                "rmse": 6.289278570501056
+              },
+              "wall-24x20": {
+                "mae": 4.871854600452242,
+                "r2": -0.4127795946783488,
+                "rmse": 5.882064599382304
+              }
+            }
+          }
+        }
+      },
+      "status": "standard",
+      "summary": {
+        "best_tabular_shift_r2": 0.4234560279568362,
+        "cnn_gap": 0.1401117986497996,
+        "cnn_shift_r2": 0.8324879576557124,
+        "mpnn_shift_r2": 0.9879923278019107
+      },
+      "task": "factory.throughput.path-shift.v1"
+    }
+  },
+  "tier": "spatial",
+  "tolerance": {
+    "atol": 0.02,
+    "rtol": 0.03
+  },
+  "version": "0.7.0"
+}
