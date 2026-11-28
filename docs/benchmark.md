@@ -3,23 +3,26 @@
 This document defines how methods are compared on FABLINE. The benchmark is a
 contract: frozen tasks, frozen splits, fixed budgets, standard reports.
 
-**Current package release:** `factory-v0.6` — see
-[`benchmarks/factory-v0.6/card.md`](../benchmarks/factory-v0.6/card.md). It is a
-one-task sequential-crew challenge: two crews, five targets, six actions, shared
-observation, 500 ticks. The task is valid (H1 +21.6, H2 1.00) but the learned
-baselines fail (BC 9.2/0.20, Q 0.0/0.00), so it is a challenge, not a solved
-task. `factory-v0.5` and earlier remain immutable.
+**Current package release:** `factory-v0.8` — see
+[`benchmarks/factory-v0.8/card.md`](../benchmarks/factory-v0.8/card.md). It is
+the 0.8.0 fault tier with two independent tasks:
 
-Run the current challenge benchmark with:
+- stochastic fault detection (standard): MLP 0.823 balanced, ECE 0.012 on a
+  hidden sensor view;
+- POMDP preventive maintenance (challenge): the belief filter scores
+  176.0/0.60 vs periodic 176.8/0.95; the +10 control-gain gate fails by 0.8.
+  H3/H4 are not lowered.
+
+Run the fault-tier benchmark with:
 
 ```bash
-.venv/bin/python -m fabline sequential-crew --out results/factory-v0.6
+.venv/bin/python -m fabline benchmark-v08 --out results/factory-v0.8
 ```
 
 A spatial layout-shift candidate did not pass its seeded formal large/random
-OOD gate (0099), so `factory-v0.7` is **not frozen**. The `factory-v0.8` fault
-tier's detection slice is positive (0100: MLP 0.823 balanced, ECE 0.012); POMDP
-maintenance is next.
+OOD gate (0099), so `factory-v0.7` is **not frozen**; it remains a separate
+diagnostic/challenge candidate. `factory-v0.6` (sequential-crew challenge) and
+earlier benchmarks remain immutable.
 
 The `factory-v0.5` assembly suite and `factory-v0.4` coverage suite remain
 available. The `factory-v0.4` coverage suite adds an eight-task tier plus public

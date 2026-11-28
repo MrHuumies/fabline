@@ -5,20 +5,27 @@ are pinned separately; see [`benchmarks/factory-v0.6/card.md`](benchmarks/factor
 
 ## [Unreleased]
 
-- Add the local-view crew communication experiment; it is negative on the
-  current layout (local no-report 28.4/0.92 vs local report 17.2/0.72). No
-  benchmark freeze.
+## [0.8.0] — 2026-11-28
 
-- Add the layout-shift pilot; it is mixed (random layouts generalize, large and
-  obstacle layouts collapse under tabular models). No benchmark freeze.
+0.8.0 is the fault-tier release. It freezes `factory-v0.8` beside the immutable
+`factory-v0.6`; the spatial grammar candidate remains unfrozen.
 
+- Add stochastic fault detection (0100): 4,800 noisy sensor-window samples,
+  5.0% positive, 48 unique onsets; MLP 0.823 balanced, ECE 0.012; GBDT
+  0.745/0.028. Frozen as a **standard** task with a hidden sensor view.
+- Add POMDP preventive maintenance (0101): hidden wear, a latent per-episode
+  wear rate, seeded hazard, continue/inspect/repair, and a model-based particle
+  filter. The filter scores 176.0 net / 0.60 success, tying periodic maintenance
+  at 176.8 / 0.95; the +10 control-gain gate fails by 0.8. The true-wear oracle
+  is 193.5 (+17.5 headroom); learned tabular Q is 131.0/0.15. Frozen as a
+  **challenge**; H3/H4 are not lowered.
+- Add the combined `benchmark-v08` runner and expected summary; the check
+  reports zero mismatches.
 - The spatial layout-shift candidate did not pass its seeded formal large/random
   OOD gate (0099): CNN base 0.967; large/random gaps 0.015/−0.017. No
-  `factory-v0.7` freeze; `factory-v0.8` stochastic faults/POMDP is next.
-
-- Add the stochastic fault detection slice (0100); it is positive and calibrated
-  (MLP 0.823 balanced, ECE 0.012, hidden sensor view). No `factory-v0.8` freeze
-  yet; POMDP maintenance is next.
+  `factory-v0.7` freeze; the spatial task remains a separate diagnostic.
+- Add the local-view crew communication result (0096): negative on the current
+  layout (local no-report 28.4/0.92 vs local report 17.2/0.72).
 
 ## [0.7.0] — 2026-11-28
 

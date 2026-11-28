@@ -95,8 +95,9 @@ Current tasks:
   `factory-v0.6`.
 - [Stochastic fault detection](stochastic-fault-detection.md) — 0.8.0 fault-tier
   candidate; pilot positive (MLP 0.823 balanced, ECE 0.012); not frozen.
-- [POMDP maintenance](pomdp-maintenance.md) — 0.8.0 fault tier; next control
-  slice after stochastic detection.
+- [POMDP maintenance](pomdp-maintenance.md) — 0.8.0 fault tier; frozen in
+  `factory-v0.8` as a **challenge** (belief filter ties periodic maintenance;
+  learned Q far below).
 - [Order control](order-control.md) — draft 0.4.0 order-control candidate.
 - [View arrival](view-arrival.md) — generic multiview contract and
   episode-grouped view-arrival task.

@@ -79,39 +79,42 @@ make render-install
   recipe intervention.
 - **Sequential crews (0.7.0):** a two-crew, five-target sequential repair
   challenge with movement, wait, and repair actions.
-- **Spatial grammar (0.8.0):** a layout-shift candidate with larger/random/
+- **Stochastic faults/POMDP (0.8.0):** a noisy-sensor fault-detection task
+  (standard) and a hidden-wear continue/inspect/repair maintenance task
+  (challenge), with seeded faults and belief-state baselines.
+- **Spatial grammar (0.8.0 candidate):** a layout-shift task with larger/random/
   obstacle layouts and a padded-grid CNN baseline; the seeded formal OOD gate
   failed, so it is not frozen.
 
-Every mechanic is opt-in. `factory-v0.1` through `factory-v0.5` remain frozen
-for provenance.
+Every mechanic is opt-in. `factory-v0.1` through `factory-v0.6` remain frozen
+for provenance; `factory-v0.7` is not frozen; `factory-v0.8` is the fault tier.
 
 ## Benchmark
 
-The current benchmark is [`factory-v0.6`](benchmarks/factory-v0.6/card.md), the
-sequential-crew challenge:
+The current benchmark is [`factory-v0.8`](benchmarks/factory-v0.8/card.md), the
+0.8.0 fault tier:
 
-- one task: two crews repair five failed wires on a 32×32 wired-power layout;
-- six actions per crew, shared observation, 500 ticks, mission-completion
-  success;
-- scripted/oracle references pass H1/H2; Q and BC fail H3/H4, so it is frozen
-  as a challenge, not a solved task;
-- a checked-in expected summary and CI check.
+- **stochastic fault detection** (standard): a noisy, hidden sensor window
+  predicts a stochastically scheduled onset; MLP 0.823 balanced, ECE 0.012;
+- **POMDP preventive maintenance** (challenge): hidden wear and a latent wear
+  rate with continue/inspect/repair; the particle filter ties periodic
+  maintenance (176.0/0.60 vs 176.8/0.95), so the control-gain gate fails by 0.8;
+  the learned Q is 131.0/0.15;
+- two independent tasks, one checked-in expected summary and CI check.
 
 ```bash
-.venv/bin/python -m fabline sequential-crew --out results/factory-v0.6
+.venv/bin/python -m fabline benchmark-v08 --out results/factory-v0.8
 ```
 
 The expected summary is in
-[`benchmarks/factory-v0.6/expected/summary.json`](benchmarks/factory-v0.6/expected/summary.json).
-`factory-v0.5` keeps the four-task assembly suite, `factory-v0.4` the eight-task
-coverage suite, `factory-v0.3` the 12-task core; earlier benchmarks remain
-immutable.
+[`benchmarks/factory-v0.8/expected/summary.json`](benchmarks/factory-v0.8/expected/summary.json).
+`factory-v0.6` keeps the sequential-crew challenge, `factory-v0.5` the four-task
+assembly suite, `factory-v0.4` the eight-task coverage suite, and `factory-v0.3`
+the 12-task core; earlier benchmarks remain immutable.
 
 A spatial layout-shift candidate did not pass its seeded formal large/random
-OOD gate, so `factory-v0.7` is **not frozen**. The `factory-v0.8` fault tier's
-stochastic detection slice is positive (0100: MLP 0.823 balanced, ECE 0.012);
-POMDP maintenance is next. The `factory-v0.5` **assembly suite** and
+OOD gate, so `factory-v0.7` is **not frozen**; it remains a separate
+diagnostic/challenge candidate. The `factory-v0.5` **assembly suite** and
 `factory-v0.4` **coverage suite** are also available:
 
 ```bash

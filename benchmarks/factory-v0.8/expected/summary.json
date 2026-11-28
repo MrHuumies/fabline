@@ -1,0 +1,333 @@
+{
+  "benchmark": "factory-v0.8",
+  "challenge_tasks": [
+    "pomdp-maintenance"
+  ],
+  "date": "2026-11-28",
+  "plan": "fault-tier-v0.8",
+  "status": "frozen",
+  "tasks": {
+    "pomdp-maintenance": {
+      "calibration": {
+        "accuracy": 0.991,
+        "brier": 0.009017416484580121,
+        "ece": 0.006610073031956376,
+        "mean_confidence": 0.9976100730319564,
+        "nll": 0.10261132909296643
+      },
+      "challenge": true,
+      "comparison": {
+        "best_candidate": "particle_filter",
+        "best_candidate_net": 176.0,
+        "best_candidate_success": 0.6,
+        "best_threshold": "periodic",
+        "best_threshold_net": 176.75,
+        "control_gain": -0.75,
+        "oracle_gap": 17.5,
+        "oracle_net": 193.5
+      },
+      "config": {
+        "control_gain": 10.0,
+        "maintenance": {
+          "decision_interval": 10,
+          "episode_ticks": 500,
+          "fault_penalty": 40.0,
+          "fault_threshold": 100,
+          "hazard_scale": 0.02,
+          "hazard_start": 0.6,
+          "inspect_cost": 1.0,
+          "maintenance_ticks": 10,
+          "noise": 0.1,
+          "repair_cost": 5.0,
+          "repair_ticks": 60,
+          "success_score": 180.0,
+          "target_type": "furnace",
+          "wear_per_tick": 0,
+          "wear_rate_max": 1.5,
+          "wear_rate_min": 0.5,
+          "window": 4
+        },
+        "particles": 400,
+        "periods": [
+          6,
+          8,
+          10,
+          12,
+          14
+        ],
+        "pf_thresholds": [
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65
+        ],
+        "q_episodes": 300,
+        "q_seed": 90000,
+        "sensor_thresholds": [
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85
+        ],
+        "success_gate": 0.6,
+        "test_seeds": [
+          64000,
+          64001,
+          64002,
+          64003,
+          64004,
+          64005,
+          64006,
+          64007,
+          64008,
+          64009,
+          64010,
+          64011,
+          64012,
+          64013,
+          64014,
+          64015,
+          64016,
+          64017,
+          64018,
+          64019
+        ],
+        "train_seeds": [
+          63200,
+          63499
+        ],
+        "validation_seeds": [
+          63100,
+          63101,
+          63102,
+          63103,
+          63104,
+          63105,
+          63106,
+          63107,
+          63108,
+          63109,
+          63110,
+          63111,
+          63112,
+          63113,
+          63114,
+          63115,
+          63116,
+          63117,
+          63118,
+          63119
+        ]
+      },
+      "gates": {
+        "H1_hidden_view": true,
+        "H2_replay": true,
+        "H3_control_gain": false,
+        "H4_success": true,
+        "H5_frozen_hash": true,
+        "H6_cost_reported": true
+      },
+      "results": {
+        "inspect_threshold": {
+          "mean_faults": 2.05,
+          "mean_inspections": 7.75,
+          "mean_net": 87.75,
+          "mean_raw": 189.5,
+          "mean_repairs": 2.4,
+          "net_ci": [
+            65.26125,
+            109.69124999999998
+          ],
+          "success_rate": 0.0
+        },
+        "noop": {
+          "mean_faults": 2.65,
+          "mean_inspections": 0.0,
+          "mean_net": 78.5,
+          "mean_raw": 184.5,
+          "mean_repairs": 0.0,
+          "net_ci": [
+            59.0,
+            97.26249999999999
+          ],
+          "success_rate": 0.0
+        },
+        "oracle_wear": {
+          "mean_faults": 0.05,
+          "mean_inspections": 0.0,
+          "mean_net": 193.5,
+          "mean_raw": 227.0,
+          "mean_repairs": 6.3,
+          "net_ci": [
+            184.61875,
+            202.0125
+          ],
+          "success_rate": 0.95
+        },
+        "particle_filter": {
+          "mean_faults": 0.45,
+          "mean_inspections": 0.0,
+          "mean_net": 176.0,
+          "mean_raw": 220.5,
+          "mean_repairs": 5.3,
+          "net_ci": [
+            160.7375,
+            191.25
+          ],
+          "success_rate": 0.6
+        },
+        "periodic": {
+          "mean_faults": 0.05,
+          "mean_inspections": 0.0,
+          "mean_net": 176.75,
+          "mean_raw": 218.5,
+          "mean_repairs": 7.95,
+          "net_ci": [
+            170.25,
+            180.0
+          ],
+          "success_rate": 0.95
+        },
+        "random": {
+          "mean_faults": 0.35,
+          "mean_inspections": 16.95,
+          "mean_net": 62.8,
+          "mean_raw": 170.0,
+          "mean_repairs": 15.25,
+          "net_ci": [
+            46.3425,
+            78.5025
+          ],
+          "success_rate": 0.0
+        },
+        "sensor_threshold": {
+          "mean_faults": 0.75,
+          "mean_inspections": 0.0,
+          "mean_net": 134.0,
+          "mean_raw": 202.0,
+          "mean_repairs": 7.6,
+          "net_ci": [
+            105.4875,
+            160.63125
+          ],
+          "success_rate": 0.5
+        },
+        "tabular_q": {
+          "mean_faults": 0.9,
+          "mean_inspections": 4.5,
+          "mean_net": 131.0,
+          "mean_raw": 201.5,
+          "mean_repairs": 6.0,
+          "net_ci": [
+            110.83749999999999,
+            150.32625
+          ],
+          "success_rate": 0.15
+        }
+      },
+      "selection": {
+        "particle_filter": "particle_0.45",
+        "periodic": "periodic_6",
+        "periodic_validation": {
+          "periodic_10": 155.0,
+          "periodic_12": 134.25,
+          "periodic_14": 118.5,
+          "periodic_6": 167.0,
+          "periodic_8": 165.0
+        },
+        "pf_validation": {
+          "particle_0.45": 177.75,
+          "particle_0.50": 171.5,
+          "particle_0.55": 169.5,
+          "particle_0.60": 158.75,
+          "particle_0.65": 139.75
+        },
+        "sensor_threshold": "sensor_0.50",
+        "sensor_validation": {
+          "sensor_0.50": 147.75,
+          "sensor_0.55": 141.0,
+          "sensor_0.60": 145.75,
+          "sensor_0.65": 143.0,
+          "sensor_0.70": 124.5,
+          "sensor_0.75": 107.0,
+          "sensor_0.80": 96.0,
+          "sensor_0.85": 91.75
+        }
+      },
+      "task": "factory.fault.pomdp-maintenance.v1",
+      "version": "0.1.0"
+    },
+    "stochastic-fault-detection": {
+      "challenge": false,
+      "config": {
+        "episode_ticks": 500,
+        "episodes": 60,
+        "fault_threshold": 20,
+        "fault_time_max": 420,
+        "fault_time_min": 200,
+        "horizon": 20,
+        "noise": 0.1,
+        "repair_ticks": 30,
+        "sample_interval": 5,
+        "seed_start": 60000,
+        "target_type": "furnace",
+        "warmup_ticks": 100,
+        "wear_ramp_ticks": 100,
+        "window": 4
+      },
+      "gates": {
+        "H1_stochastic_onset": true,
+        "H2_detection_skill": true,
+        "H3_calibration": true,
+        "H4_hidden_view": true,
+        "H5_frozen_hash": true,
+        "best_balanced_accuracy": 0.8234649122807017,
+        "best_ece": 0.011712463924939976,
+        "best_model": "mlp",
+        "positive_rate": 0.05000000074505806,
+        "unique_faults": 48
+      },
+      "models": {
+        "gbdt": {
+          "calibration": {
+            "brier": 0.029462386146752027,
+            "ece": 0.02795546855048279,
+            "nll": 0.13519786217666904
+          },
+          "test": {
+            "accuracy": 0.9645833333333333,
+            "balanced_accuracy": 0.7445175438596492,
+            "macro_f1": 0.7834337429337297
+          }
+        },
+        "mlp": {
+          "calibration": {
+            "brier": 0.020044302539728092,
+            "ece": 0.011712463924939976,
+            "nll": 0.06123580219105758
+          },
+          "test": {
+            "accuracy": 0.9645833333333333,
+            "balanced_accuracy": 0.8234649122807017,
+            "macro_f1": 0.8172002060978067
+          }
+        }
+      },
+      "positive_rate": 0.05000000074505806,
+      "samples": 4800,
+      "task": "factory.fault.stochastic-detect.v1",
+      "unique_faults": 48
+    }
+  },
+  "tier": "fault",
+  "tolerance": {
+    "atol": 0.02,
+    "rtol": 0.03
+  },
+  "version": "0.8.0"
+}

@@ -1,0 +1,65 @@
+# factory-v0.8 benchmark specification.
+
+[benchmark]
+name = "factory-v0.8"
+status = "frozen"
+tier = "fault"
+version = "0.8.0"
+date = "2026-11-28"
+world_version = "factory-0.1.0"
+plan = "fault-tier-v0.8"
+target_release = "0.8.0"
+command = ".venv/bin/python -m fabline benchmark-v08 --out results/factory-v0.8"
+expected = "benchmarks/factory-v0.8/expected/summary.json"
+check = ".venv/bin/python -m fabline benchmark-v08 --out results/factory-v0.8 --check-expected benchmarks/factory-v0.8/expected/summary.json"
+
+[task.stochastic-fault-detection]
+id = "factory.fault.stochastic-detect.v1"
+status = "standard"
+episodes = 60
+seed_start = 60000
+episode_ticks = 500
+sample_interval = 5
+horizon = 20
+noise = 0.10
+window = 4
+fault_time_min = 200
+fault_time_max = 420
+target_type = "furnace"
+repair_ticks = 30
+fault_threshold = 20
+success = "balanced accuracy >= 0.60 and ECE <= 0.05 with skill"
+
+[task.pomdp-maintenance]
+id = "factory.fault.pomdp-maintenance.v1"
+status = "challenge"
+test_seed_start = 64000
+test_episodes = 20
+validation_seed_start = 63100
+validation_episodes = 20
+train_seed_start = 63200
+train_episodes = 300
+episode_ticks = 500
+decision_interval = 10
+success_net_score = 180
+fault_threshold = 100
+repair_ticks = 60
+maintenance_ticks = 10
+wear_rate_min = 0.5
+wear_rate_max = 1.5
+hazard_start = 0.60
+hazard_scale = 0.02
+noise = 0.10
+window = 4
+inspect_cost = 1.0
+repair_cost = 5.0
+fault_penalty = 40.0
+target_type = "furnace"
+q_episodes = 300
+particles = 400
+control_gain = 10.0
+success_gate = 0.60
+
+[expected]
+rtol = 0.03
+atol = 0.02

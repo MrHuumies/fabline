@@ -29,6 +29,7 @@ from fabline.env.fault_power import FaultPowerConfig
 from fabline.env.fault_recovery import FaultRecoveryConfig
 from fabline.env.multi_crew import MultiCrewConfig
 from fabline.env.orders import OrderConfig, OrderControlConfig
+from fabline.env.pomdp_maintenance import POMDPMaintenanceConfig
 from fabline.env.power_allocation import PowerAllocationConfig
 from fabline.env.preventive_fault import PreventiveFaultConfig
 from fabline.env.preventive_threshold import ThresholdConfig
@@ -158,6 +159,13 @@ from fabline.harness.factory_v03 import (
 from fabline.harness.factory_v03 import (
     build_expected_summary as build_v03_expected,
 )
+from fabline.harness.factory_v08 import (
+    FactoryV08Config,
+    run_factory_v08,
+)
+from fabline.harness.factory_v08 import (
+    build_expected_summary as build_v08_expected,
+)
 from fabline.harness.fault_calibration import (
     FaultCalibrationConfig,
     run_fault_calibration,
@@ -231,6 +239,14 @@ from fabline.harness.planning_triage import (
     TriagePlanningConfig,
     run_triage_planning,
     write_triage_planning_report,
+)
+from fabline.harness.pomdp_maintenance import (
+    POMDPMaintenanceSuiteConfig,
+    run_pomdp_maintenance,
+    write_pomdp_maintenance_report,
+)
+from fabline.harness.pomdp_maintenance import (
+    build_task_summary as build_pomdp_task_summary,
 )
 from fabline.harness.power import run_power_benchmark
 from fabline.harness.power_allocation import (
@@ -775,6 +791,163 @@ def cmd_stochastic_fault(args: argparse.Namespace) -> int:
             sort_keys=True,
         )
     )
+    return 0
+
+
+def cmd_benchmark_v08(args: argparse.Namespace) -> int:
+    detection = StochasticFaultConfig(
+        episodes=args.detection_episodes,
+        seed_start=args.detection_seed_start,
+        noise=args.detection_noise,
+        horizon=args.detection_horizon,
+        window=args.detection_window,
+        fault_time_min=args.detection_fault_time_min,
+        fault_time_max=args.detection_fault_time_max,
+        target_type=args.detection_target_type,
+        repair_ticks=args.detection_repair_ticks,
+        fault_threshold=args.detection_fault_threshold,
+    )
+    pomdp = POMDPMaintenanceSuiteConfig(
+        maintenance=POMDPMaintenanceConfig(
+            noise=args.pomdp_noise,
+            repair_ticks=args.pomdp_repair_ticks,
+            success_score=args.pomdp_success_score,
+            fault_penalty=args.pomdp_fault_penalty,
+        ),
+        test_seeds=tuple(
+            range(
+                args.pomdp_test_seed_start,
+                args.pomdp_test_seed_start + args.pomdp_test_episodes,
+            )
+        ),
+        validation_seeds=tuple(
+            range(
+                args.pomdp_validation_seed_start,
+                args.pomdp_validation_seed_start
+                + args.pomdp_validation_episodes,
+            )
+        ),
+        train_seeds=tuple(
+            range(
+                args.pomdp_train_seed_start,
+                args.pomdp_train_seed_start + args.pomdp_train_episodes,
+            )
+        ),
+        q_episodes=args.pomdp_q_episodes,
+        particles=args.pomdp_particles,
+    )
+    result = run_factory_v08(
+        args.out,
+        FactoryV08Config(detection=detection, pomdp=pomdp),
+    )
+    summary = build_v08_expected(result)
+    payload: dict[str, object] = {
+        "out": str(args.out),
+        "challenge_tasks": result["challenge_tasks"],
+        "gates": {
+            task: task_result["gates"]
+            for task, task_result in result["tasks"].items()
+        },
+    }
+    if args.check_expected:
+        try:
+            expected = json.loads(
+                Path(args.check_expected).read_text(encoding="utf-8")
+            )
+        except (OSError, json.JSONDecodeError) as exc:
+            print(
+                f"error: could not read expected summary "
+                f"{args.check_expected}: {exc}",
+                file=sys.stderr,
+            )
+            return 2
+        mismatches = compare_expected_summary(expected, summary)
+        payload["check"] = {
+            "ok": not mismatches,
+            "mismatches": mismatches[:50],
+            "mismatch_count": len(mismatches),
+        }
+        print(json.dumps(payload, indent=2, sort_keys=True))
+        return 0 if not mismatches else 1
+    print(json.dumps(payload, indent=2, sort_keys=True))
+    return 0
+
+
+def cmd_pomdp_maintenance(args: argparse.Namespace) -> int:
+    test_seeds = tuple(
+        range(args.test_seed_start, args.test_seed_start + args.test_episodes)
+    )
+    validation_seeds = tuple(
+        range(
+            args.validation_seed_start,
+            args.validation_seed_start + args.validation_episodes,
+        )
+    )
+    train_seeds = tuple(
+        range(
+            args.train_seed_start,
+            args.train_seed_start + args.train_episodes,
+        )
+    )
+    suite = POMDPMaintenanceSuiteConfig(
+        maintenance=POMDPMaintenanceConfig(
+            episode_ticks=args.episode_ticks,
+            decision_interval=args.decision_interval,
+            success_score=args.success_score,
+            fault_threshold=args.fault_threshold,
+            repair_ticks=args.repair_ticks,
+            maintenance_ticks=args.maintenance_ticks,
+            wear_rate_min=args.wear_rate_min,
+            wear_rate_max=args.wear_rate_max,
+            hazard_start=args.hazard_start,
+            hazard_scale=args.hazard_scale,
+            noise=args.noise,
+            window=args.window,
+            inspect_cost=args.inspect_cost,
+            repair_cost=args.repair_cost,
+            fault_penalty=args.fault_penalty,
+            target_type=args.target_type,
+        ),
+        test_seeds=test_seeds,
+        validation_seeds=validation_seeds,
+        train_seeds=train_seeds,
+        q_episodes=args.q_episodes,
+        q_seed=args.q_seed,
+        particles=args.particles,
+        control_gain=args.control_gain,
+        success_gate=args.success_gate,
+    )
+    report = run_pomdp_maintenance(suite)
+    path = write_pomdp_maintenance_report(args.out, report)
+    payload: dict[str, object] = {
+        "report": str(path),
+        "gates": report["gates"],
+        "comparison": report["comparison"],
+        "selection": report["selection"],
+    }
+    if args.check_expected:
+        try:
+            expected = json.loads(
+                Path(args.check_expected).read_text(encoding="utf-8")
+            )
+        except (OSError, json.JSONDecodeError) as exc:
+            print(
+                f"error: could not read expected summary "
+                f"{args.check_expected}: {exc}",
+                file=sys.stderr,
+            )
+            return 2
+        mismatches = compare_expected_summary(
+            expected, build_pomdp_task_summary(report)
+        )
+        payload["check"] = {
+            "ok": not mismatches,
+            "mismatches": mismatches[:50],
+            "mismatch_count": len(mismatches),
+        }
+        print(json.dumps(payload, indent=2, sort_keys=True))
+        return 0 if not mismatches else 1
+    print(json.dumps(payload, indent=2, sort_keys=True))
     return 0
 
 
@@ -3479,6 +3652,125 @@ def build_parser() -> argparse.ArgumentParser:
     stochastic_fault.add_argument("--repair-ticks", type=int, default=30)
     stochastic_fault.add_argument("--fault-threshold", type=int, default=20)
     stochastic_fault.set_defaults(func=cmd_stochastic_fault)
+
+    pomdp_maintenance = subparsers.add_parser(
+        "pomdp-maintenance",
+        help="run POMDP preventive maintenance under hidden wear",
+    )
+    pomdp_maintenance.add_argument(
+        "--out", type=str, default="results/pomdp-maintenance"
+    )
+    pomdp_maintenance.add_argument("--episode-ticks", type=int, default=500)
+    pomdp_maintenance.add_argument("--decision-interval", type=int, default=10)
+    pomdp_maintenance.add_argument("--success-score", type=float, default=180.0)
+    pomdp_maintenance.add_argument("--fault-threshold", type=int, default=100)
+    pomdp_maintenance.add_argument("--repair-ticks", type=int, default=60)
+    pomdp_maintenance.add_argument("--maintenance-ticks", type=int, default=10)
+    pomdp_maintenance.add_argument("--wear-rate-min", type=float, default=0.5)
+    pomdp_maintenance.add_argument("--wear-rate-max", type=float, default=1.5)
+    pomdp_maintenance.add_argument("--hazard-start", type=float, default=0.60)
+    pomdp_maintenance.add_argument("--hazard-scale", type=float, default=0.02)
+    pomdp_maintenance.add_argument("--noise", type=float, default=0.10)
+    pomdp_maintenance.add_argument("--window", type=int, default=4)
+    pomdp_maintenance.add_argument("--inspect-cost", type=float, default=1.0)
+    pomdp_maintenance.add_argument("--repair-cost", type=float, default=5.0)
+    pomdp_maintenance.add_argument("--fault-penalty", type=float, default=40.0)
+    pomdp_maintenance.add_argument(
+        "--target-type",
+        choices=("furnace", "assembler", "miner"),
+        default="furnace",
+    )
+    pomdp_maintenance.add_argument(
+        "--test-seed-start", type=int, default=64000
+    )
+    pomdp_maintenance.add_argument("--test-episodes", type=int, default=20)
+    pomdp_maintenance.add_argument(
+        "--validation-seed-start", type=int, default=63100
+    )
+    pomdp_maintenance.add_argument(
+        "--validation-episodes", type=int, default=20
+    )
+    pomdp_maintenance.add_argument(
+        "--train-seed-start", type=int, default=63200
+    )
+    pomdp_maintenance.add_argument("--train-episodes", type=int, default=300)
+    pomdp_maintenance.add_argument("--q-episodes", type=int, default=300)
+    pomdp_maintenance.add_argument("--q-seed", type=int, default=90000)
+    pomdp_maintenance.add_argument("--particles", type=int, default=400)
+    pomdp_maintenance.add_argument("--control-gain", type=float, default=10.0)
+    pomdp_maintenance.add_argument("--success-gate", type=float, default=0.60)
+    pomdp_maintenance.add_argument("--check-expected", type=str, default=None)
+    pomdp_maintenance.set_defaults(func=cmd_pomdp_maintenance)
+
+    benchmark_v08 = subparsers.add_parser(
+        "benchmark-v08",
+        help="run the factory-v0.8 fault-tier benchmark",
+    )
+    benchmark_v08.add_argument(
+        "--out", type=str, default="results/factory-v0.8"
+    )
+    benchmark_v08.add_argument("--check-expected", type=str, default=None)
+    benchmark_v08.add_argument(
+        "--detection-episodes", type=int, default=60
+    )
+    benchmark_v08.add_argument(
+        "--detection-seed-start", type=int, default=60000
+    )
+    benchmark_v08.add_argument("--detection-noise", type=float, default=0.10)
+    benchmark_v08.add_argument("--detection-horizon", type=int, default=20)
+    benchmark_v08.add_argument("--detection-window", type=int, default=4)
+    benchmark_v08.add_argument(
+        "--detection-fault-time-min", type=int, default=200
+    )
+    benchmark_v08.add_argument(
+        "--detection-fault-time-max", type=int, default=420
+    )
+    benchmark_v08.add_argument(
+        "--detection-target-type",
+        choices=("furnace", "assembler", "miner"),
+        default="furnace",
+    )
+    benchmark_v08.add_argument(
+        "--detection-repair-ticks", type=int, default=30
+    )
+    benchmark_v08.add_argument(
+        "--detection-fault-threshold", type=int, default=20
+    )
+    benchmark_v08.add_argument("--pomdp-noise", type=float, default=0.10)
+    benchmark_v08.add_argument(
+        "--pomdp-repair-ticks", type=int, default=60
+    )
+    benchmark_v08.add_argument(
+        "--pomdp-success-score", type=float, default=180.0
+    )
+    benchmark_v08.add_argument(
+        "--pomdp-fault-penalty", type=float, default=40.0
+    )
+    benchmark_v08.add_argument(
+        "--pomdp-test-seed-start", type=int, default=64000
+    )
+    benchmark_v08.add_argument(
+        "--pomdp-test-episodes", type=int, default=20
+    )
+    benchmark_v08.add_argument(
+        "--pomdp-validation-seed-start", type=int, default=63100
+    )
+    benchmark_v08.add_argument(
+        "--pomdp-validation-episodes", type=int, default=20
+    )
+    benchmark_v08.add_argument(
+        "--pomdp-train-seed-start", type=int, default=63200
+    )
+    benchmark_v08.add_argument(
+        "--pomdp-train-episodes", type=int, default=300
+    )
+    benchmark_v08.add_argument(
+        "--pomdp-q-episodes", type=int, default=300
+    )
+    benchmark_v08.add_argument(
+        "--pomdp-particles", type=int, default=400
+    )
+    benchmark_v08.set_defaults(func=cmd_benchmark_v08)
 
     crew_communication = subparsers.add_parser(
         "crew-communication",
