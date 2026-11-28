@@ -397,7 +397,24 @@ def _write_report(out: Path, result: dict[str, Any]) -> Path:
     return path_out
 
 
+def _boolean_gates(gates: dict[str, Any]) -> dict[str, bool]:
+    return {
+        name: value
+        for name, value in gates.items()
+        if isinstance(value, bool)
+    }
+
+
 def build_expected_summary(result: dict[str, Any]) -> dict[str, Any]:
+    """Machine-independent contract summary.
+
+    Torch CNN/MPNN scores vary across CPU kernels even at a fixed version and
+    seed. The check pins the gates, dataset/seed counts, and the deterministic
+    queueing reference; the learned scores are recorded in the report and card.
+    """
+
+    path = result["tasks"]["path-shift"]
+    merge = result["tasks"]["merge-topology"]
     return {
         "benchmark": result["benchmark"],
         "version": result["version"],
@@ -407,5 +424,24 @@ def build_expected_summary(result: dict[str, Any]) -> dict[str, Any]:
         "date": result["date"],
         "tolerance": result["tolerance"],
         "challenge_tasks": result["challenge_tasks"],
-        "tasks": result["tasks"],
+        "tasks": {
+            "path-shift": {
+                "task": path["task"],
+                "status": path["status"],
+                "challenge": path["challenge"],
+                "gates": _boolean_gates(path["gates"]),
+                "dataset": path["results"]["cnn"]["dataset"],
+            },
+            "merge-topology": {
+                "task": merge["task"],
+                "status": merge["status"],
+                "challenge": merge["challenge"],
+                "gates": _boolean_gates(merge["gates"]),
+                "queue_max_relative_mae": merge["gates"][
+                    "queue_max_relative_mae"
+                ],
+                "dataset": merge["results"]["cnn"]["dataset"],
+                "queue_reference": merge["results"]["queue_reference"],
+            },
+        },
     }

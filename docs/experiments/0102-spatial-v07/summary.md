@@ -104,6 +104,9 @@ Gates:
 - `path-shift` standard: H1–H6 pass;
 - `merge-topology` challenge: H1–H5 pass, best learned shift R² −86.5;
 - expected-summary check: **0 mismatches**.
+- check scope: gates, seed/dataset counts, and the deterministic queue
+  reference; CNN/MPNN scores are hardware-sensitive and are recorded in the
+  report rather than compared exactly.
 
 The package release is 0.9.0; the benchmark version is 0.7.0 because the 0.8.0
 scope names the spatial tier `factory-v0.7`. The fault tier (`factory-v0.8`)

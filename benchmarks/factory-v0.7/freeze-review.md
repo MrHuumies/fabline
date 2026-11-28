@@ -37,6 +37,11 @@ Formal runner, 2026-11-29:
 
 The expected-summary check reports **0 mismatches**.
 
+The check is contract-based. It pins the gates, dataset/seed counts, and the
+deterministic queueing reference. CNN/MPNN scores are hardware-sensitive even at
+a fixed Torch version and seed; they are recorded in the card/report, not
+compared exactly. The v0.9.2 package patch introduced this check fix.
+
 ### Path shift (standard)
 
 | Model | Base R² | Bend R² | Wall R² | Mean shift R² |

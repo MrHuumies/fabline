@@ -5,6 +5,14 @@ are pinned separately; see [`benchmarks/factory-v0.7/card.md`](benchmarks/factor
 
 ## [Unreleased]
 
+## [0.9.2] — 2026-11-29
+
+0.9.2 is a check-only patch. It makes the `factory-v0.7` expected-summary check
+contract-based: gates, dataset/seed counts, and the deterministic queueing
+reference are compared; CNN/MPNN scores are recorded but not compared exactly,
+because Torch CPU kernels vary across runners. No benchmark task, split, result,
+or source behavior changed.
+
 ## [0.9.1] — 2026-11-29
 
 0.9.1 is a CI-only patch. It fixes the `factory-v0.7` tag-triggered check by

@@ -96,6 +96,11 @@ Formal block, 2026-11-29:
 
 The expected-summary check reports zero mismatches.
 
+The check is contract-based: it pins the gates, dataset/seed counts, and the
+deterministic queueing reference. Torch CNN/MPNN scores vary across CPU kernels
+even at a fixed version and seed, so they are recorded in the report rather than
+compared exactly.
+
 ## Scope cuts
 
 - No route-control action task; path and merge are regression tasks.

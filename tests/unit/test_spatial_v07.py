@@ -1,7 +1,10 @@
 from __future__ import annotations
 
 from fabline.harness.layout_shift import LayoutShiftConfig
-from fabline.harness.spatial_v07 import queueing_prediction
+from fabline.harness.spatial_v07 import (
+    build_expected_summary,
+    queueing_prediction,
+)
 from fabline.worlds.factory.config import FactoryConfig
 from fabline.worlds.factory.generator import SCENARIOS
 from fabline.worlds.factory.world import FactoryWorld
@@ -60,3 +63,47 @@ def test_queueing_reference_prefers_the_shared_furnace() -> None:
     assert gear_prediction > 0
     assert merge_prediction > 0
     assert merge_prediction < gear_prediction
+
+
+def test_expected_summary_is_contract_based() -> None:
+    fake = {
+        "benchmark": "factory-v0.7",
+        "version": "0.7.0",
+        "status": "frozen",
+        "tier": "spatial",
+        "plan": "spatial-v0.7",
+        "date": "2026-11-29",
+        "tolerance": {"rtol": 0.03, "atol": 0.02},
+        "challenge_tasks": ["merge-topology"],
+        "tasks": {
+            "path-shift": {
+                "task": "factory.throughput.path-shift.v1",
+                "status": "standard",
+                "challenge": False,
+                "gates": {"H1": True, "base_r2": 0.97, "gaps": {"bend": 0.1}},
+                "results": {"cnn": {"dataset": {"train": 1, "test": 2}}},
+            },
+            "merge-topology": {
+                "task": "factory.throughput.merge-topology.v1",
+                "status": "challenge",
+                "challenge": True,
+                "gates": {
+                    "H1": True,
+                    "queue_max_relative_mae": 0.13,
+                    "best_learned_shift_r2": -86.0,
+                },
+                "results": {
+                    "cnn": {"dataset": {"train": 1, "test": 2}},
+                    "queue_reference": {"shifts": {}},
+                },
+            },
+        },
+    }
+    summary = build_expected_summary(fake)
+    path_gates = summary["tasks"]["path-shift"]["gates"]
+    merge_gates = summary["tasks"]["merge-topology"]["gates"]
+    assert path_gates == {"H1": True}
+    assert merge_gates == {"H1": True}
+    assert "base_r2" not in path_gates
+    assert "best_learned_shift_r2" not in merge_gates
+    assert summary["tasks"]["merge-topology"]["queue_max_relative_mae"] == 0.13

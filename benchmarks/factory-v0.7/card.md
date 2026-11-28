@@ -11,6 +11,9 @@
 - **Expected summary:** [`expected/summary.json`](expected/summary.json)
 - **Runner:** `python -m fabline spatial-v07 --out results/factory-v0.7`
 - **Check:** `python -m fabline spatial-v07 --out results/factory-v0.7 --check-expected benchmarks/factory-v0.7/expected/summary.json`
+- **Check scope:** the expected summary pins gates, seed/dataset counts, and the
+  deterministic queueing reference. CNN/MPNN scores are hardware-sensitive and
+  are recorded in the report, not compared exactly.
 - **Predecessor:** `factory-v0.8` remains immutable
 
 ## What is frozen
