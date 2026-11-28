@@ -5,7 +5,7 @@
 - **Scope:** frozen `factory-v0.1`–`factory-v0.8`, P0–P3, experiments
   0001–0101, the spatial diagnostic, and the `v0.8.0` release
 - **Related:** [coverage map](coverage-map.md), the frozen benchmark cards,
-  [P2 review](coverage-review-p2.md), [P3 review](coverage-review-p3.md),
+  [P2 review](coverage-review-p2.md), the private P3 review,
   [0.3.0 review](coverage-review-0.3.0.md),
   [0.4.0 review](coverage-review-0.4.0.md),
   [0.5.0 review](coverage-review-0.5.0.md), the
