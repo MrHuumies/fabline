@@ -1,13 +1,14 @@
 # Coverage map — model families, benchmarks, and mechanics
 
 - **Status:** living design document
-- **Date:** 2026-11-27
+- **Date:** 2026-11-28
 - **Purpose:** choose world mechanics and benchmarks because they expose a
   specific model weakness, not because they add content or serve one consumer.
 - **Related:** [`testbed.md`](testbed.md), [`research-axes.md`](research-axes.md),
   [`coverage-review-0.1.2.md`](coverage-review-0.1.2.md),
   [`coverage-review-0.4.0.md`](coverage-review-0.4.0.md),
-  [`benchmarks/factory-v0.6/card.md`](../benchmarks/factory-v0.6/card.md)
+  [`coverage-review-0.8.0.md`](coverage-review-0.8.0.md),
+  [`benchmarks/factory-v0.8/card.md`](../benchmarks/factory-v0.8/card.md)
 
 ## How to use this map
 
@@ -368,7 +369,10 @@ large/random shifts: CNN base 0.967; shifts 0.952/0.984/0.798; gaps
 is a diagnostic/challenge candidate. `factory-v0.8` is frozen as the fault
 tier: detection (0100) is standard (MLP 0.823 balanced, ECE 0.012), POMDP
 maintenance (0101) is a challenge (filter 176.0/0.60 vs periodic 176.8/0.95;
-H3 fails by 0.8; oracle +17.5). The 0.8.0 package release follows.
+H3 fails by 0.8; oracle +17.5). 0.8.0 is published. The
+[full coverage review](coverage-review-0.8.0.md) consolidates the surface and
+recommends the spatial/OOD redesign as the next coverage slice; the POMDP
+follow-up is a method experiment, not a new benchmark.
 
 ### P0 progress
 
@@ -433,6 +437,10 @@ H3 fails by 0.8; oracle +17.5). The 0.8.0 package release follows.
 - **Negative results count.** A failed mechanism is a boundary; report it first.
 
 ## Open questions
+
+The [0.8.0 full-surface review](coverage-review-0.8.0.md) consolidates these
+questions and makes the post-0.8.0 scope recommendation. The remaining decision
+is the next coverage slice, not another tune of a closed line.
 
 - Does per-entity crew scheduling with travel produce a travel-aware gain, or is
   impact-only already sufficient?

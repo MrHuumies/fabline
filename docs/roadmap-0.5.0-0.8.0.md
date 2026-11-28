@@ -564,6 +564,12 @@ filter 176.0/0.60 vs periodic 176.8/0.95; +10 gate fails by 0.8; oracle +17.5).
 The 0.8.0 package release follows the independent fault-tier freeze; the
 spatial tier remains unfrozen.
 
+The [full coverage review](coverage-review-0.8.0.md) consolidates the whole
+surface after 0.8.0. It recommends the spatial/OOD redesign as the next
+**coverage** slice; an inspection-aware POMDP policy is a separate, optional
+method experiment. The spatial tier remains unfrozen and must not be mixed with
+the fault tier.
+
 ### 8.1 Goal
 
 Make layout and flow structure a first-class variable: larger/random layouts,
