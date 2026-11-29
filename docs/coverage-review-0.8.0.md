@@ -198,9 +198,13 @@ budget or a new method is a new pre-registration.
 3. **Nonlinear world models/planning.** True-simulator planning works on small
    spaces; the linear transition family is closed. An MLP/GRU/Transformer
    transition model with rollout diagnostics is the next clean method gap.
+   **Status:** 0106 tested an MLP transition and sequence-value head; the MLP
+   CEM improved to 296/0.40 but stayed far below true 452/1.00, so the line is
+   closed at this budget.
 4. **Dynamic demand/order arrivals.** Orders are known at reset; there are no
    arrivals, cancellations, or demand shocks. The order line is positive but
-   static.
+   static. **Status:** 0107 implemented noisy next-order arrivals and froze
+   `factory-v0.12` as a standard task (Q 271.1/0.70; oracle 316.2/0.90).
 5. **Root-cause and causal graph recovery.** The fault tier has detection and
    control; RFC 0032's root-cause task is not implemented. Causal work is
    task-level intervention, not graph recovery.
@@ -227,8 +231,8 @@ The POMDP follow-up is a method experiment, not a new benchmark.
 |---|---|---|---|---|
 | Spatial/OOD redesign (`factory-v0.7`) | closes the unfrozen 0.8.0 tier; tests layout/topology generalization | medium | prior H2 failure; needs a harder shift, not a seed sweep | **1** |
 | Inspection-aware POMDP policy | converts a frozen challenge to standard; no new coverage | low–medium | overfitting one task; frozen benchmark | 2 (optional) |
-| Nonlinear world model | planning/world-model coverage | medium–high | compounding error; new task | 3 |
-| Dynamic demand/order arrivals | demand uncertainty | medium | may saturate like order success | 4 |
+| Nonlinear world model | planning/world-model coverage | medium–high | tested negative 0106; line closed at budget | 3 |
+| Dynamic demand/order arrivals | demand uncertainty | medium | implemented 0107; standard `factory-v0.12` | 4 |
 | Root-cause task | third fault-tier task | medium | 0.8.0 is already frozen; new version | 5 |
 | Learned multi-agent/communication | coordination/communication | high | near ceiling; negative history | 6 |
 | Deep RL at larger budget | method gap | high | negative at 10k | 7 |
