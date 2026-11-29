@@ -1,0 +1,221 @@
+{
+  "challenge": true,
+  "config": {
+    "block_ticks": 50,
+    "decision_interval": 10,
+    "episode_ticks": 500,
+    "high_price": 3,
+    "low_price": 1,
+    "q_episodes": 300,
+    "seeds": [
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309
+    ],
+    "success_score": 700,
+    "train_seeds": [
+      400,
+      499
+    ]
+  },
+  "fixed_best": 528.0,
+  "gates": {
+    "H1_scripted_gain": true,
+    "H2_learned_gap": true,
+    "H3_learned_success": false,
+    "H4_replay": true,
+    "H5_frozen_hash": true,
+    "H6_cost_reported": true
+  },
+  "learned_best": "tabular_q",
+  "learned_score": 641.6,
+  "learned_success": 0.2,
+  "results": {
+    "alternate": {
+      "mean_gears": 25.0,
+      "mean_ingots": 54.0,
+      "mean_score": 721.6,
+      "per_seed": [
+        746.0,
+        726.0,
+        746.0,
+        786.0,
+        726.0,
+        766.0,
+        686.0,
+        666.0,
+        630.0,
+        738.0
+      ],
+      "score_ci": [
+        693.79,
+        748.0
+      ],
+      "success_rate": 0.7
+    },
+    "capacity_aware": {
+      "mean_gears": 26.0,
+      "mean_ingots": 52.0,
+      "mean_score": 732.0,
+      "per_seed": [
+        728.0,
+        756.0,
+        744.0,
+        796.0,
+        744.0,
+        772.0,
+        716.0,
+        660.0,
+        648.0,
+        756.0
+      ],
+      "score_ci": [
+        705.18,
+        757.41
+      ],
+      "success_rate": 0.8
+    },
+    "demand_aware": {
+      "mean_gears": 18.4,
+      "mean_ingots": 38.4,
+      "mean_score": 580.4,
+      "per_seed": [
+        650.0,
+        566.0,
+        548.0,
+        712.0,
+        534.0,
+        658.0,
+        596.0,
+        506.0,
+        422.0,
+        612.0
+      ],
+      "score_ci": [
+        529.5899999999999,
+        628.41
+      ],
+      "success_rate": 0.1
+    },
+    "random": {
+      "mean_gears": 24.2,
+      "mean_ingots": 51.7,
+      "mean_score": 710.2,
+      "per_seed": [
+        702.0,
+        746.0,
+        682.0,
+        780.0,
+        744.0,
+        738.0,
+        676.0,
+        674.0,
+        618.0,
+        742.0
+      ],
+      "score_ci": [
+        683.895,
+        736.81
+      ],
+      "success_rate": 0.6
+    },
+    "rollout_oracle": {
+      "mean_gears": 26.0,
+      "mean_ingots": 53.1,
+      "mean_score": 752.6,
+      "per_seed": [
+        760.0,
+        756.0,
+        770.0,
+        814.0,
+        772.0,
+        814.0,
+        716.0,
+        678.0,
+        654.0,
+        792.0
+      ],
+      "score_ci": [
+        722.5899999999999,
+        782.315
+      ],
+      "success_rate": 0.8
+    },
+    "route_a": {
+      "mean_gears": 0.0,
+      "mean_ingots": 54.0,
+      "mean_score": 211.6,
+      "per_seed": [
+        196.0,
+        196.0,
+        216.0,
+        176.0,
+        216.0,
+        176.0,
+        216.0,
+        256.0,
+        280.0,
+        188.0
+      ],
+      "score_ci": [
+        193.2,
+        232.0
+      ],
+      "success_rate": 0.0
+    },
+    "route_b": {
+      "mean_gears": 26.0,
+      "mean_ingots": 0.0,
+      "mean_score": 528.0,
+      "per_seed": [
+        540.0,
+        560.0,
+        540.0,
+        620.0,
+        540.0,
+        600.0,
+        500.0,
+        420.0,
+        380.0,
+        580.0
+      ],
+      "score_ci": [
+        484.0,
+        568.0
+      ],
+      "success_rate": 0.0
+    },
+    "tabular_q": {
+      "mean_gears": 21.0,
+      "mean_ingots": 54.0,
+      "mean_score": 641.6,
+      "per_seed": [
+        686.0,
+        606.0,
+        686.0,
+        706.0,
+        686.0,
+        706.0,
+        566.0,
+        566.0,
+        510.0,
+        698.0
+      ],
+      "score_ci": [
+        602.5899999999999,
+        681.2
+      ],
+      "success_rate": 0.2
+    }
+  },
+  "scripted_best": "capacity_aware",
+  "scripted_best_score": 732.0,
+  "task": "factory.spatial.junction-route.v1"
+}

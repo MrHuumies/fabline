@@ -35,6 +35,9 @@ class Scenario:
     line_count: int = 1
     spread_lines: bool = False
     topology: str | None = None
+    junction: tuple[int, int] | None = None
+    route_a: Direction | None = None
+    route_b: Direction | None = None
 
 
 SCENARIOS: dict[str, Scenario] = {
@@ -94,6 +97,14 @@ SCENARIOS: dict[str, Scenario] = {
         "merge_furnace3_gear",
         include_assembler=True,
         topology="merge_furnace3",
+    ),
+    "junction_gear": Scenario(
+        "junction_gear",
+        include_assembler=True,
+        topology="junction",
+        junction=(3, 6),
+        route_a=Direction.NORTH,
+        route_b=Direction.EAST,
     ),
 }
 
@@ -284,6 +295,27 @@ def _topology_entity_specs(
                     continue
                 set_tile(wall_x, y, TileType.ROCK)
                 reserved.add((wall_x, y))
+    elif topology == "junction":
+        if width < 10 or height < 8:
+            raise RuntimeError("junction layout requires at least a 10x8 map")
+        junction_path = (
+            (EntityType.MINER, 1, 6, Direction.EAST),
+            (EntityType.BELT, 2, 6, Direction.EAST),
+            (EntityType.BELT, 3, 6, Direction.NORTH),
+            (EntityType.BELT, 3, 5, Direction.EAST),
+            (EntityType.BELT, 4, 5, Direction.EAST),
+            (EntityType.FURNACE, 5, 5, Direction.EAST),
+            (EntityType.BELT, 6, 5, Direction.EAST),
+            (EntityType.DEPOT, 7, 5, Direction.EAST),
+            (EntityType.BELT, 4, 6, Direction.EAST),
+            (EntityType.FURNACE, 5, 6, Direction.EAST),
+            (EntityType.BELT, 6, 6, Direction.EAST),
+            (EntityType.ASSEMBLER, 7, 6, Direction.EAST),
+            (EntityType.BELT, 8, 6, Direction.EAST),
+            (EntityType.DEPOT, 9, 6, Direction.EAST),
+        )
+        for entity_type, x, y, direction in junction_path:
+            place(entity_type, x, y, direction)
     elif topology == "merge_furnace3":
         max_x0 = width - 8
         if max_x0 < 1:

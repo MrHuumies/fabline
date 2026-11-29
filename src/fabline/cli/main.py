@@ -190,6 +190,10 @@ from fabline.harness.human_demos import (
     train_human_bc,
     write_human_bc_report,
 )
+from fabline.harness.junction_route import (
+    run_junction_route,
+    write_junction_route_report,
+)
 from fabline.harness.layout_shift import (
     LayoutShiftConfig,
     run_layout_shift,
@@ -783,6 +787,67 @@ def cmd_layout_shift(args: argparse.Namespace) -> int:
             sort_keys=True,
         )
     )
+    return 0
+
+
+def cmd_junction_route(args: argparse.Namespace) -> int:
+    result = run_junction_route()
+    path = write_junction_route_report(args.out, result)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": result["gates"],
+                "scripted_best": result["scripted_best"],
+                "scripted_best_score": result["scripted_best_score"],
+                "learned_score": result["learned_score"],
+                "learned_success": result["learned_success"],
+                "challenge": result["challenge"],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_benchmark_v11(args: argparse.Namespace) -> int:
+    result = run_junction_route(
+        seeds=tuple(range(300, 310)),
+        train_seeds=tuple(range(400, 500)),
+        q_episodes=300,
+    )
+    path = write_junction_route_report(args.out, result)
+    payload: dict[str, object] = {
+        "report": str(path),
+        "out": str(args.out),
+        "gates": result["gates"],
+        "challenge": result["challenge"],
+        "scripted_best_score": result["scripted_best_score"],
+        "learned_score": result["learned_score"],
+        "learned_success": result["learned_success"],
+    }
+    if args.check_expected:
+        try:
+            expected = json.loads(
+                Path(args.check_expected).read_text(encoding="utf-8")
+            )
+        except (OSError, json.JSONDecodeError) as exc:
+            print(
+                f"error: could not read expected summary "
+                f"{args.check_expected}: {exc}",
+                file=sys.stderr,
+            )
+            return 2
+        mismatches = compare_expected_summary(expected, result)
+        payload["check"] = {
+            "ok": not mismatches,
+            "mismatches": mismatches[:50],
+            "mismatch_count": len(mismatches),
+        }
+        print(json.dumps(payload, indent=2, sort_keys=True))
+        return 0 if not mismatches else 1
+    print(json.dumps(payload, indent=2, sort_keys=True))
     return 0
 
 
@@ -3952,6 +4017,25 @@ def build_parser() -> argparse.ArgumentParser:
     )
     benchmark_v10.add_argument("--check-expected", type=str, default=None)
     benchmark_v10.set_defaults(func=cmd_benchmark_v10)
+
+    junction_route = subparsers.add_parser(
+        "junction-route",
+        help="run the junction route-control pilot",
+    )
+    junction_route.add_argument(
+        "--out", type=str, default="results/junction-route"
+    )
+    junction_route.set_defaults(func=cmd_junction_route)
+
+    benchmark_v11 = subparsers.add_parser(
+        "benchmark-v11",
+        help="run the factory-v0.11 junction-route benchmark",
+    )
+    benchmark_v11.add_argument(
+        "--out", type=str, default="results/factory-v0.11"
+    )
+    benchmark_v11.add_argument("--check-expected", type=str, default=None)
+    benchmark_v11.set_defaults(func=cmd_benchmark_v11)
 
     stochastic_fault = subparsers.add_parser(
         "stochastic-fault",

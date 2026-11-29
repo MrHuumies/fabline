@@ -171,5 +171,7 @@ The current frozen benchmark is documented separately in
 
 - [0104 — Generic bottleneck learning on a merge family](0104-generic-bottleneck/summary.md) — positive; count/sum MPNN held-out R² 0.489, relative MAE 0.051, no queue formula; frozen as the standard `factory-v0.10` task.
 
+- [0105 — Junction route control](0105-junction-route/summary.md) — challenge; capacity-aware 732/0.80 vs fixed 528/0.00; tabular Q 642/0.20; frozen as `factory-v0.11`.
+
 The `factory-v0.3` freeze review is in
 [`benchmarks/factory-v0.3/freeze-review.md`](../../benchmarks/factory-v0.3/freeze-review.md).

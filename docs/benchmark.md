@@ -3,27 +3,27 @@
 This document defines how methods are compared on FABLINE. The benchmark is a
 contract: frozen tasks, frozen splits, fixed budgets, standard reports.
 
-**Current package release:** `factory-v0.10` — see
-[`benchmarks/factory-v0.10/card.md`](../benchmarks/factory-v0.10/card.md). It is
-the generic merge-family task:
+**Current package release:** `factory-v0.11` — see
+[`benchmarks/factory-v0.11/card.md`](../benchmarks/factory-v0.11/card.md). It is
+the junction route-control challenge:
 
-- train on straight lines + shared-assembler 2:2:1 + shared-furnace 3:1; test
-  on the held-out shared-furnace 2:1;
-- count/sum MPNN: held-out R² **0.489**, relative MAE **0.051**, no queue
-  formula;
-- queue-linear reference 0.089; mean MPNN 0.331 is the challenge diagnostic;
-- relative MAE is the headline; the held-out shift variance is small.
+- shared ore → junction → short ingot branch / higher-value gear branch;
+- route A/B via the canonical `ROTATE` action;
+- seeded branch-price schedule;
+- capacity-aware 732.0/0.80, oracle 752.6/0.80, fixed gear 528.0/0.00;
+- tabular Q 641.6/0.20; H3 fails; frozen as a challenge.
 
-Run the merge-family benchmark with:
+Run the junction-route benchmark with:
 
 ```bash
-.venv/bin/python -m fabline benchmark-v10 --out results/factory-v0.10
+.venv/bin/python -m fabline benchmark-v11 --out results/factory-v0.11
 ```
 
-`factory-v0.9` (queue-aware merge composition), `factory-v0.7` (path-shift
-standard, merge-topology challenge), and `factory-v0.8` (detection standard,
-POMDP challenge) remain frozen and immutable. `factory-v0.6` (sequential-crew
-challenge) and earlier benchmarks remain immutable.
+`factory-v0.10` (generic merge family), `factory-v0.9` (queue-aware merge
+composition), `factory-v0.7` (path-shift standard, merge-topology challenge), and
+`factory-v0.8` (detection standard, POMDP challenge) remain frozen and immutable.
+`factory-v0.6` (sequential-crew challenge) and earlier benchmarks remain
+immutable.
 
 The `factory-v0.5` assembly suite and `factory-v0.4` coverage suite remain
 available. The `factory-v0.4` coverage suite adds an eight-task tier plus public

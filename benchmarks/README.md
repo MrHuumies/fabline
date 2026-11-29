@@ -74,6 +74,13 @@ straight + shared-assembler + 3:1 shared-furnace merges; test on the held-out
 0.051 without the queue formula; the mean MPNN is the challenge diagnostic. The
 expected summary is in `factory-v0.10/expected/summary.json`.
 
+The 0.12.0 route-control release is [`factory-v0.11`](factory-v0.11/spec.md),
+frozen on 2026-11-29 as a **challenge**. A shared ore junction routes to a short
+ingot branch or a higher-value gear branch. Capacity-aware routing scores
+732.0/0.80 and the oracle 752.6/0.80, versus fixed gear 528.0/0.00; tabular Q
+scores 641.6/0.20, so H3 fails and the task is a challenge. The expected summary
+is in `factory-v0.11/expected/summary.json`.
+
 The 0.8.0 fault tier is [`factory-v0.8`](factory-v0.8/spec.md), frozen on
 2026-11-28 with two independent tasks: stochastic fault detection (standard) and
 POMDP preventive maintenance (challenge). Detection reaches MLP 0.823 balanced /

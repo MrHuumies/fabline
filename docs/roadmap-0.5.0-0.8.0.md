@@ -580,6 +580,11 @@ shared-furnace 3:1; test on the held-out 2:1 furnace. A count/sum MPNN with raw
 counts/ratios, no queue formula, reaches R² 0.489 / relative MAE 0.051. This is
 compositional interpolation; zero-shot merge remains `factory-v0.7`.
 
+**Post-0.8.0 junction route control (0.12.0).** `factory-v0.11` freezes a
+spatial-control **challenge**: a shared ore junction routes to a short ingot
+branch or a higher-value gear branch via `ROTATE`. Capacity-aware 732/0.80 and
+oracle 753/0.80 pass; tabular Q 642/0.20 misses H3; H3 is not lowered.
+
 ### 8.1 Goal
 
 Make layout and flow structure a first-class variable: larger/random layouts,

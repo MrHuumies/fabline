@@ -1,0 +1,35 @@
+# factory-v0.11 benchmark specification.
+
+[benchmark]
+name = "factory-v0.11"
+status = "frozen"
+tier = "spatial-control"
+version = "0.11.0"
+date = "2026-11-29"
+world_version = "factory-0.1.0"
+plan = "junction-route-v0.11"
+target_release = "0.12.0"
+command = ".venv/bin/python -m fabline benchmark-v11 --out results/factory-v0.11"
+expected = "benchmarks/factory-v0.11/expected/summary.json"
+check = ".venv/bin/python -m fabline benchmark-v11 --out results/factory-v0.11 --check-expected benchmarks/factory-v0.11/expected/summary.json"
+
+[task.junction-route]
+id = "factory.spatial.junction-route.v1"
+status = "challenge"
+episode_ticks = 500
+decision_interval = 10
+block_ticks = 50
+high_price = 3
+low_price = 1
+success_score = 700
+test_seeds = [300, 301, 302, 303, 304, 305, 306, 307, 308, 309]
+train_seed_start = 400
+train_seeds = 100
+q_episodes = 300
+actions = ["route_a", "route_b"]
+models = ["route_a", "route_b", "alternate", "capacity_aware", "demand_aware", "random", "rollout_oracle", "tabular_q"]
+gates = ["H1_scripted_gain", "H2_learned_gap", "H3_learned_success", "H4_replay", "H5_frozen_hash", "H6_cost_reported"]
+
+[expected]
+rtol = 0.03
+atol = 0.02

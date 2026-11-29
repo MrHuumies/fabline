@@ -1,9 +1,26 @@
 # Changelog
 
 All notable changes to FABLINE are recorded here. World and benchmark versions
-are pinned separately; see [`benchmarks/factory-v0.10/card.md`](benchmarks/factory-v0.10/card.md).
+are pinned separately; see [`benchmarks/factory-v0.11/card.md`](benchmarks/factory-v0.11/card.md).
 
 ## [Unreleased]
+
+## [0.12.0] — 2026-11-29
+
+0.12.0 is the route-control release. It freezes `factory-v0.11` as a
+spatial-control **challenge** beside the immutable `factory-v0.7`–`factory-v0.10`.
+
+- Add the junction route-control task (0105): a shared ore stream feeds a
+  junction belt that routes to a short ingot branch or a higher-value gear
+  branch. The agent uses the canonical `ROTATE` action; a seeded branch-price
+  schedule provides episode variation.
+- Capacity-aware routing scores **732.0/0.80**, alternating 721.6/0.70, and the
+  rollout oracle 752.6/0.80, versus the best fixed route 528.0/0.00.
+- Tabular Q scores 641.6/0.20: it closes the fixed-route gap but misses the
+  0.60 success gate. Frozen as a **challenge**; H3 is not lowered.
+- Add the `benchmark-v11` runner and a deterministic expected summary.
+- `factory-v0.10` (generic merge family), `factory-v0.9`, `factory-v0.7`, and
+  `factory-v0.8` remain immutable.
 
 ## [0.11.0] — 2026-11-29
 

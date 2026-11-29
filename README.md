@@ -91,28 +91,27 @@ for provenance; `factory-v0.7` is the spatial tier, frozen after the fault tier.
 
 ## Benchmark
 
-The current benchmark is [`factory-v0.10`](benchmarks/factory-v0.10/card.md),
-the generic merge-family task:
+The current benchmark is [`factory-v0.11`](benchmarks/factory-v0.11/card.md),
+the junction route-control challenge:
 
-- train on straight layouts + shared-assembler 2:2:1 + shared-furnace 3:1;
-  test on the held-out shared-furnace 2:1;
-- count/sum MPNN: held-out R² **0.489**, relative MAE **0.051**, no queue
-  formula;
-- queue-linear reference 0.089; mean MPNN 0.331 is the challenge diagnostic;
-- relative MAE is the headline; the held-out shift variance is small.
+- shared ore → junction → short ingot branch / higher-value gear branch;
+- route A/B via the canonical `ROTATE` action;
+- seeded branch-price schedule;
+- capacity-aware 732.0/0.80, oracle 752.6/0.80, fixed gear 528.0/0.00;
+- tabular Q 641.6/0.20; H3 fails; frozen as a challenge.
 
 ```bash
-.venv/bin/python -m fabline benchmark-v10 --out results/factory-v0.10
+.venv/bin/python -m fabline benchmark-v11 --out results/factory-v0.11
 ```
 
 The expected summary is in
-[`benchmarks/factory-v0.10/expected/summary.json`](benchmarks/factory-v0.10/expected/summary.json).
-`factory-v0.9` keeps the queue-aware merge composition; `factory-v0.7` the
-path-shift standard and merge-topology challenge; `factory-v0.8` the fault tier
-(detection standard, POMDP challenge); `factory-v0.6` the sequential-crew
-challenge, `factory-v0.5` the four-task assembly suite, `factory-v0.4` the
-eight-task coverage suite, and `factory-v0.3` the 12-task core; earlier
-benchmarks remain immutable.
+[`benchmarks/factory-v0.11/expected/summary.json`](benchmarks/factory-v0.11/expected/summary.json).
+`factory-v0.10` keeps the generic merge family; `factory-v0.9` the queue-aware
+merge composition; `factory-v0.7` the path-shift standard and merge-topology
+challenge; `factory-v0.8` the fault tier (detection standard, POMDP challenge);
+`factory-v0.6` the sequential-crew challenge, `factory-v0.5` the four-task
+assembly suite, `factory-v0.4` the eight-task coverage suite, and `factory-v0.3`
+the 12-task core; earlier benchmarks remain immutable.
 
 The `factory-v0.5` **assembly suite** and `factory-v0.4` **coverage suite** are
 also available:

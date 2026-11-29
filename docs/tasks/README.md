@@ -109,6 +109,8 @@ Current tasks:
 - [Generic merge family](merge-family.md) — frozen in `factory-v0.10` as a
   **standard** generic relational task; count/sum MPNN relative MAE 0.051;
   mean MPNN is the challenge diagnostic.
+- [Junction route control](junction-route.md) — frozen in `factory-v0.11` as a
+  **challenge**; capacity-aware 732/0.80, tabular Q 642/0.20.
 - [Order control](order-control.md) — draft 0.4.0 order-control candidate.
 - [View arrival](view-arrival.md) — generic multiview contract and
   episode-grouped view-arrival task.
