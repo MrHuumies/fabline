@@ -103,6 +103,11 @@ from fabline.harness.crew_decentralized import (
     write_decentralized_ctde_report,
     write_decentralized_report,
 )
+from fabline.harness.crew_joint_bc import (
+    CrewJointBCConfig,
+    run_crew_joint_bc,
+    write_crew_joint_bc_report,
+)
 from fabline.harness.crew_layout_ensemble import (
     run_crew_layout_ensemble,
     write_crew_layout_ensemble_report,
@@ -658,6 +663,65 @@ def cmd_order_rl(args: argparse.Namespace) -> int:
     report = run_order_rl(config, orders, rl)
     path = write_order_rl_report(args.out, report)
     print(json.dumps({"report": str(path), **report}, indent=2, sort_keys=True))
+    return 0
+
+
+def cmd_crew_joint_bc(args: argparse.Namespace) -> int:
+    config = FactoryConfig(
+        width=args.width,
+        height=args.height,
+        ticks_per_episode=args.episode_ticks,
+        decision_interval=args.decision_interval,
+        entity_budget=args.entity_budget,
+        rock_density=args.rock_density,
+        ore_patches=args.ore_patches,
+        starter_line=True,
+        emit_events=True,
+    )
+    crew = SequentialCrewConfig(
+        episode_ticks=args.episode_ticks,
+        decision_interval=args.decision_interval,
+        target_count=args.targets,
+        repair_ticks=args.repair_ticks,
+    )
+    if args.pilot:
+        seeds: tuple[int, ...] = (1000, 1001, 1002, 1003, 1004)
+        cfg = CrewJointBCConfig(
+            train_episodes=150,
+            train_seed_start=20_000,
+            eval_episodes=5,
+            max_iter=args.max_iter,
+            hidden=(args.hidden, args.hidden),
+        )
+    else:
+        seeds = tuple(int(value) for value in args.seeds.split(","))
+        cfg = CrewJointBCConfig(
+            train_episodes=args.train_episodes,
+            train_seed_start=args.train_seed_start,
+            eval_episodes=args.episodes,
+            max_iter=args.max_iter,
+            hidden=(args.hidden, args.hidden),
+        )
+    report = run_crew_joint_bc(config, crew, seeds=seeds, cfg=cfg)
+    path = write_crew_joint_bc_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "negative": report["negative"],
+                "results": {
+                    name: {
+                        "score": row["mean_score"],
+                        "success": row["success_rate"],
+                    }
+                    for name, row in report["results"].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
     return 0
 
 
@@ -4489,6 +4553,33 @@ def build_parser() -> argparse.ArgumentParser:
     sequential_crew.add_argument("--rock-density", type=float, default=0.06)
     sequential_crew.add_argument("--ore-patches", type=int, default=4)
     sequential_crew.set_defaults(func=cmd_sequential_crew)
+
+    crew_joint_bc = subparsers.add_parser(
+        "crew-joint-bc",
+        help="run centralized joint-action BC on sequential crews",
+    )
+    crew_joint_bc.add_argument(
+        "--out", type=str, default="results/crew-joint-bc"
+    )
+    crew_joint_bc.add_argument("--pilot", action="store_true")
+    crew_joint_bc.add_argument(
+        "--seeds", type=str, default="110150,110151,110152,110153,110154"
+    )
+    crew_joint_bc.add_argument("--episodes", type=int, default=5)
+    crew_joint_bc.add_argument("--train-episodes", type=int, default=300)
+    crew_joint_bc.add_argument("--train-seed-start", type=int, default=31000)
+    crew_joint_bc.add_argument("--max-iter", type=int, default=300)
+    crew_joint_bc.add_argument("--hidden", type=int, default=128)
+    crew_joint_bc.add_argument("--targets", type=int, default=5)
+    crew_joint_bc.add_argument("--repair-ticks", type=int, default=6)
+    crew_joint_bc.add_argument("--episode-ticks", type=int, default=500)
+    crew_joint_bc.add_argument("--decision-interval", type=int, default=10)
+    crew_joint_bc.add_argument("--width", type=int, default=32)
+    crew_joint_bc.add_argument("--height", type=int, default=32)
+    crew_joint_bc.add_argument("--entity-budget", type=int, default=64)
+    crew_joint_bc.add_argument("--rock-density", type=float, default=0.06)
+    crew_joint_bc.add_argument("--ore-patches", type=int, default=4)
+    crew_joint_bc.set_defaults(func=cmd_crew_joint_bc)
 
     layout_shift = subparsers.add_parser(
         "layout-shift",

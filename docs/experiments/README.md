@@ -189,5 +189,7 @@ The current frozen benchmark is documented separately in
 
 - [0113 — Latent-cluster recovery](0113-latent-cluster/summary.md) — positive; combined MLP 0.852 ARI / 0.8125 exact vs correlation 0.764 / 0.725; frozen as the standard `factory-v0.18` task.
 
+- [0114 — Joint-action BC on sequential crews](0114-crew-joint-bc/summary.md) — negative; joint BC 0.0/0.04 vs assigned 33.6/1.00; H2/H3 fail; `factory-v0.6` stays a challenge.
+
 The `factory-v0.18` card is in
 [`benchmarks/factory-v0.18/card.md`](../../benchmarks/factory-v0.18/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

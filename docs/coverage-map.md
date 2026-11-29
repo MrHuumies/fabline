@@ -70,7 +70,7 @@ ladder is:
 | Robustness / OOD | partial | path shift, stochastic power, dynamic demand; no adversarial shift |
 | Uncertainty / calibration | partial | power/fault calibration; POMDP challenge |
 | Efficiency | partial | cost experiments; not a public benchmark |
-| Multi-agent | partial | sequential-crew challenge; local views/report negative; no learned solution |
+| Multi-agent | partial | sequential-crew challenge; local views/report negative; joint-action BC negative (0114); no learned solution |
 | Generative | absent | no layout/recipe generation task |
 
 ## Model-family map
@@ -146,6 +146,7 @@ pre-registration is required.
 - Generative grammar (0087): too few unique sequences.
 - Deep/offline RL at 10k steps (0092).
 - Fixed-graph junction route control (0105): challenge; H3 not lowered.
+- Joint-action BC on sequential crews (0114): 0.0/0.04 vs assigned 33.6/1.00; H2/H3 fail.
 - POMDP maintenance (0101): challenge; H3 not lowered.
 - Merge-topology (0102): challenge; H3 not lowered.
 
@@ -155,7 +156,7 @@ pre-registration is required.
    recovery**: recover hidden nodes and a full latent graph, not only pair-level
    edges or clusters.
 2. Learned multi-agent policies remain a high-cost, high-risk candidate; the
-   current task is a challenge.
+   current task is a challenge and joint-action BC is closed.
 3. A larger deep/offline RL budget is a method follow-up.
 4. Generative grammar needs a richer content grammar before a model task.
 
