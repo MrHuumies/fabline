@@ -3,27 +3,28 @@
 This document defines how methods are compared on FABLINE. The benchmark is a
 contract: frozen tasks, frozen splits, fixed budgets, standard reports.
 
-**Current package release:** `factory-v0.13` — see
-[`benchmarks/factory-v0.13/card.md`](../benchmarks/factory-v0.13/card.md). It is
-the root-cause diagnosis standard task:
+**Current package release:** `factory-v0.14` — see
+[`benchmarks/factory-v0.14/card.md`](../benchmarks/factory-v0.14/card.md). It is
+the edge-recovery standard task:
 
-- a hidden root fails on a seeded fault-propagation graph;
-- four leaf sensors report noisy severity; 6 candidate roots;
+- a hidden DAG is intervened on 16 times; 10 nodes, 45 candidate pairs;
+- the model recovers direct edges from the noisy all-node response matrix;
 - train on two topology families, test on a held-out random DAG;
-- graph MLP 0.6625 top-1 vs flat 0.294, prior 0.156, downstream 0.319;
-- ECE 0.025; root-cause diagnosis, not full edge recovery.
+- logistic AUROC 0.914 / AP 0.835 vs correlation 0.874 / 0.784 and prior
+  0.500 / 0.344; ECE 0.035;
+- direct-edge recovery on a known node set, not full causal discovery.
 
-Run the root-cause benchmark with:
+Run the edge-recovery benchmark with:
 
 ```bash
-.venv/bin/python -m fabline benchmark-v13 --out results/factory-v0.13
+.venv/bin/python -m fabline benchmark-v14 --out results/factory-v0.14
 ```
 
-`factory-v0.12` (dynamic order arrivals), `factory-v0.11` (junction route-control
-challenge), `factory-v0.10` (generic merge family), `factory-v0.9` (queue-aware
-merge composition), `factory-v0.7` (path-shift standard, merge-topology
-challenge), and `factory-v0.8` (detection standard, POMDP challenge) remain
-frozen and immutable.
+`factory-v0.13` (root-cause diagnosis), `factory-v0.12` (dynamic order arrivals),
+`factory-v0.11` (junction route-control challenge), `factory-v0.10` (generic
+merge family), `factory-v0.9` (queue-aware merge composition), `factory-v0.7`
+(path-shift standard, merge-topology challenge), and `factory-v0.8` (detection
+standard, POMDP challenge) remain frozen and immutable.
 `factory-v0.6` (sequential-crew challenge) and earlier benchmarks remain
 immutable.
 

@@ -29,17 +29,17 @@ Rules for adding a mechanic or task:
 
 This document is a map, not a commitment to implement every row.
 
-**Current frozen benchmark:** `factory-v0.13` (root-cause diagnosis, standard).
-The frozen ladder is `factory-v0.7` (path-shift standard, merge-topology
-challenge), `factory-v0.8` (detection standard, POMDP challenge), `factory-v0.9`
+**Current frozen benchmark:** `factory-v0.14` (edge recovery, standard). The
+frozen ladder is `factory-v0.7` (path-shift standard, merge-topology challenge),
+`factory-v0.8` (detection standard, POMDP challenge), `factory-v0.9`
 (queue-aware merge composition), `factory-v0.10` (generic merge family),
 `factory-v0.11` (junction route-control challenge), `factory-v0.12` (dynamic
-order arrivals), and `factory-v0.13` (root-cause diagnosis).
+order arrivals), `factory-v0.13` (root-cause diagnosis), and `factory-v0.14`
+(edge recovery).
 
-**Active next slice:** edge recovery from interventions. The 0108 root-cause
-task is diagnosis on a **known** graph; recovering the edge set is the next
-causal pre-registration candidate. An end-to-end MPNN on the 0108 split is a
-method follow-up, not a new task.
+**Next step:** full document cleanup. After cleanup, adaptive intervention
+selection or latent-variable causal discovery are candidate pre-registrations;
+an end-to-end MPNN on the 0108 split is a method follow-up, not a new task.
 
 ## Current FABLINE surface
 
@@ -79,6 +79,7 @@ method follow-up, not a new task.
 | fault calibration | calibration/detection | context + sensors | top-4 GBDT ECE 0.008 |
 | causal removal | prediction | state + intervention | target GBDT R² 0.910 vs type-only −0.300 |
 | root-cause diagnosis | causal/classification | graph + candidate nodes + leaf sensors | frozen standard in `factory-v0.13`; graph MLP 0.6625 top-1 vs flat 0.294 and prior 0.156 |
+| edge recovery | causal/link prediction | intervention response matrix | frozen standard in `factory-v0.14`; logistic AUROC 0.914 / AP 0.835 vs correlation 0.874 / 0.784 |
 | production mix | control | production | component 186 vs gear 150; no schedule gap |
 | order control | control | production + orders | value 289.8; Q 280.2; random 226.4 |
 | order planning | planning | order set | CEM = oracle 292.4; EDF 263.8 |
@@ -151,7 +152,7 @@ and the remaining package-release steps.
 | Control / RL | partial | small discrete tasks; deep RL negative at 10k (0092); dynamic demand Q standard (0107) |
 | Offline / imitation | partial | scripted demos + BC; BC near random on orders; no offline RL |
 | Planning / world models | partial | true-simulator triage/order planning positive; linear and nonlinear learned transition models negative (0083/0106) |
-| Causal / counterfactual | partial | bottleneck labels, task-level removal (0079), root-cause diagnosis on a known graph (0108); edge recovery absent |
+| Causal / counterfactual | strong | bottleneck labels, task-level removal (0079), root-cause diagnosis (0108), edge recovery (0109); adaptive/latent-variable discovery absent |
 | Self-supervised | strong | next-state, masked-grid, control-dynamics |
 | Robustness / OOD | partial | path shift, stochastic power, dynamic demand; no adversarial shift |
 | Uncertainty / calibration | partial | power/fault calibration; maintenance calibration mixed; POMDP challenge |
@@ -174,7 +175,7 @@ and the remaining package-release steps.
 | Model-free RL | sequential credit assignment | small tabular/scripted tasks; deep RL negative (0092) | sparse rewards, partial observability, multi-objective | dynamic demand, multi-agent |
 | Offline RL / BC | offline policy learning | scripted demos + BC | distribution shift, extrapolation, recovery | offline shift tasks |
 | Multi-agent RL | coordination/communication | centralized two-crew assignment and recall/replanning (debug) | shared resources, partial views, repeated failure | multi-agent workers |
-| Causal models | interventions and counterfactuals | bottleneck labels, task-level removal (0079), root-cause graph diagnosis (0108) | edge recovery, unknown graphs, confounding | edge-recovery task |
+| Causal models | interventions and counterfactuals | bottleneck labels, task-level removal (0079), root-cause graph diagnosis (0108), edge recovery (0109) | adaptive interventions, latent variables, unknown node sets | adaptive/latent-variable task |
 | Generative models | distribution matching | none | validity, diversity, constraint satisfaction | layout/recipe generation |
 
 ## Model × benchmark matrix
@@ -220,7 +221,8 @@ Scores are qualitative: **diagnostic value**, **reuse of existing code**, and
 | Routing / trains / long-distance logistics | long-horizon planning, nonlocal dependencies | routing, build-order, throughput under delay | low | medium | **P2** |
 | Dynamic recipes / byproducts / queues | compositional generalization, constraint satisfaction | multi-input crafting, scheduling, transfer | medium | medium | **P3** |
 | Root-cause diagnosis (implemented 0108) | causal attribution, graph use | root-cause classification on a known graph | medium | medium | **P1** |
-| Edge recovery / causal graph learning | graph recovery, confounding, interventions | edge prediction, intervention design | medium | high | **P2** |
+| Edge recovery (implemented 0109) | graph recovery, confounding, sampled interventions | edge prediction from response matrices | medium | medium | **P1** |
+| Adaptive intervention / latent-variable discovery | active causal discovery, confounding | intervention selection, latent-variable recovery | medium | high | **P2** |
 | Deadlines / contracts / markets | credit assignment, multi-objective trade-offs | scheduling, auction/market control | low | medium | **P3** |
 | Adversarial disruptions / sabotage | robustness, recovery, anomaly detection | attack/repair, anomaly detection | medium | medium | **P3** |
 | Weather/environment effects | distribution shift, sensor/power robustness | shifted prediction and control | medium | medium | **P3** |
@@ -434,26 +436,24 @@ family 3. Graph MLP scores 0.6625 top-1 and 0.981 top-3, versus flat 0.294,
 prior 0.156, and scripted downstream 0.319; ECE is 0.025. The graph and causal
 direction are observed; this is root-cause diagnosis, not edge recovery.
 
-### Next — edge recovery from interventions
+### 0.15.0 — edge recovery (frozen)
 
-The next pre-registration candidate is edge recovery: recover the dependency
-graph or a masked edge set from observational and intervention data. This is a
-different task from 0108, which assumes the graph is known.
+The 0109 edge-recovery task is frozen as the standard `factory-v0.14`. A hidden
+DAG is intervened on 16 times; the model recovers direct edges from the noisy
+all-node response matrix. Logistic scores AUROC 0.914 / AP 0.835, versus the
+correlation baseline 0.874 / 0.784 and prior 0.500 / 0.344; ECE is 0.035. Train
+on families 0/1, validate on 2, and test on held-out family 3. This is
+direct-edge recovery on a known node set, not full causal discovery.
 
-Candidate design (not yet preregistered):
+### Next — document cleanup, then adaptive/latent-variable discovery
 
-- a seeded graph family with masked edges;
-- passive observations plus a limited intervention budget;
-- labels for true edges and, as a diagnostic, the root-cause node;
-- topology-grouped splits;
-- baselines: correlation, GBDT, `graph_mp`, end-to-end MPNN, and a
-  causal/intervention reference where available;
-- gates for task validity, edge-recovery gain, calibration, replay, and
-  frozen-hash safety.
+The immediate next step is a full documentation cleanup: stale states,
+duplicated release notes, and unnecessary detail should be removed before new
+work.
 
-The task must remain independent of the POMDP maintenance tier and the frozen
-spatial/composition tiers. A negative result closes the edge-recovery line; do
-not tune the graph to make a model win.
+After cleanup, the causal candidates are adaptive intervention selection (choose
+which node to intervene on next) and latent-variable discovery (unknown or
+hidden nodes). Both are new pre-registrations; neither is part of 0109.
 
 ### P0 progress
 
@@ -532,9 +532,10 @@ is the next coverage slice, not another tune of a closed line.
 - Which efficiency metrics belong in the public benchmark?
 - Should maintenance/repair forecasts get calibration metrics, or is power
   calibration enough?
-- Can edge recovery beat passive correlation and graph-feature baselines under a
-  limited intervention budget? The 0108 root-cause task assumes the graph is
-  known.
+- Can adaptive intervention selection improve edge recovery over the sampled
+  16-intervention budget? 0109 uses random interventions; this is a new task.
+- Can a model recover a graph with hidden or latent variables, not just a known
+  node set? 0109 assumes all variables are observed.
 - Does an end-to-end MPNN improve on the 0108 graph-feature baseline, or is the
   hand-crafted distance/message feature set sufficient?
 

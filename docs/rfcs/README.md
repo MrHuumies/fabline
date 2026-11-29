@@ -37,3 +37,4 @@ One RFC per new mechanic or major world change. Use
 - [0033 — 0.8.0 spatial grammar and stochastic faults](0033-0.8.0-spatial-grammar.md) — proposed; both surfaces approved; first-slice design pending.
 - [0034 — Dynamic order arrivals](0034-dynamic-order-arrivals.md) — accepted; standard `factory-v0.12` task.
 - [0035 — Root-cause diagnosis on a fault-propagation graph](0035-root-cause-graph.md) — accepted; standard `factory-v0.13` task.
+- [0036 — Edge recovery from intervention responses](0036-edge-recovery.md) — accepted; standard `factory-v0.14` task.

@@ -97,6 +97,14 @@ for the best flat model, 0.156 for the prior, and 0.319 for the scripted
 downstream heuristic; ECE is 0.025. This is root-cause diagnosis, not full edge
 recovery. The expected summary is in `factory-v0.13/expected/summary.json`.
 
+The 0.15.0 causal-edge release is [`factory-v0.14`](factory-v0.14/spec.md),
+frozen on 2026-11-29 as a **standard** edge-recovery task. A hidden DAG is
+intervened on 16 times; the model recovers direct edges from the noisy all-node
+response matrix. Logistic scores AUROC 0.914 / AP 0.835 versus the correlation
+baseline 0.874 / 0.784 and prior 0.500 / 0.344; ECE is 0.035. This is
+direct-edge recovery on a known node set, not full causal discovery. The
+expected summary is in `factory-v0.14/expected/summary.json`.
+
 The 0.8.0 fault tier is [`factory-v0.8`](factory-v0.8/spec.md), frozen on
 2026-11-28 with two independent tasks: stochastic fault detection (standard) and
 POMDP preventive maintenance (challenge). Detection reaches MLP 0.823 balanced /

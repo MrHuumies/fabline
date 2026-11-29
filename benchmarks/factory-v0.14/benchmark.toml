@@ -1,0 +1,46 @@
+# factory-v0.14 benchmark specification.
+
+[benchmark]
+name = "factory-v0.14"
+status = "frozen"
+tier = "causal-edge-recovery"
+version = "0.14.0"
+date = "2026-11-29"
+world_version = "factory-0.1.0"
+plan = "edge-recovery-v0.14"
+target_release = "0.15.0"
+command = ".venv/bin/python -m fabline benchmark-v14 --out results/factory-v0.14"
+expected = "benchmarks/factory-v0.14/expected/summary.json"
+check = ".venv/bin/python -m fabline benchmark-v14 --out results/factory-v0.14 --check-expected benchmarks/factory-v0.14/expected/summary.json"
+
+[task.edge-recovery]
+id = "factory.causal.edge-recovery.v1"
+status = "standard"
+node_count = 10
+pair_count = 45
+train_families = [0, 1]
+val_family = 2
+test_family = 3
+train_graphs_per_family = 80
+val_graphs = 40
+test_graphs = 80
+train_seed_start = 75000
+val_seed_start = 77000
+test_seed_start = 79000
+interventions = 16
+noise = 0.05
+metrics = ["auroc", "average_precision", "accuracy", "balanced_accuracy", "macro_f1", "ece", "brier"]
+models = ["prior", "correlation", "logistic", "gbdt", "mlp"]
+gates = [
+  "H1_task_validity",
+  "H2_learned_recovery",
+  "H3_precision",
+  "H4_calibration",
+  "H5_replay",
+  "H6_frozen_hash",
+]
+
+[expected]
+# Deterministic task layer; the checker uses its standard tolerance.
+rtol = 0.03
+atol = 0.02

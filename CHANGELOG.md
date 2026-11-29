@@ -1,9 +1,28 @@
 # Changelog
 
 All notable changes to FABLINE are recorded here. World and benchmark versions
-are pinned separately; see [`benchmarks/factory-v0.13/card.md`](benchmarks/factory-v0.13/card.md).
+are pinned separately; see [`benchmarks/factory-v0.14/card.md`](benchmarks/factory-v0.14/card.md).
 
 ## [Unreleased]
+
+## [0.15.0] — 2026-11-29
+
+0.15.0 is the causal-edge-recovery release. It freezes `factory-v0.14` as a
+causal **standard** task beside the immutable `factory-v0.7`–`factory-v0.13`.
+
+- Add the edge-recovery task (0109): a hidden DAG is intervened on 16 times;
+  the model recovers direct edges from the noisy all-node response matrix.
+  Train on topology families 0/1, validate on 2, and test on the held-out
+  random DAG 3.
+- Logistic scores **AUROC 0.914 / AP 0.835**, versus the correlation baseline
+  **0.874 / 0.784** and prior **0.500 / 0.344**; ECE is 0.035. All six gates
+  pass.
+- This is **direct-edge recovery on a known node set**, not full causal
+  discovery: interventions are sampled, not adaptive, and there are no latent
+  variables.
+- Add the `benchmark-v14` runner and a deterministic expected summary.
+- `factory-v0.13`, `factory-v0.12`, `factory-v0.11`, `factory-v0.10`,
+  `factory-v0.9`, `factory-v0.8`, and `factory-v0.7` remain immutable.
 
 ## [0.14.0] — 2026-11-29
 

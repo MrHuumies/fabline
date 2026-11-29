@@ -118,6 +118,9 @@ Current tasks:
 - [Root-cause diagnosis](root-cause.md) — frozen in `factory-v0.13` as a
   **standard** causal task; graph MLP 0.6625 top-1 vs flat 0.294 and prior
   0.156.
+- [Edge recovery](edge-recovery.md) — frozen in `factory-v0.14` as a
+  **standard** causal task; logistic AUROC 0.914 / AP 0.835 vs correlation
+  0.874 / 0.784.
 - [View arrival](view-arrival.md) — generic multiview contract and
   episode-grouped view-arrival task.
 - [Power allocation](power-allocation.md) — three-action priority scheduling

@@ -86,34 +86,35 @@ make render-install
   obstacle layouts and a padded-grid CNN baseline; the seeded formal OOD gate
   failed, so it is not frozen.
 
-Every mechanic is opt-in. `factory-v0.1` through `factory-v0.13` remain frozen
+Every mechanic is opt-in. `factory-v0.1` through `factory-v0.14` remain frozen
 for provenance; `factory-v0.7` is the spatial tier, frozen after the fault tier.
 
 ## Benchmark
 
-The current benchmark is [`factory-v0.13`](benchmarks/factory-v0.13/card.md),
-the root-cause diagnosis **standard** task:
+The current benchmark is [`factory-v0.14`](benchmarks/factory-v0.14/card.md),
+the edge-recovery **standard** task:
 
-- a hidden root fails on a seeded fault-propagation graph;
-- four leaf sensors report noisy severity; 6 candidate roots;
+- a hidden DAG is intervened on 16 times; 10 nodes, 45 candidate pairs;
+- the model recovers direct edges from the noisy all-node response matrix;
 - train on two topology families, test on a held-out random DAG;
-- graph MLP 0.6625 top-1 vs flat 0.294, prior 0.156, downstream 0.319;
-- ECE 0.025; root-cause diagnosis, not full edge recovery.
+- logistic AUROC 0.914 / AP 0.835 vs correlation 0.874 / 0.784 and prior
+  0.500 / 0.344; ECE 0.035;
+- direct-edge recovery on a known node set, not full causal discovery.
 
 ```bash
-.venv/bin/python -m fabline benchmark-v13 --out results/factory-v0.13
+.venv/bin/python -m fabline benchmark-v14 --out results/factory-v0.14
 ```
 
 The expected summary is in
-[`benchmarks/factory-v0.13/expected/summary.json`](benchmarks/factory-v0.13/expected/summary.json).
-`factory-v0.12` keeps the dynamic order-arrival standard; `factory-v0.11` the
-junction route-control challenge; `factory-v0.10` the generic merge family;
-`factory-v0.9` the queue-aware merge composition; `factory-v0.7` the path-shift
-standard and merge-topology challenge; `factory-v0.8` the fault tier (detection
-standard, POMDP challenge); `factory-v0.6` the sequential-crew challenge,
-`factory-v0.5` the four-task assembly suite, `factory-v0.4` the eight-task
-coverage suite, and `factory-v0.3` the 12-task core; earlier benchmarks remain
-immutable.
+[`benchmarks/factory-v0.14/expected/summary.json`](benchmarks/factory-v0.14/expected/summary.json).
+`factory-v0.13` keeps the root-cause diagnosis standard; `factory-v0.12` the
+dynamic order-arrival standard; `factory-v0.11` the junction route-control
+challenge; `factory-v0.10` the generic merge family; `factory-v0.9` the
+queue-aware merge composition; `factory-v0.7` the path-shift standard and
+merge-topology challenge; `factory-v0.8` the fault tier (detection standard,
+POMDP challenge); `factory-v0.6` the sequential-crew challenge, `factory-v0.5`
+the four-task assembly suite, `factory-v0.4` the eight-task coverage suite, and
+`factory-v0.3` the 12-task core; earlier benchmarks remain immutable.
 
 The `factory-v0.5` **assembly suite** and `factory-v0.4` **coverage suite** are
 also available:

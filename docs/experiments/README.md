@@ -179,5 +179,7 @@ The current frozen benchmark is documented separately in
 
 - [0108 — Root-cause diagnosis](0108-root-cause/summary.md) — positive; graph MLP 0.6625 top-1 vs flat 0.294, prior 0.156, downstream 0.319; frozen as the standard `factory-v0.13` task.
 
-The `factory-v0.13` card is in
-[`benchmarks/factory-v0.13/card.md`](../../benchmarks/factory-v0.13/card.md).
+- [0109 — Edge recovery](0109-edge-recovery/summary.md) — positive; logistic AUROC 0.914 / AP 0.835 vs correlation 0.874 / 0.784; frozen as the standard `factory-v0.14` task.
+
+The `factory-v0.14` card is in
+[`benchmarks/factory-v0.14/card.md`](../../benchmarks/factory-v0.14/card.md).

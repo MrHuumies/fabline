@@ -139,6 +139,11 @@ from fabline.harness.crew_visibility import (
     write_crew_visibility_report,
 )
 from fabline.harness.data import load_dataset
+from fabline.harness.edge_recovery import (
+    EdgeRecoveryConfig,
+    run_edge_recovery,
+    write_edge_recovery_report,
+)
 from fabline.harness.efficiency import (
     EfficiencyConfig,
     run_efficiency,
@@ -823,6 +828,44 @@ def cmd_junction_route(args: argparse.Namespace) -> int:
             sort_keys=True,
         )
     )
+    return 0
+
+
+def cmd_benchmark_v14(args: argparse.Namespace) -> int:
+    result = run_edge_recovery(EdgeRecoveryConfig())
+    path = write_edge_recovery_report(args.out, result)
+    payload: dict[str, object] = {
+        "report": str(path),
+        "out": str(args.out),
+        "gates": result["gates"],
+        "challenge": result["challenge"],
+        "selected": result["selected"],
+        "auroc": result["results"][result["selected"]]["test"]["auroc"],
+        "average_precision": result["results"][result["selected"]]["test"][
+            "average_precision"
+        ],
+    }
+    if args.check_expected:
+        try:
+            expected = json.loads(
+                Path(args.check_expected).read_text(encoding="utf-8")
+            )
+        except (OSError, json.JSONDecodeError) as exc:
+            print(
+                f"error: could not read expected summary "
+                f"{args.check_expected}: {exc}",
+                file=sys.stderr,
+            )
+            return 2
+        mismatches = compare_expected_summary(expected, result)
+        payload["check"] = {
+            "ok": not mismatches,
+            "mismatches": mismatches[:50],
+            "mismatch_count": len(mismatches),
+        }
+        print(json.dumps(payload, indent=2, sort_keys=True))
+        return 0 if not mismatches else 1
+    print(json.dumps(payload, indent=2, sort_keys=True))
     return 0
 
 
@@ -2070,6 +2113,42 @@ def cmd_causal_remove(args: argparse.Namespace) -> int:
     print(
         json.dumps(
             {"out": str(out), "rows": report["rows"], "views": report["views"]},
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_edge_recovery(args: argparse.Namespace) -> int:
+    if args.pilot:
+        config = EdgeRecoveryConfig(
+            train_seed_start=70_000,
+            val_seed_start=72_000,
+            test_seed_start=73_000,
+        )
+    else:
+        config = EdgeRecoveryConfig(
+            train_seed_start=args.train_seed_start,
+            val_seed_start=args.val_seed_start,
+            test_seed_start=args.test_seed_start,
+            train_graphs_per_family=args.train_graphs,
+            val_graphs=args.val_graphs,
+            test_graphs=args.test_graphs,
+            interventions=args.interventions,
+            noise=args.noise,
+        )
+    report = run_edge_recovery(config)
+    path = write_edge_recovery_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "data": report["data"],
+                "selected": report["selected"],
+                "gates": report["gates"],
+                "challenge": report["challenge"],
+            },
             indent=2,
             sort_keys=True,
         )
@@ -4235,6 +4314,16 @@ def build_parser() -> argparse.ArgumentParser:
     benchmark_v13.add_argument("--check-expected", type=str, default=None)
     benchmark_v13.set_defaults(func=cmd_benchmark_v13)
 
+    benchmark_v14 = subparsers.add_parser(
+        "benchmark-v14",
+        help="run the factory-v0.14 edge-recovery benchmark",
+    )
+    benchmark_v14.add_argument(
+        "--out", type=str, default="results/factory-v0.14"
+    )
+    benchmark_v14.add_argument("--check-expected", type=str, default=None)
+    benchmark_v14.set_defaults(func=cmd_benchmark_v14)
+
     stochastic_fault = subparsers.add_parser(
         "stochastic-fault",
         help="run stochastic fault detection under noisy sensors",
@@ -4758,6 +4847,24 @@ def build_parser() -> argparse.ArgumentParser:
     root_cause.add_argument("--test-episodes", type=int, default=160)
     root_cause.add_argument("--noise", type=float, default=0.05)
     root_cause.set_defaults(func=cmd_root_cause)
+
+    edge_recovery = subparsers.add_parser(
+        "edge-recovery",
+        help="run edge recovery from intervention responses",
+    )
+    edge_recovery.add_argument(
+        "--out", type=str, default="results/edge-recovery"
+    )
+    edge_recovery.add_argument("--pilot", action="store_true")
+    edge_recovery.add_argument("--train-seed-start", type=int, default=75000)
+    edge_recovery.add_argument("--val-seed-start", type=int, default=77000)
+    edge_recovery.add_argument("--test-seed-start", type=int, default=79000)
+    edge_recovery.add_argument("--train-graphs", type=int, default=80)
+    edge_recovery.add_argument("--val-graphs", type=int, default=40)
+    edge_recovery.add_argument("--test-graphs", type=int, default=80)
+    edge_recovery.add_argument("--interventions", type=int, default=16)
+    edge_recovery.add_argument("--noise", type=float, default=0.05)
+    edge_recovery.set_defaults(func=cmd_edge_recovery)
 
     benchmark_v02 = subparsers.add_parser(
         "benchmark-v02",

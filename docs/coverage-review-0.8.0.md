@@ -209,8 +209,11 @@ budget or a new method is a new pre-registration.
    control; RFC 0032's root-cause task was not implemented at review time.
    Causal work is task-level intervention, not graph recovery. **Status:**
    0108 implemented root-cause diagnosis on a known propagation graph and froze
-   `factory-v0.13` as a standard task (graph MLP 0.6625 top-1 vs flat 0.294);
-   edge recovery from interventions remains open.
+   `factory-v0.13` as a standard task (graph MLP 0.6625 top-1 vs flat 0.294).
+   **Status:** 0109 then implemented edge recovery from sampled interventions
+   and froze `factory-v0.14` as a standard task (logistic AUROC 0.914 / AP
+   0.835 vs correlation 0.874 / 0.784); adaptive interventions and latent
+   variables remain open.
 6. **Learned multi-agent/communication.** Centralized assignment and scripted
    triage are positive; learned local policies and the report action are
    negative. A new layout/communication contract or a learned MARL budget is
@@ -237,6 +240,7 @@ The POMDP follow-up is a method experiment, not a new benchmark.
 | Nonlinear world model | planning/world-model coverage | medium–high | tested negative 0106; line closed at budget | 3 |
 | Dynamic demand/order arrivals | demand uncertainty | medium | implemented 0107; standard `factory-v0.12` | 4 |
 | Root-cause task | third fault-tier task | medium | implemented 0108; standard `factory-v0.13` | 5 |
+| Edge recovery | causal graph learning | medium | implemented 0109; standard `factory-v0.14` | 6 |
 | Learned multi-agent/communication | coordination/communication | high | near ceiling; negative history | 6 |
 | Deep RL at larger budget | method gap | high | negative at 10k | 7 |
 | Generative layout/recipe | grammar | high | infeasible on current content | 8 |
