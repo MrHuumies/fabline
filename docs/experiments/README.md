@@ -175,5 +175,7 @@ The current frozen benchmark is documented separately in
 
 - [0106 — Nonlinear planning](0106-nonlinear-planning/summary.md) — mixed/negative; nonlinear transition CEM 296/0.40 vs linear 186/0.20 and true 452/1.00; line closed at this budget.
 
-The `factory-v0.3` freeze review is in
-[`benchmarks/factory-v0.3/freeze-review.md`](../../benchmarks/factory-v0.3/freeze-review.md).
+- [0107 — Dynamic order arrivals](0107-order-arrivals/summary.md) — positive; tabular Q 271.1/0.70 vs fixed 226.2/0.60; forecast-aware 281.7/0.80; frozen as the standard `factory-v0.12` task.
+
+The `factory-v0.12` card is in
+[`benchmarks/factory-v0.12/card.md`](../../benchmarks/factory-v0.12/card.md).

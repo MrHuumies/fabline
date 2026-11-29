@@ -3,25 +3,26 @@
 This document defines how methods are compared on FABLINE. The benchmark is a
 contract: frozen tasks, frozen splits, fixed budgets, standard reports.
 
-**Current package release:** `factory-v0.11` — see
-[`benchmarks/factory-v0.11/card.md`](../benchmarks/factory-v0.11/card.md). It is
-the junction route-control challenge:
+**Current package release:** `factory-v0.12` — see
+[`benchmarks/factory-v0.12/card.md`](../benchmarks/factory-v0.12/card.md). It is
+the dynamic order-arrival standard task:
 
-- shared ore → junction → short ingot branch / higher-value gear branch;
-- route A/B via the canonical `ROTATE` action;
-- seeded branch-price schedule;
-- capacity-aware 732.0/0.80, oracle 752.6/0.80, fixed gear 528.0/0.00;
-- tabular Q 641.6/0.20; H3 fails; frozen as a challenge.
+- orders arrive over time with a noisy next-order forecast;
+- the agent chooses the gear/component recipe and can pre-produce;
+- task-layer inventory; success at fulfilled value 230;
+- tabular Q 271.1/0.70, best fixed 226.2/0.60, forecast-aware 281.7/0.80,
+  oracle 316.2/0.90; Q is not the strongest policy.
 
-Run the junction-route benchmark with:
+Run the order-arrival benchmark with:
 
 ```bash
-.venv/bin/python -m fabline benchmark-v11 --out results/factory-v0.11
+.venv/bin/python -m fabline benchmark-v12 --out results/factory-v0.12
 ```
 
-`factory-v0.10` (generic merge family), `factory-v0.9` (queue-aware merge
-composition), `factory-v0.7` (path-shift standard, merge-topology challenge), and
-`factory-v0.8` (detection standard, POMDP challenge) remain frozen and immutable.
+`factory-v0.11` (junction route-control challenge), `factory-v0.10` (generic
+merge family), `factory-v0.9` (queue-aware merge composition), `factory-v0.7`
+(path-shift standard, merge-topology challenge), and `factory-v0.8` (detection
+standard, POMDP challenge) remain frozen and immutable.
 `factory-v0.6` (sequential-crew challenge) and earlier benchmarks remain
 immutable.
 

@@ -1,0 +1,62 @@
+# factory-v0.12 benchmark specification.
+
+[benchmark]
+name = "factory-v0.12"
+status = "frozen"
+tier = "demand-arrival"
+version = "0.12.0"
+date = "2026-11-29"
+world_version = "factory-0.1.0"
+plan = "dynamic-order-arrivals-v0.12"
+target_release = "0.13.0"
+command = ".venv/bin/python -m fabline benchmark-v12 --out results/factory-v0.12"
+expected = "benchmarks/factory-v0.12/expected/summary.json"
+check = ".venv/bin/python -m fabline benchmark-v12 --out results/factory-v0.12 --check-expected benchmarks/factory-v0.12/expected/summary.json"
+
+[task.order-arrival]
+id = "factory.orders.arrival.v1"
+status = "standard"
+episode_ticks = 300
+decision_interval = 10
+order_count = 5
+first_arrival = 0
+arrival_interval = 60
+arrival_jitter = 10
+deadline_min = 20
+deadline_max = 40
+quantity_min = 3
+quantity_max = 8
+value_min = 10
+value_max = 25
+signal_accuracy = 0.7
+failed_penalty_fraction = 0.5
+success_value = 230
+test_seeds = [700, 701, 702, 703, 704, 705, 706, 707, 708, 709]
+train_seed_start = 800
+train_seeds = 100
+q_episodes = 300
+actions = ["gear", "component"]
+models = [
+  "always_gear",
+  "always_component",
+  "edf",
+  "value",
+  "forecast_aware",
+  "signal_only",
+  "random",
+  "oracle_schedule",
+  "tabular_q",
+]
+gates = [
+  "H1_task_validity",
+  "H2_learned_gap",
+  "H3_learned_success",
+  "H4_replay",
+  "H5_frozen_hash",
+  "H6_cost_reported",
+]
+
+[expected]
+# The runner is deterministic; the checker uses its standard tolerance.
+rtol = 0.03
+atol = 0.02

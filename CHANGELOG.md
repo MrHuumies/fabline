@@ -1,14 +1,31 @@
 # Changelog
 
 All notable changes to FABLINE are recorded here. World and benchmark versions
-are pinned separately; see [`benchmarks/factory-v0.11/card.md`](benchmarks/factory-v0.11/card.md).
+are pinned separately; see [`benchmarks/factory-v0.12/card.md`](benchmarks/factory-v0.12/card.md).
 
 ## [Unreleased]
 
+## [0.13.0] — 2026-11-29
+
+0.13.0 is the dynamic-demand release. It freezes `factory-v0.12` as a
+demand-arrival **standard** task beside the immutable `factory-v0.7`–`factory-v0.11`.
+
+- Add the dynamic order-arrival task (0107): orders arrive over time with a
+  noisy next-order forecast; the agent chooses the gear/component recipe and
+  can pre-produce before demand is revealed. The task adds a demand-arrival
+  axis beside the frozen order-control task, which reveals all orders at reset.
+- Tabular Q scores **271.1/0.70**, +44.9 over the best fixed recipe
+  (226.2/0.60). Forecast-aware scores 281.7/0.80 and the schedule oracle
+  316.2/0.90; Q is not the strongest policy, and that is reported explicitly.
+- Add the `benchmark-v12` runner and a deterministic expected summary.
+- Freeze `factory-v0.12` as **standard** because H1–H6 pass; the success target
+  230 was calibrated in the pilot, and the formal seeds are fresh.
 - Add the nonlinear planning follow-up (0106): an MLP transition model and a
   sequence-value head on three-bridge triage. The MLP CEM improves to 296/0.40
   over the linear 186/0.20, but remains far below true CEM 452/1.00; H3/H4 fail.
   The nonlinear line is closed at this budget; no benchmark change.
+- `factory-v0.11`, `factory-v0.10`, `factory-v0.9`, `factory-v0.8`, and
+  `factory-v0.7` remain immutable.
 
 ## [0.12.0] — 2026-11-29
 

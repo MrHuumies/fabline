@@ -86,29 +86,30 @@ make render-install
   obstacle layouts and a padded-grid CNN baseline; the seeded formal OOD gate
   failed, so it is not frozen.
 
-Every mechanic is opt-in. `factory-v0.1` through `factory-v0.8` remain frozen
+Every mechanic is opt-in. `factory-v0.1` through `factory-v0.12` remain frozen
 for provenance; `factory-v0.7` is the spatial tier, frozen after the fault tier.
 
 ## Benchmark
 
-The current benchmark is [`factory-v0.11`](benchmarks/factory-v0.11/card.md),
-the junction route-control challenge:
+The current benchmark is [`factory-v0.12`](benchmarks/factory-v0.12/card.md),
+the dynamic order-arrival **standard** task:
 
-- shared ore → junction → short ingot branch / higher-value gear branch;
-- route A/B via the canonical `ROTATE` action;
-- seeded branch-price schedule;
-- capacity-aware 732.0/0.80, oracle 752.6/0.80, fixed gear 528.0/0.00;
-- tabular Q 641.6/0.20; H3 fails; frozen as a challenge.
+- orders arrive over time with a noisy next-order forecast;
+- the agent chooses the gear/component recipe and can pre-produce;
+- task-layer inventory; success at fulfilled value 230;
+- tabular Q 271.1/0.70, best fixed 226.2/0.60, forecast-aware 281.7/0.80,
+  oracle 316.2/0.90; Q is not the strongest policy.
 
 ```bash
-.venv/bin/python -m fabline benchmark-v11 --out results/factory-v0.11
+.venv/bin/python -m fabline benchmark-v12 --out results/factory-v0.12
 ```
 
 The expected summary is in
-[`benchmarks/factory-v0.11/expected/summary.json`](benchmarks/factory-v0.11/expected/summary.json).
-`factory-v0.10` keeps the generic merge family; `factory-v0.9` the queue-aware
-merge composition; `factory-v0.7` the path-shift standard and merge-topology
-challenge; `factory-v0.8` the fault tier (detection standard, POMDP challenge);
+[`benchmarks/factory-v0.12/expected/summary.json`](benchmarks/factory-v0.12/expected/summary.json).
+`factory-v0.11` keeps the junction route-control challenge; `factory-v0.10` the
+generic merge family; `factory-v0.9` the queue-aware merge composition;
+`factory-v0.7` the path-shift standard and merge-topology challenge;
+`factory-v0.8` the fault tier (detection standard, POMDP challenge);
 `factory-v0.6` the sequential-crew challenge, `factory-v0.5` the four-task
 assembly suite, `factory-v0.4` the eight-task coverage suite, and `factory-v0.3`
 the 12-task core; earlier benchmarks remain immutable.

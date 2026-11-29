@@ -28,6 +28,7 @@ from fabline.env.crew_schedule import CrewScheduleConfig
 from fabline.env.fault_power import FaultPowerConfig
 from fabline.env.fault_recovery import FaultRecoveryConfig
 from fabline.env.multi_crew import MultiCrewConfig
+from fabline.env.order_arrival import OrderArrivalConfig
 from fabline.env.orders import OrderConfig, OrderControlConfig
 from fabline.env.pomdp_maintenance import POMDPMaintenanceConfig
 from fabline.env.power_allocation import PowerAllocationConfig
@@ -225,6 +226,10 @@ from fabline.harness.multi_crew import (
     run_multi_crew,
     write_crew_robustness_report,
     write_multi_crew_report,
+)
+from fabline.harness.order_arrival import (
+    run_order_arrival,
+    write_order_arrival_report,
 )
 from fabline.harness.order_control import (
     run_order_control,
@@ -816,6 +821,47 @@ def cmd_junction_route(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_benchmark_v12(args: argparse.Namespace) -> int:
+    result = run_order_arrival(
+        OrderArrivalConfig(),
+        seeds=tuple(range(700, 710)),
+        train_seeds=tuple(range(800, 900)),
+        q_episodes=300,
+    )
+    path = write_order_arrival_report(args.out, result)
+    payload: dict[str, object] = {
+        "report": str(path),
+        "out": str(args.out),
+        "gates": result["gates"],
+        "challenge": result["challenge"],
+        "scripted_best_value": result["scripted_best_value"],
+        "learned_value": result["learned_value"],
+        "learned_success": result["learned_success"],
+    }
+    if args.check_expected:
+        try:
+            expected = json.loads(
+                Path(args.check_expected).read_text(encoding="utf-8")
+            )
+        except (OSError, json.JSONDecodeError) as exc:
+            print(
+                f"error: could not read expected summary "
+                f"{args.check_expected}: {exc}",
+                file=sys.stderr,
+            )
+            return 2
+        mismatches = compare_expected_summary(expected, result)
+        payload["check"] = {
+            "ok": not mismatches,
+            "mismatches": mismatches[:50],
+            "mismatch_count": len(mismatches),
+        }
+        print(json.dumps(payload, indent=2, sort_keys=True))
+        return 0 if not mismatches else 1
+    print(json.dumps(payload, indent=2, sort_keys=True))
+    return 0
+
+
 def cmd_benchmark_v11(args: argparse.Namespace) -> int:
     result = run_junction_route(
         seeds=tuple(range(300, 310)),
@@ -1285,6 +1331,30 @@ def cmd_order_planning(args: argparse.Namespace) -> int:
     seeds = tuple(int(value) for value in args.seeds.split(","))
     report = run_order_planning(config, planning, seeds=seeds)
     path = write_order_planning_report(args.out, report)
+    print(json.dumps({"report": str(path), **report}, indent=2, sort_keys=True))
+    return 0
+
+
+def cmd_order_arrival(args: argparse.Namespace) -> int:
+    arrivals = OrderArrivalConfig(
+        episode_ticks=300,
+        decision_interval=10,
+        success_value=args.success_value,
+        deadline_min=args.deadline_min,
+        deadline_max=args.deadline_max,
+        signal_accuracy=args.signal_accuracy,
+    )
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    train_seeds = tuple(
+        range(args.train_seed_start, args.train_seed_start + args.train_episodes)
+    )
+    report = run_order_arrival(
+        arrivals,
+        seeds=seeds,
+        train_seeds=train_seeds,
+        q_episodes=args.q_episodes,
+    )
+    path = write_order_arrival_report(args.out, report)
     print(json.dumps({"report": str(path), **report}, indent=2, sort_keys=True))
     return 0
 
@@ -4068,6 +4138,16 @@ def build_parser() -> argparse.ArgumentParser:
     benchmark_v11.add_argument("--check-expected", type=str, default=None)
     benchmark_v11.set_defaults(func=cmd_benchmark_v11)
 
+    benchmark_v12 = subparsers.add_parser(
+        "benchmark-v12",
+        help="run the factory-v0.12 dynamic-order-arrival benchmark",
+    )
+    benchmark_v12.add_argument(
+        "--out", type=str, default="results/factory-v0.12"
+    )
+    benchmark_v12.add_argument("--check-expected", type=str, default=None)
+    benchmark_v12.set_defaults(func=cmd_benchmark_v12)
+
     stochastic_fault = subparsers.add_parser(
         "stochastic-fault",
         help="run stochastic fault detection under noisy sensors",
@@ -4250,6 +4330,25 @@ def build_parser() -> argparse.ArgumentParser:
     order_control.add_argument("--q-episodes", type=int, default=100)
     order_control.add_argument("--success-value", type=int, default=160)
     order_control.set_defaults(func=cmd_order_control)
+
+    order_arrival = subparsers.add_parser(
+        "order-arrival",
+        help="run dynamic order arrivals with a noisy forecast",
+    )
+    order_arrival.add_argument(
+        "--out", type=str, default="results/order-arrival"
+    )
+    order_arrival.add_argument(
+        "--seeds", type=str, default="700,701,702,703,704,705,706,707,708,709"
+    )
+    order_arrival.add_argument("--train-seed-start", type=int, default=800)
+    order_arrival.add_argument("--train-episodes", type=int, default=100)
+    order_arrival.add_argument("--q-episodes", type=int, default=300)
+    order_arrival.add_argument("--success-value", type=int, default=230)
+    order_arrival.add_argument("--deadline-min", type=int, default=20)
+    order_arrival.add_argument("--deadline-max", type=int, default=40)
+    order_arrival.add_argument("--signal-accuracy", type=float, default=0.7)
+    order_arrival.set_defaults(func=cmd_order_arrival)
 
     production_mix = subparsers.add_parser(
         "production-mix",

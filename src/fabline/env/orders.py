@@ -51,6 +51,7 @@ class Order:
     value_per_unit: int
     fulfilled: int = 0
     failed: int = 0
+    arrival: int = 0
 
     @property
     def remaining(self) -> int:

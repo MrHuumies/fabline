@@ -112,6 +112,9 @@ Current tasks:
 - [Junction route control](junction-route.md) — frozen in `factory-v0.11` as a
   **challenge**; capacity-aware 732/0.80, tabular Q 642/0.20.
 - [Order control](order-control.md) — draft 0.4.0 order-control candidate.
+- [Dynamic order arrivals](order-arrival.md) — frozen in `factory-v0.12` as a
+  **standard** demand-arrival task; Q 271.1/0.70, forecast-aware 281.7/0.80,
+  oracle 316.2/0.90.
 - [View arrival](view-arrival.md) — generic multiview contract and
   episode-grouped view-arrival task.
 - [Power allocation](power-allocation.md) — three-action priority scheduling

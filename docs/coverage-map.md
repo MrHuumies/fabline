@@ -69,6 +69,7 @@ This document is a map, not a commitment to implement every row.
 | production mix | control | production | component 186 vs gear 150; no schedule gap |
 | order control | control | production + orders | value 289.8; Q 280.2; random 226.4 |
 | order planning | planning | order set | CEM = oracle 292.4; EDF 263.8 |
+| order arrivals | control/demand arrival | production + revealed queue + noisy forecast | frozen standard in `factory-v0.12`; Q 271.1/0.70 vs fixed 226.2/0.60; oracle 316.2/0.90 |
 | sequential crew repair | control/multi-agent | shared crew state | challenge in `factory-v0.6`; H1 +21.6, H2 1.00; BC 9.2/0.20 |
 | crew communication | control/communication | local views + reports | negative; no-report 28.4/0.92 vs report 17.2/0.72 |
 | layout-shift (0099) | regression | padded grid / layout summary | superseded; large/random shifts kept the straight graph; diagnostic |
@@ -385,8 +386,12 @@ is the challenge diagnostic. The 0105 junction-route task is frozen as the
 `factory-v0.11` challenge: capacity-aware 732/0.80, fixed gear 528/0.00,
 tabular Q 642/0.20. The 0106 nonlinear planning follow-up is mixed/negative:
 the MLP CEM improves to 296/0.40 over linear 186/0.20 but remains far below true
-452/1.00; the nonlinear line is closed at this budget. `factory-v0.8` is frozen as the fault tier: detection (0100)
-is standard (MLP 0.823 balanced, ECE 0.012), POMDP maintenance (0101) is a
+452/1.00; the nonlinear line is closed at this budget. The 0107 dynamic-arrival
+task is positive and frozen as the standard `factory-v0.12`: tabular Q
+271.1/0.70 vs the best fixed 226.2/0.60, forecast-aware 281.7/0.80, and the
+schedule oracle 316.2/0.90. Q is not the strongest policy; the standard label is
+based on the registered gates. `factory-v0.8` is frozen as the fault tier:
+detection (0100) is standard (MLP 0.823 balanced, ECE 0.012), POMDP maintenance (0101) is a
 challenge (filter 176.0/0.60 vs periodic 176.8/0.95; H3 fails by 0.8; oracle
 +17.5). 0.9.0 is published. The [full coverage review](coverage-review-0.8.0.md)
 recommended the spatial/OOD redesign; 0102 implemented it.

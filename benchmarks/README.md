@@ -81,6 +81,14 @@ ingot branch or a higher-value gear branch. Capacity-aware routing scores
 scores 641.6/0.20, so H3 fails and the task is a challenge. The expected summary
 is in `factory-v0.11/expected/summary.json`.
 
+The 0.13.0 demand-arrival release is [`factory-v0.12`](factory-v0.12/spec.md),
+frozen on 2026-11-29 as a **standard** task. Orders arrive over time with a
+noisy next-order forecast; the agent chooses the gear/component recipe.
+Tabular Q scores 271.1/0.70, +44.9 over the best fixed recipe (226.2/0.60);
+forecast-aware scores 281.7/0.80 and the schedule oracle 316.2/0.90. Q is not
+the strongest policy; the standard label is based on the registered gates. The
+expected summary is in `factory-v0.12/expected/summary.json`.
+
 The 0.8.0 fault tier is [`factory-v0.8`](factory-v0.8/spec.md), frozen on
 2026-11-28 with two independent tasks: stochastic fault detection (standard) and
 POMDP preventive maintenance (challenge). Detection reaches MLP 0.823 balanced /

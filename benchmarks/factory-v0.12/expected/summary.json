@@ -1,0 +1,319 @@
+{
+  "challenge": false,
+  "config": {
+    "arrival_interval": 60,
+    "arrival_jitter": 10,
+    "deadline_max": 40,
+    "deadline_min": 20,
+    "decision_interval": 10,
+    "episode_ticks": 300,
+    "failed_penalty_fraction": 0.5,
+    "order_count": 5,
+    "q_episodes": 300,
+    "quantity_max": 8,
+    "quantity_min": 3,
+    "seeds": [
+      700,
+      701,
+      702,
+      703,
+      704,
+      705,
+      706,
+      707,
+      708,
+      709
+    ],
+    "signal_accuracy": 0.7,
+    "success_value": 230,
+    "train_seeds": [
+      800,
+      899
+    ],
+    "value_max": 25,
+    "value_min": 10
+  },
+  "fixed_best": 226.2,
+  "forecast_accuracy": 0.717391304347826,
+  "gates": {
+    "H1_task_validity": true,
+    "H2_learned_gap": true,
+    "H3_learned_success": true,
+    "H4_replay": true,
+    "H5_frozen_hash": true,
+    "H6_cost_reported": true
+  },
+  "learned_success": 0.7,
+  "learned_value": 271.1,
+  "oracle_value": 316.2,
+  "results": {
+    "always_component": {
+      "mean_failed": 14.4,
+      "mean_net": 101.1,
+      "mean_penalty": 125.1,
+      "mean_switches": 1.0,
+      "mean_value": 226.2,
+      "mean_wasted": 19.1,
+      "net_ci": [
+        -11.955,
+        203.86
+      ],
+      "per_seed": [
+        188.0,
+        70.0,
+        274.0,
+        238.0,
+        254.0,
+        0.0,
+        153.0,
+        350.0,
+        280.0,
+        455.0
+      ],
+      "success_rate": 0.6,
+      "value_ci": [
+        151.4025,
+        297.71
+      ]
+    },
+    "always_gear": {
+      "mean_failed": 19.6,
+      "mean_net": -63.3,
+      "mean_penalty": 179.9,
+      "mean_switches": 0.0,
+      "mean_value": 116.6,
+      "mean_wasted": 8.3,
+      "net_ci": [
+        -136.9125,
+        10.621249999999911
+      ],
+      "per_seed": [
+        57.0,
+        224.0,
+        54.0,
+        203.0,
+        64.0,
+        216.0,
+        198.0,
+        0.0,
+        150.0,
+        0.0
+      ],
+      "success_rate": 0.0,
+      "value_ci": [
+        65.4425,
+        166.79249999999996
+      ]
+    },
+    "edf": {
+      "mean_failed": 13.5,
+      "mean_net": 109.65,
+      "mean_penalty": 122.25,
+      "mean_switches": 5.6,
+      "mean_value": 231.9,
+      "mean_wasted": 7.0,
+      "net_ci": [
+        78.09,
+        142.48249999999996
+      ],
+      "per_seed": [
+        197.0,
+        224.0,
+        208.0,
+        229.0,
+        214.0,
+        216.0,
+        290.0,
+        207.0,
+        301.0,
+        233.0
+      ],
+      "success_rate": 0.3,
+      "value_ci": [
+        213.2475,
+        251.71999999999997
+      ]
+    },
+    "forecast_aware": {
+      "mean_failed": 11.1,
+      "mean_net": 184.35,
+      "mean_penalty": 97.35,
+      "mean_switches": 3.8,
+      "mean_value": 281.7,
+      "mean_wasted": 5.9,
+      "net_ci": [
+        126.47125,
+        235.00749999999994
+      ],
+      "per_seed": [
+        197.0,
+        252.0,
+        328.0,
+        269.0,
+        274.0,
+        186.0,
+        317.0,
+        253.0,
+        380.0,
+        361.0
+      ],
+      "success_rate": 0.8,
+      "value_ci": [
+        242.09,
+        317.2775
+      ]
+    },
+    "oracle_schedule": {
+      "mean_failed": 9.1,
+      "mean_net": 236.1,
+      "mean_penalty": 80.1,
+      "mean_switches": 2.8,
+      "mean_value": 316.2,
+      "mean_wasted": 5.0,
+      "net_ci": [
+        181.315,
+        285.18999999999994
+      ],
+      "per_seed": [
+        245.0,
+        252.0,
+        328.0,
+        339.0,
+        318.0,
+        216.0,
+        317.0,
+        350.0,
+        380.0,
+        417.0
+      ],
+      "success_rate": 0.9,
+      "value_ci": [
+        277.84749999999997,
+        350.2675
+      ]
+    },
+    "random": {
+      "mean_failed": 14.6,
+      "mean_net": 80.25,
+      "mean_penalty": 132.05,
+      "mean_switches": 13.9,
+      "mean_value": 212.3,
+      "mean_wasted": 11.2,
+      "net_ci": [
+        17.621250000000003,
+        131.4525
+      ],
+      "per_seed": [
+        143.0,
+        172.0,
+        292.0,
+        258.0,
+        256.0,
+        85.0,
+        260.0,
+        190.0,
+        249.0,
+        218.0
+      ],
+      "success_rate": 0.5,
+      "value_ci": [
+        168.78,
+        249.11
+      ]
+    },
+    "signal_only": {
+      "mean_failed": 12.4,
+      "mean_net": 151.05,
+      "mean_penalty": 108.45,
+      "mean_switches": 3.2,
+      "mean_value": 259.5,
+      "mean_wasted": 7.6,
+      "net_ci": [
+        87.3925,
+        205.11999999999998
+      ],
+      "per_seed": [
+        156.0,
+        242.0,
+        310.0,
+        327.0,
+        234.0,
+        138.0,
+        302.0,
+        209.0,
+        330.0,
+        347.0
+      ],
+      "success_rate": 0.7,
+      "value_ci": [
+        213.07,
+        300.005
+      ]
+    },
+    "tabular_q": {
+      "mean_failed": 11.9,
+      "mean_net": 168.45,
+      "mean_penalty": 102.65,
+      "mean_switches": 12.6,
+      "mean_value": 271.1,
+      "mean_wasted": 9.0,
+      "model": {
+        "episodes": 300,
+        "table_entries": 563
+      },
+      "net_ci": [
+        91.66875,
+        230.43999999999994
+      ],
+      "per_seed": [
+        207.0,
+        211.0,
+        292.0,
+        328.0,
+        318.0,
+        99.0,
+        275.0,
+        329.0,
+        305.0,
+        347.0
+      ],
+      "success_rate": 0.7,
+      "value_ci": [
+        220.7425,
+        312.325
+      ]
+    },
+    "value": {
+      "mean_failed": 13.5,
+      "mean_net": 109.65,
+      "mean_penalty": 122.25,
+      "mean_switches": 5.6,
+      "mean_value": 231.9,
+      "mean_wasted": 7.0,
+      "net_ci": [
+        78.09,
+        142.48249999999996
+      ],
+      "per_seed": [
+        197.0,
+        224.0,
+        208.0,
+        229.0,
+        214.0,
+        216.0,
+        290.0,
+        207.0,
+        301.0,
+        233.0
+      ],
+      "success_rate": 0.3,
+      "value_ci": [
+        213.2475,
+        251.71999999999997
+      ]
+    }
+  },
+  "scripted_best": "forecast_aware",
+  "scripted_best_value": 281.7,
+  "task": "factory.orders.arrival.v1"
+}

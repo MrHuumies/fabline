@@ -48,3 +48,4 @@ Architecture decision records. New behavior or scope changes need an ADR.
 - [0045 — `factory-v0.9` queue-aware merge composition](0045-factory-v09-merge-composition.md) — accepted; standard queue-aware task.
 - [0046 — `factory-v0.10` generic merge-family bottleneck](0046-factory-v010-merge-family.md) — accepted; standard generic relational task.
 - [0047 — `factory-v0.11` junction route control](0047-factory-v011-junction-route.md) — accepted; spatial-control challenge.
+- [0048 — Dynamic order arrivals](0048-dynamic-order-arrivals.md) — accepted; standard `factory-v0.12` task.
