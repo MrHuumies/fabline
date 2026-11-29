@@ -40,3 +40,4 @@ One RFC per new mechanic or major world change. Use
 - [0036 — Edge recovery from intervention responses](0036-edge-recovery.md) — accepted; standard `factory-v0.14` task.
 - [0037 — Adaptive intervention selection for edge recovery](0037-active-intervention.md) — accepted; standard `factory-v0.15` task.
 - [0038 — Latent-confounder robustness for edge recovery](0038-latent-confounder.md) — accepted; standard `factory-v0.16` task.
+- [0039 — Latent-edge recovery](0039-latent-edge.md) — accepted; standard `factory-v0.17` task.

@@ -210,6 +210,11 @@ from fabline.harness.latent_confounder import (
     run_latent_confounder,
     write_latent_confounder_report,
 )
+from fabline.harness.latent_edge import (
+    LatentEdgeConfig,
+    run_latent_edge,
+    write_latent_edge_report,
+)
 from fabline.harness.layout_shift import (
     LayoutShiftConfig,
     run_layout_shift,
@@ -838,6 +843,45 @@ def cmd_junction_route(args: argparse.Namespace) -> int:
             sort_keys=True,
         )
     )
+    return 0
+
+
+def cmd_benchmark_v17(args: argparse.Namespace) -> int:
+    result = run_latent_edge(LatentEdgeConfig())
+    path = write_latent_edge_report(args.out, result)
+    selected = result["selected"]
+    payload: dict[str, object] = {
+        "report": str(path),
+        "out": str(args.out),
+        "gates": result["gates"],
+        "challenge": result["challenge"],
+        "selected": selected,
+        "auroc": result["results"][selected]["test"]["auroc"],
+        "average_precision": result["results"][selected]["test"][
+            "average_precision"
+        ],
+    }
+    if args.check_expected:
+        try:
+            expected = json.loads(
+                Path(args.check_expected).read_text(encoding="utf-8")
+            )
+        except (OSError, json.JSONDecodeError) as exc:
+            print(
+                f"error: could not read expected summary "
+                f"{args.check_expected}: {exc}",
+                file=sys.stderr,
+            )
+            return 2
+        mismatches = compare_expected_summary(expected, result)
+        payload["check"] = {
+            "ok": not mismatches,
+            "mismatches": mismatches[:50],
+            "mismatch_count": len(mismatches),
+        }
+        print(json.dumps(payload, indent=2, sort_keys=True))
+        return 0 if not mismatches else 1
+    print(json.dumps(payload, indent=2, sort_keys=True))
     return 0
 
 
@@ -2201,6 +2245,44 @@ def cmd_causal_remove(args: argparse.Namespace) -> int:
     print(
         json.dumps(
             {"out": str(out), "rows": report["rows"], "views": report["views"]},
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_latent_edge(args: argparse.Namespace) -> int:
+    if args.pilot:
+        config = LatentEdgeConfig(
+            train_seed_start=100_000,
+            val_seed_start=102_000,
+            test_seed_start=103_000,
+        )
+    else:
+        config = LatentEdgeConfig(
+            train_seed_start=args.train_seed_start,
+            val_seed_start=args.val_seed_start,
+            test_seed_start=args.test_seed_start,
+            train_graphs_per_family=args.train_graphs,
+            val_graphs=args.val_graphs,
+            test_graphs=args.test_graphs,
+            interventions=args.interventions,
+            noise=args.noise,
+            confounders=args.confounders,
+            children_per_confounder=args.children_per_confounder,
+        )
+    report = run_latent_edge(config)
+    path = write_latent_edge_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "data": report["data"],
+                "selected": report["selected"],
+                "gates": report["gates"],
+                "challenge": report["challenge"],
+            },
             indent=2,
             sort_keys=True,
         )
@@ -4506,6 +4588,16 @@ def build_parser() -> argparse.ArgumentParser:
     benchmark_v16.add_argument("--check-expected", type=str, default=None)
     benchmark_v16.set_defaults(func=cmd_benchmark_v16)
 
+    benchmark_v17 = subparsers.add_parser(
+        "benchmark-v17",
+        help="run the factory-v0.17 latent-edge benchmark",
+    )
+    benchmark_v17.add_argument(
+        "--out", type=str, default="results/factory-v0.17"
+    )
+    benchmark_v17.add_argument("--check-expected", type=str, default=None)
+    benchmark_v17.set_defaults(func=cmd_benchmark_v17)
+
     stochastic_fault = subparsers.add_parser(
         "stochastic-fault",
         help="run stochastic fault detection under noisy sensors",
@@ -5087,6 +5179,28 @@ def build_parser() -> argparse.ArgumentParser:
         "--children-per-confounder", type=int, default=3
     )
     latent_confounder.set_defaults(func=cmd_latent_confounder)
+
+    latent_edge = subparsers.add_parser(
+        "latent-edge",
+        help="run latent-edge recovery",
+    )
+    latent_edge.add_argument(
+        "--out", type=str, default="results/latent-edge"
+    )
+    latent_edge.add_argument("--pilot", action="store_true")
+    latent_edge.add_argument("--train-seed-start", type=int, default=110000)
+    latent_edge.add_argument("--val-seed-start", type=int, default=112000)
+    latent_edge.add_argument("--test-seed-start", type=int, default=113000)
+    latent_edge.add_argument("--train-graphs", type=int, default=80)
+    latent_edge.add_argument("--val-graphs", type=int, default=40)
+    latent_edge.add_argument("--test-graphs", type=int, default=80)
+    latent_edge.add_argument("--interventions", type=int, default=24)
+    latent_edge.add_argument("--noise", type=float, default=0.05)
+    latent_edge.add_argument("--confounders", type=int, default=2)
+    latent_edge.add_argument(
+        "--children-per-confounder", type=int, default=3
+    )
+    latent_edge.set_defaults(func=cmd_latent_edge)
 
     benchmark_v02 = subparsers.add_parser(
         "benchmark-v02",

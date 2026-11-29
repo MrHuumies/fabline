@@ -11,8 +11,8 @@ furnaces, assemblers, depots, optional machine faults, and an optional power
 grid. The same episode can be viewed as a grid, entity graph, vector, sensor
 field, or power grid.
 
-**Status:** 0.17.0; latest public release
-[`v0.17.0`](https://github.com/MrHuumies/fabline/releases/tag/v0.17.0).
+**Status:** 0.18.0; latest public release
+[`v0.18.0`](https://github.com/MrHuumies/fabline/releases/tag/v0.18.0).
 
 ## Quickstart
 
@@ -22,8 +22,8 @@ field, or power grid.
 .venv/bin/python -m pytest -q
 .venv/bin/python -m fabline smoke --ticks 200
 
-.venv/bin/python -m fabline benchmark-v16 \
-  --out results/factory-v0.16
+.venv/bin/python -m fabline benchmark-v17 \
+  --out results/factory-v0.17
 
 .venv/bin/python -m fabline wizard
 make render-install                              # optional pygame viewer
@@ -38,6 +38,7 @@ historical research record.
 
 | Benchmark | Tier | Status |
 |---|---|---|
+| [`factory-v0.17`](benchmarks/factory-v0.17/card.md) | causal | latent-edge recovery standard |
 | [`factory-v0.16`](benchmarks/factory-v0.16/card.md) | causal | latent-confounder robustness standard |
 | [`factory-v0.15`](benchmarks/factory-v0.15/card.md) | causal | adaptive intervention selection standard |
 | [`factory-v0.14`](benchmarks/factory-v0.14/card.md) | causal | edge recovery standard |

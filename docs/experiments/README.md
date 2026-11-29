@@ -185,5 +185,7 @@ The current frozen benchmark is documented separately in
 
 - [0111 — Latent-confounder robustness](0111-latent-confounder/summary.md) — positive; GBDT 0.800 AUROC / 0.681 AP, correlation fooled at 0.510; frozen as the standard `factory-v0.16` task.
 
-The `factory-v0.16` card is in
-[`benchmarks/factory-v0.16/card.md`](../../benchmarks/factory-v0.16/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
+- [0112 — Latent-edge recovery](0112-latent-edge/summary.md) — positive; combined GBDT 0.975 AUROC / 0.911 AP vs correlation 0.918 / 0.680; frozen as the standard `factory-v0.17` task.
+
+The `factory-v0.17` card is in
+[`benchmarks/factory-v0.17/card.md`](../../benchmarks/factory-v0.17/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

@@ -1,0 +1,58 @@
+# factory-v0.17 benchmark specification.
+
+[benchmark]
+name = "factory-v0.17"
+status = "frozen"
+tier = "causal-latent-edge"
+version = "0.17.0"
+date = "2026-11-29"
+world_version = "factory-0.1.0"
+plan = "latent-edge-v0.17"
+target_release = "0.18.0"
+command = ".venv/bin/python -m fabline benchmark-v17 --out results/factory-v0.17"
+expected = "benchmarks/factory-v0.17/expected/summary.json"
+check = ".venv/bin/python -m fabline benchmark-v17 --out results/factory-v0.17 --check-expected benchmarks/factory-v0.17/expected/summary.json"
+
+[task.latent-edge]
+id = "factory.causal.latent-edge.v1"
+status = "standard"
+node_count = 10
+pair_count = 45
+train_families = [0, 1]
+val_family = 2
+test_family = 3
+train_graphs_per_family = 80
+val_graphs = 40
+test_graphs = 80
+train_seed_start = 110000
+val_seed_start = 112000
+test_seed_start = 113000
+interventions = 24
+noise = 0.05
+confounders = 2
+children_per_confounder = 3
+metrics = ["auroc", "average_precision", "accuracy", "balanced_accuracy", "macro_f1", "ece", "brier"]
+models = [
+  "prior",
+  "correlation",
+  "intervention_logistic",
+  "intervention_gbdt",
+  "intervention_mlp",
+  "combined_logistic",
+  "combined_gbdt",
+  "combined_mlp",
+]
+gates = [
+  "H1_task_validity",
+  "H2_combined_gain",
+  "H3_latent_recovery",
+  "H4_precision",
+  "H5_calibration",
+  "H6_replay",
+  "H7_frozen_hash",
+]
+
+[expected]
+# Deterministic task layer; the checker uses its standard tolerance.
+rtol = 0.03
+atol = 0.02

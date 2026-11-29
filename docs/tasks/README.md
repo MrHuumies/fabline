@@ -35,6 +35,7 @@ is complete and its splits are audited.
 | [Edge recovery](edge-recovery.md) | `factory-v0.14` | frozen standard |
 | [Adaptive intervention selection](active-intervention.md) | `factory-v0.15` | frozen standard |
 | [Latent-confounder robustness](latent-confounder.md) | `factory-v0.16` | frozen standard |
+| [Latent-edge recovery](latent-edge.md) | `factory-v0.17` | frozen standard |
 
 ## Diagnostic and legacy tasks
 

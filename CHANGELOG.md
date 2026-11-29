@@ -1,9 +1,25 @@
 # Changelog
 
 All notable changes to FABLINE are recorded here. World and benchmark versions
-are pinned separately; see [`benchmarks/factory-v0.16/card.md`](benchmarks/factory-v0.16/card.md).
+are pinned separately; see [`benchmarks/factory-v0.17/card.md`](benchmarks/factory-v0.17/card.md).
 
 ## [Unreleased]
+
+## [0.18.0] — 2026-11-29
+
+0.18.0 is the latent-edge release. It freezes `factory-v0.17` as a causal
+**standard** task beside the immutable `factory-v0.7`–`factory-v0.16`.
+
+- Add the latent-edge recovery task (0112): recover which observed pairs share
+  a hidden confounder, using intervention features plus response correlation.
+- Correlation is imprecise (AUROC **0.918** / AP **0.680**); intervention-only
+  GBDT is **0.875** / **0.431**; combined GBDT reaches **0.975** / **0.911** /
+  **0.018 ECE**. All seven gates pass.
+- This is pair-level latent-edge recovery, not full latent-graph recovery.
+- Add the `benchmark-v17` runner and a deterministic expected summary.
+- `factory-v0.16`, `factory-v0.15`, `factory-v0.14`, `factory-v0.13`,
+  `factory-v0.12`, `factory-v0.11`, `factory-v0.10`, `factory-v0.9`,
+  `factory-v0.8`, and `factory-v0.7` remain immutable.
 
 ## [0.17.0] — 2026-11-29
 
