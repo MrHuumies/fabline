@@ -75,6 +75,7 @@ This document is a map, not a commitment to implement every row.
 | path-shift | regression | padded grid / entity graph | frozen standard in `factory-v0.7`; CNN gap 0.140; MPNN retention 0.988 |
 | merge-topology | regression | padded grid / entity graph | frozen challenge in `factory-v0.7`; best learned R² −86.5; queue reference 0.131 |
 | merge-composition | regression/compositional | topology + queue features | frozen standard in `factory-v0.9`; queue-linear relative MAE 0.095 vs CNN 0.367/MPNN 1.03; generic models diagnostic |
+| merge-family | regression/compositional | entity graph + raw counts | frozen standard in `factory-v0.10`; count/sum MPNN R² 0.489, relative MAE 0.051, no queue formula |
 | stochastic fault detection | detection/calibration | noisy sensor window | frozen standard in `factory-v0.8`; MLP 0.823 balanced, ECE 0.012 |
 | POMDP maintenance | control/belief state | noisy sensor history | frozen challenge in `factory-v0.8`; filter 176.0/0.60 vs periodic 176.8/0.95; H3 fails |
 
@@ -375,7 +376,10 @@ merge-topology challenge (best learned mean shift R² −86.5; queue reference m
 relative MAE 0.131). The 0103 method experiment is positive: a queue-aware
 linear calibration reaches held-out relative MAE 0.095 on a compositional merge
 split, versus CNN 0.367 and MPNN 1.03. It is frozen as the standard
-`factory-v0.9` task; `factory-v0.7` is unchanged. `factory-v0.8` is frozen as the fault tier: detection (0100)
+`factory-v0.9` task; `factory-v0.7` is unchanged. The 0104 generic merge-family
+result is frozen as `factory-v0.10`: a count/sum MPNN with raw counts/ratios, no
+queue formula, reaches held-out R² 0.489 and relative MAE 0.051; the mean MPNN
+is the challenge diagnostic. `factory-v0.8` is frozen as the fault tier: detection (0100)
 is standard (MLP 0.823 balanced, ECE 0.012), POMDP maintenance (0101) is a
 challenge (filter 176.0/0.60 vs periodic 176.8/0.95; H3 fails by 0.8; oracle
 +17.5). 0.9.0 is published. The [full coverage review](coverage-review-0.8.0.md)

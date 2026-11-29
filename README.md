@@ -91,28 +91,28 @@ for provenance; `factory-v0.7` is the spatial tier, frozen after the fault tier.
 
 ## Benchmark
 
-The current benchmark is [`factory-v0.9`](benchmarks/factory-v0.9/card.md), the
-queue-aware merge-composition task:
+The current benchmark is [`factory-v0.10`](benchmarks/factory-v0.10/card.md),
+the generic merge-family task:
 
-- train on straight layouts plus the shared-assembler merge; test on the held-out
-  shared-furnace merge;
-- queue-linear calibration: held-out relative MAE **0.095**; raw queue reference
-  0.131;
-- CNN 0.367 and entity MPNN 1.03 are challenge diagnostics;
-- relative MAE is the headline; R² is negative because the shift variance is
-  small.
+- train on straight layouts + shared-assembler 2:2:1 + shared-furnace 3:1;
+  test on the held-out shared-furnace 2:1;
+- count/sum MPNN: held-out R² **0.489**, relative MAE **0.051**, no queue
+  formula;
+- queue-linear reference 0.089; mean MPNN 0.331 is the challenge diagnostic;
+- relative MAE is the headline; the held-out shift variance is small.
 
 ```bash
-.venv/bin/python -m fabline benchmark-v09 --out results/factory-v0.9
+.venv/bin/python -m fabline benchmark-v10 --out results/factory-v0.10
 ```
 
 The expected summary is in
-[`benchmarks/factory-v0.9/expected/summary.json`](benchmarks/factory-v0.9/expected/summary.json).
-`factory-v0.7` keeps the path-shift standard and merge-topology challenge;
-`factory-v0.8` the fault tier (detection standard, POMDP challenge);
-`factory-v0.6` the sequential-crew challenge, `factory-v0.5` the four-task
-assembly suite, `factory-v0.4` the eight-task coverage suite, and `factory-v0.3`
-the 12-task core; earlier benchmarks remain immutable.
+[`benchmarks/factory-v0.10/expected/summary.json`](benchmarks/factory-v0.10/expected/summary.json).
+`factory-v0.9` keeps the queue-aware merge composition; `factory-v0.7` the
+path-shift standard and merge-topology challenge; `factory-v0.8` the fault tier
+(detection standard, POMDP challenge); `factory-v0.6` the sequential-crew
+challenge, `factory-v0.5` the four-task assembly suite, `factory-v0.4` the
+eight-task coverage suite, and `factory-v0.3` the 12-task core; earlier
+benchmarks remain immutable.
 
 The `factory-v0.5` **assembly suite** and `factory-v0.4` **coverage suite** are
 also available:

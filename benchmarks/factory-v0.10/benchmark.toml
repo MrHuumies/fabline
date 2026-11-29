@@ -1,0 +1,42 @@
+# factory-v0.10 benchmark specification.
+
+[benchmark]
+name = "factory-v0.10"
+status = "frozen"
+tier = "spatial-composition"
+version = "0.10.0"
+date = "2026-11-29"
+world_version = "factory-0.1.0"
+plan = "merge-family-v0.10"
+target_release = "0.11.0"
+command = ".venv/bin/python -m fabline benchmark-v10 --out results/factory-v0.10"
+expected = "benchmarks/factory-v0.10/expected/summary.json"
+check = ".venv/bin/python -m fabline benchmark-v10 --out results/factory-v0.10 --check-expected benchmarks/factory-v0.10/expected/summary.json"
+
+[task.merge-family]
+id = "factory.throughput.merge-family.v1"
+status = "standard"
+episode_ticks = 500
+warmup_ticks = 200
+horizon = 100
+sample_interval = 10
+target = "score_per_miner"
+train_seed_start = 1000000
+train_seeds = 16
+validation_seed_start = 1000016
+validation_seeds = 6
+test_seed_start = 1000022
+test_seeds = 6
+assembler_seed_start = 1010000
+furnace3_seed_start = 1020000
+heldout_seed_start = 1030000
+merge_seeds = 10
+train_layouts = ["base-16x8", "base-20x12", "base-24x16-twin", "merge-assembler-train", "merge-furnace3-train"]
+heldout_layout = "merge-furnace2-test"
+models = ["count_mpnn", "mean_mpnn", "linear", "gbdt", "mlp", "queue_linear", "queue_reference"]
+challenge_diagnostics = ["mean_mpnn"]
+gates = ["H1_base_skill", "H2_generic_heldout", "H3_model_ordering", "H4_no_queue_formula", "H5_no_seed_leakage", "H6_metrics_complete"]
+
+[expected]
+rtol = 0.03
+atol = 0.02

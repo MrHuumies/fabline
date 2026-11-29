@@ -1,9 +1,27 @@
 # Changelog
 
 All notable changes to FABLINE are recorded here. World and benchmark versions
-are pinned separately; see [`benchmarks/factory-v0.9/card.md`](benchmarks/factory-v0.9/card.md).
+are pinned separately; see [`benchmarks/factory-v0.10/card.md`](benchmarks/factory-v0.10/card.md).
 
 ## [Unreleased]
+
+## [0.11.0] — 2026-11-29
+
+0.11.0 is the merge-family release. It freezes `factory-v0.10` beside the
+immutable `factory-v0.7`, `factory-v0.8`, and `factory-v0.9`.
+
+- Add the generic merge-family task (0104): train on straight layouts + a
+  shared-assembler merge + a 3:1 shared-furnace merge; test on the held-out 2:1
+  shared furnace. A count/sum MPNN with raw counts/ratios, no queue formula,
+  reaches held-out R² **0.489**, MAE 1.419, relative MAE **0.051**.
+- Queue-linear reference 0.089; raw queue reference 0.131; mean MPNN 0.331.
+- Freeze the task as **standard** for the generic count/sum baseline; the mean
+  MPNN is the challenge diagnostic. This is compositional interpolation, not
+  zero-shot; `factory-v0.7` remains the zero-shot challenge.
+- Add the `benchmark-v10` runner and a contract-based expected summary that
+  pins gates, seeds/sample counts, and deterministic queue/sklearn metrics.
+- `factory-v0.9` (queue-aware merge composition), `factory-v0.7`, and
+  `factory-v0.8` remain immutable.
 
 ## [0.10.0] — 2026-11-29
 

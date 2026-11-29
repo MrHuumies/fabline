@@ -46,3 +46,4 @@ Architecture decision records. New behavior or scope changes need an ADR.
 - [0043 — 0.7.0 scope: deterministic sequential crews](0043-sequential-crew-scope.md)
 - [0044 — 0.8.0 scope: spatial grammar and stochastic faults](0044-0.8.0-scope.md) — accepted; both surfaces frozen (`factory-v0.7` spatial, `factory-v0.8` fault).
 - [0045 — `factory-v0.9` queue-aware merge composition](0045-factory-v09-merge-composition.md) — accepted; standard queue-aware task.
+- [0046 — `factory-v0.10` generic merge-family bottleneck](0046-factory-v010-merge-family.md) — accepted; standard generic relational task.

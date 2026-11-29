@@ -208,6 +208,14 @@ from fabline.harness.merge_composition import (
 from fabline.harness.merge_composition import (
     build_expected_summary as build_merge_expected,
 )
+from fabline.harness.merge_family import (
+    MergeFamilyConfig,
+    run_merge_family,
+    write_merge_family_report,
+)
+from fabline.harness.merge_family import (
+    build_expected_summary as build_family_expected,
+)
 from fabline.harness.multi_crew import (
     run_crew_robustness,
     run_multi_crew,
@@ -770,6 +778,73 @@ def cmd_layout_shift(args: argparse.Namespace) -> int:
                 "report": str(path),
                 "dataset": report["dataset"],
                 "gates": report["gates"],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_benchmark_v10(args: argparse.Namespace) -> int:
+    result = run_merge_family(MergeFamilyConfig())
+    path = write_merge_family_report(args.out, result)
+    summary = build_family_expected(result)
+    payload: dict[str, object] = {
+        "report": str(path),
+        "out": str(args.out),
+        "gates": result["gates"],
+        "count_mpnn": result["results"]["count_mpnn"],
+        "queue_linear": result["results"]["queue_linear"],
+    }
+    if args.check_expected:
+        try:
+            expected = json.loads(
+                Path(args.check_expected).read_text(encoding="utf-8")
+            )
+        except (OSError, json.JSONDecodeError) as exc:
+            print(
+                f"error: could not read expected summary "
+                f"{args.check_expected}: {exc}",
+                file=sys.stderr,
+            )
+            return 2
+        mismatches = compare_expected_summary(expected, summary)
+        payload["check"] = {
+            "ok": not mismatches,
+            "mismatches": mismatches[:50],
+            "mismatch_count": len(mismatches),
+        }
+        print(json.dumps(payload, indent=2, sort_keys=True))
+        return 0 if not mismatches else 1
+    print(json.dumps(payload, indent=2, sort_keys=True))
+    return 0
+
+
+def cmd_merge_family(args: argparse.Namespace) -> int:
+    if args.pilot:
+        config = replace(
+            MergeFamilyConfig(),
+            train_seeds=tuple(range(900_000, 900_016)),
+            val_seeds=tuple(range(900_016, 900_022)),
+            test_seeds=tuple(range(900_022, 900_028)),
+            assembler_seed_start=910_000,
+            furnace3_seed_start=920_000,
+            heldout_seed_start=930_000,
+        )
+    else:
+        config = MergeFamilyConfig()
+    result = run_merge_family(config)
+    path = write_merge_family_report(args.out, result)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": result["gates"],
+                "count_mpnn": result["results"]["count_mpnn"],
+                "mean_mpnn": result["results"]["mean_mpnn"],
+                "queue_linear": result["results"]["queue_linear"],
+                "queue_reference": result["results"]["queue_reference"],
             },
             indent=2,
             sort_keys=True,
@@ -3853,6 +3928,30 @@ def build_parser() -> argparse.ArgumentParser:
     )
     benchmark_v09.add_argument("--check-expected", type=str, default=None)
     benchmark_v09.set_defaults(func=cmd_benchmark_v09)
+
+    merge_family = subparsers.add_parser(
+        "merge-family",
+        help="run the generic merge-family bottleneck experiment",
+    )
+    merge_family.add_argument(
+        "--out", type=str, default="results/merge-family"
+    )
+    merge_family.add_argument(
+        "--pilot",
+        action="store_true",
+        help="use the pilot merge-family seeds",
+    )
+    merge_family.set_defaults(func=cmd_merge_family)
+
+    benchmark_v10 = subparsers.add_parser(
+        "benchmark-v10",
+        help="run the factory-v0.10 merge-family benchmark",
+    )
+    benchmark_v10.add_argument(
+        "--out", type=str, default="results/factory-v0.10"
+    )
+    benchmark_v10.add_argument("--check-expected", type=str, default=None)
+    benchmark_v10.set_defaults(func=cmd_benchmark_v10)
 
     stochastic_fault = subparsers.add_parser(
         "stochastic-fault",

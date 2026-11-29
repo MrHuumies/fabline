@@ -574,6 +574,12 @@ gap; the merge topology remains a challenge. The two tiers must not be mixed.
 calibration reaches relative MAE 0.095; the generic CNN/MPNN are challenge
 diagnostics. `factory-v0.7` remains unchanged.
 
+**Post-0.8.0 generic merge family (0.11.0).** `factory-v0.10` freezes a standard
+generic merge-family task: train on straight + shared-assembler 2:2:1 +
+shared-furnace 3:1; test on the held-out 2:1 furnace. A count/sum MPNN with raw
+counts/ratios, no queue formula, reaches R² 0.489 / relative MAE 0.051. This is
+compositional interpolation; zero-shot merge remains `factory-v0.7`.
+
 ### 8.1 Goal
 
 Make layout and flow structure a first-class variable: larger/random layouts,

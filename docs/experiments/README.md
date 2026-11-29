@@ -169,5 +169,7 @@ The current frozen benchmark is documented separately in
 
 - [0103 — Queue-aware merge composition](0103-merge-composition/summary.md) — positive; queue-linear held-out relative MAE 0.095 vs CNN 0.367 and MPNN 1.03; frozen as the standard `factory-v0.9` task.
 
+- [0104 — Generic bottleneck learning on a merge family](0104-generic-bottleneck/summary.md) — positive; count/sum MPNN held-out R² 0.489, relative MAE 0.051, no queue formula; frozen as the standard `factory-v0.10` task.
+
 The `factory-v0.3` freeze review is in
 [`benchmarks/factory-v0.3/freeze-review.md`](../../benchmarks/factory-v0.3/freeze-review.md).

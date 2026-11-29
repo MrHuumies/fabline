@@ -11,11 +11,12 @@ from fabline.harness.models.common import (
     TorchTrainReport,
     torch_available,
 )
-from fabline.harness.models.gnn import MPNNRegressor
+from fabline.harness.models.gnn import CountMPNNRegressor, MPNNRegressor
 from fabline.harness.models.sequence import GRURegressor, TransformerRegressor
 
 __all__ = [
     "CNNRegressor",
+    "CountMPNNRegressor",
     "GRURegressor",
     "MPNNRegressor",
     "TorchTrainConfig",

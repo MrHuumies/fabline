@@ -106,6 +106,9 @@ Current tasks:
 - [Queue-aware merge composition](merge-composition.md) — frozen in
   `factory-v0.9` as a **standard** queue-aware task; relative MAE 0.095; generic
   CNN/MPNN are challenge diagnostics.
+- [Generic merge family](merge-family.md) — frozen in `factory-v0.10` as a
+  **standard** generic relational task; count/sum MPNN relative MAE 0.051;
+  mean MPNN is the challenge diagnostic.
 - [Order control](order-control.md) — draft 0.4.0 order-control candidate.
 - [View arrival](view-arrival.md) — generic multiview contract and
   episode-grouped view-arrival task.

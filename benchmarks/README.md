@@ -67,6 +67,13 @@ queue-linear calibration reaches relative MAE 0.095, versus CNN 0.367 and MPNN
 1.03; the generic models are challenge diagnostics. The expected summary is in
 `factory-v0.9/expected/summary.json`.
 
+The 0.11.0 merge-family release is [`factory-v0.10`](factory-v0.10/spec.md),
+frozen on 2026-11-29. It adds one **standard generic relational** task: train on
+straight + shared-assembler + 3:1 shared-furnace merges; test on the held-out
+2:1 shared furnace. A count/sum MPNN reaches held-out R² 0.489 and relative MAE
+0.051 without the queue formula; the mean MPNN is the challenge diagnostic. The
+expected summary is in `factory-v0.10/expected/summary.json`.
+
 The 0.8.0 fault tier is [`factory-v0.8`](factory-v0.8/spec.md), frozen on
 2026-11-28 with two independent tasks: stochastic fault detection (standard) and
 POMDP preventive maintenance (challenge). Detection reaches MLP 0.823 balanced /

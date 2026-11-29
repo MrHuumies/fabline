@@ -90,6 +90,11 @@ SCENARIOS: dict[str, Scenario] = {
         include_assembler=True,
         topology="merge_furnace",
     ),
+    "merge_furnace3_gear": Scenario(
+        "merge_furnace3_gear",
+        include_assembler=True,
+        topology="merge_furnace3",
+    ),
 }
 
 
@@ -279,6 +284,24 @@ def _topology_entity_specs(
                     continue
                 set_tile(wall_x, y, TileType.ROCK)
                 reserved.add((wall_x, y))
+    elif topology == "merge_furnace3":
+        max_x0 = width - 8
+        if max_x0 < 1:
+            raise RuntimeError("map is too narrow for a 3:1 merged furnace")
+        x0 = rng.randrange(1, min(4, max_x0) + 1)
+        y0 = rng.randrange(4, height - 3)
+        merge_furnace3_path = (
+            (EntityType.MINER, x0 + 2, y0 - 1, Direction.SOUTH),
+            (EntityType.MINER, x0 + 2, y0 + 1, Direction.NORTH),
+            (EntityType.MINER, x0 + 1, y0, Direction.EAST),
+            (EntityType.FURNACE, x0 + 2, y0, Direction.EAST),
+            (EntityType.BELT, x0 + 3, y0, Direction.EAST),
+            (EntityType.ASSEMBLER, x0 + 4, y0, Direction.EAST),
+            (EntityType.BELT, x0 + 5, y0, Direction.EAST),
+            (EntityType.DEPOT, x0 + 6, y0, Direction.EAST),
+        )
+        for entity_type, x, y, direction in merge_furnace3_path:
+            place(entity_type, x, y, direction)
     elif topology == "merge_furnace":
         max_x0 = width - 8
         if max_x0 < 1:

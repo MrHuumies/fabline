@@ -1,0 +1,104 @@
+{
+  "benchmark": "factory-v0.10",
+  "challenge_diagnostics": [
+    "mean_mpnn"
+  ],
+  "date": "2026-11-29",
+  "plan": "merge-family-v0.10",
+  "status": "frozen",
+  "task": {
+    "config": {
+      "assembler_seed_start": 1010000,
+      "furnace3_seed_start": 1020000,
+      "heldout_layout": "merge-furnace2-test",
+      "heldout_seed_start": 1030000,
+      "merge_count": 10,
+      "task": {
+        "episode_ticks": 500,
+        "horizon": 100,
+        "sample_interval": 10,
+        "warmup_ticks": 200
+      },
+      "test_seeds": [
+        1000022,
+        1000023,
+        1000024,
+        1000025,
+        1000026,
+        1000027
+      ],
+      "train_layouts": [
+        "base-16x8",
+        "base-20x12",
+        "base-24x16-twin",
+        "merge-assembler-train",
+        "merge-furnace3-train"
+      ],
+      "train_seeds": [
+        1000000,
+        1000001,
+        1000002,
+        1000003,
+        1000004,
+        1000005,
+        1000006,
+        1000007,
+        1000008,
+        1000009,
+        1000010,
+        1000011,
+        1000012,
+        1000013,
+        1000014,
+        1000015
+      ],
+      "val_seeds": [
+        1000016,
+        1000017,
+        1000018,
+        1000019,
+        1000020,
+        1000021
+      ]
+    },
+    "gates": {
+      "H1_base_skill": true,
+      "H2_generic_heldout": true,
+      "H3_model_ordering": true,
+      "H4_no_queue_formula": true,
+      "H5_no_seed_leakage": true,
+      "H6_metrics_complete": true
+    },
+    "hidden_label_mean": 27.619047164916992,
+    "hidden_label_std": 2.497164011001587,
+    "queue_linear": {
+      "heldout": {
+        "mae": 2.4687226415482963,
+        "r2": -0.04637780561197835,
+        "rmse": 2.5544141535092524
+      },
+      "heldout_relative_mae": 0.08938478676716204
+    },
+    "queue_reference": {
+      "heldout": {
+        "mae": 3.630952380952381,
+        "r2": -2.1142045454545464,
+        "rmse": 4.406772385447524
+      },
+      "heldout_relative_mae": 0.13146551940302223
+    },
+    "samples": {
+      "heldout": 210,
+      "test": 630,
+      "train": 1428
+    },
+    "status": "standard",
+    "task": "factory.throughput.merge-family.v1"
+  },
+  "tier": "spatial-composition",
+  "tolerance": {
+    "atol": 0.02,
+    "rtol": 0.03
+  },
+  "version": "0.10.0"
+}
