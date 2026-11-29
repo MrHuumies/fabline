@@ -3,12 +3,14 @@ from __future__ import annotations
 from dataclasses import replace
 
 import numpy as np
+import pytest
 
 from fabline.harness.merge_composition import (
     MergeCompositionConfig,
     _queue_linear_metrics,
     run_merge_composition,
 )
+from fabline.harness.models import torch_available
 
 
 def test_queue_linear_calibration_extrapolates() -> None:
@@ -29,6 +31,9 @@ def test_formal_config_seeds() -> None:
     assert config.heldout_seed_start == 820_000
 
 
+@pytest.mark.skipif(
+    not torch_available(), reason="optional Torch dependency is not installed"
+)
 def test_merge_composition_smoke() -> None:
     config = replace(
         MergeCompositionConfig(),
