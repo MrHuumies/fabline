@@ -1,5 +1,9 @@
 # Coverage review — FABLINE 0.8.0 (full surface)
 
+> **Historical review.** This is a point-in-time record, not current status.
+> The living coverage map is [`coverage-map.md`](coverage-map.md).
+
+
 - **Status:** complete; full-surface review
 - **Date:** 2026-11-28
 - **Scope:** frozen `factory-v0.1`–`factory-v0.8`, P0–P3, experiments

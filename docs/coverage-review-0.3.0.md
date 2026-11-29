@@ -1,5 +1,9 @@
 # Coverage review — FABLINE 0.3.0
 
+> **Historical review.** This is a point-in-time record, not current status.
+> The living coverage map is [`coverage-map.md`](coverage-map.md).
+
+
 - **Status:** complete; post-release review (updated with 0081)
 - **Date:** 2026-11-25
 - **Scope:** experiments 0075–0079, `factory-v0.2`, the wizard, and the

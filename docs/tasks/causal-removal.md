@@ -2,8 +2,7 @@
 
 - **Task ID:** `factory.causal.remove.v1`
 - **Version:** 0.1.0
-- **Status:** P3 causal task; formal positive (target GBDT R² 0.910);
-  included in `factory-v0.2`
+- **Status:** frozen in `factory-v0.2`
 - **World:** factory-0.1.0, 16×8 gear line, no faults
 - **Owner:** FABLINE
 - **Date:** 2026-11-24

@@ -31,10 +31,10 @@ One RFC per new mechanic or major world change. Use
 - [0027 — Byproduct queue on recipe choice](0027-recipe-byproduct.md)
 - [0028 — Gear-contract board](0028-contract-board.md)
 - [0029 — 0.3.0 expansion scope](0029-0.3.0-scope.md)
-- [0030 — 0.4.0 scope: demand-driven production](0030-0.4.0-scope.md) — proposed; pending owner review.
+- [0030 — 0.4.0 scope: demand-driven production](0030-0.4.0-scope.md) — accepted; frozen in `factory-v0.3`.
 - [0031 — Assembly edge and per-assembler recipe state](0031-assembly-edge.md) — accepted; frozen in `factory-v0.5`.
-- [0032 — Sequential crew control and uncertain repair](0032-uncertain-repair.md) — proposed; implementation in progress.
-- [0033 — 0.8.0 spatial grammar and stochastic faults](0033-0.8.0-spatial-grammar.md) — proposed; both surfaces approved; first-slice design pending.
+- [0032 — Sequential crew control and uncertain repair](0032-uncertain-repair.md) — accepted; frozen in `factory-v0.6` (challenge).
+- [0033 — 0.8.0 spatial grammar and stochastic faults](0033-0.8.0-spatial-grammar.md) — accepted; frozen in `factory-v0.7`/`factory-v0.8`.
 - [0034 — Dynamic order arrivals](0034-dynamic-order-arrivals.md) — accepted; standard `factory-v0.12` task.
 - [0035 — Root-cause diagnosis on a fault-propagation graph](0035-root-cause-graph.md) — accepted; standard `factory-v0.13` task.
 - [0036 — Edge recovery from intervention responses](0036-edge-recovery.md) — accepted; standard `factory-v0.14` task.

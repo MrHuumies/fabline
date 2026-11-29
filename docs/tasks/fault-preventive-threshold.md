@@ -2,7 +2,7 @@
 
 - **Task ID:** `factory.fault.preventive-threshold.v1`
 - **Version:** 0.1.0
-- **Status:** P1 debug task; formal run complete; not in `factory-v0.1`
+- **Status:** frozen in `factory-v0.4` coverage tier
 - **World:** factory-0.1.0 with opt-in faults
 - **Owner:** FABLINE
 - **Date:** 2026-11-22

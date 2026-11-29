@@ -2,8 +2,7 @@
 
 - **Task ID:** `factory.fault.calibration.v1`
 - **Version:** 0.1.0
-- **Status:** P3 calibration task; formal positive on top-4 view; included in
-  `factory-v0.2`
+- **Status:** frozen in `factory-v0.2`
 - **World:** factory-0.1.0 + opt-in faults
 - **Owner:** FABLINE
 - **Date:** 2026-11-24

@@ -3,48 +3,29 @@
 This document defines how methods are compared on FABLINE. The benchmark is a
 contract: frozen tasks, frozen splits, fixed budgets, standard reports.
 
-**Current package release:** `factory-v0.14` — see
-[`benchmarks/factory-v0.14/card.md`](../benchmarks/factory-v0.14/card.md). It is
-the edge-recovery standard task:
-
-- a hidden DAG is intervened on 16 times; 10 nodes, 45 candidate pairs;
-- the model recovers direct edges from the noisy all-node response matrix;
-- train on two topology families, test on a held-out random DAG;
-- logistic AUROC 0.914 / AP 0.835 vs correlation 0.874 / 0.784 and prior
-  0.500 / 0.344; ECE 0.035;
-- direct-edge recovery on a known node set, not full causal discovery.
-
-Run the edge-recovery benchmark with:
+**Current benchmark:** [`factory-v0.14`](../benchmarks/factory-v0.14/card.md)
+(edge recovery, standard). Run it with:
 
 ```bash
 .venv/bin/python -m fabline benchmark-v14 --out results/factory-v0.14
+.venv/bin/python -m fabline benchmark-v14 --out results/factory-v0.14 \
+  --check-expected benchmarks/factory-v0.14/expected/summary.json
 ```
 
-`factory-v0.13` (root-cause diagnosis), `factory-v0.12` (dynamic order arrivals),
-`factory-v0.11` (junction route-control challenge), `factory-v0.10` (generic
-merge family), `factory-v0.9` (queue-aware merge composition), `factory-v0.7`
-(path-shift standard, merge-topology challenge), and `factory-v0.8` (detection
-standard, POMDP challenge) remain frozen and immutable.
-`factory-v0.6` (sequential-crew challenge) and earlier benchmarks remain
-immutable.
+| Benchmark | Status | Headline |
+|---|---|---|
+| `factory-v0.14` | standard | edge recovery; logistic AUROC 0.914 / AP 0.835 |
+| `factory-v0.13` | standard | root-cause diagnosis; graph MLP top-1 0.6625 |
+| `factory-v0.12` | standard | dynamic order arrivals; Q 271.1/0.70 |
+| `factory-v0.11` | challenge | junction route control; Q 641.6/0.20 |
+| `factory-v0.10` | standard | generic merge family; relative MAE 0.051 |
+| `factory-v0.9` | standard | queue-aware merge composition; relative MAE 0.095 |
+| `factory-v0.8` | standard/challenge | fault detection; POMDP maintenance |
+| `factory-v0.7` | standard/challenge | path shift; merge topology |
 
-The `factory-v0.5` assembly suite and `factory-v0.4` coverage suite remain
-available. The `factory-v0.4` coverage suite adds an eight-task tier plus public
-structured baselines; wired-cascade is a diagnostic. Run it with
-`python -m fabline coverage-suite --out results/factory-v0.4-coverage`; see
-[`benchmarks/factory-v0.4/card.md`](../benchmarks/factory-v0.4/card.md).
-
-Run the assembly suite with:
-
-```bash
-.venv/bin/python -m fabline assembly-suite --out results/factory-v0.5
-```
-
-The frozen v0.3 core remains runnable with:
-
-```bash
-.venv/bin/python -m fabline benchmark-v03 --out results/factory-v0.3
-```
+`factory-v0.1`–`factory-v0.6` remain frozen for provenance. The authoritative
+result for each release is its `expected/summary.json`; the card explains scope
+and caveats. Do not copy benchmark numbers into new protocol docs.
 
 ## Goals
 
@@ -58,14 +39,11 @@ The frozen v0.3 core remains runnable with:
 A benchmark release is a set of tasks with pinned versions:
 
 ```text
-benchmark: factory-v0.5
-reference: factory-v0.4
+benchmark: factory-v0.14
+reference: factory-v0.13
 tasks:
-  - assembly-control
-  - assembly-planning
-  - assembly-bom
-  - assembly-intervention
-splits: episode-level train / val / test; fixed seeds per task
+  - edge-recovery
+splits: topology-grouped train / val / test; fixed seeds per task
 seeds: fixed per task; see benchmark.toml
 budgets: per task
 ```

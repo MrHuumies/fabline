@@ -5,6 +5,11 @@ are pinned separately; see [`benchmarks/factory-v0.14/card.md`](benchmarks/facto
 
 ## [Unreleased]
 
+- Documentation cleanup: consolidated the top-level status, benchmark ladder,
+  coverage map, task index, and public README; marked historical reviews as
+  point-in-time records. No benchmark, task, split, seed, or expected result
+  changed.
+
 ## [0.15.0] — 2026-11-29
 
 0.15.0 is the causal-edge-recovery release. It freezes `factory-v0.14` as a

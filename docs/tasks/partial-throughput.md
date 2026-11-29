@@ -2,7 +2,7 @@
 
 - **Task ID:** `factory.throughput.partial.v1`
 - **Version:** 0.1.0
-- **Status:** debug/P0 task; not part of `factory-v0.1`
+- **Status:** frozen in `factory-v0.4` coverage tier
 - **World:** factory-0.1.0
 - **Owner:** FABLINE
 - **Date:** 2026-11-21

@@ -1,5 +1,9 @@
 # Coverage review — P2 multi-agent
 
+> **Historical review.** This is a point-in-time record, not current status.
+> The living coverage map is [`coverage-map.md`](coverage-map.md).
+
+
 - **Status:** complete; P2 checkpoint
 - **Date:** 2026-11-23
 - **Scope:** experiments 0042–0059; opt-in tasks on `main`, not the frozen

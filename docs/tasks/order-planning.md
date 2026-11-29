@@ -2,7 +2,7 @@
 
 - **Task ID:** `factory.orders.plan.v1`
 - **Version:** 0.1.0
-- **Status:** Phase 2 formal positive; not in any frozen benchmark
+- **Status:** frozen in `factory-v0.3`
 - **World:** factory-0.1.0 + opt-in production/order configs
 - **Owner:** FABLINE
 - **Date:** 2026-11-26

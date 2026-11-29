@@ -2,7 +2,7 @@
 
 - **Task ID:** `factory.control_dynamics.predict.v1`
 - **Version:** 0.1.0
-- **Status:** benchmark candidate (`factory-v0.1`)
+- **Status:** frozen in `factory-v0.1`
 - **World:** factory-0.1.0
 - **Owner:** FABLINE
 - **Date:** 2026-11-21

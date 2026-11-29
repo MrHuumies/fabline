@@ -11,165 +11,139 @@ furnaces, assemblers, depots, optional machine faults, and an optional power
 grid. The same episode can be viewed as a grid, entity graph, vector, sensor
 field, or power grid.
 
+**Status:** 0.15.0; latest public release
+[`v0.15.0`](https://github.com/MrHuumies/fabline/releases/tag/v0.15.0).
+
 ## Quickstart
 
 ```bash
-git clone https://github.com/MrHuumies/fabline
-cd fabline
 ./scripts/bootstrap.sh
 
 .venv/bin/python -m pytest -q
 .venv/bin/python -m fabline smoke --ticks 200
-.venv/bin/python -m fabline shared-suite --out results/factory-v0.1
+
+.venv/bin/python -m fabline benchmark-v14 \
+  --out results/factory-v0.14
+
 .venv/bin/python -m fabline wizard
-.venv/bin/python -m fabline replay-browser --root datasets --limit 20
-.venv/bin/python -m fabline task-cards
-```
-
-Generate a small dataset and run the M1 benchmark:
-
-```bash
-.venv/bin/python -m fabline dataset --episodes 10 \
-  --out datasets/example
-.venv/bin/python -m fabline benchmark \
-  --dataset datasets/example --out results/example
-```
-
-Optional viewer:
-
-```bash
-make render-install
+make render-install                              # optional pygame viewer
 .venv/bin/python -m fabline render --config configs/factory_shared.toml
 ```
 
-## Mechanics
+The benchmark is a research sandbox, not a product result. Frozen benchmark
+cards are the authoritative result records; experiment summaries are the
+historical research record.
 
-- **Factory core:** miners, belts, furnaces, assemblers, depots, build/remove/
-  rotate actions, scenario splits, and exact replays.
-- **Faults (opt-in):** wear, downtime, repair, diagnostic sensors, fault
-  prediction, and fault recovery.
-- **Power (opt-in):** pre-placed generators, activity-gated demand, brownouts,
-  power views, brownout prediction, allocation control, and calibration metrics
-  (Brier, NLL, ECE).
-- **Stochastic power:** seeded load/capacity variation for uncertain prediction
-  and control.
-- **Wired power (opt-in):** wire-edge graph with loops, bridge and loop faults,
-  a cascade-size prediction task, budgeted wire repair with repair time, preventive wire maintenance from a degradation
-  warning, preventive machine maintenance before wear faults, and maintenance-threshold
-  selection.
-- **Partial observability:** feature dropout, grid fog, delayed observations,
-  and a masked feature-window throughput task.
-- **Architecture baselines:** sequence models, grid CNN, and end-to-end MPNN
-  against flattened and feature-engineering baselines.
-- **Risk-sensitive contract:** choose a delivery target under stochastic power;
-  mean and CVaR objectives separate; the replicated gain is +13 to +17 CVaR for
-  a roughly 5-point mean premium.
-- **Wizard:** a stdlib-only interactive runner for smoke, dataset, shared-suite,
-  benchmark, and result-summary workflows; it previews commands and supports
-  `--dry-run`.
-- **Decentralized triage (debug):** private per-crew views and tabular Q
-  baselines; the task is not in the frozen benchmark.
-- **Planning (debug):** true-simulator CEM and a learned transition-model CEM
-  on the three-bridge triage task.
-- **Orders (0.4.0):** opt-in gear/component production mix, seeded orders with
-  deadlines/values, order control, and five-block order planning.
-- **Assembly edge (0.6.0):** opt-in per-assembler recipe tree
-  (`INGOT + COMPONENT -> 2 GEAR`), component logistics, a fixed two-feed
-  assembly cell, and four frozen tasks: control, planning, BOM forecast, and
-  recipe intervention.
-- **Sequential crews (0.7.0):** a two-crew, five-target sequential repair
-  challenge with movement, wait, and repair actions.
-- **Stochastic faults/POMDP (0.8.0):** a noisy-sensor fault-detection task
-  (standard) and a hidden-wear continue/inspect/repair maintenance task
-  (challenge), with seeded faults and belief-state baselines.
-- **Spatial grammar (0.8.0 candidate):** a layout-shift task with larger/random/
-  obstacle layouts and a padded-grid CNN baseline; the seeded formal OOD gate
-  failed, so it is not frozen.
+## Frozen benchmarks
 
-Every mechanic is opt-in. `factory-v0.1` through `factory-v0.14` remain frozen
-for provenance; `factory-v0.7` is the spatial tier, frozen after the fault tier.
+| Benchmark | Tier | Status |
+|---|---|---|
+| [`factory-v0.14`](benchmarks/factory-v0.14/card.md) | causal | edge recovery standard |
+| [`factory-v0.13`](benchmarks/factory-v0.13/card.md) | causal | root-cause diagnosis standard |
+| [`factory-v0.12`](benchmarks/factory-v0.12/card.md) | demand | dynamic order arrivals standard |
+| [`factory-v0.11`](benchmarks/factory-v0.11/card.md) | spatial control | junction route control challenge |
+| [`factory-v0.10`](benchmarks/factory-v0.10/card.md) | composition | generic merge family standard |
+| [`factory-v0.9`](benchmarks/factory-v0.9/card.md) | composition | queue-aware merge composition standard |
+| [`factory-v0.8`](benchmarks/factory-v0.8/card.md) | fault | detection standard; POMDP challenge |
+| [`factory-v0.7`](benchmarks/factory-v0.7/card.md) | spatial | path-shift standard; merge-topology challenge |
 
-## Benchmark
+`factory-v0.1`–`factory-v0.6` remain frozen for provenance. See
+[`benchmarks/README.md`](benchmarks/README.md) for the full ladder and
+[`docs/coverage-map.md`](docs/coverage-map.md) for current gaps.
 
-The current benchmark is [`factory-v0.14`](benchmarks/factory-v0.14/card.md),
-the edge-recovery **standard** task:
+## Why this exists
 
-- a hidden DAG is intervened on 16 times; 10 nodes, 45 candidate pairs;
-- the model recovers direct edges from the noisy all-node response matrix;
-- train on two topology families, test on a held-out random DAG;
-- logistic AUROC 0.914 / AP 0.835 vs correlation 0.874 / 0.784 and prior
-  0.500 / 0.344; ECE 0.035;
-- direct-edge recovery on a known node set, not full causal discovery.
+Most public datasets are static snapshots. They cannot answer questions like:
 
-```bash
-.venv/bin/python -m fabline benchmark-v14 --out results/factory-v0.14
+- what happens when a new sensor or information channel arrives later?
+- does a method retain old behavior while acquiring a new task?
+- how does performance change under partial observability, noise, or delay?
+- which method is more sample-, compute-, or update-efficient on the same world?
+- does a representation encode the causal structure or only a correlate?
+
+A controlled world with known ground truth can answer those questions. A game
+makes the world engaging enough to spend time with, and gives a human-playable
+surface for demonstrations and intuition.
+
+## Core idea
+
+```text
+World (mechanics, procedural generation, deterministic core)
+  -> canonical factored state + event log + ground truth
+    -> observation adapters (grid, vector, graph, pixels, text, multi-view)
+      -> task adapters (supervised labels, RL rewards, demos, planning goals)
+        -> model/agent harness (training, evaluation, metrics, cost)
+          -> benchmark suite (frozen tasks, splits, baselines, reports)
 ```
 
-The expected summary is in
-[`benchmarks/factory-v0.14/expected/summary.json`](benchmarks/factory-v0.14/expected/summary.json).
-`factory-v0.13` keeps the root-cause diagnosis standard; `factory-v0.12` the
-dynamic order-arrival standard; `factory-v0.11` the junction route-control
-challenge; `factory-v0.10` the generic merge family; `factory-v0.9` the
-queue-aware merge composition; `factory-v0.7` the path-shift standard and
-merge-topology challenge; `factory-v0.8` the fault tier (detection standard,
-POMDP challenge); `factory-v0.6` the sequential-crew challenge, `factory-v0.5`
-the four-task assembly suite, `factory-v0.4` the eight-task coverage suite, and
-`factory-v0.3` the 12-task core; earlier benchmarks remain immutable.
+The world emits one canonical state. Observations, rewards, labels, and splits
+are derived views, not baked into the simulation. The same episode can serve an
+MLP, a GNN, a transformer, a vision model, a world model, and an RL agent
+without duplicating the world.
 
-The `factory-v0.5` **assembly suite** and `factory-v0.4` **coverage suite** are
-also available:
+## What this is
 
-```bash
-.venv/bin/python -m fabline assembly-suite --out results/factory-v0.5
-.venv/bin/python -m fabline coverage-suite --out results/factory-v0.4-coverage
-```
+- a deterministic, headless-first factory simulation;
+- a data generator with replay, materialized observations, and ground truth;
+- a benchmark harness with frozen tasks, splits, baselines, and reports;
+- a playable and watchable factory shell, layered on top of the benchmark core.
 
-The current coverage map is in [`docs/coverage-map.md`](docs/coverage-map.md);
-the [0.5.0 review](docs/coverage-review-0.5.0.md) records the coverage release,
-and the [`factory-v0.5` freeze review](benchmarks/factory-v0.5/freeze-review.md)
-records the assembly suite. Cross-task cost is in the
-[`efficiency table`](docs/efficiency.md). Small library-version differences are
-acceptable; headline ordering should be stable.
+## What this is not
 
-## Example data
+- not a commercial game;
+- not a proof of one adaptation mechanism;
+- not an AGI project or a leaderboard chase;
+- not a photorealistic simulation;
+- not a content treadmill before the core loop works.
 
-A small pre-generated dataset is attached to the release. It contains a core
-factory sample, a faults sample, and a power sample, each with observations,
-labels, manifests, replays, and dataset cards.
+## Repo map
 
-You can also generate the core sample yourself:
-
-```bash
-.venv/bin/python examples/generate_data.py --out datasets/example
+```text
+fabline/
+├── project_intent.md          # goals and non-goals
+├── docs/
+│   ├── testbed.md             # what the testbed is for
+│   ├── interface.md           # state, observation, action, task contracts
+│   ├── world.md               # factory mechanics and tick model
+│   ├── benchmark.md           # benchmark protocol
+│   ├── coverage-map.md        # current coverage and candidate mechanics
+│   ├── decisions/             # ADRs
+│   ├── tasks/                 # task cards
+│   └── experiments/           # pre-registrations and results
+├── benchmarks/                # frozen specs, cards, expected results
+├── configs/                   # TOML configs
+├── src/fabline/               # world, observations, envs, harness, render, CLI
+└── tests/                     # unit, property, integration, perf
 ```
 
 ## Documentation
 
-- [`project_intent.md`](project_intent.md) — goals and non-goals.
-- [`docs/testbed.md`](docs/testbed.md) — what the testbed is for.
-- [`docs/world.md`](docs/world.md) — factory mechanics.
-- [`docs/coverage-map.md`](docs/coverage-map.md) — model/benchmark coverage and
-  candidate mechanics.
-- [`docs/interface.md`](docs/interface.md) — state, observation, and action
-  contracts.
-- [`docs/architecture.md`](docs/architecture.md) — code layout.
-- [`docs/tasks/`](docs/tasks/) — task cards.
-- [`docs/datasets/`](docs/datasets/) — dataset cards.
-- [`docs/experiments/`](docs/experiments/) — selected experiment records.
-- [`CONTRIBUTING.md`](CONTRIBUTING.md) — invariants and change protocol.
+Start with:
 
-## Status and caveats
+1. [`docs/testbed.md`](docs/testbed.md) — what the testbed is and how it is judged.
+2. [`docs/interface.md`](docs/interface.md) — the contracts.
+3. [`docs/world.md`](docs/world.md) — the factory design.
+4. [`docs/benchmark.md`](docs/benchmark.md) — the protocol.
+5. [`docs/coverage-map.md`](docs/coverage-map.md) — coverage and gaps.
 
-This is a research sandbox, not a product or a leaderboard. The benchmark is
-small: 6 test and 6 shift episodes, so confidence intervals are wide. Some tasks
-are saturated. Faults and power are opt-in and do not change the frozen
-benchmark. See the caveats in the benchmark card and task cards.
+## Relationship to prior work
+
+- `modular-update` — composition and update baselines. The benchmark includes
+  them where applicable.
+- `devec` — composition, credit, drift, and retention locks. Useful task-design
+  checklist.
+- `circlenn` — a small inspectable world and a record of honest negative
+  results. FABLINE inherits the discipline, not the ring.
 
 ## License
 
-- Code: Apache-2.0 — [`LICENSE`](LICENSE).
-- Documentation, cards, generated datasets, and figures: CC-BY-4.0 —
+- **Code:** Apache License 2.0 — see [`LICENSE`](LICENSE).
+- **Documentation, benchmark cards, generated datasets, and figures:**
+  Creative Commons Attribution 4.0 International — see
   [`LICENSE-docs`](LICENSE-docs).
-- Attribution: “FABLINE by MrHuumies” is sufficient for CC-BY-4.0 material.
+- **Attribution:** “FABLINE by MrHuumies” is sufficient for the CC-BY-4.0
+  material; keep the copyright and license notices for the code.
+- Optional dependencies (NumPy, scikit-learn, PyTorch, pygame-ce) keep their own
+  licenses.
 
-See [`NOTICE`](NOTICE).
+See [`NOTICE`](NOTICE) and [`CHANGELOG.md`](CHANGELOG.md).

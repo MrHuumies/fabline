@@ -2,8 +2,7 @@
 
 - **Task ID:** `factory.planning.triage.v1`
 - **Version:** 0.1.0
-- **Status:** P3 planning task; formal true planning positive; learned value
-  model and transition model negative; included in `factory-v0.2`
+- **Status:** frozen in `factory-v0.2`
 - **World:** factory-0.1.0, 32×16 twin-line triage
 - **Owner:** FABLINE
 - **Date:** 2026-11-24

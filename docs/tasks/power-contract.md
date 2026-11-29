@@ -2,7 +2,7 @@
 
 - **Task ID:** `factory.power.contract.v1`
 - **Version:** 0.1.0
-- **Status:** P0 benchmark candidate; not part of frozen `factory-v0.1`
+- **Status:** frozen in `factory-v0.4` coverage tier
 - **World:** factory-0.1.0
 - **Owner:** FABLINE
 - **Date:** 2026-11-21

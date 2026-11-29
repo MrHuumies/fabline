@@ -2,8 +2,7 @@
 
 - **Task ID:** `factory.power.cascade.v1`
 - **Version:** 0.1.0
-- **Status:** P1 debug task; cascade-size formal run complete; not in
-  `factory-v0.1`
+- **Status:** frozen in `factory-v0.4` as a diagnostic
 - **World:** factory-0.1.0 with opt-in wired power
 - **Owner:** FABLINE
 - **Date:** 2026-11-21

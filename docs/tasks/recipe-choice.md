@@ -2,8 +2,7 @@
 
 - **Task ID:** `factory.production.recipe-choice.v1`
 - **Version:** 0.1.0
-- **Status:** P3 debug task; recipe, power robustness, and byproduct queue
-  tested; not in `factory-v0.1`
+- **Status:** frozen in `factory-v0.4` coverage tier
 - **World:** factory-0.1.0 with opt-in recipe switch
 - **Owner:** FABLINE
 - **Date:** 2026-11-24

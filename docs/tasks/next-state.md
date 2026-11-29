@@ -2,7 +2,7 @@
 
 - **Task ID:** `factory.next_state.predict.v1`
 - **Version:** 0.1.0
-- **Status:** benchmark candidate (`factory-v0.1`), saturated
+- **Status:** frozen in `factory-v0.1`; saturated
 - **World:** factory-0.1.0
 - **Owner:** FABLINE
 - **Date:** 2026-11-21
