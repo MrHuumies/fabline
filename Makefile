@@ -1,6 +1,6 @@
 PY ?= .venv/bin/python
 
-.PHONY: test lint smoke dataset benchmark suite shared-suite benchmark-v02 benchmark-v02-check benchmark-v03 benchmark-v03-check benchmark-v07 benchmark-v07-check benchmark-v08 benchmark-v08-check benchmark-v09 benchmark-v09-check benchmark-v10 benchmark-v10-check benchmark-v11 benchmark-v12 benchmark-v12-check benchmark-v13 benchmark-v13-check benchmark-v14 benchmark-v14-check benchmark-v15 benchmark-v15-check root-cause edge-recovery active-intervention order-arrival benchmark-v11-check wizard planning-transition planning-transition-ensemble planning-transition-two-step generative-audit efficiency production-mix order-planning order-control order-rl sequential-crew crew-communication layout-shift stochastic-fault pomdp-maintenance spatial-v07 merge-composition planning-nonlinear replay-browser task-cards maintenance-calibration crew-decentralized-compact crew-decentralized-ctde render-install render play demo human-bc fault-benchmark fault-recovery fault-power power-benchmark power-allocation power-allocation-stochastic perf
+.PHONY: test lint smoke dataset benchmark suite shared-suite benchmark-v02 benchmark-v02-check benchmark-v03 benchmark-v03-check benchmark-v07 benchmark-v07-check benchmark-v08 benchmark-v08-check benchmark-v09 benchmark-v09-check benchmark-v10 benchmark-v10-check benchmark-v11 benchmark-v12 benchmark-v12-check benchmark-v13 benchmark-v13-check benchmark-v14 benchmark-v14-check benchmark-v15 benchmark-v15-check benchmark-v16 benchmark-v16-check root-cause edge-recovery active-intervention latent-confounder order-arrival benchmark-v11-check wizard planning-transition planning-transition-ensemble planning-transition-two-step generative-audit efficiency production-mix order-planning order-control order-rl sequential-crew crew-communication layout-shift stochastic-fault pomdp-maintenance spatial-v07 merge-composition planning-nonlinear replay-browser task-cards maintenance-calibration crew-decentralized-compact crew-decentralized-ctde render-install render play demo human-bc fault-benchmark fault-recovery fault-power power-benchmark power-allocation power-allocation-stochastic perf
 
 test:
 	$(PY) -m pytest -q
@@ -123,6 +123,12 @@ benchmark-v15:
 benchmark-v15-check:
 	$(PY) -m fabline benchmark-v15 --out results/factory-v0.15 --check-expected benchmarks/factory-v0.15/expected/summary.json
 
+benchmark-v16:
+	$(PY) -m fabline benchmark-v16 --out results/factory-v0.16
+
+benchmark-v16-check:
+	$(PY) -m fabline benchmark-v16 --out results/factory-v0.16 --check-expected benchmarks/factory-v0.16/expected/summary.json
+
 benchmark-v09:
 	$(PY) -m fabline benchmark-v09 --out results/factory-v0.9
 
@@ -158,6 +164,9 @@ edge-recovery:
 
 active-intervention:
 	$(PY) -m fabline active-intervention --out results/active-intervention
+
+latent-confounder:
+	$(PY) -m fabline latent-confounder --out results/latent-confounder
 
 replay-browser:
 	$(PY) -m fabline replay-browser --root datasets --limit 20

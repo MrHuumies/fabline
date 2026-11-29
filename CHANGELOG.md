@@ -1,9 +1,26 @@
 # Changelog
 
 All notable changes to FABLINE are recorded here. World and benchmark versions
-are pinned separately; see [`benchmarks/factory-v0.15/card.md`](benchmarks/factory-v0.15/card.md).
+are pinned separately; see [`benchmarks/factory-v0.16/card.md`](benchmarks/factory-v0.16/card.md).
 
 ## [Unreleased]
+
+## [0.17.0] — 2026-11-29
+
+0.17.0 is the latent-confounder release. It freezes `factory-v0.16` as a
+causal **standard** task beside the immutable `factory-v0.7`–`factory-v0.15`.
+
+- Add the latent-confounder robustness task (0111): two hidden confounders
+  influence observed nodes with a per-intervention state, creating strong
+  spurious correlations without direct edges.
+- Correlation is fooled (AUROC **0.510** / AP **0.324**); the selected GBDT
+  reaches **0.800 AUROC / 0.681 AP / 0.091 ECE**. All six gates pass.
+- This is confounder-robust edge recovery, not latent-structure recovery: the
+  hidden confounders are not recovered as nodes or edges.
+- Add the `benchmark-v16` runner and a deterministic expected summary.
+- `factory-v0.15`, `factory-v0.14`, `factory-v0.13`, `factory-v0.12`,
+  `factory-v0.11`, `factory-v0.10`, `factory-v0.9`, `factory-v0.8`, and
+  `factory-v0.7` remain immutable.
 
 ## [0.16.0] — 2026-11-29
 

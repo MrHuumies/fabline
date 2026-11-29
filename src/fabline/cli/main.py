@@ -205,6 +205,11 @@ from fabline.harness.junction_route import (
     run_junction_route,
     write_junction_route_report,
 )
+from fabline.harness.latent_confounder import (
+    LatentConfounderConfig,
+    run_latent_confounder,
+    write_latent_confounder_report,
+)
 from fabline.harness.layout_shift import (
     LayoutShiftConfig,
     run_layout_shift,
@@ -833,6 +838,45 @@ def cmd_junction_route(args: argparse.Namespace) -> int:
             sort_keys=True,
         )
     )
+    return 0
+
+
+def cmd_benchmark_v16(args: argparse.Namespace) -> int:
+    result = run_latent_confounder(LatentConfounderConfig())
+    path = write_latent_confounder_report(args.out, result)
+    selected = result["selected"]
+    payload: dict[str, object] = {
+        "report": str(path),
+        "out": str(args.out),
+        "gates": result["gates"],
+        "challenge": result["challenge"],
+        "selected": selected,
+        "auroc": result["results"][selected]["test"]["auroc"],
+        "average_precision": result["results"][selected]["test"][
+            "average_precision"
+        ],
+    }
+    if args.check_expected:
+        try:
+            expected = json.loads(
+                Path(args.check_expected).read_text(encoding="utf-8")
+            )
+        except (OSError, json.JSONDecodeError) as exc:
+            print(
+                f"error: could not read expected summary "
+                f"{args.check_expected}: {exc}",
+                file=sys.stderr,
+            )
+            return 2
+        mismatches = compare_expected_summary(expected, result)
+        payload["check"] = {
+            "ok": not mismatches,
+            "mismatches": mismatches[:50],
+            "mismatch_count": len(mismatches),
+        }
+        print(json.dumps(payload, indent=2, sort_keys=True))
+        return 0 if not mismatches else 1
+    print(json.dumps(payload, indent=2, sort_keys=True))
     return 0
 
 
@@ -2157,6 +2201,44 @@ def cmd_causal_remove(args: argparse.Namespace) -> int:
     print(
         json.dumps(
             {"out": str(out), "rows": report["rows"], "views": report["views"]},
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_latent_confounder(args: argparse.Namespace) -> int:
+    if args.pilot:
+        config = LatentConfounderConfig(
+            train_seed_start=100_000,
+            val_seed_start=102_000,
+            test_seed_start=103_000,
+        )
+    else:
+        config = LatentConfounderConfig(
+            train_seed_start=args.train_seed_start,
+            val_seed_start=args.val_seed_start,
+            test_seed_start=args.test_seed_start,
+            train_graphs_per_family=args.train_graphs,
+            val_graphs=args.val_graphs,
+            test_graphs=args.test_graphs,
+            interventions=args.interventions,
+            noise=args.noise,
+            confounders=args.confounders,
+            children_per_confounder=args.children_per_confounder,
+        )
+    report = run_latent_confounder(config)
+    path = write_latent_confounder_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "data": report["data"],
+                "selected": report["selected"],
+                "gates": report["gates"],
+                "challenge": report["challenge"],
+            },
             indent=2,
             sort_keys=True,
         )
@@ -4414,6 +4496,16 @@ def build_parser() -> argparse.ArgumentParser:
     benchmark_v15.add_argument("--check-expected", type=str, default=None)
     benchmark_v15.set_defaults(func=cmd_benchmark_v15)
 
+    benchmark_v16 = subparsers.add_parser(
+        "benchmark-v16",
+        help="run the factory-v0.16 latent-confounder benchmark",
+    )
+    benchmark_v16.add_argument(
+        "--out", type=str, default="results/factory-v0.16"
+    )
+    benchmark_v16.add_argument("--check-expected", type=str, default=None)
+    benchmark_v16.set_defaults(func=cmd_benchmark_v16)
+
     stochastic_fault = subparsers.add_parser(
         "stochastic-fault",
         help="run stochastic fault detection under noisy sensors",
@@ -4973,6 +5065,28 @@ def build_parser() -> argparse.ArgumentParser:
     active_intervention.add_argument("--budget", type=int, default=8)
     active_intervention.add_argument("--noise", type=float, default=0.05)
     active_intervention.set_defaults(func=cmd_active_intervention)
+
+    latent_confounder = subparsers.add_parser(
+        "latent-confounder",
+        help="run latent-confounder-robust edge recovery",
+    )
+    latent_confounder.add_argument(
+        "--out", type=str, default="results/latent-confounder"
+    )
+    latent_confounder.add_argument("--pilot", action="store_true")
+    latent_confounder.add_argument("--train-seed-start", type=int, default=105000)
+    latent_confounder.add_argument("--val-seed-start", type=int, default=107000)
+    latent_confounder.add_argument("--test-seed-start", type=int, default=109000)
+    latent_confounder.add_argument("--train-graphs", type=int, default=80)
+    latent_confounder.add_argument("--val-graphs", type=int, default=40)
+    latent_confounder.add_argument("--test-graphs", type=int, default=80)
+    latent_confounder.add_argument("--interventions", type=int, default=24)
+    latent_confounder.add_argument("--noise", type=float, default=0.05)
+    latent_confounder.add_argument("--confounders", type=int, default=2)
+    latent_confounder.add_argument(
+        "--children-per-confounder", type=int, default=3
+    )
+    latent_confounder.set_defaults(func=cmd_latent_confounder)
 
     benchmark_v02 = subparsers.add_parser(
         "benchmark-v02",

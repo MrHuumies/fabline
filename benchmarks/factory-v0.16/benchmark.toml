@@ -1,0 +1,48 @@
+# factory-v0.16 benchmark specification.
+
+[benchmark]
+name = "factory-v0.16"
+status = "frozen"
+tier = "causal-latent-confounder"
+version = "0.16.0"
+date = "2026-11-29"
+world_version = "factory-0.1.0"
+plan = "latent-confounder-v0.16"
+target_release = "0.17.0"
+command = ".venv/bin/python -m fabline benchmark-v16 --out results/factory-v0.16"
+expected = "benchmarks/factory-v0.16/expected/summary.json"
+check = ".venv/bin/python -m fabline benchmark-v16 --out results/factory-v0.16 --check-expected benchmarks/factory-v0.16/expected/summary.json"
+
+[task.latent-confounder]
+id = "factory.causal.latent-confounder.v1"
+status = "standard"
+node_count = 10
+pair_count = 45
+train_families = [0, 1]
+val_family = 2
+test_family = 3
+train_graphs_per_family = 80
+val_graphs = 40
+test_graphs = 80
+train_seed_start = 105000
+val_seed_start = 107000
+test_seed_start = 109000
+interventions = 24
+noise = 0.05
+confounders = 2
+children_per_confounder = 3
+metrics = ["auroc", "average_precision", "accuracy", "balanced_accuracy", "macro_f1", "ece", "brier"]
+models = ["prior", "correlation", "logistic", "gbdt", "mlp"]
+gates = [
+  "H1_confounder_signal",
+  "H2_latent_robust",
+  "H3_precision",
+  "H4_calibration",
+  "H5_replay",
+  "H6_frozen_hash",
+]
+
+[expected]
+# Deterministic task layer; the checker uses its standard tolerance.
+rtol = 0.03
+atol = 0.02

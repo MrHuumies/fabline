@@ -183,5 +183,7 @@ The current frozen benchmark is documented separately in
 
 - [0110 — Adaptive intervention selection](0110-active-intervention/summary.md) — positive; active-low AUROC 0.834 / AP 0.776 vs random 0.772 / 0.701; frozen as the standard `factory-v0.15` task.
 
-The `factory-v0.15` card is in
-[`benchmarks/factory-v0.15/card.md`](../../benchmarks/factory-v0.15/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
+- [0111 — Latent-confounder robustness](0111-latent-confounder/summary.md) — positive; GBDT 0.800 AUROC / 0.681 AP, correlation fooled at 0.510; frozen as the standard `factory-v0.16` task.
+
+The `factory-v0.16` card is in
+[`benchmarks/factory-v0.16/card.md`](../../benchmarks/factory-v0.16/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
