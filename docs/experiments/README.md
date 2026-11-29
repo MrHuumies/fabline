@@ -173,5 +173,7 @@ The current frozen benchmark is documented separately in
 
 - [0105 — Junction route control](0105-junction-route/summary.md) — challenge; capacity-aware 732/0.80 vs fixed 528/0.00; tabular Q 642/0.20; frozen as `factory-v0.11`.
 
+- [0106 — Nonlinear planning](0106-nonlinear-planning/summary.md) — mixed/negative; nonlinear transition CEM 296/0.40 vs linear 186/0.20 and true 452/1.00; line closed at this budget.
+
 The `factory-v0.3` freeze review is in
 [`benchmarks/factory-v0.3/freeze-review.md`](../../benchmarks/factory-v0.3/freeze-review.md).

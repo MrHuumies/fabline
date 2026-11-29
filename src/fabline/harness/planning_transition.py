@@ -355,7 +355,7 @@ class TwoStepDeltaModel(DeltaTransitionModel):
 
 
 def _transition_mse(
-    model: DeltaTransitionModel,
+    model: Any,
     x: np.ndarray,
     y: np.ndarray,
 ) -> float:
@@ -369,7 +369,7 @@ def _copy_mse(x: np.ndarray, y: np.ndarray) -> float:
 
 
 def _done_accuracy(
-    model: DeltaTransitionModel,
+    model: Any,
     x: np.ndarray,
     y: np.ndarray,
 ) -> float:
@@ -777,7 +777,7 @@ def _transition_cem(
     seed: int,
     cfg: TriagePlanningConfig,
     rng: random.Random,
-    model: DeltaTransitionModel,
+    model: Any,
 ) -> tuple[float, tuple[int, int, int], float]:
     observation, _, _ = _advance_to_warning(env, seed)
     start_state = observation.copy()

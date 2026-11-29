@@ -77,6 +77,7 @@ This document is a map, not a commitment to implement every row.
 | merge-composition | regression/compositional | topology + queue features | frozen standard in `factory-v0.9`; queue-linear relative MAE 0.095 vs CNN 0.367/MPNN 1.03; generic models diagnostic |
 | merge-family | regression/compositional | entity graph + raw counts | frozen standard in `factory-v0.10`; count/sum MPNN R² 0.489, relative MAE 0.051, no queue formula |
 | junction-route | control/routing | task buffer/price state | frozen challenge in `factory-v0.11`; capacity 732/0.80, Q 642/0.20 |
+| nonlinear planning | planning/world model | triage state/action | 0106 mixed; MLP CEM 296/0.40 vs true 452/1.00; line closed at budget |
 | stochastic fault detection | detection/calibration | noisy sensor window | frozen standard in `factory-v0.8`; MLP 0.823 balanced, ECE 0.012 |
 | POMDP maintenance | control/belief state | noisy sensor history | frozen challenge in `factory-v0.8`; filter 176.0/0.60 vs periodic 176.8/0.95; H3 fails |
 
@@ -382,7 +383,9 @@ result is frozen as `factory-v0.10`: a count/sum MPNN with raw counts/ratios, no
 queue formula, reaches held-out R² 0.489 and relative MAE 0.051; the mean MPNN
 is the challenge diagnostic. The 0105 junction-route task is frozen as the
 `factory-v0.11` challenge: capacity-aware 732/0.80, fixed gear 528/0.00,
-tabular Q 642/0.20. `factory-v0.8` is frozen as the fault tier: detection (0100)
+tabular Q 642/0.20. The 0106 nonlinear planning follow-up is mixed/negative:
+the MLP CEM improves to 296/0.40 over linear 186/0.20 but remains far below true
+452/1.00; the nonlinear line is closed at this budget. `factory-v0.8` is frozen as the fault tier: detection (0100)
 is standard (MLP 0.823 balanced, ECE 0.012), POMDP maintenance (0101) is a
 challenge (filter 176.0/0.60 vs periodic 176.8/0.95; H3 fails by 0.8; oracle
 +17.5). 0.9.0 is published. The [full coverage review](coverage-review-0.8.0.md)

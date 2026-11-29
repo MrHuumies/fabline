@@ -1,6 +1,6 @@
 PY ?= .venv/bin/python
 
-.PHONY: test lint smoke dataset benchmark suite shared-suite benchmark-v02 benchmark-v02-check benchmark-v03 benchmark-v03-check benchmark-v07 benchmark-v07-check benchmark-v08 benchmark-v08-check benchmark-v09 benchmark-v09-check benchmark-v10 benchmark-v10-check benchmark-v11 benchmark-v11-check wizard planning-transition planning-transition-ensemble planning-transition-two-step generative-audit efficiency production-mix order-planning order-control order-rl sequential-crew crew-communication layout-shift stochastic-fault pomdp-maintenance spatial-v07 merge-composition replay-browser task-cards maintenance-calibration crew-decentralized-compact crew-decentralized-ctde render-install render play demo human-bc fault-benchmark fault-recovery fault-power power-benchmark power-allocation power-allocation-stochastic perf
+.PHONY: test lint smoke dataset benchmark suite shared-suite benchmark-v02 benchmark-v02-check benchmark-v03 benchmark-v03-check benchmark-v07 benchmark-v07-check benchmark-v08 benchmark-v08-check benchmark-v09 benchmark-v09-check benchmark-v10 benchmark-v10-check benchmark-v11 benchmark-v11-check wizard planning-transition planning-transition-ensemble planning-transition-two-step generative-audit efficiency production-mix order-planning order-control order-rl sequential-crew crew-communication layout-shift stochastic-fault pomdp-maintenance spatial-v07 merge-composition planning-nonlinear replay-browser task-cards maintenance-calibration crew-decentralized-compact crew-decentralized-ctde render-install render play demo human-bc fault-benchmark fault-recovery fault-power power-benchmark power-allocation power-allocation-stochastic perf
 
 test:
 	$(PY) -m pytest -q
@@ -92,6 +92,9 @@ benchmark-v07-check:
 
 merge-composition:
 	$(PY) -m fabline merge-composition --out results/merge-composition
+
+planning-nonlinear:
+	$(PY) -m fabline planning-nonlinear --out results/planning-nonlinear
 
 benchmark-v09:
 	$(PY) -m fabline benchmark-v09 --out results/factory-v0.9

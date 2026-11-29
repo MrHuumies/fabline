@@ -245,6 +245,11 @@ from fabline.harness.partial_throughput import (
     run_partial_throughput,
     write_partial_throughput_report,
 )
+from fabline.harness.planning_nonlinear import (
+    NonlinearPlanningConfig,
+    run_nonlinear_planning,
+    write_nonlinear_planning_report,
+)
 from fabline.harness.planning_transition import (
     TransitionEnsembleConfig,
     TransitionPlanningConfig,
@@ -2090,6 +2095,32 @@ def cmd_planning_triage(args: argparse.Namespace) -> int:
                     }
                     for name, row in report["results"].items()
                 },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_planning_nonlinear(args: argparse.Namespace) -> int:
+    if args.pilot:
+        config = NonlinearPlanningConfig(
+            train_seed_start=52_000,
+            eval_seed_start=53_000,
+            planning_seeds=(49_000, 49_001, 49_002, 49_003, 49_004),
+        )
+    else:
+        config = NonlinearPlanningConfig()
+    report = run_nonlinear_planning(config)
+    path = write_nonlinear_planning_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "model": report["model"],
+                "comparison": report["comparison"],
+                "gates": report["gates"],
             },
             indent=2,
             sort_keys=True,
@@ -4702,6 +4733,20 @@ def build_parser() -> argparse.ArgumentParser:
     planning_transition_two_step.set_defaults(
         func=cmd_planning_transition_two_step
     )
+
+    planning_nonlinear = subparsers.add_parser(
+        "planning-nonlinear",
+        help="run nonlinear transition/sequence planning",
+    )
+    planning_nonlinear.add_argument(
+        "--out", type=str, default="results/planning-nonlinear"
+    )
+    planning_nonlinear.add_argument(
+        "--pilot",
+        action="store_true",
+        help="use the old pilot seeds",
+    )
+    planning_nonlinear.set_defaults(func=cmd_planning_nonlinear)
 
     assembly_control = subparsers.add_parser(
         "assembly-control",

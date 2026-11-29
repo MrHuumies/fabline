@@ -5,6 +5,11 @@ are pinned separately; see [`benchmarks/factory-v0.11/card.md`](benchmarks/facto
 
 ## [Unreleased]
 
+- Add the nonlinear planning follow-up (0106): an MLP transition model and a
+  sequence-value head on three-bridge triage. The MLP CEM improves to 296/0.40
+  over the linear 186/0.20, but remains far below true CEM 452/1.00; H3/H4 fail.
+  The nonlinear line is closed at this budget; no benchmark change.
+
 ## [0.12.0] — 2026-11-29
 
 0.12.0 is the route-control release. It freezes `factory-v0.11` as a
