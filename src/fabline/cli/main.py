@@ -305,6 +305,11 @@ from fabline.harness.reliability_contract import (
     run_reliability_contract,
     write_reliability_contract_report,
 )
+from fabline.harness.root_cause import (
+    RootCauseConfig,
+    run_root_cause,
+    write_root_cause_report,
+)
 from fabline.harness.runner import run_throughput_benchmark
 from fabline.harness.sequential_crew import (
     build_expected_summary as build_sequential_expected_summary,
@@ -818,6 +823,43 @@ def cmd_junction_route(args: argparse.Namespace) -> int:
             sort_keys=True,
         )
     )
+    return 0
+
+
+def cmd_benchmark_v13(args: argparse.Namespace) -> int:
+    result = run_root_cause(RootCauseConfig())
+    path = write_root_cause_report(args.out, result)
+    payload: dict[str, object] = {
+        "report": str(path),
+        "out": str(args.out),
+        "gates": result["gates"],
+        "challenge": result["challenge"],
+        "selected": result["selected"],
+        "graph_top1": result["results"][result["selected"]["graph"]]["test"][
+            "top1"
+        ],
+    }
+    if args.check_expected:
+        try:
+            expected = json.loads(
+                Path(args.check_expected).read_text(encoding="utf-8")
+            )
+        except (OSError, json.JSONDecodeError) as exc:
+            print(
+                f"error: could not read expected summary "
+                f"{args.check_expected}: {exc}",
+                file=sys.stderr,
+            )
+            return 2
+        mismatches = compare_expected_summary(expected, result)
+        payload["check"] = {
+            "ok": not mismatches,
+            "mismatches": mismatches[:50],
+            "mismatch_count": len(mismatches),
+        }
+        print(json.dumps(payload, indent=2, sort_keys=True))
+        return 0 if not mismatches else 1
+    print(json.dumps(payload, indent=2, sort_keys=True))
     return 0
 
 
@@ -2028,6 +2070,41 @@ def cmd_causal_remove(args: argparse.Namespace) -> int:
     print(
         json.dumps(
             {"out": str(out), "rows": report["rows"], "views": report["views"]},
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_root_cause(args: argparse.Namespace) -> int:
+    if args.pilot:
+        config = RootCauseConfig(
+            train_seed_start=90_000,
+            val_seed_start=92_000,
+            test_seed_start=94_000,
+        )
+    else:
+        config = RootCauseConfig(
+            train_seed_start=args.train_seed_start,
+            val_seed_start=args.val_seed_start,
+            test_seed_start=args.test_seed_start,
+            train_episodes_per_family=args.train_episodes,
+            val_episodes=args.val_episodes,
+            test_episodes=args.test_episodes,
+            noise=args.noise,
+        )
+    report = run_root_cause(config)
+    path = write_root_cause_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "data": report["data"],
+                "selected": report["selected"],
+                "gates": report["gates"],
+                "challenge": report["challenge"],
+            },
             indent=2,
             sort_keys=True,
         )
@@ -4148,6 +4225,16 @@ def build_parser() -> argparse.ArgumentParser:
     benchmark_v12.add_argument("--check-expected", type=str, default=None)
     benchmark_v12.set_defaults(func=cmd_benchmark_v12)
 
+    benchmark_v13 = subparsers.add_parser(
+        "benchmark-v13",
+        help="run the factory-v0.13 root-cause graph benchmark",
+    )
+    benchmark_v13.add_argument(
+        "--out", type=str, default="results/factory-v0.13"
+    )
+    benchmark_v13.add_argument("--check-expected", type=str, default=None)
+    benchmark_v13.set_defaults(func=cmd_benchmark_v13)
+
     stochastic_fault = subparsers.add_parser(
         "stochastic-fault",
         help="run stochastic fault detection under noisy sensors",
@@ -4654,6 +4741,23 @@ def build_parser() -> argparse.ArgumentParser:
     causal_remove.add_argument("--episodes", type=int, default=40)
     causal_remove.add_argument("--seed-start", type=int, default=57000)
     causal_remove.set_defaults(func=cmd_causal_remove)
+
+    root_cause = subparsers.add_parser(
+        "root-cause",
+        help="run root-cause diagnosis on a fault-propagation graph",
+    )
+    root_cause.add_argument(
+        "--out", type=str, default="results/root-cause"
+    )
+    root_cause.add_argument("--pilot", action="store_true")
+    root_cause.add_argument("--train-seed-start", type=int, default=95000)
+    root_cause.add_argument("--val-seed-start", type=int, default=97000)
+    root_cause.add_argument("--test-seed-start", type=int, default=99000)
+    root_cause.add_argument("--train-episodes", type=int, default=160)
+    root_cause.add_argument("--val-episodes", type=int, default=80)
+    root_cause.add_argument("--test-episodes", type=int, default=160)
+    root_cause.add_argument("--noise", type=float, default=0.05)
+    root_cause.set_defaults(func=cmd_root_cause)
 
     benchmark_v02 = subparsers.add_parser(
         "benchmark-v02",

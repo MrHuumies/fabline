@@ -8,7 +8,7 @@
   [`coverage-review-0.1.2.md`](coverage-review-0.1.2.md),
   [`coverage-review-0.4.0.md`](coverage-review-0.4.0.md),
   [`coverage-review-0.8.0.md`](coverage-review-0.8.0.md),
-  [`benchmarks/factory-v0.8/card.md`](../benchmarks/factory-v0.8/card.md)
+  [`benchmarks/factory-v0.12/card.md`](../benchmarks/factory-v0.12/card.md)
 
 ## How to use this map
 
@@ -28,6 +28,18 @@ Rules for adding a mechanic or task:
 7. Do not add content volume without a diagnostic question.
 
 This document is a map, not a commitment to implement every row.
+
+**Current frozen benchmark:** `factory-v0.13` (root-cause diagnosis, standard).
+The frozen ladder is `factory-v0.7` (path-shift standard, merge-topology
+challenge), `factory-v0.8` (detection standard, POMDP challenge), `factory-v0.9`
+(queue-aware merge composition), `factory-v0.10` (generic merge family),
+`factory-v0.11` (junction route-control challenge), `factory-v0.12` (dynamic
+order arrivals), and `factory-v0.13` (root-cause diagnosis).
+
+**Active next slice:** edge recovery from interventions. The 0108 root-cause
+task is diagnosis on a **known** graph; recovering the edge set is the next
+causal pre-registration candidate. An end-to-end MPNN on the 0108 split is a
+method follow-up, not a new task.
 
 ## Current FABLINE surface
 
@@ -66,6 +78,7 @@ This document is a map, not a commitment to implement every row.
 | triage planning | planning | crew-replan state | true CEM = oracle; learned value negative |
 | fault calibration | calibration/detection | context + sensors | top-4 GBDT ECE 0.008 |
 | causal removal | prediction | state + intervention | target GBDT R² 0.910 vs type-only −0.300 |
+| root-cause diagnosis | causal/classification | graph + candidate nodes + leaf sensors | frozen standard in `factory-v0.13`; graph MLP 0.6625 top-1 vs flat 0.294 and prior 0.156 |
 | production mix | control | production | component 186 vs gear 150; no schedule gap |
 | order control | control | production + orders | value 289.8; Q 280.2; random 226.4 |
 | order planning | planning | order set | CEM = oracle 292.4; EDF 263.8 |
@@ -98,9 +111,11 @@ This document is a map, not a commitment to implement every row.
 **Representative families now public:** CNN, end-to-end MPNN, Transformer, and
 GRU/RNN baselines are in `harness/models`; calibration, CVaR/risk selection,
 and bandits remain in their task harnesses. Deep RL was attempted on order
-control (0092) and is negative at 10k steps; offline RL beyond behavior cloning,
-a learned world model, multi-agent RL beyond centralized assignment, and
-generative models remain missing.
+control (0092) and is negative at 10k steps; nonlinear world-model planning
+(0106) is also negative at the current budget; dynamic order arrivals (0107)
+add a standard tabular-Q task. Offline RL beyond behavior cloning, learned
+multi-agent policies, causal graph recovery, and generative models remain
+missing.
 
 ### 0.5.0 coverage release (frozen)
 
@@ -129,17 +144,17 @@ and the remaining package-release steps.
 | Family | Coverage | Read |
 |---|---|---|
 | Supervised tabular | strong | throughput, bottleneck, faults, power |
-| Spatial | partial | masked-grid, grid next-state; small fixed layouts |
-| Relational | partial | graph_mp and end-to-end MPNN on debug tasks; no frozen graph benchmark |
+| Spatial | strong | masked-grid, path-shift, merge-topology, merge-composition/family; no scale transfer |
+| Relational | partial | graph_mp, end-to-end MPNN, count/sum merge family; no graph recovery |
 | Temporal / sequence | partial | next-state and control-dynamics; short horizons |
 | Event detection | partial | fault onset; aggregate views |
-| Control / RL | partial | small discrete tasks; deep RL negative at 10k (0092) |
+| Control / RL | partial | small discrete tasks; deep RL negative at 10k (0092); dynamic demand Q standard (0107) |
 | Offline / imitation | partial | scripted demos + BC; BC near random on orders; no offline RL |
-| Planning / world models | partial | true-simulator triage/order planning; learned transition models negative |
-| Causal / counterfactual | partial | bottleneck labels; no intervention benchmark |
+| Planning / world models | partial | true-simulator triage/order planning positive; linear and nonlinear learned transition models negative (0083/0106) |
+| Causal / counterfactual | partial | bottleneck labels, task-level removal (0079), root-cause diagnosis on a known graph (0108); edge recovery absent |
 | Self-supervised | strong | next-state, masked-grid, control-dynamics |
-| Robustness / OOD | partial | scenario splits; stochastic power |
-| Uncertainty / calibration | partial | calibration metrics for stochastic power; maintenance forecasts uncalibrated |
+| Robustness / OOD | partial | path shift, stochastic power, dynamic demand; no adversarial shift |
+| Uncertainty / calibration | partial | power/fault calibration; maintenance calibration mixed; POMDP challenge |
 | Efficiency | partial | cost experiments; not in the public benchmark |
 | Multi-agent | partial | sequential two-crew challenge; local views/report negative; no learned solution |
 | Generative | absent | no layout/recipe generation task |
@@ -155,11 +170,11 @@ and the remaining package-release steps.
 | GNN / MPNN | permutation invariance, message passing | `graph_mp` features and an end-to-end MPNN (debug) | multi-hop constraints, global resources, planning | wired planning, multi-agent |
 | Transformer | long-range attention, set/sequence flexibility | masked-window sequence task | locality, sample efficiency, long rollouts | sequence/relational tasks |
 | RNN / GRU / LSTM / SSM | temporal memory | masked-window GRU | partial observability, delays, event timing | longer event sequences |
-| World model | action-conditioned rollout | not benchmarked | compounding error, stochasticity, constraints | planning benchmark |
-| Model-free RL | sequential credit assignment | small tabular/scripted tasks | sparse rewards, partial observability, multi-objective | deadlines, multi-agent |
+| World model | action-conditioned rollout | MLP transition/sequence planning (0106); negative rollout | compounding error, stochasticity, constraints | multi-step objective, uncertainty-aware planning |
+| Model-free RL | sequential credit assignment | small tabular/scripted tasks; deep RL negative (0092) | sparse rewards, partial observability, multi-objective | dynamic demand, multi-agent |
 | Offline RL / BC | offline policy learning | scripted demos + BC | distribution shift, extrapolation, recovery | offline shift tasks |
 | Multi-agent RL | coordination/communication | centralized two-crew assignment and recall/replanning (debug) | shared resources, partial views, repeated failure | multi-agent workers |
-| Causal models | interventions and counterfactuals | bottleneck labels | delayed effects, confounding, multiple mechanisms | intervention tasks |
+| Causal models | interventions and counterfactuals | bottleneck labels, task-level removal (0079), root-cause graph diagnosis (0108) | edge recovery, unknown graphs, confounding | edge-recovery task |
 | Generative models | distribution matching | none | validity, diversity, constraint satisfaction | layout/recipe generation |
 
 ## Model × benchmark matrix
@@ -176,16 +191,17 @@ or related coverage, `○` absent, `×` saturated.
 | GNN / MPNN | ○ | ◐ | ◐ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
 | Transformer | ○ | ○ | ◐ | ◐ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
 | RNN / SSM | ○ | ○ | ○ | ◐ | ◐ | ○ | ○ | ○ | ○ | ○ | ○ |
-| World model | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
+| World model | ○ | ○ | ○ | ○ | ○ | ◐ | ○ | ○ | ○ | ○ | ○ |
 | Model-free RL | ○ | ○ | ○ | ○ | ◐ | ○ | ○ | ○ | ○ | ○ | ○ |
 | Offline RL / BC | ○ | ○ | ○ | ○ | ◐ | ○ | ○ | ○ | ○ | ○ | ○ |
 | Multi-agent RL | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
-| Causal model | ○ | ○ | ◐ | ○ | ○ | ○ | ◐ | ○ | ○ | ○ | ○ |
+| Causal model | ○ | ○ | ◐ | ○ | ○ | ○ | ● | ○ | ○ | ○ | ○ |
 | Generative | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ | ○ |
 
-The matrix says the largest gaps are **planning/world models, multi-agent,
+The matrix says the largest gaps are **causal graph recovery, multi-agent,
 partial observability, end-to-end relational/temporal models, calibration, and
-public efficiency benchmarks**. More tabular throughput tasks would add little.
+public efficiency benchmarks**. Planning has a diagnostic now (0106), but it is
+negative; more tabular throughput tasks would add little.
 
 ## Candidate mechanics
 
@@ -203,6 +219,8 @@ Scores are qualitative: **diagnostic value**, **reuse of existing code**, and
 | Multi-agent workers/vehicles | coordination, communication, credit assignment, partial views | cooperative control, communication limits, agent failure | low | high | **P2** |
 | Routing / trains / long-distance logistics | long-horizon planning, nonlocal dependencies | routing, build-order, throughput under delay | low | medium | **P2** |
 | Dynamic recipes / byproducts / queues | compositional generalization, constraint satisfaction | multi-input crafting, scheduling, transfer | medium | medium | **P3** |
+| Root-cause diagnosis (implemented 0108) | causal attribution, graph use | root-cause classification on a known graph | medium | medium | **P1** |
+| Edge recovery / causal graph learning | graph recovery, confounding, interventions | edge prediction, intervention design | medium | high | **P2** |
 | Deadlines / contracts / markets | credit assignment, multi-objective trade-offs | scheduling, auction/market control | low | medium | **P3** |
 | Adversarial disruptions / sabotage | robustness, recovery, anomaly detection | attack/repair, anomaly detection | medium | medium | **P3** |
 | Weather/environment effects | distribution shift, sensor/power robustness | shifted prediction and control | medium | medium | **P3** |
@@ -393,8 +411,49 @@ schedule oracle 316.2/0.90. Q is not the strongest policy; the standard label is
 based on the registered gates. `factory-v0.8` is frozen as the fault tier:
 detection (0100) is standard (MLP 0.823 balanced, ECE 0.012), POMDP maintenance (0101) is a
 challenge (filter 176.0/0.60 vs periodic 176.8/0.95; H3 fails by 0.8; oracle
-+17.5). 0.9.0 is published. The [full coverage review](coverage-review-0.8.0.md)
++17.5). 0.9.0–0.13.0 are published. The [full coverage review](coverage-review-0.8.0.md)
 recommended the spatial/OOD redesign; 0102 implemented it.
+
+### 0.13.0 — dynamic demand (frozen)
+
+The 0107 dynamic order-arrival task is frozen as the standard `factory-v0.12`:
+five orders arrive over a 300-tick episode with jitter and a noisy next-order
+forecast; the agent chooses the gear/component recipe and can pre-produce.
+Tabular Q scores 271.1/0.70, the best fixed recipe 226.2/0.60, forecast-aware
+281.7/0.80, and the schedule oracle 316.2/0.90. Q is not the strongest policy;
+the standard label is based on the registered gates. The task adds a
+demand-arrival axis beside the frozen order-control task, which reveals all
+orders at reset.
+
+### 0.14.0 — root-cause diagnosis (frozen)
+
+The 0108 root-cause task is frozen as the standard `factory-v0.13`. A hidden
+root fails on a seeded fault-propagation graph; four leaf sensors report noisy
+severity. Train on topology families 0/1, validate on 2, and test on held-out
+family 3. Graph MLP scores 0.6625 top-1 and 0.981 top-3, versus flat 0.294,
+prior 0.156, and scripted downstream 0.319; ECE is 0.025. The graph and causal
+direction are observed; this is root-cause diagnosis, not edge recovery.
+
+### Next — edge recovery from interventions
+
+The next pre-registration candidate is edge recovery: recover the dependency
+graph or a masked edge set from observational and intervention data. This is a
+different task from 0108, which assumes the graph is known.
+
+Candidate design (not yet preregistered):
+
+- a seeded graph family with masked edges;
+- passive observations plus a limited intervention budget;
+- labels for true edges and, as a diagnostic, the root-cause node;
+- topology-grouped splits;
+- baselines: correlation, GBDT, `graph_mp`, end-to-end MPNN, and a
+  causal/intervention reference where available;
+- gates for task validity, edge-recovery gain, calibration, replay, and
+  frozen-hash safety.
+
+The task must remain independent of the POMDP maintenance tier and the frozen
+spatial/composition tiers. A negative result closes the edge-recovery line; do
+not tune the graph to make a model win.
 
 ### P0 progress
 
@@ -473,7 +532,11 @@ is the next coverage slice, not another tune of a closed line.
 - Which efficiency metrics belong in the public benchmark?
 - Should maintenance/repair forecasts get calibration metrics, or is power
   calibration enough?
-- Is a world-model/planning benchmark feasible on the current action space?
+- Can edge recovery beat passive correlation and graph-feature baselines under a
+  limited intervention budget? The 0108 root-cause task assumes the graph is
+  known.
+- Does an end-to-end MPNN improve on the 0108 graph-feature baseline, or is the
+  hand-crafted distance/message feature set sufficient?
 
 ## Maintenance
 

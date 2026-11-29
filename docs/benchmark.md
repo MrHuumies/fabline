@@ -3,26 +3,27 @@
 This document defines how methods are compared on FABLINE. The benchmark is a
 contract: frozen tasks, frozen splits, fixed budgets, standard reports.
 
-**Current package release:** `factory-v0.12` — see
-[`benchmarks/factory-v0.12/card.md`](../benchmarks/factory-v0.12/card.md). It is
-the dynamic order-arrival standard task:
+**Current package release:** `factory-v0.13` — see
+[`benchmarks/factory-v0.13/card.md`](../benchmarks/factory-v0.13/card.md). It is
+the root-cause diagnosis standard task:
 
-- orders arrive over time with a noisy next-order forecast;
-- the agent chooses the gear/component recipe and can pre-produce;
-- task-layer inventory; success at fulfilled value 230;
-- tabular Q 271.1/0.70, best fixed 226.2/0.60, forecast-aware 281.7/0.80,
-  oracle 316.2/0.90; Q is not the strongest policy.
+- a hidden root fails on a seeded fault-propagation graph;
+- four leaf sensors report noisy severity; 6 candidate roots;
+- train on two topology families, test on a held-out random DAG;
+- graph MLP 0.6625 top-1 vs flat 0.294, prior 0.156, downstream 0.319;
+- ECE 0.025; root-cause diagnosis, not full edge recovery.
 
-Run the order-arrival benchmark with:
+Run the root-cause benchmark with:
 
 ```bash
-.venv/bin/python -m fabline benchmark-v12 --out results/factory-v0.12
+.venv/bin/python -m fabline benchmark-v13 --out results/factory-v0.13
 ```
 
-`factory-v0.11` (junction route-control challenge), `factory-v0.10` (generic
-merge family), `factory-v0.9` (queue-aware merge composition), `factory-v0.7`
-(path-shift standard, merge-topology challenge), and `factory-v0.8` (detection
-standard, POMDP challenge) remain frozen and immutable.
+`factory-v0.12` (dynamic order arrivals), `factory-v0.11` (junction route-control
+challenge), `factory-v0.10` (generic merge family), `factory-v0.9` (queue-aware
+merge composition), `factory-v0.7` (path-shift standard, merge-topology
+challenge), and `factory-v0.8` (detection standard, POMDP challenge) remain
+frozen and immutable.
 `factory-v0.6` (sequential-crew challenge) and earlier benchmarks remain
 immutable.
 

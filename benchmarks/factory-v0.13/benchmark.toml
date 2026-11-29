@@ -1,0 +1,53 @@
+# factory-v0.13 benchmark specification.
+
+[benchmark]
+name = "factory-v0.13"
+status = "frozen"
+tier = "causal-root-cause"
+version = "0.13.0"
+date = "2026-11-29"
+world_version = "factory-0.1.0"
+plan = "root-cause-graph-v0.13"
+target_release = "0.14.0"
+command = ".venv/bin/python -m fabline benchmark-v13 --out results/factory-v0.13"
+expected = "benchmarks/factory-v0.13/expected/summary.json"
+check = ".venv/bin/python -m fabline benchmark-v13 --out results/factory-v0.13 --check-expected benchmarks/factory-v0.13/expected/summary.json"
+
+[task.root-cause]
+id = "factory.fault.root-cause.v1"
+status = "standard"
+node_count = 10
+candidate_count = 6
+sensor_count = 4
+train_families = [0, 1]
+val_family = 2
+test_family = 3
+train_episodes_per_family = 160
+val_episodes = 80
+test_episodes = 160
+train_seed_start = 95000
+val_seed_start = 97000
+test_seed_start = 99000
+noise = 0.05
+metrics = ["top1", "top3", "mrr", "candidate_accuracy", "ece", "brier"]
+models = [
+  "prior",
+  "downstream",
+  "flat_gbdt",
+  "flat_mlp",
+  "graph_gbdt",
+  "graph_mlp",
+]
+gates = [
+  "H1_task_validity",
+  "H2_graph_gain",
+  "H3_root_cause",
+  "H4_calibration",
+  "H5_replay",
+  "H6_frozen_hash",
+]
+
+[expected]
+# Deterministic task layer; the checker uses its standard tolerance.
+rtol = 0.03
+atol = 0.02

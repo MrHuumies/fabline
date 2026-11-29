@@ -115,6 +115,9 @@ Current tasks:
 - [Dynamic order arrivals](order-arrival.md) — frozen in `factory-v0.12` as a
   **standard** demand-arrival task; Q 271.1/0.70, forecast-aware 281.7/0.80,
   oracle 316.2/0.90.
+- [Root-cause diagnosis](root-cause.md) — frozen in `factory-v0.13` as a
+  **standard** causal task; graph MLP 0.6625 top-1 vs flat 0.294 and prior
+  0.156.
 - [View arrival](view-arrival.md) — generic multiview contract and
   episode-grouped view-arrival task.
 - [Power allocation](power-allocation.md) — three-action priority scheduling

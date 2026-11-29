@@ -177,5 +177,7 @@ The current frozen benchmark is documented separately in
 
 - [0107 — Dynamic order arrivals](0107-order-arrivals/summary.md) — positive; tabular Q 271.1/0.70 vs fixed 226.2/0.60; forecast-aware 281.7/0.80; frozen as the standard `factory-v0.12` task.
 
-The `factory-v0.12` card is in
-[`benchmarks/factory-v0.12/card.md`](../../benchmarks/factory-v0.12/card.md).
+- [0108 — Root-cause diagnosis](0108-root-cause/summary.md) — positive; graph MLP 0.6625 top-1 vs flat 0.294, prior 0.156, downstream 0.319; frozen as the standard `factory-v0.13` task.
+
+The `factory-v0.13` card is in
+[`benchmarks/factory-v0.13/card.md`](../../benchmarks/factory-v0.13/card.md).

@@ -89,6 +89,14 @@ forecast-aware scores 281.7/0.80 and the schedule oracle 316.2/0.90. Q is not
 the strongest policy; the standard label is based on the registered gates. The
 expected summary is in `factory-v0.12/expected/summary.json`.
 
+The 0.14.0 causal release is [`factory-v0.13`](factory-v0.13/spec.md), frozen on
+2026-11-29 as a **standard** root-cause task. A hidden root fails on a seeded
+fault-propagation graph; four leaf sensors report noisy severity. On the
+held-out topology, graph MLP scores 0.6625 top-1 and 0.981 top-3, versus 0.294
+for the best flat model, 0.156 for the prior, and 0.319 for the scripted
+downstream heuristic; ECE is 0.025. This is root-cause diagnosis, not full edge
+recovery. The expected summary is in `factory-v0.13/expected/summary.json`.
+
 The 0.8.0 fault tier is [`factory-v0.8`](factory-v0.8/spec.md), frozen on
 2026-11-28 with two independent tasks: stochastic fault detection (standard) and
 POMDP preventive maintenance (challenge). Detection reaches MLP 0.823 balanced /

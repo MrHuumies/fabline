@@ -206,8 +206,11 @@ budget or a new method is a new pre-registration.
    static. **Status:** 0107 implemented noisy next-order arrivals and froze
    `factory-v0.12` as a standard task (Q 271.1/0.70; oracle 316.2/0.90).
 5. **Root-cause and causal graph recovery.** The fault tier has detection and
-   control; RFC 0032's root-cause task is not implemented. Causal work is
-   task-level intervention, not graph recovery.
+   control; RFC 0032's root-cause task was not implemented at review time.
+   Causal work is task-level intervention, not graph recovery. **Status:**
+   0108 implemented root-cause diagnosis on a known propagation graph and froze
+   `factory-v0.13` as a standard task (graph MLP 0.6625 top-1 vs flat 0.294);
+   edge recovery from interventions remains open.
 6. **Learned multi-agent/communication.** Centralized assignment and scripted
    triage are positive; learned local policies and the report action are
    negative. A new layout/communication contract or a learned MARL budget is
@@ -233,7 +236,7 @@ The POMDP follow-up is a method experiment, not a new benchmark.
 | Inspection-aware POMDP policy | converts a frozen challenge to standard; no new coverage | low–medium | overfitting one task; frozen benchmark | 2 (optional) |
 | Nonlinear world model | planning/world-model coverage | medium–high | tested negative 0106; line closed at budget | 3 |
 | Dynamic demand/order arrivals | demand uncertainty | medium | implemented 0107; standard `factory-v0.12` | 4 |
-| Root-cause task | third fault-tier task | medium | 0.8.0 is already frozen; new version | 5 |
+| Root-cause task | third fault-tier task | medium | implemented 0108; standard `factory-v0.13` | 5 |
 | Learned multi-agent/communication | coordination/communication | high | near ceiling; negative history | 6 |
 | Deep RL at larger budget | method gap | high | negative at 10k | 7 |
 | Generative layout/recipe | grammar | high | infeasible on current content | 8 |

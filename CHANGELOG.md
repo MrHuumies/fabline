@@ -1,9 +1,27 @@
 # Changelog
 
 All notable changes to FABLINE are recorded here. World and benchmark versions
-are pinned separately; see [`benchmarks/factory-v0.12/card.md`](benchmarks/factory-v0.12/card.md).
+are pinned separately; see [`benchmarks/factory-v0.13/card.md`](benchmarks/factory-v0.13/card.md).
 
 ## [Unreleased]
+
+## [0.14.0] — 2026-11-29
+
+0.14.0 is the causal-root-cause release. It freezes `factory-v0.13` as a
+causal **standard** task beside the immutable `factory-v0.7`–`factory-v0.12`.
+
+- Add the root-cause diagnosis task (0108): a hidden root fails on a seeded
+  fault-propagation graph; four leaf sensors report noisy severity; the model
+  ranks six candidate roots. Train on topology families 0/1, validate on 2, and
+  test on the held-out random DAG 3.
+- Graph MLP scores **0.6625 top-1** and **0.981 top-3** on the held-out
+  topology, versus flat 0.294, prior 0.156, and scripted downstream 0.319; ECE
+  is 0.025. All six gates pass.
+- The task is **root-cause diagnosis**, not full edge recovery: the graph and
+  causal direction are observed. Edge recovery from interventions remains open.
+- Add the `benchmark-v13` runner and a deterministic expected summary.
+- `factory-v0.12`, `factory-v0.11`, `factory-v0.10`, `factory-v0.9`,
+  `factory-v0.8`, and `factory-v0.7` remain immutable.
 
 ## [0.13.0] — 2026-11-29
 
