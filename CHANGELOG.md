@@ -1,14 +1,27 @@
 # Changelog
 
 All notable changes to FABLINE are recorded here. World and benchmark versions
-are pinned separately; see [`benchmarks/factory-v0.14/card.md`](benchmarks/factory-v0.14/card.md).
+are pinned separately; see [`benchmarks/factory-v0.15/card.md`](benchmarks/factory-v0.15/card.md).
 
 ## [Unreleased]
 
-- Documentation cleanup: consolidated the top-level status, benchmark ladder,
-  coverage map, task index, and public README; marked historical reviews as
-  point-in-time records. No benchmark, task, split, seed, or expected result
-  changed.
+## [0.16.0] — 2026-11-29
+
+0.16.0 is the active-intervention release. It freezes `factory-v0.15` as a
+causal **standard** task beside the immutable `factory-v0.7`–`factory-v0.14`.
+
+- Add the adaptive intervention selection task (0110): a hidden DAG is
+  intervened on 8 times; the policy chooses the next node from observed
+  responses; a logistic edge model recovers direct edges.
+- Active-low (upstream-first) scores **AUROC 0.834 / AP 0.776 / ECE 0.041**,
+  versus random **0.772 / 0.701** and oracle-degree **0.859 / 0.804**. The
+  active gain is +0.062 AUROC / +0.075 AP.
+- All seven gates pass. The task is active selection on a known node set, not
+  latent-variable discovery.
+- Add the `benchmark-v15` runner and a deterministic expected summary.
+- `factory-v0.14`, `factory-v0.13`, `factory-v0.12`, `factory-v0.11`,
+  `factory-v0.10`, `factory-v0.9`, `factory-v0.8`, and `factory-v0.7` remain
+  immutable.
 
 ## [0.15.0] — 2026-11-29
 

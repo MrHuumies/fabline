@@ -38,3 +38,4 @@ One RFC per new mechanic or major world change. Use
 - [0034 — Dynamic order arrivals](0034-dynamic-order-arrivals.md) — accepted; standard `factory-v0.12` task.
 - [0035 — Root-cause diagnosis on a fault-propagation graph](0035-root-cause-graph.md) — accepted; standard `factory-v0.13` task.
 - [0036 — Edge recovery from intervention responses](0036-edge-recovery.md) — accepted; standard `factory-v0.14` task.
+- [0037 — Adaptive intervention selection for edge recovery](0037-active-intervention.md) — accepted; standard `factory-v0.15` task.

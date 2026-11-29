@@ -181,5 +181,7 @@ The current frozen benchmark is documented separately in
 
 - [0109 — Edge recovery](0109-edge-recovery/summary.md) — positive; logistic AUROC 0.914 / AP 0.835 vs correlation 0.874 / 0.784; frozen as the standard `factory-v0.14` task.
 
-The `factory-v0.14` card is in
-[`benchmarks/factory-v0.14/card.md`](../../benchmarks/factory-v0.14/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
+- [0110 — Adaptive intervention selection](0110-active-intervention/summary.md) — positive; active-low AUROC 0.834 / AP 0.776 vs random 0.772 / 0.701; frozen as the standard `factory-v0.15` task.
+
+The `factory-v0.15` card is in
+[`benchmarks/factory-v0.15/card.md`](../../benchmarks/factory-v0.15/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

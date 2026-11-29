@@ -31,7 +31,8 @@ This document is a map, not a commitment to implement every row.
 
 ## Current frozen benchmark
 
-**`factory-v0.14`** (edge recovery, standard) is current. The frozen ladder is:
+**`factory-v0.15`** (active intervention selection, standard) is current. The
+frozen ladder is:
 
 | Benchmark | Tier | Status |
 |---|---|---|
@@ -43,6 +44,7 @@ This document is a map, not a commitment to implement every row.
 | `factory-v0.12` | demand | dynamic order arrivals standard |
 | `factory-v0.13` | causal | root-cause diagnosis standard |
 | `factory-v0.14` | causal | edge recovery standard |
+| `factory-v0.15` | causal | adaptive intervention selection standard |
 
 `factory-v0.1`–`factory-v0.6` remain frozen for provenance. See
 [`benchmarks/README.md`](../benchmarks/README.md) for links and
@@ -60,7 +62,7 @@ This document is a map, not a commitment to implement every row.
 | Control / RL | partial | small discrete tasks; deep RL negative at 10k; dynamic demand standard |
 | Offline / imitation | partial | scripted demos + BC; no offline RL |
 | Planning / world models | partial | true-simulator planning positive; linear and nonlinear learned transition models negative |
-| Causal / counterfactual | strong | task-level removal, root-cause diagnosis, edge recovery; adaptive/latent-variable discovery absent |
+| Causal / counterfactual | strong | task-level removal, root-cause diagnosis, edge recovery, active intervention selection; latent-variable discovery absent |
 | Self-supervised | strong | next-state, masked-grid, control-dynamics |
 | Robustness / OOD | partial | path shift, stochastic power, dynamic demand; no adversarial shift |
 | Uncertainty / calibration | partial | power/fault calibration; POMDP challenge |
@@ -83,7 +85,7 @@ This document is a map, not a commitment to implement every row.
 | Model-free RL | sequential credit assignment | small tabular/scripted tasks; deep RL negative | sparse rewards, partial observability, multi-objective | dynamic demand, multi-agent |
 | Offline RL / BC | offline policy learning | scripted demos + BC | distribution shift, extrapolation, recovery | offline shift tasks |
 | Multi-agent RL | coordination/communication | centralized assignment and recall (debug) | shared resources, partial views, repeated failure | multi-agent workers |
-| Causal models | interventions and counterfactuals | removal, root-cause diagnosis, edge recovery | adaptive interventions, latent variables, unknown node sets | adaptive/latent-variable task |
+| Causal models | interventions and counterfactuals | removal, root-cause diagnosis, edge recovery, active intervention | latent variables, unknown node sets | latent-variable task |
 | Generative models | distribution matching | none | validity, diversity, constraint satisfaction | layout/recipe generation |
 
 ## Model × benchmark matrix
@@ -118,7 +120,8 @@ Scores are qualitative: **diagnostic value**, **reuse of existing code**, and
 
 | Mechanic | Weaknesses exposed | Benchmark types | Reuse | Cost | Priority |
 |---|---|---|---|---|---|
-| Adaptive intervention / latent-variable discovery | active causal discovery, confounding | intervention selection, latent recovery | medium | high | **P1** |
+| Adaptive intervention (implemented 0110) | active selection, budget allocation | intervention selection | medium | medium | **P1** |
+| Latent-variable discovery | hidden variables, confounding | latent recovery, unknown node sets | medium | high | **P1** |
 | Multi-agent workers/vehicles | coordination, communication, credit assignment, partial views | cooperative control, communication limits, agent failure | low | high | **P1** |
 | Deep/offline RL at a larger budget | sample efficiency, credit assignment | control under shift | medium | high | **P2** |
 | Routing / trains / long-distance logistics | long-horizon planning, nonlocal dependencies | routing, build-order, throughput under delay | low | medium | **P2** |
@@ -142,11 +145,11 @@ pre-registration is required.
 
 ## Next
 
-1. **Document cleanup** is the immediate project step.
-2. After cleanup, the strongest causal candidate is **adaptive intervention
-   selection** or **latent-variable discovery**.
-3. Learned multi-agent policies remain a high-cost, high-risk candidate; the
+1. The strongest remaining causal candidate is **latent-variable discovery**:
+   hidden or unknown variables rather than a fully observed node set.
+2. Learned multi-agent policies remain a high-cost, high-risk candidate; the
    current task is a challenge.
+3. A larger deep/offline RL budget is a method follow-up.
 4. Generative grammar needs a richer content grammar before a model task.
 
 ## What not to add yet
@@ -174,10 +177,10 @@ pre-registration is required.
 
 ## Open questions
 
-- Can adaptive intervention selection improve edge recovery over the sampled
-  16-intervention budget? 0109 uses random interventions.
 - Can a model recover a graph with hidden or latent variables, not just a known
-  node set? 0109 assumes all variables are observed.
+  node set? 0109/0110 assume all variables are observed.
+- Does a learned acquisition policy beat the active-low heuristic on 0110, or is
+  upstream-first sufficient?
 - Does an end-to-end MPNN improve on the 0108 graph-feature baseline, or is the
   hand-crafted distance/message feature set sufficient?
 - Can a learned multi-agent policy beat scripted triage on a larger,

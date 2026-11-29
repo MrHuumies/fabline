@@ -51,3 +51,4 @@ Architecture decision records. New behavior or scope changes need an ADR.
 - [0048 — Dynamic order arrivals](0048-dynamic-order-arrivals.md) — accepted; standard `factory-v0.12` task.
 - [0049 — Root-cause diagnosis](0049-root-cause-graph.md) — accepted; standard `factory-v0.13` task.
 - [0050 — Edge recovery](0050-edge-recovery.md) — accepted; standard `factory-v0.14` task.
+- [0051 — Adaptive intervention selection](0051-active-intervention.md) — accepted; standard `factory-v0.15` task.

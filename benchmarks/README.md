@@ -1,8 +1,8 @@
 # Benchmarks
 
 Frozen benchmark releases live here as versioned specs and expected results.
-**Current benchmark:** [`factory-v0.14`](factory-v0.14/card.md) (edge recovery,
-standard).
+**Current benchmark:** [`factory-v0.15`](factory-v0.15/card.md) (active
+intervention selection, standard).
 
 ## Rules
 
@@ -32,15 +32,16 @@ standard).
 | [`factory-v0.12`](factory-v0.12/spec.md) | demand | frozen | dynamic order arrivals standard |
 | [`factory-v0.13`](factory-v0.13/spec.md) | causal | frozen | root-cause diagnosis standard |
 | [`factory-v0.14`](factory-v0.14/spec.md) | causal | frozen | edge recovery standard |
+| [`factory-v0.15`](factory-v0.15/spec.md) | causal | frozen | adaptive intervention selection standard |
 
-`factory-v0.1`–`factory-v0.14` are all immutable. New work belongs in a new
+`factory-v0.1`–`factory-v0.15` are all immutable. New work belongs in a new
 benchmark version or an experiment.
 
 ## Layout
 
 ```text
 benchmarks/
-  factory-v0.14/
+  factory-v0.15/
     benchmark.toml        # tasks, splits, seeds, budgets
     card.md               # benchmark card
     spec.md               # contract and expected result

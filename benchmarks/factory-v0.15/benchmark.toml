@@ -1,0 +1,47 @@
+# factory-v0.15 benchmark specification.
+
+[benchmark]
+name = "factory-v0.15"
+status = "frozen"
+tier = "causal-active-intervention"
+version = "0.15.0"
+date = "2026-11-29"
+world_version = "factory-0.1.0"
+plan = "active-intervention-v0.15"
+target_release = "0.16.0"
+command = ".venv/bin/python -m fabline benchmark-v15 --out results/factory-v0.15"
+expected = "benchmarks/factory-v0.15/expected/summary.json"
+check = ".venv/bin/python -m fabline benchmark-v15 --out results/factory-v0.15 --check-expected benchmarks/factory-v0.15/expected/summary.json"
+
+[task.active-intervention]
+id = "factory.causal.active-intervention.v1"
+status = "standard"
+node_count = 10
+pair_count = 45
+train_families = [0, 1]
+val_family = 2
+test_family = 3
+train_graphs_per_family = 80
+val_graphs = 40
+test_graphs = 80
+train_seed_start = 85000
+val_seed_start = 87000
+test_seed_start = 89000
+budget = 8
+noise = 0.05
+metrics = ["auroc", "average_precision", "accuracy", "balanced_accuracy", "macro_f1", "ece", "brier"]
+policies = ["random", "active_low", "active_high", "active_var", "active_uncertainty", "oracle_degree"]
+gates = [
+  "H1_task_validity",
+  "H2_active_gain",
+  "H3_edge_recovery",
+  "H4_precision",
+  "H5_calibration",
+  "H6_replay",
+  "H7_frozen_hash",
+]
+
+[expected]
+# Deterministic task layer; the checker uses its standard tolerance.
+rtol = 0.03
+atol = 0.02

@@ -40,6 +40,11 @@ from fabline.env.recipe import RecipeEnvConfig
 from fabline.env.sequential_crew import SequentialCrewConfig
 from fabline.env.three_crew_replan import ThreeCrewReplanConfig
 from fabline.env.wire_repair import WireRepairConfig
+from fabline.harness.active_intervention import (
+    ActiveInterventionConfig,
+    run_active_intervention,
+    write_active_intervention_report,
+)
 from fabline.harness.assembly_bom import (
     AssemblyBOMConfig,
     run_assembly_bom,
@@ -828,6 +833,45 @@ def cmd_junction_route(args: argparse.Namespace) -> int:
             sort_keys=True,
         )
     )
+    return 0
+
+
+def cmd_benchmark_v15(args: argparse.Namespace) -> int:
+    result = run_active_intervention(ActiveInterventionConfig())
+    path = write_active_intervention_report(args.out, result)
+    selected = result["selected"]
+    payload: dict[str, object] = {
+        "report": str(path),
+        "out": str(args.out),
+        "gates": result["gates"],
+        "challenge": result["challenge"],
+        "selected": selected,
+        "auroc": result["results"][selected]["test"]["auroc"],
+        "average_precision": result["results"][selected]["test"][
+            "average_precision"
+        ],
+    }
+    if args.check_expected:
+        try:
+            expected = json.loads(
+                Path(args.check_expected).read_text(encoding="utf-8")
+            )
+        except (OSError, json.JSONDecodeError) as exc:
+            print(
+                f"error: could not read expected summary "
+                f"{args.check_expected}: {exc}",
+                file=sys.stderr,
+            )
+            return 2
+        mismatches = compare_expected_summary(expected, result)
+        payload["check"] = {
+            "ok": not mismatches,
+            "mismatches": mismatches[:50],
+            "mismatch_count": len(mismatches),
+        }
+        print(json.dumps(payload, indent=2, sort_keys=True))
+        return 0 if not mismatches else 1
+    print(json.dumps(payload, indent=2, sort_keys=True))
     return 0
 
 
@@ -2113,6 +2157,42 @@ def cmd_causal_remove(args: argparse.Namespace) -> int:
     print(
         json.dumps(
             {"out": str(out), "rows": report["rows"], "views": report["views"]},
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_active_intervention(args: argparse.Namespace) -> int:
+    if args.pilot:
+        config = ActiveInterventionConfig(
+            train_seed_start=80_000,
+            val_seed_start=82_000,
+            test_seed_start=83_000,
+        )
+    else:
+        config = ActiveInterventionConfig(
+            train_seed_start=args.train_seed_start,
+            val_seed_start=args.val_seed_start,
+            test_seed_start=args.test_seed_start,
+            train_graphs_per_family=args.train_graphs,
+            val_graphs=args.val_graphs,
+            test_graphs=args.test_graphs,
+            budget=args.budget,
+            noise=args.noise,
+        )
+    report = run_active_intervention(config)
+    path = write_active_intervention_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "data": report["data"],
+                "selected": report["selected"],
+                "gates": report["gates"],
+                "challenge": report["challenge"],
+            },
             indent=2,
             sort_keys=True,
         )
@@ -4324,6 +4404,16 @@ def build_parser() -> argparse.ArgumentParser:
     benchmark_v14.add_argument("--check-expected", type=str, default=None)
     benchmark_v14.set_defaults(func=cmd_benchmark_v14)
 
+    benchmark_v15 = subparsers.add_parser(
+        "benchmark-v15",
+        help="run the factory-v0.15 active-intervention benchmark",
+    )
+    benchmark_v15.add_argument(
+        "--out", type=str, default="results/factory-v0.15"
+    )
+    benchmark_v15.add_argument("--check-expected", type=str, default=None)
+    benchmark_v15.set_defaults(func=cmd_benchmark_v15)
+
     stochastic_fault = subparsers.add_parser(
         "stochastic-fault",
         help="run stochastic fault detection under noisy sensors",
@@ -4865,6 +4955,24 @@ def build_parser() -> argparse.ArgumentParser:
     edge_recovery.add_argument("--interventions", type=int, default=16)
     edge_recovery.add_argument("--noise", type=float, default=0.05)
     edge_recovery.set_defaults(func=cmd_edge_recovery)
+
+    active_intervention = subparsers.add_parser(
+        "active-intervention",
+        help="run adaptive intervention selection for edge recovery",
+    )
+    active_intervention.add_argument(
+        "--out", type=str, default="results/active-intervention"
+    )
+    active_intervention.add_argument("--pilot", action="store_true")
+    active_intervention.add_argument("--train-seed-start", type=int, default=85000)
+    active_intervention.add_argument("--val-seed-start", type=int, default=87000)
+    active_intervention.add_argument("--test-seed-start", type=int, default=89000)
+    active_intervention.add_argument("--train-graphs", type=int, default=80)
+    active_intervention.add_argument("--val-graphs", type=int, default=40)
+    active_intervention.add_argument("--test-graphs", type=int, default=80)
+    active_intervention.add_argument("--budget", type=int, default=8)
+    active_intervention.add_argument("--noise", type=float, default=0.05)
+    active_intervention.set_defaults(func=cmd_active_intervention)
 
     benchmark_v02 = subparsers.add_parser(
         "benchmark-v02",
