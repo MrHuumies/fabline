@@ -568,6 +568,12 @@ The [full coverage review](coverage-review-0.8.0.md) consolidated the post-0.8.0
 surface and recommended the spatial/OOD redesign. 0102 closed that coverage
 gap; the merge topology remains a challenge. The two tiers must not be mixed.
 
+**Post-0.8.0 merge composition (0.10.0).** A follow-up benchmark version,
+`factory-v0.9`, freezes a queue-aware merge-composition task. Train on straight
++ shared-assembler merges; test on the held-out shared furnace. The queue-linear
+calibration reaches relative MAE 0.095; the generic CNN/MPNN are challenge
+diagnostics. `factory-v0.7` remains unchanged.
+
 ### 8.1 Goal
 
 Make layout and flow structure a first-class variable: larger/random layouts,

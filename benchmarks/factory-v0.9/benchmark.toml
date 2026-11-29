@@ -1,0 +1,40 @@
+# factory-v0.9 benchmark specification.
+
+[benchmark]
+name = "factory-v0.9"
+status = "frozen"
+tier = "spatial-composition"
+version = "0.9.0"
+date = "2026-11-29"
+world_version = "factory-0.1.0"
+plan = "merge-composition-v0.9"
+target_release = "0.10.0"
+command = ".venv/bin/python -m fabline benchmark-v09 --out results/factory-v0.9"
+expected = "benchmarks/factory-v0.9/expected/summary.json"
+check = ".venv/bin/python -m fabline benchmark-v09 --out results/factory-v0.9 --check-expected benchmarks/factory-v0.9/expected/summary.json"
+
+[task.merge-composition]
+id = "factory.throughput.merge-composition.v1"
+status = "standard"
+episode_ticks = 500
+warmup_ticks = 200
+horizon = 100
+sample_interval = 10
+target = "score_per_miner"
+train_seed_start = 800000
+train_seeds = 16
+validation_seed_start = 800016
+validation_seeds = 6
+test_seed_start = 800022
+test_seeds = 6
+heldout_seed_start = 820000
+heldout_seeds = 10
+train_layouts = ["base-16x8", "base-20x12", "base-24x16-twin", "merge-assembler-train"]
+heldout_layout = "merge-furnace-test"
+models = ["queue_linear", "queue_reference", "linear", "gbdt", "mlp", "mpnn", "cnn"]
+challenge_diagnostics = ["cnn", "mpnn"]
+gates = ["H1_base_skill", "H2_queue_linear_relative_mae", "H3_model_ordering", "H4_no_seed_leakage", "H5_metrics_complete"]
+
+[expected]
+rtol = 0.03
+atol = 0.02

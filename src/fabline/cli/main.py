@@ -205,6 +205,9 @@ from fabline.harness.merge_composition import (
     run_merge_composition,
     write_merge_composition_report,
 )
+from fabline.harness.merge_composition import (
+    build_expected_summary as build_merge_expected,
+)
 from fabline.harness.multi_crew import (
     run_crew_robustness,
     run_multi_crew,
@@ -772,6 +775,41 @@ def cmd_layout_shift(args: argparse.Namespace) -> int:
             sort_keys=True,
         )
     )
+    return 0
+
+
+def cmd_benchmark_v09(args: argparse.Namespace) -> int:
+    result = run_merge_composition(MergeCompositionConfig())
+    path = write_merge_composition_report(args.out, result)
+    summary = build_merge_expected(result)
+    payload: dict[str, object] = {
+        "report": str(path),
+        "out": str(args.out),
+        "gates": result["gates"],
+        "queue_linear": result["results"]["queue_linear"],
+        "queue_reference": result["results"]["queue_reference"],
+    }
+    if args.check_expected:
+        try:
+            expected = json.loads(
+                Path(args.check_expected).read_text(encoding="utf-8")
+            )
+        except (OSError, json.JSONDecodeError) as exc:
+            print(
+                f"error: could not read expected summary "
+                f"{args.check_expected}: {exc}",
+                file=sys.stderr,
+            )
+            return 2
+        mismatches = compare_expected_summary(expected, summary)
+        payload["check"] = {
+            "ok": not mismatches,
+            "mismatches": mismatches[:50],
+            "mismatch_count": len(mismatches),
+        }
+        print(json.dumps(payload, indent=2, sort_keys=True))
+        return 0 if not mismatches else 1
+    print(json.dumps(payload, indent=2, sort_keys=True))
     return 0
 
 
@@ -3805,6 +3843,16 @@ def build_parser() -> argparse.ArgumentParser:
         help="use the pilot merge-composition seeds",
     )
     merge_composition.set_defaults(func=cmd_merge_composition)
+
+    benchmark_v09 = subparsers.add_parser(
+        "benchmark-v09",
+        help="run the factory-v0.9 merge-composition benchmark",
+    )
+    benchmark_v09.add_argument(
+        "--out", type=str, default="results/factory-v0.9"
+    )
+    benchmark_v09.add_argument("--check-expected", type=str, default=None)
+    benchmark_v09.set_defaults(func=cmd_benchmark_v09)
 
     stochastic_fault = subparsers.add_parser(
         "stochastic-fault",

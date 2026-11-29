@@ -1,13 +1,13 @@
 # Experiment 0103 — Queue-aware merge composition
 
-- **Status:** complete (positive method result; not a benchmark freeze)
+- **Status:** complete (positive; frozen in `factory-v0.9`)
 - **Date:** 2026-11-29
 - **Type:** spatial method experiment
 - **Task candidate:** `factory.throughput.merge-composition.v1`
 - **Code:** `src/fabline/harness/merge_composition.py`
 - **CLI:** `python -m fabline merge-composition`
 - **Pre-registration:** [`preregistration.md`](preregistration.md)
-- **Benchmark:** `factory-v0.7` unchanged; `factory-v0.8` unchanged
+- **Benchmark:** [`factory-v0.9`](../../../benchmarks/factory-v0.9/card.md); `factory-v0.7` and `factory-v0.8` unchanged
 
 ## Result in one paragraph
 
@@ -19,8 +19,8 @@ one-dimensional linear calibration of the queueing feature reaches held-out
 reference (0.131), the CNN (0.367), and the entity MPNN (1.03). The held-out R²
 is negative (−1.10) because the merge target has small variance (std 2.50); a
 2.6-point bias dominates R². MAE/relative MAE is the meaningful metric here.
-All five registered gates pass. This is a positive method result and a candidate
-for a new benchmark version; it does not change frozen `factory-v0.7`.
+All five registered gates pass. The result is frozen as `factory-v0.9`
+(standard queue-aware task); it does not change frozen `factory-v0.7`.
 
 ## Setup
 
@@ -74,17 +74,17 @@ for a new benchmark version; it does not change frozen `factory-v0.7`.
   challenge with its R² gate. A new benchmark version with a relative-MAE gate
   and the queue-aware baseline is the next decision.
 
-## Freeze rule outcome
+## Freeze outcome
 
-H1–H5 pass: report the positive method result and recommend a new spatial
-benchmark version for merge composition. Do not modify `factory-v0.7`; do not
-tune 0103 after this block.
+H1–H5 pass: frozen as `factory-v0.9` with a relative-MAE gate and the
+queue-aware baseline. `factory-v0.7` remains a challenge with its own R² gate;
+do not tune 0103 after this block.
 
 ## Next
 
-1. Decide whether to freeze a `factory-v0.9` merge-composition task with a
-   relative-MAE gate and the queue-aware baseline.
-2. Keep the generic grid/graph merge result as the challenge reference.
+1. Generic bottleneck learning without a hand-crafted queue feature is still
+   open.
+2. A random merge grammar or route-control task is a new pre-registration.
 3. Do not treat the queue-linear result as a generic spatial win; it is a
    queueing-aware prior.
 

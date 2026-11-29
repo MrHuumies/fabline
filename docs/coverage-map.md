@@ -74,7 +74,7 @@ This document is a map, not a commitment to implement every row.
 | layout-shift (0099) | regression | padded grid / layout summary | superseded; large/random shifts kept the straight graph; diagnostic |
 | path-shift | regression | padded grid / entity graph | frozen standard in `factory-v0.7`; CNN gap 0.140; MPNN retention 0.988 |
 | merge-topology | regression | padded grid / entity graph | frozen challenge in `factory-v0.7`; best learned R² −86.5; queue reference 0.131 |
-| merge-composition | regression/compositional | topology + queue features | 0103 method positive; queue-linear relative MAE 0.095 vs CNN 0.367/MPNN 1.03; benchmark candidate |
+| merge-composition | regression/compositional | topology + queue features | frozen standard in `factory-v0.9`; queue-linear relative MAE 0.095 vs CNN 0.367/MPNN 1.03; generic models diagnostic |
 | stochastic fault detection | detection/calibration | noisy sensor window | frozen standard in `factory-v0.8`; MLP 0.823 balanced, ECE 0.012 |
 | POMDP maintenance | control/belief state | noisy sensor history | frozen challenge in `factory-v0.8`; filter 176.0/0.60 vs periodic 176.8/0.95; H3 fails |
 
@@ -372,10 +372,10 @@ superseded: those shifts kept the same straight-line graph.
 `factory-v0.7` is frozen in 0.9.0 (0102) with path-shift standard (CNN base
 0.973, bent/wall 0.832, gap 0.140; entity MPNN retention 0.988) and
 merge-topology challenge (best learned mean shift R² −86.5; queue reference max
-relative MAE 0.131). The post-freeze 0103 method experiment is positive: a
-queue-aware linear calibration reaches held-out relative MAE 0.095 on a
-compositional merge split, versus CNN 0.367 and MPNN 1.03. It is a benchmark
-candidate, not a change to `factory-v0.7`. `factory-v0.8` is frozen as the fault tier: detection (0100)
+relative MAE 0.131). The 0103 method experiment is positive: a queue-aware
+linear calibration reaches held-out relative MAE 0.095 on a compositional merge
+split, versus CNN 0.367 and MPNN 1.03. It is frozen as the standard
+`factory-v0.9` task; `factory-v0.7` is unchanged. `factory-v0.8` is frozen as the fault tier: detection (0100)
 is standard (MLP 0.823 balanced, ECE 0.012), POMDP maintenance (0101) is a
 challenge (filter 176.0/0.60 vs periodic 176.8/0.95; H3 fails by 0.8; oracle
 +17.5). 0.9.0 is published. The [full coverage review](coverage-review-0.8.0.md)

@@ -1,0 +1,101 @@
+{
+  "benchmark": "factory-v0.9",
+  "challenge_diagnostics": [
+    "cnn",
+    "mpnn"
+  ],
+  "date": "2026-11-29",
+  "plan": "merge-composition-v0.9",
+  "status": "frozen",
+  "task": {
+    "config": {
+      "heldout_count": 10,
+      "heldout_layout": "merge-furnace-test",
+      "heldout_seed_start": 820000,
+      "task": {
+        "episode_ticks": 500,
+        "horizon": 100,
+        "sample_interval": 10,
+        "warmup_ticks": 200
+      },
+      "test_seeds": [
+        800022,
+        800023,
+        800024,
+        800025,
+        800026,
+        800027
+      ],
+      "train_layouts": [
+        "base-16x8",
+        "base-20x12",
+        "base-24x16-twin",
+        "merge-assembler-train"
+      ],
+      "train_seeds": [
+        800000,
+        800001,
+        800002,
+        800003,
+        800004,
+        800005,
+        800006,
+        800007,
+        800008,
+        800009,
+        800010,
+        800011,
+        800012,
+        800013,
+        800014,
+        800015
+      ],
+      "val_seeds": [
+        800016,
+        800017,
+        800018,
+        800019,
+        800020,
+        800021
+      ]
+    },
+    "gates": {
+      "H1_base_skill": true,
+      "H2_queue_linear_relative_mae": true,
+      "H3_model_ordering": true,
+      "H4_no_seed_leakage": true,
+      "H5_metrics_complete": true
+    },
+    "hidden_label_mean": 27.619047164916992,
+    "hidden_label_std": 2.497164011001587,
+    "queue_linear": {
+      "base": {
+        "mae": 4.251700680272109,
+        "r2": 0.7227138643067847,
+        "rmse": 4.47023413226633
+      },
+      "base_relative_mae": 0.08325008058512784,
+      "heldout": {
+        "mae": 2.619046093168604,
+        "r2": -1.0999987182620012,
+        "rmse": 3.61873321792873
+      },
+      "heldout_relative_mae": 0.09482753251876984
+    },
+    "queue_reference": {
+      "heldout": {
+        "mae": 3.630952380952381,
+        "r2": -2.1142045454545464,
+        "rmse": 4.406772385447524
+      },
+      "heldout_relative_mae": 0.13146551940302223
+    },
+    "task": "factory.throughput.merge-composition.v1"
+  },
+  "tier": "spatial-composition",
+  "tolerance": {
+    "atol": 0.02,
+    "rtol": 0.03
+  },
+  "version": "0.9.0"
+}

@@ -1,15 +1,28 @@
 # Changelog
 
 All notable changes to FABLINE are recorded here. World and benchmark versions
-are pinned separately; see [`benchmarks/factory-v0.7/card.md`](benchmarks/factory-v0.7/card.md).
+are pinned separately; see [`benchmarks/factory-v0.9/card.md`](benchmarks/factory-v0.9/card.md).
 
 ## [Unreleased]
 
-- Add the queue-aware merge-composition method experiment (0103): train on
-  straight + shared-assembler merges, test on the held-out shared furnace. A
-  one-dimensional queue-feature calibration reaches relative MAE 0.095, versus
-  CNN 0.367 and MPNN 1.03. This is a positive method result and benchmark
-  candidate; `factory-v0.7` is unchanged.
+## [0.10.0] — 2026-11-29
+
+0.10.0 is the merge-composition release. It freezes `factory-v0.9` beside the
+immutable `factory-v0.7` and `factory-v0.8`.
+
+- Add the queue-aware merge-composition task (0103): train on straight layouts
+  plus the shared-assembler merge; test on the held-out shared-furnace merge.
+  A one-dimensional queue-feature calibration reaches held-out relative MAE
+  **0.095** (MAE 2.619; label mean 27.62), versus CNN 0.367 and entity MPNN
+  1.030. The raw queue reference is 0.131.
+- Freeze the task as **standard** for the queue-aware baseline; the generic
+  CNN/MPNN are challenge diagnostics. R² is negative because the shift variance
+  is small; relative MAE is the registered metric.
+- Add the `benchmark-v09` runner and a contract-based expected summary that
+  pins the deterministic queue/sklearn metrics and gates. Torch scores are
+  recorded but not compared exactly.
+- `factory-v0.7` (path-shift standard, merge-topology challenge) and
+  `factory-v0.8` (detection standard, POMDP challenge) remain immutable.
 
 ## [0.9.2] — 2026-11-29
 

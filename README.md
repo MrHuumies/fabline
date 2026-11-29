@@ -91,24 +91,25 @@ for provenance; `factory-v0.7` is the spatial tier, frozen after the fault tier.
 
 ## Benchmark
 
-The current benchmark is [`factory-v0.7`](benchmarks/factory-v0.7/card.md), the
-spatial tier:
+The current benchmark is [`factory-v0.9`](benchmarks/factory-v0.9/card.md), the
+queue-aware merge-composition task:
 
-- **path-shift** (standard): train on straight lines, test on bent and wall-gap
-  layouts; the entity MPNN retains 0.988 R² while the CNN drops 0.140;
-- **merge-topology** (challenge): train on straight lines, test on unseen
-  shared-furnace/shared-assembler merges; all learned models miss the bottleneck
-  (best learned mean shift R² −86.5), while the queueing reference reaches max
-  relative MAE 0.131;
-- two independent tasks, one checked-in expected summary and CI check.
+- train on straight layouts plus the shared-assembler merge; test on the held-out
+  shared-furnace merge;
+- queue-linear calibration: held-out relative MAE **0.095**; raw queue reference
+  0.131;
+- CNN 0.367 and entity MPNN 1.03 are challenge diagnostics;
+- relative MAE is the headline; R² is negative because the shift variance is
+  small.
 
 ```bash
-.venv/bin/python -m fabline spatial-v07 --out results/factory-v0.7
+.venv/bin/python -m fabline benchmark-v09 --out results/factory-v0.9
 ```
 
 The expected summary is in
-[`benchmarks/factory-v0.7/expected/summary.json`](benchmarks/factory-v0.7/expected/summary.json).
-`factory-v0.8` keeps the fault tier (detection standard, POMDP challenge);
+[`benchmarks/factory-v0.9/expected/summary.json`](benchmarks/factory-v0.9/expected/summary.json).
+`factory-v0.7` keeps the path-shift standard and merge-topology challenge;
+`factory-v0.8` the fault tier (detection standard, POMDP challenge);
 `factory-v0.6` the sequential-crew challenge, `factory-v0.5` the four-task
 assembly suite, `factory-v0.4` the eight-task coverage suite, and `factory-v0.3`
 the 12-task core; earlier benchmarks remain immutable.

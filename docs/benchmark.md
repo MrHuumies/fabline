@@ -3,24 +3,27 @@
 This document defines how methods are compared on FABLINE. The benchmark is a
 contract: frozen tasks, frozen splits, fixed budgets, standard reports.
 
-**Current package release:** `factory-v0.7` — see
-[`benchmarks/factory-v0.7/card.md`](../benchmarks/factory-v0.7/card.md). It is
-the spatial tier with two independent tasks:
+**Current package release:** `factory-v0.9` — see
+[`benchmarks/factory-v0.9/card.md`](../benchmarks/factory-v0.9/card.md). It is
+the queue-aware merge-composition task:
 
-- path-shift (standard): CNN base 0.973, bent/wall mean 0.832 (gap 0.140);
-  entity MPNN retention 0.988;
-- merge-topology (challenge): all learned models miss the shared-furnace/shared-
-  assembler bottleneck; best learned mean shift R² −86.5; queue reference max
-  relative MAE 0.131. The learned gate is not lowered.
+- train on straight lines + the shared-assembler merge; test on the held-out
+  shared-furnace merge;
+- queue-linear calibration relative MAE **0.095**; raw queue reference 0.131;
+- CNN 0.367 and MPNN 1.03 are challenge diagnostics;
+- relative MAE is the headline; R² is negative because the shift variance is
+  small.
 
-Run the spatial benchmark with:
+Run the merge-composition benchmark with:
 
 ```bash
-.venv/bin/python -m fabline spatial-v07 --out results/factory-v0.7
+.venv/bin/python -m fabline benchmark-v09 --out results/factory-v0.9
 ```
 
-The 0.8.0 fault tier (`factory-v0.8`) remains frozen and immutable. `factory-v0.6`
-(sequential-crew challenge) and earlier benchmarks remain immutable.
+`factory-v0.7` (path-shift standard, merge-topology challenge) and
+`factory-v0.8` (detection standard, POMDP challenge) remain frozen and
+immutable. `factory-v0.6` (sequential-crew challenge) and earlier benchmarks
+remain immutable.
 
 The `factory-v0.5` assembly suite and `factory-v0.4` coverage suite remain
 available. The `factory-v0.4` coverage suite adds an eight-task tier plus public

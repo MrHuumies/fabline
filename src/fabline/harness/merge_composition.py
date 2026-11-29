@@ -424,3 +424,36 @@ def write_merge_composition_report(
     path = out / "merge_composition_report.md"
     path.write_text("\n".join(lines), encoding="utf-8")
     return path
+
+
+def build_expected_summary(result: dict[str, Any]) -> dict[str, Any]:
+    """Machine-independent expected summary.
+
+    The queue-linear calibration and queue reference are deterministic. The
+    CNN/MPNN diagnostics are Torch CPU-sensitive, so their scores are recorded
+    in the report but not compared by the expected-summary check.
+    """
+
+    return {
+        "benchmark": "factory-v0.9",
+        "version": "0.9.0",
+        "status": "frozen",
+        "tier": "spatial-composition",
+        "plan": "merge-composition-v0.9",
+        "date": "2026-11-29",
+        "tolerance": {"rtol": 0.03, "atol": 0.02},
+        "challenge_diagnostics": ["cnn", "mpnn"],
+        "task": {
+            "task": result["task"],
+            "config": result["config"],
+            "gates": {
+                name: value
+                for name, value in result["gates"].items()
+                if isinstance(value, bool)
+            },
+            "queue_linear": result["results"]["queue_linear"],
+            "queue_reference": result["results"]["queue_reference"],
+            "hidden_label_mean": result["hidden_label_mean"],
+            "hidden_label_std": result["hidden_label_std"],
+        },
+    }
