@@ -147,6 +147,7 @@ pre-registration is required.
 - Deep/offline RL at 10k steps (0092).
 - Fixed-graph junction route control (0105): challenge; H3 not lowered.
 - Joint-action BC on sequential crews (0114): 0.0/0.04 vs assigned 33.6/1.00; H2/H3 fail.
+- PPO on order control (0115): 247.3/1.00 at 100k vs random 243.2, BC 257.2, Q 259.5; H1/H3 fail.
 - POMDP maintenance (0101): challenge; H3 not lowered.
 - Merge-topology (0102): challenge; H3 not lowered.
 
@@ -157,7 +158,7 @@ pre-registration is required.
    edges or clusters.
 2. Learned multi-agent policies remain a high-cost, high-risk candidate; the
    current task is a challenge and joint-action BC is closed.
-3. A larger deep/offline RL budget is a method follow-up.
+3. Deep/offline RL through 100k PPO is closed; a different objective is a new pre-registration.
 4. Generative grammar needs a richer content grammar before a model task.
 
 ## What not to add yet

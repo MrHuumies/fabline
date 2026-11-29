@@ -191,5 +191,7 @@ The current frozen benchmark is documented separately in
 
 - [0114 — Joint-action BC on sequential crews](0114-crew-joint-bc/summary.md) — negative; joint BC 0.0/0.04 vs assigned 33.6/1.00; H2/H3 fail; `factory-v0.6` stays a challenge.
 
+- [0115 — Larger-budget PPO on order control](0115-order-rl-100k/summary.md) — negative; PPO100k 247.3/1.00 vs random 243.2, BC 257.2, Q 259.5; H1/H3 fail; PPO closed at 100k.
+
 The `factory-v0.18` card is in
 [`benchmarks/factory-v0.18/card.md`](../../benchmarks/factory-v0.18/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
