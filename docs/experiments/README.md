@@ -187,5 +187,7 @@ The current frozen benchmark is documented separately in
 
 - [0112 — Latent-edge recovery](0112-latent-edge/summary.md) — positive; combined GBDT 0.975 AUROC / 0.911 AP vs correlation 0.918 / 0.680; frozen as the standard `factory-v0.17` task.
 
-The `factory-v0.17` card is in
-[`benchmarks/factory-v0.17/card.md`](../../benchmarks/factory-v0.17/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
+- [0113 — Latent-cluster recovery](0113-latent-cluster/summary.md) — positive; combined MLP 0.852 ARI / 0.8125 exact vs correlation 0.764 / 0.725; frozen as the standard `factory-v0.18` task.
+
+The `factory-v0.18` card is in
+[`benchmarks/factory-v0.18/card.md`](../../benchmarks/factory-v0.18/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

@@ -3,17 +3,18 @@
 This document defines how methods are compared on FABLINE. The benchmark is a
 contract: frozen tasks, frozen splits, fixed budgets, standard reports.
 
-**Current benchmark:** [`factory-v0.17`](../benchmarks/factory-v0.17/card.md)
-(latent-edge recovery, standard). Run it with:
+**Current benchmark:** [`factory-v0.18`](../benchmarks/factory-v0.18/card.md)
+(latent-cluster recovery, standard). Run it with:
 
 ```bash
-.venv/bin/python -m fabline benchmark-v17 --out results/factory-v0.17
-.venv/bin/python -m fabline benchmark-v17 --out results/factory-v0.17 \
-  --check-expected benchmarks/factory-v0.17/expected/summary.json
+.venv/bin/python -m fabline benchmark-v18 --out results/factory-v0.18
+.venv/bin/python -m fabline benchmark-v18 --out results/factory-v0.18 \
+  --check-expected benchmarks/factory-v0.18/expected/summary.json
 ```
 
 | Benchmark | Status | Headline |
 |---|---|---|
+| `factory-v0.18` | standard | latent cluster; combined MLP ARI 0.852 |
 | `factory-v0.17` | standard | latent edge; combined GBDT AUROC 0.975 / AP 0.911 |
 | `factory-v0.16` | standard | latent confounder; GBDT AUROC 0.800 / AP 0.681 |
 | `factory-v0.15` | standard | active intervention; active-low AUROC 0.834 / AP 0.776 |
@@ -42,10 +43,10 @@ and caveats. Do not copy benchmark numbers into new protocol docs.
 A benchmark release is a set of tasks with pinned versions:
 
 ```text
-benchmark: factory-v0.17
-reference: factory-v0.16
+benchmark: factory-v0.18
+reference: factory-v0.17
 tasks:
-  - latent-edge
+  - latent-cluster
 splits: topology-grouped train / val / test; fixed seeds per task
 seeds: fixed per task; see benchmark.toml
 budgets: per task

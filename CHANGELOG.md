@@ -1,9 +1,27 @@
 # Changelog
 
 All notable changes to FABLINE are recorded here. World and benchmark versions
-are pinned separately; see [`benchmarks/factory-v0.17/card.md`](benchmarks/factory-v0.17/card.md).
+are pinned separately; see [`benchmarks/factory-v0.18/card.md`](benchmarks/factory-v0.18/card.md).
 
 ## [Unreleased]
+
+## [0.19.0] — 2026-11-30
+
+0.19.0 is the latent-cluster release. It freezes `factory-v0.18` as a causal
+**standard** task beside the immutable `factory-v0.7`–`factory-v0.17`.
+
+- Add the latent-cluster recovery task (0113): recover two latent groups of
+  three observed nodes each from 16 interventions, using pair features plus
+  response correlation.
+- Correlation plus top-6 clustering reaches ARI **0.764** / exact **0.725**;
+  combined MLP reaches **0.852 ARI / 0.8125 exact / 0.948 pair AP / 0.005
+  ECE**. All eight gates pass.
+- This is cluster-level latent-structure recovery, not hidden-node identity
+  recovery.
+- Add the `benchmark-v18` runner and a deterministic expected summary.
+- `factory-v0.17`, `factory-v0.16`, `factory-v0.15`, `factory-v0.14`,
+  `factory-v0.13`, `factory-v0.12`, `factory-v0.11`, `factory-v0.10`,
+  `factory-v0.9`, `factory-v0.8`, and `factory-v0.7` remain immutable.
 
 ## [0.18.0] — 2026-11-29
 

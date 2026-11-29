@@ -205,6 +205,11 @@ from fabline.harness.junction_route import (
     run_junction_route,
     write_junction_route_report,
 )
+from fabline.harness.latent_cluster import (
+    LatentClusterConfig,
+    run_latent_cluster,
+    write_latent_cluster_report,
+)
 from fabline.harness.latent_confounder import (
     LatentConfounderConfig,
     run_latent_confounder,
@@ -843,6 +848,46 @@ def cmd_junction_route(args: argparse.Namespace) -> int:
             sort_keys=True,
         )
     )
+    return 0
+
+
+def cmd_benchmark_v18(args: argparse.Namespace) -> int:
+    result = run_latent_cluster(LatentClusterConfig())
+    path = write_latent_cluster_report(args.out, result)
+    selected = result["selected"]
+    payload: dict[str, object] = {
+        "report": str(path),
+        "out": str(args.out),
+        "gates": result["gates"],
+        "challenge": result["challenge"],
+        "selected": selected,
+        "ari": result["results"][selected]["test"]["ari"],
+        "exact": result["results"][selected]["test"]["exact"],
+        "average_precision": result["results"][selected]["test"][
+            "average_precision"
+        ],
+    }
+    if args.check_expected:
+        try:
+            expected = json.loads(
+                Path(args.check_expected).read_text(encoding="utf-8")
+            )
+        except (OSError, json.JSONDecodeError) as exc:
+            print(
+                f"error: could not read expected summary "
+                f"{args.check_expected}: {exc}",
+                file=sys.stderr,
+            )
+            return 2
+        mismatches = compare_expected_summary(expected, result)
+        payload["check"] = {
+            "ok": not mismatches,
+            "mismatches": mismatches[:50],
+            "mismatch_count": len(mismatches),
+        }
+        print(json.dumps(payload, indent=2, sort_keys=True))
+        return 0 if not mismatches else 1
+    print(json.dumps(payload, indent=2, sort_keys=True))
     return 0
 
 
@@ -2245,6 +2290,42 @@ def cmd_causal_remove(args: argparse.Namespace) -> int:
     print(
         json.dumps(
             {"out": str(out), "rows": report["rows"], "views": report["views"]},
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_latent_cluster(args: argparse.Namespace) -> int:
+    if args.pilot:
+        config = LatentClusterConfig(
+            train_seed_start=100_000,
+            val_seed_start=102_000,
+            test_seed_start=103_000,
+        )
+    else:
+        config = LatentClusterConfig(
+            train_seed_start=args.train_seed_start,
+            val_seed_start=args.val_seed_start,
+            test_seed_start=args.test_seed_start,
+            train_graphs_per_family=args.train_graphs,
+            val_graphs=args.val_graphs,
+            test_graphs=args.test_graphs,
+            interventions=args.interventions,
+            noise=args.noise,
+        )
+    report = run_latent_cluster(config)
+    path = write_latent_cluster_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "data": report["data"],
+                "selected": report["selected"],
+                "gates": report["gates"],
+                "challenge": report["challenge"],
+            },
             indent=2,
             sort_keys=True,
         )
@@ -4598,6 +4679,16 @@ def build_parser() -> argparse.ArgumentParser:
     benchmark_v17.add_argument("--check-expected", type=str, default=None)
     benchmark_v17.set_defaults(func=cmd_benchmark_v17)
 
+    benchmark_v18 = subparsers.add_parser(
+        "benchmark-v18",
+        help="run the factory-v0.18 latent-cluster benchmark",
+    )
+    benchmark_v18.add_argument(
+        "--out", type=str, default="results/factory-v0.18"
+    )
+    benchmark_v18.add_argument("--check-expected", type=str, default=None)
+    benchmark_v18.set_defaults(func=cmd_benchmark_v18)
+
     stochastic_fault = subparsers.add_parser(
         "stochastic-fault",
         help="run stochastic fault detection under noisy sensors",
@@ -5201,6 +5292,24 @@ def build_parser() -> argparse.ArgumentParser:
         "--children-per-confounder", type=int, default=3
     )
     latent_edge.set_defaults(func=cmd_latent_edge)
+
+    latent_cluster = subparsers.add_parser(
+        "latent-cluster",
+        help="run latent-cluster recovery",
+    )
+    latent_cluster.add_argument(
+        "--out", type=str, default="results/latent-cluster"
+    )
+    latent_cluster.add_argument("--pilot", action="store_true")
+    latent_cluster.add_argument("--train-seed-start", type=int, default=120000)
+    latent_cluster.add_argument("--val-seed-start", type=int, default=122000)
+    latent_cluster.add_argument("--test-seed-start", type=int, default=123000)
+    latent_cluster.add_argument("--train-graphs", type=int, default=80)
+    latent_cluster.add_argument("--val-graphs", type=int, default=40)
+    latent_cluster.add_argument("--test-graphs", type=int, default=80)
+    latent_cluster.add_argument("--interventions", type=int, default=16)
+    latent_cluster.add_argument("--noise", type=float, default=0.05)
+    latent_cluster.set_defaults(func=cmd_latent_cluster)
 
     benchmark_v02 = subparsers.add_parser(
         "benchmark-v02",

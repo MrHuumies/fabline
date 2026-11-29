@@ -31,7 +31,7 @@ This document is a map, not a commitment to implement every row.
 
 ## Current frozen benchmark
 
-**`factory-v0.17`** (latent-edge recovery, standard) is current. The frozen
+**`factory-v0.18`** (latent-cluster recovery, standard) is current. The frozen
 ladder is:
 
 | Benchmark | Tier | Status |
@@ -47,6 +47,7 @@ ladder is:
 | `factory-v0.15` | causal | adaptive intervention selection standard |
 | `factory-v0.16` | causal | latent-confounder robustness standard |
 | `factory-v0.17` | causal | latent-edge recovery standard |
+| `factory-v0.18` | causal | latent-cluster recovery standard |
 
 `factory-v0.1`–`factory-v0.6` remain frozen for provenance. See
 [`benchmarks/README.md`](../benchmarks/README.md) for links and
@@ -64,7 +65,7 @@ ladder is:
 | Control / RL | partial | small discrete tasks; deep RL negative at 10k; dynamic demand standard |
 | Offline / imitation | partial | scripted demos + BC; no offline RL |
 | Planning / world models | partial | true-simulator planning positive; linear and nonlinear learned transition models negative |
-| Causal / counterfactual | strong | task-level removal, root-cause diagnosis, edge recovery, active intervention, confounder robustness, pair-level latent edges; full latent-graph recovery absent |
+| Causal / counterfactual | strong | task-level removal, root-cause diagnosis, edge recovery, active intervention, confounder robustness, pair-level latent edges, latent clusters; hidden-node identity recovery absent |
 | Self-supervised | strong | next-state, masked-grid, control-dynamics |
 | Robustness / OOD | partial | path shift, stochastic power, dynamic demand; no adversarial shift |
 | Uncertainty / calibration | partial | power/fault calibration; POMDP challenge |
@@ -87,7 +88,7 @@ ladder is:
 | Model-free RL | sequential credit assignment | small tabular/scripted tasks; deep RL negative | sparse rewards, partial observability, multi-objective | dynamic demand, multi-agent |
 | Offline RL / BC | offline policy learning | scripted demos + BC | distribution shift, extrapolation, recovery | offline shift tasks |
 | Multi-agent RL | coordination/communication | centralized assignment and recall (debug) | shared resources, partial views, repeated failure | multi-agent workers |
-| Causal models | interventions and counterfactuals | removal, root-cause diagnosis, edge recovery, active intervention, confounder robustness, pair-level latent edges | full latent-graph recovery, unknown node sets | latent-graph task |
+| Causal models | interventions and counterfactuals | removal, root-cause diagnosis, edge recovery, active intervention, confounder robustness, pair-level latent edges, latent clusters | hidden-node identities, full latent graph | hidden-node task |
 | Generative models | distribution matching | none | validity, diversity, constraint satisfaction | layout/recipe generation |
 
 ## Model × benchmark matrix
@@ -125,7 +126,8 @@ Scores are qualitative: **diagnostic value**, **reuse of existing code**, and
 | Adaptive intervention (implemented 0110) | active selection, budget allocation | intervention selection | medium | medium | **P1** |
 | Latent-confounder robustness (implemented 0111) | hidden confounding | confounder-robust edge recovery | medium | medium | **P1** |
 | Latent-edge recovery (implemented 0112) | latent pair structure | pair-level latent-edge recovery | medium | medium | **P1** |
-| Full latent-graph recovery | hidden nodes, unknown node sets | hidden-node and edge recovery | medium | high | **P1** |
+| Latent-cluster recovery (implemented 0113) | latent group structure | cluster recovery | medium | medium | **P1** |
+| Hidden-node identity recovery | hidden nodes, unknown node sets | hidden-node and edge recovery | medium | high | **P1** |
 | Multi-agent workers/vehicles | coordination, communication, credit assignment, partial views | cooperative control, communication limits, agent failure | low | high | **P1** |
 | Deep/offline RL at a larger budget | sample efficiency, credit assignment | control under shift | medium | high | **P2** |
 | Routing / trains / long-distance logistics | long-horizon planning, nonlocal dependencies | routing, build-order, throughput under delay | low | medium | **P2** |
@@ -149,8 +151,9 @@ pre-registration is required.
 
 ## Next
 
-1. The strongest remaining causal candidate is **full latent-graph recovery**:
-   recover hidden node identities and edges, not only a pair-level latent mask.
+1. The strongest remaining causal candidate is **hidden-node identity
+   recovery**: recover hidden nodes and a full latent graph, not only pair-level
+   edges or clusters.
 2. Learned multi-agent policies remain a high-cost, high-risk candidate; the
    current task is a challenge.
 3. A larger deep/offline RL budget is a method follow-up.
@@ -182,7 +185,7 @@ pre-registration is required.
 ## Open questions
 
 - Can a model recover hidden node identities and the full latent graph, not only
-  a pair-level latent-edge mask? 0112 is pair-level latent-edge recovery.
+  pair-level edges or clusters? 0112/0113 are partial latent-structure tasks.
 - Does a learned acquisition policy beat the active-low heuristic on 0110, or is
   upstream-first sufficient?
 - Does an end-to-end MPNN improve on the 0108 graph-feature baseline, or is the

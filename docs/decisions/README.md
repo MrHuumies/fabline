@@ -54,3 +54,4 @@ Architecture decision records. New behavior or scope changes need an ADR.
 - [0051 — Adaptive intervention selection](0051-active-intervention.md) — accepted; standard `factory-v0.15` task.
 - [0052 — Latent-confounder robustness](0052-latent-confounder.md) — accepted; standard `factory-v0.16` task.
 - [0053 — Latent-edge recovery](0053-latent-edge.md) — accepted; standard `factory-v0.17` task.
+- [0054 — Latent-cluster recovery](0054-latent-cluster.md) — accepted; standard `factory-v0.18` task.
