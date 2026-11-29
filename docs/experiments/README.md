@@ -167,5 +167,7 @@ The current frozen benchmark is documented separately in
 
 - [0102 — Spatial path-shift and merge-topology](0102-spatial-v07/summary.md) — path-shift standard (CNN gap 0.140, MPNN retention 0.988); merge-topology challenge (learned R² −86.5; queue reference 0.131); frozen as `factory-v0.7`.
 
+- [0103 — Queue-aware merge composition](0103-merge-composition/summary.md) — positive method result; queue-linear held-out relative MAE 0.095 vs CNN 0.367 and MPNN 1.03; benchmark candidate, not frozen.
+
 The `factory-v0.3` freeze review is in
 [`benchmarks/factory-v0.3/freeze-review.md`](../../benchmarks/factory-v0.3/freeze-review.md).

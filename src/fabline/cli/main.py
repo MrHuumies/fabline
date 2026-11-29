@@ -200,6 +200,11 @@ from fabline.harness.maintenance_calibration import (
     run_maintenance_calibration,
     write_maintenance_calibration_report,
 )
+from fabline.harness.merge_composition import (
+    MergeCompositionConfig,
+    run_merge_composition,
+    write_merge_composition_report,
+)
 from fabline.harness.multi_crew import (
     run_crew_robustness,
     run_multi_crew,
@@ -762,6 +767,36 @@ def cmd_layout_shift(args: argparse.Namespace) -> int:
                 "report": str(path),
                 "dataset": report["dataset"],
                 "gates": report["gates"],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_merge_composition(args: argparse.Namespace) -> int:
+    if args.pilot:
+        config = replace(
+            MergeCompositionConfig(),
+            train_seeds=tuple(range(700_000, 700_016)),
+            val_seeds=tuple(range(700_016, 700_022)),
+            test_seeds=tuple(range(700_022, 700_028)),
+            heldout_seed_start=720_000,
+        )
+    else:
+        config = MergeCompositionConfig()
+    result = run_merge_composition(config)
+    path = write_merge_composition_report(args.out, result)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": result["gates"],
+                "queue_linear": result["results"]["queue_linear"],
+                "queue_reference": result["results"]["queue_reference"],
+                "mpnn": result["results"]["mpnn"],
+                "cnn": result["results"]["cnn"],
             },
             indent=2,
             sort_keys=True,
@@ -3756,6 +3791,20 @@ def build_parser() -> argparse.ArgumentParser:
     )
     spatial_v07.add_argument("--check-expected", type=str, default=None)
     spatial_v07.set_defaults(func=cmd_spatial_v07)
+
+    merge_composition = subparsers.add_parser(
+        "merge-composition",
+        help="run the queue-aware merge composition experiment",
+    )
+    merge_composition.add_argument(
+        "--out", type=str, default="results/merge-composition"
+    )
+    merge_composition.add_argument(
+        "--pilot",
+        action="store_true",
+        help="use the pilot merge-composition seeds",
+    )
+    merge_composition.set_defaults(func=cmd_merge_composition)
 
     stochastic_fault = subparsers.add_parser(
         "stochastic-fault",

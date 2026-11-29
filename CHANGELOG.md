@@ -5,6 +5,12 @@ are pinned separately; see [`benchmarks/factory-v0.7/card.md`](benchmarks/factor
 
 ## [Unreleased]
 
+- Add the queue-aware merge-composition method experiment (0103): train on
+  straight + shared-assembler merges, test on the held-out shared furnace. A
+  one-dimensional queue-feature calibration reaches relative MAE 0.095, versus
+  CNN 0.367 and MPNN 1.03. This is a positive method result and benchmark
+  candidate; `factory-v0.7` is unchanged.
+
 ## [0.9.2] — 2026-11-29
 
 0.9.2 is a check-only patch. It makes the `factory-v0.7` expected-summary check

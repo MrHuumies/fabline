@@ -60,6 +60,12 @@ gap 0.140; entity MPNN retains 0.988), and **merge-topology** is a challenge
 0099 large/random candidate was superseded because it kept the same straight-line
 production graph.
 
+A post-freeze method experiment (0103) is positive on a **compositional** merge
+split: train on straight + shared-assembler merges, test on the held-out shared
+furnace. A queue-aware linear calibration reaches relative MAE 0.095, versus CNN
+0.367 and MPNN 1.03. It is a candidate for a new merge-composition benchmark;
+`factory-v0.7` itself is unchanged.
+
 The 0.8.0 fault tier is [`factory-v0.8`](factory-v0.8/spec.md), frozen on
 2026-11-28 with two independent tasks: stochastic fault detection (standard) and
 POMDP preventive maintenance (challenge). Detection reaches MLP 0.823 balanced /
