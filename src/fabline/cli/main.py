@@ -230,6 +230,11 @@ from fabline.harness.latent_edge import (
     run_latent_edge,
     write_latent_edge_report,
 )
+from fabline.harness.layout_action_neural import (
+    LayoutActionNeuralConfig,
+    run_layout_action_neural,
+    write_layout_action_neural_report,
+)
 from fabline.harness.layout_actions import (
     LayoutActionAuditConfig,
     run_layout_action_audit,
@@ -2376,6 +2381,30 @@ def cmd_crew_layout_ranker(args: argparse.Namespace) -> int:
                     }
                     for name, row in report["results"].items()
                 },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_layout_action_neural(args: argparse.Namespace) -> int:
+    config = LayoutActionNeuralConfig(
+        train_layouts=args.train_layouts,
+        samples=args.samples,
+        seed_start=args.seed_start,
+        epochs=args.epochs,
+    )
+    report = run_layout_action_neural(config)
+    path = write_layout_action_neural_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": report["results"],
             },
             indent=2,
             sort_keys=True,
@@ -5574,6 +5603,19 @@ def build_parser() -> argparse.ArgumentParser:
     layout_gru.add_argument("--seed-start", type=int, default=30000)
     layout_gru.add_argument("--epochs", type=int, default=12)
     layout_gru.set_defaults(func=cmd_layout_gru)
+
+    layout_action_neural = subparsers.add_parser(
+        "layout-action-neural",
+        help="audit the neural rewrite-action layout policy",
+    )
+    layout_action_neural.add_argument(
+        "--out", type=str, default="results/layout-action-neural"
+    )
+    layout_action_neural.add_argument("--train-layouts", type=int, default=2000)
+    layout_action_neural.add_argument("--samples", type=int, default=200)
+    layout_action_neural.add_argument("--seed-start", type=int, default=40000)
+    layout_action_neural.add_argument("--epochs", type=int, default=60)
+    layout_action_neural.set_defaults(func=cmd_layout_action_neural)
 
     crew_layout_ranker = subparsers.add_parser(
         "crew-layout-ranker",
