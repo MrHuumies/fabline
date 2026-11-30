@@ -75,8 +75,10 @@ audit. A benchmark freeze is a separate decision.
 
 ## Follow-ups
 
-- [ ] Implement core state/config/actions/logistics and default-hash tests.
-- [ ] Add `junctions` observation, junction action mask, and headless smoke.
+- [x] Implement core state/config/actions/logistics, junction action mask, and
+  default-hash tests.
+- [ ] Add `junctions` observation, base-view rejection, and headless smoke.
+- [ ] Pin `JunctionConfig` in replay manifests for junction-enabled runs.
 - [ ] Audit throughput/backpressure against the 0123–0126 proxy.
 - [ ] Decide separately whether a benchmark freeze is justified.
 - [ ] Keep the frozen ladder unchanged.

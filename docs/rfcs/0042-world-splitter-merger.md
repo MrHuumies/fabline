@@ -129,6 +129,8 @@ No hidden updates in observations or the renderer.
 - Stable entity IDs and the existing sorted-intent order decide conflicts.
 - No RNG and no time-seeded behavior. Same seed plus actions equals the same
   state hash.
+- Replay records and manifests must pin `JunctionConfig` when it is enabled;
+  no current frozen replay or benchmark uses junction mode.
 - Default states remain byte-identical; a frozen-hash test gates this.
 
 ### Events

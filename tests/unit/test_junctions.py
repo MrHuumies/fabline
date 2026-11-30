@@ -250,3 +250,14 @@ def test_junction_action_index_round_trip() -> None:
             8,
             12,
         )
+
+
+def test_enabling_junctions_does_not_change_default_state() -> None:
+    plain = FactoryWorld(FactoryConfig())
+    junction = FactoryWorld(FactoryConfig(), junctions=JunctionConfig(enabled=True))
+    plain.reset(12345)
+    junction.reset(12345)
+    plain.run_ticks(20)
+    junction.run_ticks(20)
+    assert plain.state_hash() == junction.state_hash()
+    assert junction.clone().junctions.enabled is True
