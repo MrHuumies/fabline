@@ -38,6 +38,8 @@ ENTITY_COLORS = {
     EntityType.FURNACE: (190, 98, 72),
     EntityType.ASSEMBLER: (148, 106, 206),
     EntityType.DEPOT: (70, 128, 220),
+    EntityType.SPLITTER: (210, 170, 60),
+    EntityType.MERGER: (60, 180, 190),
 }
 ITEM_COLORS = {
     Item.ORE: (230, 150, 70),
@@ -217,6 +219,27 @@ class FactoryView:
                         (rect.centerx, rect.bottom - 5),
                         (rect.left + 5, rect.centery),
                     ],
+                )
+            elif entity.type is EntityType.SPLITTER:
+                pygame.draw.polygon(
+                    self.surface,
+                    (100, 80, 20),
+                    [
+                        (rect.centerx, rect.top + 5),
+                        (rect.right - 5, rect.bottom - 5),
+                        (rect.left + 5, rect.bottom - 5),
+                    ],
+                )
+            elif entity.type is EntityType.MERGER:
+                pygame.draw.rect(
+                    self.surface,
+                    (25, 80, 90),
+                    pygame.Rect(
+                        rect.centerx - self.tile // 8,
+                        rect.centery - self.tile // 8,
+                        self.tile // 4,
+                        self.tile // 4,
+                    ),
                 )
 
             if entity.faulted:

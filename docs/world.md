@@ -50,9 +50,11 @@ These are starting values, not sacred constants. They live in a typed config.
 
 Later entities (deferred): power pole, chest, underground belt, train, fluid
 pipe, repair bot. Generators are pre-placed infrastructure in the current power
-mechanic, not entities. Splitter/merger entities are designed as an opt-in
-mechanic under [RFC 0042](rfcs/0042-world-splitter-merger.md) / [ADR 0056](decisions/0056-world-splitter-merger.md);
-implementation is pending and the default world is unchanged.
+mechanic, not entities. Splitter/merger entities are an opt-in
+mechanic under [RFC 0042](rfcs/0042-world-splitter-merger.md) / [ADR 0056](decisions/0056-world-splitter-merger.md).
+Phase 1 (state, build actions, logistics, default-hash guard) is implemented;
+the `junctions` observation and throughput audit are pending. The default world
+is unchanged.
 
 ## Items
 

@@ -1,6 +1,6 @@
 # RFC 0042 — Opt-in world splitter/merger entities
 
-- **Status:** accepted; implementation pending
+- **Status:** accepted; phase 1 implemented (core routing, action mask, default-hash guard); observation and task audit pending
 - **Author:** FABLINE
 - **Date:** 2026-11-30
 - **Related:** [coverage map](../coverage-map.md),
@@ -64,12 +64,16 @@ entity list only when built, so default states are byte-identical.
 
 ### Build, remove, rotate
 
+Phase 1 implements the core state, build actions, action mask, logistics routing,
+events, and default-hash guard. The `junctions.v1` observation and a
+throughput/backpressure task remain pending.
+
 - `ActionOp.BUILD` accepts `SPLITTER`/`MERGER` only when junctions are enabled.
 - They require an empty tile, respect the entity budget, and require a direction.
 - Remove and rotate work like belts. Rotating a splitter keeps its route phase;
   the next push uses the new facing/side geometry.
 - The default `action_mask` shape `(5, 5, H, W, 4)` is unchanged. Junction worlds
-  use `junction_action_mask` with shape `(5, 7, H, W, 4)` and the same semantics
+  use `junction_action_mask` with shape `(5, 8, H, W, 4)` and the same semantics
   for the first five entity columns.
 
 ### Routing
@@ -161,7 +165,7 @@ stays 5 in the base adapters so sensor normalization is unchanged.
 |---|---|---|
 | `FactoryConfig` | unchanged | plus `JunctionConfig` |
 | `EntityType` | 1–5 | adds 6/7 |
-| action mask | `(5, 5, H, W, 4)` | `(5, 7, H, W, 4)` |
+| action mask | `(5, 5, H, W, 4)` | `(5, 8, H, W, 4)` |
 | `grid` / `entities` / `vector` | unchanged | rejected for junction states |
 | `junctions` view | absent | required |
 | `sensors` | base count 5 | junction entities out of domain |
@@ -193,6 +197,24 @@ stays 5 in the base adapters so sensor normalization is unchanged.
   deterministic. Mitigation: lowest stable entity ID wins, tested directly.
 - **Scope creep.** A splitter/merger entity is not a full belt-lane system.
   Keep v1 to one-item routing and one side output.
+
+## Implementation status (phase 1)
+
+Implemented in `src/fabline/worlds/factory/junctions.py`,
+`state.py`, `actions.py`, and `world.py`:
+
+- opt-in `JunctionConfig`;
+- splitter/merger entity types and `route_phase`;
+- build/remove/rotate and `junction_action_mask` `(5, 8, H, W, 4)`;
+- alternating splitter routing and one-item merger routing;
+- `splitter_routed`/`merger_received` events;
+- `BASE_ENTITY_TYPE_COUNT = 5` for sensor compatibility;
+- default-hash regression tests.
+
+`tests/unit/test_junctions.py` covers the default hashes, opt-in build rules,
+splitter alternation/backpressure, merger conflict resolution, and determinism.
+The `junctions.v1` observation, base-view rejection, and throughput audit are
+phase 2.
 
 ## Test plan
 

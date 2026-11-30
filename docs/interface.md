@@ -260,7 +260,7 @@ typed error and leave the state unchanged.
 
 ### `junction_build.v1` (planned, RFC 0042)
 
-The opt-in junction action surface. The mask shape is `(5, 7, H, W, 4)`; entity
+The opt-in junction action surface. The mask shape is `(5, 8, H, W, 4)`; entity
 columns 6/7 are splitter/merger and are legal only when
 `JunctionConfig(enabled=True)`. The first five entity columns keep the
 `grid_build.v2` semantics. The default action mask and frozen actions are

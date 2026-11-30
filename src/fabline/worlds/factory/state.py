@@ -28,6 +28,14 @@ class EntityType(IntEnum):
     FURNACE = 3
     ASSEMBLER = 4
     DEPOT = 5
+    # Opt-in junction types; absent from default worlds.
+    SPLITTER = 6
+    MERGER = 7
+
+
+# Frozen adapters normalize against the base five types. Junction states use
+# the separate junctions view.
+BASE_ENTITY_TYPE_COUNT = 5
 
 
 class Direction(IntEnum):
@@ -108,6 +116,7 @@ class Entity:
     brownout_ticks: int = 0
     byproduct: int = 0
     recipe: int = 0
+    route_phase: int = 0
 
     def total_input(self) -> int:
         return sum(self.input_buffer.values())
@@ -141,6 +150,7 @@ class Entity:
             or self.brownout_ticks
             or self.byproduct
             or self.recipe
+            or self.route_phase
         ):
             result["wear"] = self.wear
             result["faulted"] = self.faulted
@@ -153,6 +163,7 @@ class Entity:
             result["brownout_ticks"] = self.brownout_ticks
             result["byproduct"] = self.byproduct
             result["recipe"] = self.recipe
+            result["route_phase"] = self.route_phase
         return result
 
 

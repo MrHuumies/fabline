@@ -10,14 +10,16 @@ import numpy as np
 from fabline.core.events import Event
 
 from .actions import Action, action_mask, apply_action
+from .actions import junction_action_mask as junction_mask
 from .actions import repair_entity as repair_state_entity
 from .config import FactoryConfig
 from .faults import FaultConfig
 from .generator import Scenario, generate_state
+from .junctions import JunctionConfig
 from .power import PowerConfig
 from .production import ProductionConfig
 from .recipe import RecipeConfig
-from .state import Entity, EntityType, Item, WorldState
+from .state import Direction, Entity, EntityType, Item, WorldState
 from .wire import entity_connected, reachable_cells
 
 
@@ -35,12 +37,14 @@ class FactoryWorld:
         power: PowerConfig | None = None,
         recipe: RecipeConfig | None = None,
         production: ProductionConfig | None = None,
+        junctions: JunctionConfig | None = None,
     ) -> None:
         self.config = config or FactoryConfig()
         self.faults = faults or FaultConfig()
         self.power = power or PowerConfig()
         self.recipe = recipe
         self.production = production
+        self.junctions = junctions or JunctionConfig()
         self.state = generate_state(self.config, seed=0, power=self.power)
         self._enable_production_state()
         self._tick_delivered: dict[Item, int] = {Item.INGOT: 0, Item.GEAR: 0}
@@ -87,10 +91,13 @@ class FactoryWorld:
             self.tick()
 
     def apply_action(self, action: Action) -> None:
-        apply_action(self.state, self.config, action)
+        apply_action(self.state, self.config, action, self.junctions)
 
     def action_mask(self) -> np.ndarray:
         return action_mask(self.state, self.config)
+
+    def junction_action_mask(self) -> np.ndarray:
+        return junction_mask(self.state, self.config, self.junctions)
 
     def repair_entity(self, entity: Entity) -> bool:
         return repair_state_entity(self.state, self.config, entity)
@@ -120,6 +127,7 @@ class FactoryWorld:
         clone.power = self.power
         clone.recipe = self.recipe
         clone.production = self.production
+        clone.junctions = self.junctions
         clone.state = self.state.clone(keep_events=keep_events)
         clone._tick_delivered = dict(self._tick_delivered)
         clone._suppress_events = not keep_events
@@ -550,6 +558,13 @@ class FactoryWorld:
             {"entity_id": entity.id, "item": output.name},
         )
 
+    def _push_direction(self, entity: Entity) -> Direction:
+        if entity.type is not EntityType.SPLITTER or not entity.route_phase:
+            return entity.direction
+        if self.junctions.splitter_side == "counterclockwise":
+            return Direction((int(entity.direction) - 1) % 4)
+        return Direction((int(entity.direction) + 1) % 4)
+
     def _logistics(self) -> None:
         intents: list[tuple[Entity, Item]] = []
         for entity in sorted(self.state.entities.values(), key=lambda item: item.id):
@@ -564,24 +579,41 @@ class FactoryWorld:
             item = min(entity.output_buffer, key=int)
             intents.append((entity, item))
 
-        accepted_belts: set[int] = set()
+        accepted_single: set[int] = set()
         reserved: dict[int, dict[Item, int]] = {}
 
         for entity, item in intents:
-            dx, dy = entity.direction.delta
+            direction = self._push_direction(entity)
+            dx, dy = direction.delta
             tx, ty = entity.x + dx, entity.y + dy
+            splitter_route = entity.type is EntityType.SPLITTER
             if not self.state.in_bounds(tx, ty):
-                self._block(entity, item, "out_of_bounds")
+                self._block(
+                    entity,
+                    item,
+                    "route_blocked" if splitter_route else "out_of_bounds",
+                )
                 continue
             receiver_id = self.state.occupancy.get((tx, ty))
             if receiver_id is None:
-                self._block(entity, item, "no_receiver")
+                self._block(
+                    entity,
+                    item,
+                    "route_blocked" if splitter_route else "no_receiver",
+                )
                 continue
             receiver = self.state.entities[receiver_id]
 
             accept = False
-            if receiver.type is EntityType.BELT:
-                accept = not receiver.output_buffer and receiver.id not in accepted_belts
+            if receiver.type in (
+                EntityType.BELT,
+                EntityType.SPLITTER,
+                EntityType.MERGER,
+            ):
+                accept = (
+                    not receiver.output_buffer
+                    and receiver.id not in accepted_single
+                )
             elif receiver.type is EntityType.FURNACE:
                 if item is Item.ORE:
                     already = reserved.get(receiver.id, {}).get(Item.ORE, 0)
@@ -620,6 +652,19 @@ class FactoryWorld:
             else:
                 entity.output_buffer[item] = count - 1
 
+            if splitter_route:
+                phase = 1 if entity.route_phase else 0
+                entity.route_phase = 1 - phase
+                self._emit(
+                    "splitter_routed",
+                    {
+                        "entity_id": entity.id,
+                        "item": item.name,
+                        "to": receiver.id,
+                        "phase": phase,
+                    },
+                )
+
             if receiver.type is EntityType.DEPOT:
                 self.state.delivered[item] += 1
                 self.state.score += self._score_for_item(item)
@@ -628,13 +673,26 @@ class FactoryWorld:
                     "item_delivered",
                     {"entity_id": receiver.id, "item": item.name},
                 )
-            elif receiver.type is EntityType.BELT:
+            elif receiver.type in (
+                EntityType.BELT,
+                EntityType.SPLITTER,
+                EntityType.MERGER,
+            ):
                 receiver.output_buffer[item] = receiver.output_buffer.get(item, 0) + 1
-                accepted_belts.add(receiver.id)
+                accepted_single.add(receiver.id)
                 self._emit(
                     "item_moved",
                     {"from": entity.id, "to": receiver.id, "item": item.name},
                 )
+                if receiver.type is EntityType.MERGER:
+                    self._emit(
+                        "merger_received",
+                        {
+                            "entity_id": receiver.id,
+                            "item": item.name,
+                            "from": entity.id,
+                        },
+                    )
             else:
                 receiver.input_buffer[item] = receiver.input_buffer.get(item, 0) + 1
                 reserved.setdefault(receiver.id, {})

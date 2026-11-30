@@ -9,6 +9,7 @@ from typing import Any
 import numpy as np
 
 from .config import FactoryConfig
+from .junctions import JunctionConfig
 from .state import Direction, Entity, EntityType, TileType, WorldState
 
 
@@ -47,15 +48,26 @@ _BUILDABLE = {
     EntityType.ASSEMBLER,
 }
 
+_JUNCTION_BUILDABLE = {
+    EntityType.SPLITTER,
+    EntityType.MERGER,
+}
+
 
 def _require(value: object, name: str) -> None:
     if value is None:
         raise ActionError("missing_field", f"{name} is required for this action")
 
 
-def validate_action(state: WorldState, config: FactoryConfig, action: Action) -> None:
+def validate_action(
+    state: WorldState,
+    config: FactoryConfig,
+    action: Action,
+    junctions: JunctionConfig | None = None,
+) -> None:
     """Validate an action without mutating the state."""
 
+    junctions = junctions or JunctionConfig()
     if action.op is ActionOp.NOOP:
         return
 
@@ -79,6 +91,17 @@ def validate_action(state: WorldState, config: FactoryConfig, action: Action) ->
             if tile is not TileType.ORE:
                 raise ActionError("invalid_tile", "miners require an ore tile")
         elif action.entity in _BUILDABLE:
+            if tile is not TileType.EMPTY:
+                raise ActionError(
+                    "invalid_tile",
+                    f"{action.entity.name.lower()} requires empty ground",
+                )
+        elif action.entity in _JUNCTION_BUILDABLE:
+            if not junctions.enabled:
+                raise ActionError(
+                    "invalid_entity",
+                    "splitter/merger entities require junction mode",
+                )
             if tile is not TileType.EMPTY:
                 raise ActionError(
                     "invalid_tile",
@@ -133,10 +156,15 @@ def validate_action(state: WorldState, config: FactoryConfig, action: Action) ->
     raise ActionError("invalid_op", f"unknown action op {action.op}")
 
 
-def apply_action(state: WorldState, config: FactoryConfig, action: Action) -> None:
+def apply_action(
+    state: WorldState,
+    config: FactoryConfig,
+    action: Action,
+    junctions: JunctionConfig | None = None,
+) -> None:
     """Validate and apply an action. Raises before mutating on failure."""
 
-    validate_action(state, config, action)
+    validate_action(state, config, action, junctions)
 
     if action.op is ActionOp.NOOP:
         return
@@ -264,7 +292,97 @@ def action_mask(state: WorldState, config: FactoryConfig) -> np.ndarray:
     return mask
 
 
+def junction_action_mask(
+    state: WorldState,
+    config: FactoryConfig,
+    junctions: JunctionConfig,
+) -> np.ndarray:
+    """Boolean mask over the opt-in junction action space.
+
+    Shape: ``(5, 8, H, W, 4)`` = (op, entity, y, x, direction). The first five
+    entity columns keep the base semantics; columns 6/7 are splitter/merger.
+    """
+
+    if not junctions.enabled:
+        raise ValueError("junction action mask requires junction mode")
+    height, width = state.height, state.width
+    mask = np.zeros((5, 8, height, width, 4), dtype=bool)
+    mask[int(ActionOp.NOOP), 0, 0, 0, 0] = True
+
+    if len(state.entities) < config.entity_budget:
+        for y in range(height):
+            for x in range(width):
+                if (x, y) in state.occupancy:
+                    continue
+                tile = state.tile_at(x, y)
+                if tile is TileType.ORE:
+                    mask[int(ActionOp.BUILD), int(EntityType.MINER), y, x, :] = True
+                elif tile is TileType.EMPTY:
+                    for entity_type in _BUILDABLE | _JUNCTION_BUILDABLE:
+                        mask[
+                            int(ActionOp.BUILD),
+                            int(entity_type),
+                            y,
+                            x,
+                            :,
+                        ] = True
+
+    for entity in state.entities.values():
+        if entity.type is EntityType.DEPOT:
+            continue
+        mask[int(ActionOp.REMOVE), 0, entity.y, entity.x, 0] = True
+        mask[int(ActionOp.ROTATE), 0, entity.y, entity.x, :] = True
+        if entity.faulted:
+            mask[int(ActionOp.REPAIR), 0, entity.y, entity.x, 0] = True
+
+    return mask
+
+
+def junction_action_to_index(action: Action, height: int, width: int) -> int:
+    """Encode an action in the opt-in junction action space (8 entity slots)."""
+
+    entity = int(action.entity) if action.entity is not None else 0
+    x = action.x if action.x is not None else 0
+    y = action.y if action.y is not None else 0
+    direction = int(action.direction) if action.direction is not None else 0
+    return ((((int(action.op) * 8) + entity) * height + y) * width + x) * 4 + direction
+
+
+def index_to_junction_action(index: int, height: int, width: int) -> Action:
+    """Decode an opt-in junction action index."""
+
+    direction = index % 4
+    index //= 4
+    x = index % width
+    index //= width
+    y = index % height
+    index //= height
+    entity = index % 8
+    op = index // 8
+    if op == int(ActionOp.NOOP):
+        return Action(ActionOp.NOOP)
+    if op == int(ActionOp.BUILD):
+        return Action(
+            ActionOp.BUILD,
+            entity=EntityType(entity),
+            x=x,
+            y=y,
+            direction=Direction(direction),
+        )
+    if op == int(ActionOp.REMOVE):
+        return Action(ActionOp.REMOVE, x=x, y=y)
+    if op == int(ActionOp.ROTATE):
+        return Action(ActionOp.ROTATE, x=x, y=y, direction=Direction(direction))
+    if op == int(ActionOp.REPAIR):
+        return Action(ActionOp.REPAIR, x=x, y=y)
+    raise ValueError(f"junction action index {index} is out of range")
+
+
 def action_to_index(action: Action, height: int, width: int) -> int:
+    if action.entity in _JUNCTION_BUILDABLE:
+        raise ValueError(
+            "junction actions require junction_action_to_index"
+        )
     entity = int(action.entity) if action.entity is not None else 0
     x = action.x if action.x is not None else 0
     y = action.y if action.y is not None else 0

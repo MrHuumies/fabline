@@ -6,7 +6,12 @@ import numpy as np
 
 from fabline.worlds.factory.config import FactoryConfig
 from fabline.worlds.factory.faults import FaultConfig
-from fabline.worlds.factory.state import Entity, EntityType, WorldState
+from fabline.worlds.factory.state import (
+    BASE_ENTITY_TYPE_COUNT,
+    Entity,
+    EntityType,
+    WorldState,
+)
 
 from .base import ObservationSpec
 
@@ -130,7 +135,7 @@ class TopKEntitySensorsObservation:
             out[index, 4] = min(1.0, entity.wear / threshold)
             out[index, 5] = 1.0 if entity.faulted else 0.0
             out[index, 6] = 1.0 if entity.craft_progress > 0 else 0.0
-            out[index, 7] = int(entity.type) / len(EntityType)
+            out[index, 7] = int(entity.type) / BASE_ENTITY_TYPE_COUNT
         return out
 
     def flatten(self, observation: np.ndarray) -> np.ndarray:

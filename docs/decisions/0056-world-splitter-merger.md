@@ -1,6 +1,6 @@
 # ADR 0056 — Opt-in world splitter/merger entities
 
-- **Status:** accepted; implementation pending
+- **Status:** accepted; phase 1 implemented (core routing, action mask, default-hash guard); observation and task audit pending
 - **Date:** 2026-11-30
 - **Related:** RFC 0042, RFC 0041, ADR 0055, experiments 0118–0126,
   [generative coverage review](../coverage-review-generative.md)
@@ -44,9 +44,9 @@ Accept **opt-in splitter/merger entities** under RFC 0042:
 - sensor normalization uses `BASE_ENTITY_TYPE_COUNT = 5`;
 - no benchmark freeze, throughput label, or policy in this slice.
 
-Implementation is phased: core routing and hash tests first, then the junction
-observation and headless smoke, then a throughput/backpressure audit. A
-benchmark freeze is a separate decision.
+Implementation is phased: core routing and hash tests are implemented; the
+junction observation and headless smoke are next, then a throughput/backpressure
+audit. A benchmark freeze is a separate decision.
 
 ## Consequences
 
