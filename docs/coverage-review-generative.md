@@ -10,11 +10,13 @@
 > **Point-in-time review.** The living coverage map is
 > [`coverage-map.md`](coverage-map.md).
 
-> **Follow-up (0123).** The functional target was implemented as
+> **Follow-up (0123/0124).** The functional target was implemented as
 > [`factory.layout.conditional.v1`](tasks/layout-conditional.md). A
 > high-throughput frequency policy beats random but stays 0.37–0.55 below the
-> scripted spine oracle and collapses diversity on small budgets. No benchmark
-> freeze; a learned conditional policy is the next slice.
+> scripted spine oracle and collapses diversity on small budgets. A 0124 action
+> MLP trained on maximum-throughput layouts was mixed: mean success 0.535 vs
+> 0.516 frequency, below the +0.05 gate, with a gear-16 regression. No benchmark
+> freeze; a layout-aware graph/spine policy is the next slice.
 
 ## Summary
 
@@ -82,8 +84,9 @@ The next scope should be one of:
 Recommendation: **functional target first**. It uses the existing grammar and
 creates a real objective without touching canonical world physics. World
 entities are the larger follow-up if the functional task discriminates. The
-functional target is now implemented (0123); a learned conditional policy is
-the current next step.
+functional target is now implemented (0123); a layout-aware graph/spine
+conditional policy is the current next step after the mixed 0124 action-only
+result.
 
 ## Do not
 

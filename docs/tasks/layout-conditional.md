@@ -2,7 +2,7 @@
 
 - **Task ID:** `factory.layout.conditional.v1`
 - **Version:** 0.1.0
-- **Status:** functional audit positive (0123); no benchmark freeze
+- **Status:** functional audit positive (0123); neural action policy mixed (0124); no benchmark freeze
 - **World:** task-layer flow proxy; default factory world unchanged
 - **Owner:** FABLINE
 - **Date:** 2026-11-30
@@ -59,6 +59,23 @@ This is the functional follow-up to the grammar task. It is not
 The spine oracle replaces the first unparallelized main-line belt with a
 diamond. It is a scripted ceiling, not a learned method.
 
+## Neural conditional policy — 0124
+
+An action MLP trained only on maximum-throughput layouts (same features and
+architecture as 0122) was evaluated on fresh seeds:
+
+| Policy | Mean success |
+|---|---:|
+| frequency | 0.516 |
+| neural conditional | 0.535 |
+| spine oracle | 1.000 |
+
+The mean gain is **+0.019**, below the pre-registered +0.05 gate. Gear 16
+regresses **0.530 → 0.395**, and ingot-14 unique ratio falls **0.110 → 0.075**.
+H2/H3/H4 fail; validity, novelty, the oracle ceiling, and reporting pass. The
+action-only features do not identify the main-line belts. No benchmark freeze;
+a layout-aware graph/spine policy is the next method.
+
 ## Gates
 
 | Gate | Threshold | 0123 |
@@ -76,6 +93,8 @@ diamond. It is a scripted ceiling, not a learned method.
 - The spine oracle has a structural advantage and is not a learned baseline.
 - Frequency collapses on small budgets; success and diversity are separate
   metrics.
+- The 0124 action MLP is mixed: it improves some configurations but not
+  robustly. Do not tune it; the next step is a layout-aware graph/spine policy.
 - No frozen benchmark. A learned conditional policy must be compared against
   the same oracle before any freeze decision.
 - Do not tune capacities to make a policy win.

@@ -245,6 +245,11 @@ from fabline.harness.layout_conditional import (
     run_layout_conditional,
     write_layout_conditional_report,
 )
+from fabline.harness.layout_conditional_neural import (
+    LayoutConditionalNeuralConfig,
+    run_layout_conditional_neural,
+    write_layout_conditional_neural_report,
+)
 from fabline.harness.layout_generation import (
     LayoutGenerationConfig,
     run_layout_generation_audit,
@@ -2386,6 +2391,32 @@ def cmd_crew_layout_ranker(args: argparse.Namespace) -> int:
                     }
                     for name, row in report["results"].items()
                 },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_layout_conditional_neural(args: argparse.Namespace) -> int:
+    config = LayoutConditionalNeuralConfig(
+        train_layouts=args.train_layouts,
+        samples=args.samples,
+        seed_start=args.seed_start,
+        eval_start=args.eval_start,
+        epochs=args.epochs,
+    )
+    report = run_layout_conditional_neural(config)
+    path = write_layout_conditional_neural_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "mean_success": report["mean_success"],
+                "model": report["model"],
             },
             indent=2,
             sort_keys=True,
@@ -5658,6 +5689,28 @@ def build_parser() -> argparse.ArgumentParser:
     layout_conditional.add_argument("--seed-start", type=int, default=70000)
     layout_conditional.add_argument("--eval-start", type=int, default=80000)
     layout_conditional.set_defaults(func=cmd_layout_conditional)
+
+    layout_conditional_neural = subparsers.add_parser(
+        "layout-conditional-neural",
+        help="audit the neural maximum-throughput layout policy",
+    )
+    layout_conditional_neural.add_argument(
+        "--out", type=str, default="results/layout-conditional-neural"
+    )
+    layout_conditional_neural.add_argument(
+        "--train-layouts", type=int, default=2000
+    )
+    layout_conditional_neural.add_argument("--samples", type=int, default=200)
+    layout_conditional_neural.add_argument(
+        "--seed-start", type=int, default=70000
+    )
+    layout_conditional_neural.add_argument(
+        "--eval-start", type=int, default=90000
+    )
+    layout_conditional_neural.add_argument("--epochs", type=int, default=60)
+    layout_conditional_neural.set_defaults(
+        func=cmd_layout_conditional_neural
+    )
 
     crew_layout_ranker = subparsers.add_parser(
         "crew-layout-ranker",

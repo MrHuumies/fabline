@@ -209,5 +209,7 @@ The current frozen benchmark is documented separately in
 
 - [0123 — Maximum-throughput conditional layout generation](0123-layout-conditional/summary.md) — positive functional baseline; frequency success 0.455–0.630 vs random 0.160–0.440, oracle 1.000; no freeze.
 
+- [0124 — Neural conditional layout policy](0124-layout-conditional-neural/summary.md) — mixed/negative; mean success 0.535 vs frequency 0.516 (+0.019, gate +0.05); gear 16 regression and ingot-14 diversity loss; no freeze.
+
 The `factory-v0.18` card is in
 [`benchmarks/factory-v0.18/card.md`](../../benchmarks/factory-v0.18/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
