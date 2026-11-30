@@ -124,6 +124,11 @@ from fabline.harness.crew_private import (
     run_crew_private,
     write_crew_private_report,
 )
+from fabline.harness.crew_ranker import (
+    CrewRankerConfig,
+    run_crew_ranker,
+    write_crew_ranker_report,
+)
 from fabline.harness.crew_replacement import (
     run_crew_replacement,
     write_crew_replacement_report,
@@ -2293,6 +2298,56 @@ def cmd_wired_cascade(args: argparse.Namespace) -> int:
     report = run_wired_cascade(config, include_mpnn=not args.skip_mpnn)
     path = write_wired_cascade_report(args.out, report)
     print(json.dumps({"report": str(path), "dataset": report["dataset"]}, indent=2, sort_keys=True))
+    return 0
+
+
+def cmd_crew_ranker(args: argparse.Namespace) -> int:
+    config = FactoryConfig(
+        width=16,
+        height=8,
+        ticks_per_episode=500,
+        decision_interval=10,
+        entity_budget=32,
+        rock_density=0.0,
+        ore_patches=1,
+        starter_line=True,
+        emit_events=True,
+    )
+    multi = MultiCrewConfig(
+        episode_ticks=500,
+        decision_interval=10,
+        loop_failure_tick=args.loop_failure,
+        small_failure_tick=args.small_failure,
+        large_failure_tick=args.large_failure,
+        success_score=args.success_score,
+    )
+    cfg = CrewRankerConfig(
+        train_seeds=tuple(
+            range(args.train_seed_start, args.train_seed_start + args.train_episodes)
+        ),
+        eval_seeds=tuple(int(value) for value in args.seeds.split(",")),
+        max_iter=args.max_iter,
+    )
+    report = run_crew_ranker(config, multi, cfg=cfg)
+    path = write_crew_ranker_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": {
+                    name: {
+                        "score": row["mean_score"],
+                        "success": row["success_rate"],
+                    }
+                    for name, row in report["results"].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
     return 0
 
 
@@ -5275,6 +5330,25 @@ def build_parser() -> argparse.ArgumentParser:
     multi_crew.add_argument("--large-failure", type=int, default=130)
     multi_crew.add_argument("--success-score", type=int, default=150)
     multi_crew.set_defaults(func=cmd_multi_crew)
+
+    crew_ranker = subparsers.add_parser(
+        "crew-ranker",
+        help="run rollout-ranked two-crew assignment",
+    )
+    crew_ranker.add_argument(
+        "--out", type=str, default="results/crew-ranker"
+    )
+    crew_ranker.add_argument(
+        "--seeds", type=str, default=",".join(str(seed) for seed in range(3000, 3040))
+    )
+    crew_ranker.add_argument("--train-seed-start", type=int, default=26000)
+    crew_ranker.add_argument("--train-episodes", type=int, default=150)
+    crew_ranker.add_argument("--max-iter", type=int, default=200)
+    crew_ranker.add_argument("--loop-failure", type=int, default=90)
+    crew_ranker.add_argument("--small-failure", type=int, default=110)
+    crew_ranker.add_argument("--large-failure", type=int, default=130)
+    crew_ranker.add_argument("--success-score", type=int, default=150)
+    crew_ranker.set_defaults(func=cmd_crew_ranker)
 
     causal_remove = subparsers.add_parser(
         "causal-remove",

@@ -193,5 +193,7 @@ The current frozen benchmark is documented separately in
 
 - [0115 — Larger-budget PPO on order control](0115-order-rl-100k/summary.md) — negative; PPO100k 247.3/1.00 vs random 243.2, BC 257.2, Q 259.5; H1/H3 fail; PPO closed at 100k.
 
+- [0116 — Rollout-ranked two-crew assignment](0116-crew-ranker/summary.md) — positive but shallow; ranker 260.0/1.00 vs nearest 255.5, greedy 245.0, oracle 260.0; no benchmark freeze.
+
 The `factory-v0.18` card is in
 [`benchmarks/factory-v0.18/card.md`](../../benchmarks/factory-v0.18/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
