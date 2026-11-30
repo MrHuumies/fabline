@@ -7,6 +7,7 @@
 - **Related:** [`testbed.md`](testbed.md), [`research-axes.md`](research-axes.md),
   [`coverage-review-0.8.0.md`](coverage-review-0.8.0.md),
   [`coverage-review-0.19.0.md`](coverage-review-0.19.0.md),
+  [`coverage-review-generative.md`](coverage-review-generative.md),
   [`benchmarks/factory-v0.14/card.md`](../benchmarks/factory-v0.14/card.md)
 
 Historical reviews are point-in-time records. This map is the current view.
@@ -162,7 +163,7 @@ pre-registration is required.
    and joint-action BC is negative; a harder-but-solvable task is a new
    pre-registration.
 3. Deep/offline RL through 100k PPO is closed; a different objective is a new pre-registration.
-4. Grammar, count, and neural action policies are ready; a graph or conditional (throughput/constraint) generative task is the next slice.
+4. The task-layer generative line is saturated; a functional throughput/constraint target or opt-in world splitter/merger entities is the next scope.
 
 ## What not to add yet
 
