@@ -165,6 +165,7 @@ def run_crew_ranker(
     multi: MultiCrewConfig,
     *,
     cfg: CrewRankerConfig | None = None,
+    gate_profile: str = "fixed",
 ) -> dict[str, Any]:
     cfg = cfg or CrewRankerConfig()
     env = MultiCrewEnv(config, multi)
@@ -200,14 +201,27 @@ def run_crew_ranker(
     learned = results["rollout_ranker"]
     nearest = results["parallel_nearest"]
     oracle = results["oracle"]
-    gates = {
-        "H1_learned_success": float(learned["success_rate"]) >= 0.95,
-        "H2_beats_nearest": float(learned["mean_score"])
-        >= float(nearest["mean_score"]),
-        "H3_oracle_parity": float(learned["mean_score"])
-        >= float(oracle["mean_score"]) - 5.0,
-        "H4_cost_reported": "model" in learned,
-    }
+    greedy = results["parallel_greedy"]
+    if gate_profile == "fixed":
+        gates = {
+            "H1_learned_success": float(learned["success_rate"]) >= 0.95,
+            "H2_beats_nearest": float(learned["mean_score"])
+            >= float(nearest["mean_score"]),
+            "H3_oracle_parity": float(learned["mean_score"])
+            >= float(oracle["mean_score"]) - 5.0,
+            "H4_cost_reported": "model" in learned,
+        }
+    elif gate_profile == "layout":
+        gates = {
+            "H1_beats_nearest": float(learned["mean_score"])
+            >= float(nearest["mean_score"]) + 10.0,
+            "H2_beats_greedy": float(learned["mean_score"])
+            >= float(greedy["mean_score"]),
+            "H3_learned_success": float(learned["success_rate"]) >= 0.85,
+            "H4_cost_reported": "model" in learned,
+        }
+    else:
+        raise ValueError(f"unknown gate profile {gate_profile!r}")
     return {
         "experiment": CREW_RANKER_EXPERIMENT,
         "task": "factory.power.crew-coordination.v1",
@@ -220,7 +234,7 @@ def run_crew_ranker(
         "results": results,
         "gates": gates,
         "positive": all(gates.values()),
-        "shallow": True,
+        "shallow": gate_profile == "fixed",
     }
 
 

@@ -2301,6 +2301,69 @@ def cmd_wired_cascade(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_crew_layout_ranker(args: argparse.Namespace) -> int:
+    config = FactoryConfig(
+        width=32,
+        height=16,
+        ticks_per_episode=500,
+        decision_interval=10,
+        entity_budget=32,
+        rock_density=0.0,
+        ore_patches=1,
+        starter_line=True,
+        emit_events=True,
+    )
+    multi = MultiCrewConfig(
+        episode_ticks=500,
+        decision_interval=10,
+        loop_failure_tick=90,
+        small_failure_tick=110,
+        large_failure_tick=130,
+        randomize_crew_b=True,
+        crew_b_min_distance=8,
+        scenario="random_gear",
+        success_score=400,
+        power=PowerConfig(
+            enabled=True,
+            topology="wired",
+            generator_count=1,
+            generator_capacity=24,
+            generator_radius=8,
+            wire_redundancy=2,
+        ),
+    )
+    cfg = CrewRankerConfig(
+        train_seeds=tuple(
+            range(args.train_seed_start, args.train_seed_start + args.train_episodes)
+        ),
+        eval_seeds=tuple(int(value) for value in args.seeds.split(",")),
+        max_iter=args.max_iter,
+    )
+    report = run_crew_ranker(
+        config, multi, cfg=cfg, gate_profile="layout"
+    )
+    path = write_crew_ranker_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": {
+                    name: {
+                        "score": row["mean_score"],
+                        "success": row["success_rate"],
+                    }
+                    for name, row in report["results"].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
 def cmd_crew_ranker(args: argparse.Namespace) -> int:
     config = FactoryConfig(
         width=16,
@@ -5349,6 +5412,21 @@ def build_parser() -> argparse.ArgumentParser:
     crew_ranker.add_argument("--large-failure", type=int, default=130)
     crew_ranker.add_argument("--success-score", type=int, default=150)
     crew_ranker.set_defaults(func=cmd_crew_ranker)
+
+    crew_layout_ranker = subparsers.add_parser(
+        "crew-layout-ranker",
+        help="run rollout-ranked assignment on twin-line layouts",
+    )
+    crew_layout_ranker.add_argument(
+        "--out", type=str, default="results/crew-layout-ranker"
+    )
+    crew_layout_ranker.add_argument(
+        "--seeds", type=str, default="9000,9001,9002,9003,9004,9005,9006,9007,9008,9009"
+    )
+    crew_layout_ranker.add_argument("--train-seed-start", type=int, default=80000)
+    crew_layout_ranker.add_argument("--train-episodes", type=int, default=150)
+    crew_layout_ranker.add_argument("--max-iter", type=int, default=200)
+    crew_layout_ranker.set_defaults(func=cmd_crew_layout_ranker)
 
     causal_remove = subparsers.add_parser(
         "causal-remove",

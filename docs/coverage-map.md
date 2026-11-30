@@ -70,7 +70,7 @@ ladder is:
 | Robustness / OOD | partial | path shift, stochastic power, dynamic demand; no adversarial shift |
 | Uncertainty / calibration | partial | power/fault calibration; POMDP challenge |
 | Efficiency | partial | cost experiments; not a public benchmark |
-| Multi-agent | partial | sequential-crew challenge; local views/report negative; joint-action BC negative (0114); rollout ranker positive but shallow (0116) |
+| Multi-agent | partial | sequential-crew challenge; local views/report negative; joint-action BC negative (0114); shallow ranker positive (0116); twin-line ranker mixed (0117) |
 | Generative | absent | no layout/recipe generation task |
 
 ## Model-family map
@@ -157,8 +157,9 @@ pre-registration is required.
    recovery**: recover hidden nodes and a full latent graph, not only pair-level
    edges or clusters.
 2. Learned multi-agent methods are mixed: rollout-ranked assignment matches the
-   oracle on a shallow task, but joint-action BC is negative; a harder task is a
-   new pre-registration.
+   oracle on a shallow task and on twin-line score, but success is layout-limited
+   and joint-action BC is negative; a harder-but-solvable task is a new
+   pre-registration.
 3. Deep/offline RL through 100k PPO is closed; a different objective is a new pre-registration.
 4. Generative grammar needs a richer content grammar before a model task.
 

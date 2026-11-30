@@ -195,5 +195,7 @@ The current frozen benchmark is documented separately in
 
 - [0116 — Rollout-ranked two-crew assignment](0116-crew-ranker/summary.md) — positive but shallow; ranker 260.0/1.00 vs nearest 255.5, greedy 245.0, oracle 260.0; no benchmark freeze.
 
+- [0117 — Rollout ranker on twin-line layouts](0117-crew-layout-ranker/summary.md) — mixed; ranker 448.0/0.60 matches oracle, beats greedy 427.0, but H3 success 0.85 is unattainable (oracle 0.60); no freeze.
+
 The `factory-v0.18` card is in
 [`benchmarks/factory-v0.18/card.md`](../../benchmarks/factory-v0.18/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
