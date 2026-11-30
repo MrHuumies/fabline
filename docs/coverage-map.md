@@ -72,7 +72,7 @@ ladder is:
 | Uncertainty / calibration | partial | power/fault calibration; POMDP challenge |
 | Efficiency | partial | cost experiments; not a public benchmark |
 | Multi-agent | partial | sequential-crew challenge; local views/report negative; joint-action BC negative (0114); shallow ranker positive (0116); twin-line ranker mixed (0117) |
-| Generative | partial | splitter/merger grammar feasible (0118); token n-gram negative (0119); grammar-aware model next |
+| Generative | partial | grammar feasible (0118); token n-gram negative (0119); grammar-aware action baseline positive (0120); neural/graph model next |
 
 ## Model-family map
 
@@ -90,7 +90,7 @@ ladder is:
 | Offline RL / BC | offline policy learning | scripted demos + BC | distribution shift, extrapolation, recovery | offline shift tasks |
 | Multi-agent RL | coordination/communication | centralized assignment and recall (debug) | shared resources, partial views, repeated failure | multi-agent workers |
 | Causal models | interventions and counterfactuals | removal, root-cause diagnosis, edge recovery, active intervention, confounder robustness, pair-level latent edges, latent clusters | hidden-node identities, full latent graph | hidden-node task |
-| Generative models | distribution matching | splitter/merger grammar (0118), token n-gram negative (0119) | validity, diversity, syntax | grammar-aware layout model |
+| Generative models | distribution matching | grammar (0118), token n-gram negative (0119), action-frequency baseline (0120) | neural/graph distribution matching | neural/graph layout model |
 
 ## Model × benchmark matrix
 
@@ -162,7 +162,7 @@ pre-registration is required.
    and joint-action BC is negative; a harder-but-solvable task is a new
    pre-registration.
 3. Deep/offline RL through 100k PPO is closed; a different objective is a new pre-registration.
-4. The grammar is content-ready; a grammar-aware rewrite-action or graph model is the next generative slice (token n-grams are closed).
+4. The grammar and count action policy are ready; a neural/graph generative model is the next generative slice (token n-grams and count baselines are closed).
 
 ## What not to add yet
 

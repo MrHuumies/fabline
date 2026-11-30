@@ -139,11 +139,11 @@ def _base(target: str) -> LayoutExpr:
     return Series(tuple(Module(kind) for kind in modules))
 
 
-def generate_layout(
+def _generate_with_actions(
     seed: int,
     target: str,
     budget: int,
-) -> LayoutSpec:
+) -> tuple[LayoutSpec, list[tuple[str, int, int]]]:
     if target not in ("ingot", "gear"):
         raise ValueError("target must be ingot or gear")
     base = _base(target)
@@ -151,6 +151,7 @@ def generate_layout(
         raise ValueError("budget is below the base line")
     rng = random.Random(seed * 104_729 + 211)
     current = base
+    actions: list[tuple[str, int, int]] = []
     while True:
         count = count_modules(current)
         options: list[str] = []
@@ -160,19 +161,55 @@ def generate_layout(
             options.append("belt")
         if not options:
             break
-        # Prefer diamonds; extra belts fill the remaining budget.
         if "diamond" in options and (len(options) == 1 or rng.random() < 0.75):
             kind = "diamond"
         else:
             kind = "belt"
-        replacement = _diamond() if kind == "diamond" else Series(
-            (Module(ModuleType.BELT), Module(ModuleType.BELT))
-        )
         belts = _belt_count(current)
         if belts == 0:
             break
         index = rng.randrange(belts)
+        actions.append((kind, index, belts))
+        replacement = _diamond() if kind == "diamond" else Series(
+            (Module(ModuleType.BELT), Module(ModuleType.BELT))
+        )
         current = _replace_belt(current, index, replacement, [0])
+    return LayoutSpec(target=target, budget=budget, root=current), actions
+
+
+def generate_layout(
+    seed: int,
+    target: str,
+    budget: int,
+) -> LayoutSpec:
+    return _generate_with_actions(seed, target, budget)[0]
+
+
+def generate_layout_with_actions(
+    seed: int,
+    target: str,
+    budget: int,
+) -> tuple[LayoutSpec, list[tuple[str, int, int]]]:
+    return _generate_with_actions(seed, target, budget)
+
+
+def apply_actions(
+    target: str,
+    budget: int,
+    actions: list[tuple[str, int, int]],
+) -> LayoutSpec:
+    current = _base(target)
+    for kind, index, belts in actions:
+        if _belt_count(current) != belts:
+            raise ValueError("action belt count mismatch")
+        replacement = (
+            _diamond()
+            if kind == "diamond"
+            else Series((Module(ModuleType.BELT), Module(ModuleType.BELT)))
+        )
+        current = _replace_belt(current, index, replacement, [0])
+        if count_modules(current) > budget:
+            raise ValueError("action exceeds budget")
     return LayoutSpec(target=target, budget=budget, root=current)
 
 
