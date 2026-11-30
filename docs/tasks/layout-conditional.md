@@ -2,7 +2,7 @@
 
 - **Task ID:** `factory.layout.conditional.v1`
 - **Version:** 0.1.0
-- **Status:** functional audit positive (0123); neural action policy mixed (0124); no benchmark freeze
+- **Status:** functional audit positive (0123); neural action mixed (0124); structural policy positive (0125); no benchmark freeze
 - **World:** task-layer flow proxy; default factory world unchanged
 - **Owner:** FABLINE
 - **Date:** 2026-11-30
@@ -43,7 +43,9 @@ This is the functional follow-up to the grammar task. It is not
 
 - Validity rate.
 - Maximum-throughput success rate.
-- Unique ratio among successful layouts.
+- Unique count and unique ratio among successful layouts. The structural audit
+  gates diversity on the count, because a higher success rate enlarges the
+  ratio's denominator.
 - Novelty of successful layouts against all training layouts.
 
 ## Baselines — 0123
@@ -73,8 +75,27 @@ architecture as 0122) was evaluated on fresh seeds:
 The mean gain is **+0.019**, below the pre-registered +0.05 gate. Gear 16
 regresses **0.530 → 0.395**, and ingot-14 unique ratio falls **0.110 → 0.075**.
 H2/H3/H4 fail; validity, novelty, the oracle ceiling, and reporting pass. The
-action-only features do not identify the main-line belts. No benchmark freeze;
-a layout-aware graph/spine policy is the next method.
+action-only features do not identify the main-line belts. No benchmark freeze.
+
+## Layout-aware structural policy — 0125
+
+A per-belt policy with depth, parent type, ancestor counts, and belt position
+(no explicit spine flag) was trained on maximum-throughput layouts and evaluated
+on fresh seeds:
+
+| Policy | Mean success |
+|---|---:|
+| frequency | 0.546 |
+| structural | 0.785 |
+| spine-flag control | 0.759 |
+| spine oracle | 1.000 |
+
+The structural policy gains **+0.239** over frequency and produces more unique
+successful layouts on every configuration (15/10, 16/12, 108/63, 84/69). The
+explicit spine flag changes the mean by only 0.026, so the ancestor features
+carry the signal. All eight gates pass. Gear 22 remains the hard configuration
+(0.605 vs 0.575 frequency). The features are hand-engineered, so this is a
+structural baseline, not a graph model; no benchmark freeze.
 
 ## Gates
 
@@ -94,7 +115,9 @@ a layout-aware graph/spine policy is the next method.
 - Frequency collapses on small budgets; success and diversity are separate
   metrics.
 - The 0124 action MLP is mixed: it improves some configurations but not
-  robustly. Do not tune it; the next step is a layout-aware graph/spine policy.
+  robustly. Do not tune it.
+- The 0125 structural policy is positive but uses hand-engineered ancestor
+  features; a graph/tree encoder is the next method.
 - No frozen benchmark. A learned conditional policy must be compared against
   the same oracle before any freeze decision.
 - Do not tune capacities to make a policy win.

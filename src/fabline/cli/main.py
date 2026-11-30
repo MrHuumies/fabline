@@ -270,6 +270,11 @@ from fabline.harness.layout_shift import (
     run_layout_shift,
     write_layout_shift_report,
 )
+from fabline.harness.layout_structural import (
+    LayoutStructuralConfig,
+    run_layout_structural,
+    write_layout_structural_report,
+)
 from fabline.harness.maintenance_calibration import (
     MaintenanceCalibrationConfig,
     run_maintenance_calibration,
@@ -2391,6 +2396,32 @@ def cmd_crew_layout_ranker(args: argparse.Namespace) -> int:
                     }
                     for name, row in report["results"].items()
                 },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_layout_structural(args: argparse.Namespace) -> int:
+    config = LayoutStructuralConfig(
+        train_layouts=args.train_layouts,
+        samples=args.samples,
+        seed_start=args.seed_start,
+        eval_start=args.eval_start,
+        epochs=args.epochs,
+    )
+    report = run_layout_structural(config)
+    path = write_layout_structural_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "mean_success": report["mean_success"],
+                "models": report["models"],
             },
             indent=2,
             sort_keys=True,
@@ -5711,6 +5742,20 @@ def build_parser() -> argparse.ArgumentParser:
     layout_conditional_neural.set_defaults(
         func=cmd_layout_conditional_neural
     )
+
+    layout_structural = subparsers.add_parser(
+        "layout-structural",
+        help="audit the layout-aware structural policy",
+    )
+    layout_structural.add_argument(
+        "--out", type=str, default="results/layout-structural"
+    )
+    layout_structural.add_argument("--train-layouts", type=int, default=2000)
+    layout_structural.add_argument("--samples", type=int, default=200)
+    layout_structural.add_argument("--seed-start", type=int, default=70000)
+    layout_structural.add_argument("--eval-start", type=int, default=100000)
+    layout_structural.add_argument("--epochs", type=int, default=60)
+    layout_structural.set_defaults(func=cmd_layout_structural)
 
     crew_layout_ranker = subparsers.add_parser(
         "crew-layout-ranker",

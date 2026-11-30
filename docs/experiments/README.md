@@ -211,5 +211,7 @@ The current frozen benchmark is documented separately in
 
 - [0124 — Neural conditional layout policy](0124-layout-conditional-neural/summary.md) — mixed/negative; mean success 0.535 vs frequency 0.516 (+0.019, gate +0.05); gear 16 regression and ingot-14 diversity loss; no freeze.
 
+- [0125 — Layout-aware structural conditional policy](0125-layout-structural/summary.md) — positive baseline; mean success 0.785 vs frequency 0.546 (+0.239); more unique successes on every configuration; no freeze.
+
 The `factory-v0.18` card is in
 [`benchmarks/factory-v0.18/card.md`](../../benchmarks/factory-v0.18/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

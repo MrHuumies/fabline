@@ -73,7 +73,7 @@ ladder is:
 | Uncertainty / calibration | partial | power/fault calibration; POMDP challenge |
 | Efficiency | partial | cost experiments; not a public benchmark |
 | Multi-agent | partial | sequential-crew challenge; local views/report negative; joint-action BC negative (0114); shallow ranker positive (0116); twin-line ranker mixed (0117) |
-| Generative | partial | grammar feasible (0118); token n-gram/GRU negative (0119/0121); action policies positive but non-discriminating (0120/0122); functional conditional audit positive but below the oracle (0123); action-only neural conditional mixed (0124); layout-aware graph/spine policy next |
+| Generative | partial | grammar feasible (0118); token n-gram/GRU negative (0119/0121); action policies positive but non-discriminating (0120/0122); functional audit positive below oracle (0123); action-only neural mixed (0124); structural feature policy positive (0125); graph/tree encoder next |
 
 ## Model-family map
 
@@ -91,7 +91,7 @@ ladder is:
 | Offline RL / BC | offline policy learning | scripted demos + BC | distribution shift, extrapolation, recovery | offline shift tasks |
 | Multi-agent RL | coordination/communication | centralized assignment and recall (debug) | shared resources, partial views, repeated failure | multi-agent workers |
 | Causal models | interventions and counterfactuals | removal, root-cause diagnosis, edge recovery, active intervention, confounder robustness, pair-level latent edges, latent clusters | hidden-node identities, full latent graph | hidden-node task |
-| Generative models | distribution matching | grammar (0118), token n-gram/GRU negative (0119/0121), action-frequency (0120), neural action (0122), functional conditional audit (0123), neural conditional mixed (0124) | layout-aware conditional generation, world-level throughput | graph/spine conditional policy |
+| Generative models | distribution matching | grammar (0118), token n-gram/GRU negative (0119/0121), action-frequency (0120), neural action (0122), functional audit (0123), neural conditional mixed (0124), structural features positive (0125) | learned structural encoding, world-level throughput | graph/tree conditional policy |
 
 ## Model × benchmark matrix
 
@@ -135,7 +135,7 @@ Scores are qualitative: **diagnostic value**, **reuse of existing code**, and
 | Routing / trains / long-distance logistics | long-horizon planning, nonlocal dependencies | routing, build-order, throughput under delay | low | medium | **P2** |
 | Adversarial disruptions / sabotage | robustness, recovery, anomaly detection | attack/repair, anomaly detection | medium | medium | **P3** |
 | Weather/environment effects | distribution shift, sensor/power robustness | shifted prediction and control | medium | medium | **P3** |
-| Conditional layout generation (functional target 0123; neural mixed 0124) | throughput objective, conditional generation, diversity | layout-aware graph/spine policy on the flow proxy | medium | medium | **P1** |
+| Conditional layout generation (functional target 0123; structural positive 0125) | throughput objective, conditional generation, diversity | graph/tree encoder without hand-engineered ancestor features | medium | medium | **P1** |
 
 ## Closed lines
 
@@ -198,8 +198,8 @@ pre-registration is required.
   hand-crafted distance/message feature set sufficient?
 - Can a learned multi-agent policy beat scripted triage on a larger,
   randomized layout, or is the task at its practical ceiling?
-- Can a layout-aware graph/spine policy close the gap to the spine oracle on
-  the 0123 functional layout target, given the mixed 0124 action-only result?
+- Can a graph/tree encoder match the 0125 structural feature baseline (mean
+  success 0.785) without hand-engineered ancestor features?
 - Is a larger deep/offline RL budget worth a new pre-registration?
 
 ## Maintenance
