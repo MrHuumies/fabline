@@ -48,9 +48,11 @@ These are starting values, not sacred constants. They live in a typed config.
 | `assembler` | 1 tile | ingots | gear | Crafts on a timer; buffers inputs and outputs |
 | `depot` | fixed tile | ingot, gear | score | Consumes delivered items and increments score |
 
-Later entities (deferred): power pole, chest, splitter, underground belt, train,
-fluid pipe, repair bot. Generators are pre-placed infrastructure in the current
-power mechanic, not entities.
+Later entities (deferred): power pole, chest, underground belt, train, fluid
+pipe, repair bot. Generators are pre-placed infrastructure in the current power
+mechanic, not entities. Splitter/merger entities are designed as an opt-in
+mechanic under [RFC 0042](rfcs/0042-world-splitter-merger.md) / [ADR 0056](decisions/0056-world-splitter-merger.md);
+implementation is pending and the default world is unchanged.
 
 ## Items
 
@@ -85,7 +87,9 @@ Every producer attempts to push one item into the tile it faces:
 
 - a miner faces its output direction;
 - a machine faces its output direction;
-- a belt faces its direction and pushes the item it holds.
+- a belt faces its direction and pushes the item it holds;
+- when the opt-in junction mechanic is enabled, a splitter alternates its
+  facing and clockwise outputs and a merger pushes its held item forward.
 
 A receiver accepts if:
 
@@ -173,6 +177,7 @@ craft_started, craft_completed
 item_delivered
 fault_started, fault_repaired   (opt-in)
 power_brownout, power_restored  (opt-in)
+splitter_routed, merger_received (opt-in junction mechanic, planned)
 ```
 
 The event log is ground truth for probes, analysis, and replay validation. It is

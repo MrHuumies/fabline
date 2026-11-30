@@ -45,7 +45,8 @@ An entity:
 ```text
 Entity
   id: int                    # stable, never reused
-  type: enum                 # miner, belt, furnace, assembler, depot
+  type: enum                 # miner, belt, furnace, assembler, depot;
+                             # splitter/merger only with opt-in junctions
   x: int
   y: int
   direction: enum            # N, E, S, W
@@ -63,6 +64,7 @@ Entity
   acoustic: int              # [0, 100], fault-enabled only
   powered: bool              # power-enabled only
   brownout_ticks: int        # power-enabled only
+  route_phase: int           # splitter only; canonical when nonzero
 ```
 
 A power source:
@@ -129,6 +131,15 @@ and batching are the harness's responsibility, not the world's.
 The M2 implementation returns a `GraphObservation` with `entity_features`,
 `entity_mask`, and `adjacency`. Tabular baselines consume a flattened vector via
 `EntitiesObservation.flatten`; a GNN consumes the three arrays directly.
+
+### `junctions.v1` (planned, RFC 0042)
+
+A variable-length graph view for junction-enabled worlds. It carries
+splitter/merger type one-hot, position, direction, route phase, held item,
+blocked ticks, and built tick, plus primary/secondary splitter push edges and
+the merger forward edge. The default `grid.v1`, `entities.v1`, `vector.v1`,
+`production.v1`, `power.v1`, and `sensors.v2` views are not valid for junction
+states; they reject the state instead of reinterpreting entity type IDs.
 
 ### `vector.v1`
 
@@ -246,6 +257,14 @@ Action
 The action mask shape is `(5, 5, H, W, 4)` = (op, entity, y, x, direction).
 `repair` is legal only on a faulted non-depot entity. Illegal actions return a
 typed error and leave the state unchanged.
+
+### `junction_build.v1` (planned, RFC 0042)
+
+The opt-in junction action surface. The mask shape is `(5, 7, H, W, 4)`; entity
+columns 6/7 are splitter/merger and are legal only when
+`JunctionConfig(enabled=True)`. The first five entity columns keep the
+`grid_build.v2` semantics. The default action mask and frozen actions are
+unchanged.
 
 The frozen `factory-v0.1` core is action-free; `factory-v0.2` adds planning and
 intervention tasks while keeping the world and action contracts unchanged.

@@ -43,3 +43,4 @@ One RFC per new mechanic or major world change. Use
 - [0039 — Latent-edge recovery](0039-latent-edge.md) — accepted; standard `factory-v0.17` task.
 - [0040 — Latent-cluster recovery](0040-latent-cluster.md) — accepted; standard `factory-v0.18` task.
 - [0041 — Splitter/merger layout grammar](0041-layout-grammar.md) — accepted; task-layer feasibility positive (0118).
+- [0042 — Opt-in world splitter/merger entities](0042-world-splitter-merger.md) — accepted; implementation pending.

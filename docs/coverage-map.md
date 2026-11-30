@@ -73,7 +73,7 @@ ladder is:
 | Uncertainty / calibration | partial | power/fault calibration; POMDP challenge |
 | Efficiency | partial | cost experiments; not a public benchmark |
 | Multi-agent | partial | sequential-crew challenge; local views/report negative; joint-action BC negative (0114); shallow ranker positive (0116); twin-line ranker mixed (0117) |
-| Generative | partial | grammar feasible (0118); token n-gram/GRU negative (0119/0121); action policies positive but non-discriminating (0120/0122); functional audit below oracle (0123); action-only neural mixed (0124); structural positive (0125); graph/tree positive (0126); world-level entities next |
+| Generative | partial | grammar feasible (0118); token n-gram/GRU negative (0119/0121); action policies positive but non-discriminating (0120/0122); functional audit below oracle (0123); action-only neural mixed (0124); structural positive (0125); graph/tree positive (0126); world-level junction design accepted (RFC 0042/ADR 0056), implementation pending |
 
 ## Model-family map
 
@@ -135,7 +135,7 @@ Scores are qualitative: **diagnostic value**, **reuse of existing code**, and
 | Routing / trains / long-distance logistics | long-horizon planning, nonlocal dependencies | routing, build-order, throughput under delay | low | medium | **P2** |
 | Adversarial disruptions / sabotage | robustness, recovery, anomaly detection | attack/repair, anomaly detection | medium | medium | **P3** |
 | Weather/environment effects | distribution shift, sensor/power robustness | shifted prediction and control | medium | medium | **P3** |
-| Conditional layout generation (functional target 0123; graph positive 0126) | throughput objective, conditional generation, diversity | opt-in world splitter/merger entities with throughput/backpressure | medium | high | **P1** |
+| Conditional layout generation (functional target 0123; graph positive 0126) | throughput objective, conditional generation, diversity | opt-in world splitter/merger entities with throughput/backpressure (RFC 0042/ADR 0056) | medium | high | **P1** |
 
 ## Closed lines
 
@@ -199,7 +199,8 @@ pre-registration is required.
 - Can a learned multi-agent policy beat scripted triage on a larger,
   randomized layout, or is the task at its practical ceiling?
 - Do opt-in world-level splitter/merger entities add a discriminative
-  throughput/backpressure task beyond the 0123–0126 task-layer proxy?
+  throughput/backpressure task beyond the 0123–0126 task-layer proxy? The
+  design is accepted (RFC 0042/ADR 0056); implementation and audit are pending.
 - Is a larger deep/offline RL budget worth a new pre-registration?
 
 ## Maintenance
