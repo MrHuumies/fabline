@@ -132,14 +132,18 @@ The M2 implementation returns a `GraphObservation` with `entity_features`,
 `entity_mask`, and `adjacency`. Tabular baselines consume a flattened vector via
 `EntitiesObservation.flatten`; a GNN consumes the three arrays directly.
 
-### `junctions.v1` (planned, RFC 0042)
+### `junctions.v1` (RFC 0042)
 
-A variable-length graph view for junction-enabled worlds. It carries
-splitter/merger type one-hot, position, direction, route phase, held item,
-blocked ticks, and built tick, plus primary/secondary splitter push edges and
-the merger forward edge. The default `grid.v1`, `entities.v1`, `vector.v1`,
-`production.v1`, `power.v1`, and `sensors.v2` views are not valid for junction
-states; they reject the state instead of reinterpreting entity type IDs.
+A padded entity graph (up to 32 entities) for junction-enabled worlds. Its 24
+features are seven type one-hot channels (miner through merger), position,
+direction one-hot, input/output totals, craft progress, blocked ticks, built
+tick, route phase, and a held-item one-hot. The adjacency includes the primary
+push edge plus the secondary splitter edge; a merger has its forward edge.
+
+The default `grid.v1`, `entities.v1`, `vector.v1`, `production.v1`, `power.v1`,
+`line_state.v1`, and `sensors.v2` views are not valid for junction states; they
+raise a typed error instead of reinterpreting entity type IDs. Construct the
+junction view with `build_observation("junctions", config, junctions=...)`.
 
 ### `vector.v1`
 
@@ -258,7 +262,7 @@ The action mask shape is `(5, 5, H, W, 4)` = (op, entity, y, x, direction).
 `repair` is legal only on a faulted non-depot entity. Illegal actions return a
 typed error and leave the state unchanged.
 
-### `junction_build.v1` (planned, RFC 0042)
+### `junction_build.v1` (RFC 0042 phase 1)
 
 The opt-in junction action surface. The mask shape is `(5, 8, H, W, 4)`; entity
 columns 6/7 are splitter/merger and are legal only when

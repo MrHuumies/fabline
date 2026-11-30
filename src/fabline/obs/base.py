@@ -10,6 +10,7 @@ import numpy as np
 
 from fabline.worlds.factory.config import FactoryConfig
 from fabline.worlds.factory.faults import FaultConfig
+from fabline.worlds.factory.junctions import JunctionConfig
 from fabline.worlds.factory.power import PowerConfig
 from fabline.worlds.factory.state import EntityType, WorldState
 
@@ -38,6 +39,17 @@ def flatten_observation(adapter: ObservationAdapter, observation: Any) -> np.nda
     if flatten is not None:
         return np.asarray(flatten(observation), dtype=np.float32)
     return np.asarray(observation, dtype=np.float32).reshape(-1)
+
+
+def ensure_base_entity_types(state: WorldState) -> None:
+    """Reject junction entities in base views instead of misencoding types."""
+
+    for entity in state.entities.values():
+        if entity.type in (EntityType.SPLITTER, EntityType.MERGER):
+            raise ValueError(
+                "junction entities require the junctions observation; "
+                "base views are not valid for junction states"
+            )
 
 
 def input_capacity(config: FactoryConfig, entity_type: EntityType) -> int:
@@ -75,6 +87,7 @@ def build_observation(
     power: PowerConfig | None = None,
     views: Mapping[str, ObservationAdapter] | None = None,
     view_mask: Mapping[str, bool] | None = None,
+    junctions: JunctionConfig | None = None,
 ) -> ObservationAdapter:
     """Construct a built-in observation adapter by name.
 
@@ -99,6 +112,10 @@ def build_observation(
         from .entities import EntitiesObservation
 
         return EntitiesObservation(config)
+    if name == "junctions":
+        from .junctions import JunctionsObservation
+
+        return JunctionsObservation(config, junctions)
     if name == "line_state":
         from .line import LineStateObservation
 

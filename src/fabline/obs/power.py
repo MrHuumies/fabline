@@ -13,7 +13,13 @@ from fabline.worlds.factory.wire import (
     wire_summary,
 )
 
-from .base import ObservationSpec, craft_ticks, input_capacity, output_capacity
+from .base import (
+    ObservationSpec,
+    craft_ticks,
+    ensure_base_entity_types,
+    input_capacity,
+    output_capacity,
+)
 
 POWER_FEATURES = (
     "tick_norm",
@@ -61,6 +67,7 @@ class PowerObservation:
         )
 
     def observe(self, state: WorldState) -> np.ndarray:
+        ensure_base_entity_types(state)
         if not self.power.enabled:
             return np.zeros(len(POWER_FEATURES), dtype=np.float32)
         entities = list(state.entities.values())
@@ -134,6 +141,7 @@ class PowerGridObservation:
         )
 
     def observe(self, state: WorldState) -> np.ndarray:
+        ensure_base_entity_types(state)
         out = np.zeros(self.shape, dtype=np.float32)
         if not self.power.enabled:
             return out
@@ -196,6 +204,7 @@ class PowerControlObservation:
         )
 
     def observe(self, state: WorldState) -> np.ndarray:
+        ensure_base_entity_types(state)
         power = self.power_view.observe(state)
         assembler = self._entity(state, EntityType.ASSEMBLER)
         furnace = self._entity(state, EntityType.FURNACE)
@@ -277,6 +286,7 @@ class PowerTopologyObservation:
         )
 
     def observe(self, state: WorldState) -> np.ndarray:
+        ensure_base_entity_types(state)
         if not self.power.enabled or not state.power_wires:
             return np.zeros(len(POWER_TOPOLOGY_FEATURES), dtype=np.float32)
         summary = wire_summary(state.power_wires)
@@ -333,6 +343,7 @@ class PowerWiresObservation:
         )
 
     def observe(self, state: WorldState) -> np.ndarray:
+        ensure_base_entity_types(state)
         out = np.zeros(self.shape, dtype=np.float32)
         if not self.power.enabled or not state.power_wires:
             return out

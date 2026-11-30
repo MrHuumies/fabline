@@ -7,7 +7,13 @@ import numpy as np
 from fabline.worlds.factory.config import FactoryConfig
 from fabline.worlds.factory.state import Entity, EntityType, WorldState
 
-from .base import ObservationSpec, craft_ticks, input_capacity, output_capacity
+from .base import (
+    ObservationSpec,
+    craft_ticks,
+    ensure_base_entity_types,
+    input_capacity,
+    output_capacity,
+)
 
 LINE_STATE_FEATURES = (
     "assembler_input_norm",
@@ -42,6 +48,7 @@ class LineStateObservation:
         )
 
     def observe(self, state: WorldState) -> np.ndarray:
+        ensure_base_entity_types(state)
         assembler = self._entity(state, EntityType.ASSEMBLER)
         furnace = self._entity(state, EntityType.FURNACE)
         miner = self._entity(state, EntityType.MINER)

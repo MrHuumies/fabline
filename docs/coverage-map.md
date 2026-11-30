@@ -73,7 +73,7 @@ ladder is:
 | Uncertainty / calibration | partial | power/fault calibration; POMDP challenge |
 | Efficiency | partial | cost experiments; not a public benchmark |
 | Multi-agent | partial | sequential-crew challenge; local views/report negative; joint-action BC negative (0114); shallow ranker positive (0116); twin-line ranker mixed (0117) |
-| Generative | partial | grammar feasible (0118); token n-gram/GRU negative (0119/0121); action policies positive but non-discriminating (0120/0122); functional audit below oracle (0123); action-only neural mixed (0124); structural positive (0125); graph/tree positive (0126); world-level junction core implemented (RFC 0042/ADR 0056 phase 1); observation/audit pending |
+| Generative | partial | grammar feasible (0118); token n-gram/GRU negative (0119/0121); action policies positive but non-discriminating (0120/0122); functional audit below oracle (0123); action-only neural mixed (0124); structural positive (0125); graph/tree positive (0126); world-level junction routing and observation implemented (RFC 0042/ADR 0056 phases 1–2); throughput/backpressure audit pending |
 
 ## Model-family map
 
@@ -200,8 +200,8 @@ pre-registration is required.
   randomized layout, or is the task at its practical ceiling?
 - Do opt-in world-level splitter/merger entities add a discriminative
   throughput/backpressure task beyond the 0123–0126 task-layer proxy? The
-  design is accepted (RFC 0042/ADR 0056) and phase 1 core routing is
-  implemented; the observation and audit are pending.
+  design is accepted (RFC 0042/ADR 0056); core routing and the `junctions`
+  observation are implemented, and the throughput/backpressure audit is pending.
 - Is a larger deep/offline RL budget worth a new pre-registration?
 
 ## Maintenance

@@ -88,8 +88,9 @@ entities are the larger follow-up if the functional task discriminates. The
 functional target is now implemented (0123–0126); opt-in world splitter/merger
 entities are the next scope decision after the graph/tree positive result. The
 design is accepted in [RFC 0042](rfcs/0042-world-splitter-merger.md) /
-[ADR 0056](decisions/0056-world-splitter-merger.md); phase 1 core routing is
-implemented, and the observation/audit are pending.
+[ADR 0056](decisions/0056-world-splitter-merger.md); core routing and the
+`junctions` observation are implemented, and the throughput/backpressure audit
+is pending.
 
 ## Do not
 

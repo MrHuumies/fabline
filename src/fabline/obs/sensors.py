@@ -13,7 +13,7 @@ from fabline.worlds.factory.state import (
     WorldState,
 )
 
-from .base import ObservationSpec
+from .base import ObservationSpec, ensure_base_entity_types
 
 SENSOR_CHANNELS = ("wear", "temperature", "vibration", "acoustic", "faulted")
 
@@ -80,6 +80,7 @@ class SensorsObservation:
         )
 
     def observe(self, state: WorldState) -> np.ndarray:
+        ensure_base_entity_types(state)
         out = np.zeros(self.shape, dtype=np.float32)
         for entity in state.entities.values():
             out[entity.y, entity.x, :] = entity_sensors(entity, self.faults)
@@ -119,6 +120,7 @@ class TopKEntitySensorsObservation:
         )
 
     def observe(self, state: WorldState) -> np.ndarray:
+        ensure_base_entity_types(state)
         out = np.zeros(self.shape, dtype=np.float32)
         if not self.faults.enabled:
             return out
@@ -156,6 +158,7 @@ class DiagnosticsObservation:
         )
 
     def observe(self, state: WorldState) -> np.ndarray:
+        ensure_base_entity_types(state)
         sensors = [
             entity_sensors(entity, self.faults)
             for entity in state.entities.values()

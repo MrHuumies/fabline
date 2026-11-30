@@ -14,7 +14,7 @@ import numpy as np
 from fabline.worlds.factory.config import FactoryConfig
 from fabline.worlds.factory.state import EntityType, WorldState
 
-from .base import ObservationSpec, craft_ticks
+from .base import ObservationSpec, craft_ticks, ensure_base_entity_types
 
 ENTITY_FEATURES = (
     "type_miner",
@@ -76,6 +76,7 @@ class EntitiesObservation:
         )
 
     def observe(self, state: WorldState) -> GraphObservation:
+        ensure_base_entity_types(state)
         size = self.max_entities
         features = np.zeros((size, len(ENTITY_FEATURES)), dtype=np.float32)
         mask = np.zeros(size, dtype=bool)

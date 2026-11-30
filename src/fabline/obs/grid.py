@@ -10,6 +10,7 @@ from fabline.worlds.factory.state import EntityType, WorldState
 from .base import (
     ObservationSpec,
     craft_ticks,
+    ensure_base_entity_types,
     input_capacity,
     output_capacity,
 )
@@ -38,6 +39,7 @@ class GridObservation:
         )
 
     def observe(self, state: WorldState) -> np.ndarray:
+        ensure_base_entity_types(state)
         out = np.zeros(self.shape, dtype=np.float32)
         for y in range(state.height):
             for x in range(state.width):

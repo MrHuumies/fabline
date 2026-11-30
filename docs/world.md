@@ -52,9 +52,9 @@ Later entities (deferred): power pole, chest, underground belt, train, fluid
 pipe, repair bot. Generators are pre-placed infrastructure in the current power
 mechanic, not entities. Splitter/merger entities are an opt-in
 mechanic under [RFC 0042](rfcs/0042-world-splitter-merger.md) / [ADR 0056](decisions/0056-world-splitter-merger.md).
-Phase 1 (state, build actions, logistics, default-hash guard) is implemented;
-the `junctions` observation and throughput audit are pending. The default world
-is unchanged.
+Phase 1 (state, build actions, logistics, default-hash guard) and phase 2
+(`junctions` observation, base-view rejection) are implemented; the
+throughput/backpressure audit is pending. The default world is unchanged.
 
 ## Items
 
@@ -179,7 +179,7 @@ craft_started, craft_completed
 item_delivered
 fault_started, fault_repaired   (opt-in)
 power_brownout, power_restored  (opt-in)
-splitter_routed, merger_received (opt-in junction mechanic, planned)
+splitter_routed, merger_received (opt-in junction mechanic)
 ```
 
 The event log is ground truth for probes, analysis, and replay validation. It is

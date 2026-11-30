@@ -12,7 +12,7 @@ from fabline.worlds.factory.state import (
     inventory_counts,
 )
 
-from .base import ObservationSpec
+from .base import ObservationSpec, ensure_base_entity_types
 
 PRODUCTION_FEATURES = (
     "tick_norm",
@@ -40,6 +40,7 @@ class ProductionObservation:
         )
 
     def observe(self, state: WorldState) -> np.ndarray:
+        ensure_base_entity_types(state)
         inventory = inventory_counts(state)
         assembler_progress = max(
             (

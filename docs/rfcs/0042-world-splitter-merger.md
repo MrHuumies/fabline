@@ -1,6 +1,6 @@
 # RFC 0042 — Opt-in world splitter/merger entities
 
-- **Status:** accepted; phase 1 implemented (core routing, action mask, default-hash guard); observation and task audit pending
+- **Status:** accepted; phases 1–2 implemented (core routing, action mask, default-hash guard, `junctions.v1` observation, base-view rejection); throughput audit pending
 - **Author:** FABLINE
 - **Date:** 2026-11-30
 - **Related:** [coverage map](../coverage-map.md),
@@ -65,8 +65,8 @@ entity list only when built, so default states are byte-identical.
 ### Build, remove, rotate
 
 Phase 1 implements the core state, build actions, action mask, logistics routing,
-events, and default-hash guard. The `junctions.v1` observation and a
-throughput/backpressure task remain pending.
+events, and default-hash guard. Phase 2 adds the `junctions.v1` observation and
+base-view rejection. A throughput/backpressure task remains pending.
 
 - `ActionOp.BUILD` accepts `SPLITTER`/`MERGER` only when junctions are enabled.
 - They require an empty tile, respect the entity budget, and require a direction.
@@ -148,7 +148,7 @@ existing `reason` field; junction blocks use `route_blocked` or
 
 ### Observation
 
-Add a versioned `junctions` graph view:
+Implemented as `junctions.v1`:
 
 - entity features: splitter/merger one-hot, position, direction, route phase,
   held item, blocked ticks, built tick;
@@ -169,7 +169,7 @@ stays 5 in the base adapters so sensor normalization is unchanged.
 | `EntityType` | 1–5 | adds 6/7 |
 | action mask | `(5, 5, H, W, 4)` | `(5, 8, H, W, 4)` |
 | `grid` / `entities` / `vector` | unchanged | rejected for junction states |
-| `junctions` view | absent | required |
+| `junctions` view | absent | required (implemented) |
 | `sensors` | base count 5 | junction entities out of domain |
 | entity hash | unchanged without junctions | includes `route_phase` |
 | events | unchanged | adds splitter/merger events |
@@ -215,8 +215,9 @@ Implemented in `src/fabline/worlds/factory/junctions.py`,
 
 `tests/unit/test_junctions.py` covers the default hashes, opt-in build rules,
 splitter alternation/backpressure, merger conflict resolution, and determinism.
-The `junctions.v1` observation, base-view rejection, and throughput audit are
-phase 2.
+`tests/unit/test_junction_observation.py` covers the `junctions.v1` features and
+adjacency, base-view rejection, the builder, and determinism. The
+throughput/backpressure audit is the remaining phase.
 
 ## Test plan
 

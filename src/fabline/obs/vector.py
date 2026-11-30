@@ -15,7 +15,7 @@ from fabline.worlds.factory.state import (
     tile_counts,
 )
 
-from .base import ObservationSpec
+from .base import ObservationSpec, ensure_base_entity_types
 
 FEATURES = (
     "tick_norm",
@@ -52,6 +52,7 @@ class VectorObservation:
         )
 
     def observe(self, state: WorldState) -> np.ndarray:
+        ensure_base_entity_types(state)
         entities = entity_counts(state)
         inventory = inventory_counts(state)
         tiles = tile_counts(state)
