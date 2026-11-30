@@ -260,6 +260,11 @@ from fabline.harness.layout_grammar import (
     run_layout_grammar_audit,
     write_layout_grammar_report,
 )
+from fabline.harness.layout_graph import (
+    LayoutGraphConfig,
+    run_layout_graph,
+    write_layout_graph_report,
+)
 from fabline.harness.layout_gru import (
     LayoutGRUConfig,
     run_layout_gru,
@@ -2396,6 +2401,33 @@ def cmd_crew_layout_ranker(args: argparse.Namespace) -> int:
                     }
                     for name, row in report["results"].items()
                 },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_layout_graph(args: argparse.Namespace) -> int:
+    config = LayoutGraphConfig(
+        train_layouts=args.train_layouts,
+        samples=args.samples,
+        seed_start=args.seed_start,
+        eval_start=args.eval_start,
+        epochs=args.epochs,
+        layers=args.layers,
+    )
+    report = run_layout_graph(config)
+    path = write_layout_graph_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "mean_success": report["mean_success"],
+                "models": report["models"],
             },
             indent=2,
             sort_keys=True,
@@ -5756,6 +5788,21 @@ def build_parser() -> argparse.ArgumentParser:
     layout_structural.add_argument("--eval-start", type=int, default=100000)
     layout_structural.add_argument("--epochs", type=int, default=60)
     layout_structural.set_defaults(func=cmd_layout_structural)
+
+    layout_graph = subparsers.add_parser(
+        "layout-graph",
+        help="audit the graph/tree layout policy",
+    )
+    layout_graph.add_argument(
+        "--out", type=str, default="results/layout-graph"
+    )
+    layout_graph.add_argument("--train-layouts", type=int, default=2000)
+    layout_graph.add_argument("--samples", type=int, default=200)
+    layout_graph.add_argument("--seed-start", type=int, default=70000)
+    layout_graph.add_argument("--eval-start", type=int, default=110000)
+    layout_graph.add_argument("--epochs", type=int, default=60)
+    layout_graph.add_argument("--layers", type=int, default=3)
+    layout_graph.set_defaults(func=cmd_layout_graph)
 
     crew_layout_ranker = subparsers.add_parser(
         "crew-layout-ranker",

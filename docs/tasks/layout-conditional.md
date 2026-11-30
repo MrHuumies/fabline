@@ -2,7 +2,7 @@
 
 - **Task ID:** `factory.layout.conditional.v1`
 - **Version:** 0.1.0
-- **Status:** functional audit positive (0123); neural action mixed (0124); structural policy positive (0125); no benchmark freeze
+- **Status:** functional audit positive (0123); neural mixed (0124); structural positive (0125); graph/tree positive (0126); no benchmark freeze
 - **World:** task-layer flow proxy; default factory world unchanged
 - **Owner:** FABLINE
 - **Date:** 2026-11-30
@@ -97,6 +97,24 @@ carry the signal. All eight gates pass. Gear 22 remains the hard configuration
 (0.605 vs 0.575 frequency). The features are hand-engineered, so this is a
 structural baseline, not a graph model; no benchmark freeze.
 
+## Graph/tree policy — 0126
+
+A 3-layer message-passing encoder sees module/composite nodes and parent-child
+edges, with no parent-type, ancestor-count, or spine features. On fresh seeds:
+
+| Policy | Mean success |
+|---|---:|
+| frequency | 0.555 |
+| structural | 0.800 |
+| graph | 0.8075 |
+| spine oracle | 1.000 |
+
+The graph policy matches the structural feature baseline and beats it on gear
+22 (**0.805 vs 0.730**) and ingot 20 (**0.905 vs 0.870**). It produces more
+unique successes than frequency on every configuration (14/9, 18/11, 116/71,
+105/59). All eight gates pass. It is still 0.1925 below the scripted oracle and
+the flow model is a task-layer proxy, so there is no benchmark freeze.
+
 ## Gates
 
 | Gate | Threshold | 0123 |
@@ -117,9 +135,11 @@ structural baseline, not a graph model; no benchmark freeze.
 - The 0124 action MLP is mixed: it improves some configurations but not
   robustly. Do not tune it.
 - The 0125 structural policy is positive but uses hand-engineered ancestor
-  features; a graph/tree encoder is the next method.
+  features; the 0126 graph/tree policy matches it without those features.
 - No frozen benchmark. A learned conditional policy must be compared against
   the same oracle before any freeze decision.
+- World-level splitter/merger entities are a separate RFC/ADR, not a silent
+  extension of this task-layer proxy.
 - Do not tune capacities to make a policy win.
 
 ## Version

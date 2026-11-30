@@ -213,5 +213,7 @@ The current frozen benchmark is documented separately in
 
 - [0125 — Layout-aware structural conditional policy](0125-layout-structural/summary.md) — positive baseline; mean success 0.785 vs frequency 0.546 (+0.239); more unique successes on every configuration; no freeze.
 
+- [0126 — Graph/tree conditional layout policy](0126-layout-graph/summary.md) — positive baseline; mean success 0.8075 vs frequency 0.555 (+0.2525), matching/beating structural 0.800 without ancestor features; no freeze.
+
 The `factory-v0.18` card is in
 [`benchmarks/factory-v0.18/card.md`](../../benchmarks/factory-v0.18/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

@@ -10,14 +10,14 @@
 > **Point-in-time review.** The living coverage map is
 > [`coverage-map.md`](coverage-map.md).
 
-> **Follow-up (0123–0125).** The functional target was implemented as
+> **Follow-up (0123–0126).** The functional target was implemented as
 > [`factory.layout.conditional.v1`](tasks/layout-conditional.md). A
-> high-throughput frequency policy beats random but stays 0.37–0.55 below the
-> scripted spine oracle. A 0124 action MLP was mixed (mean 0.535 vs 0.516
-> frequency). A 0125 per-belt structural policy is positive: mean 0.785 vs
-> 0.546 frequency, with more unique successes on every configuration, and the
-> explicit spine flag is not necessary. No benchmark freeze; a graph/tree
-> encoder without hand-engineered ancestor features is the next slice.
+> high-throughput frequency policy beats random but stays below the scripted
+> spine oracle. A 0124 action MLP was mixed (mean 0.535 vs 0.516 frequency). A
+> 0125 per-belt structural policy is positive (mean 0.785 vs 0.546), and a 0126
+> graph/tree encoder matches it (0.8075 vs 0.800) without ancestor or spine
+> features. No benchmark freeze; opt-in world splitter/merger entities are the
+> next scope decision.
 
 ## Summary
 
@@ -85,9 +85,8 @@ The next scope should be one of:
 Recommendation: **functional target first**. It uses the existing grammar and
 creates a real objective without touching canonical world physics. World
 entities are the larger follow-up if the functional task discriminates. The
-functional target is now implemented (0123); a graph/tree encoder without
-hand-engineered ancestor features is the current next step after the positive
-0125 structural baseline.
+functional target is now implemented (0123–0126); opt-in world splitter/merger
+entities are the next scope decision after the graph/tree positive result.
 
 ## Do not
 

@@ -34,7 +34,7 @@ is complete and its splits are audited.
 | [Root-cause diagnosis](root-cause.md) | `factory-v0.13` | frozen standard |
 | [Edge recovery](edge-recovery.md) | `factory-v0.14` | frozen standard |
 | [Layout grammar](layout-grammar.md) | future generative | feasibility positive (0118) |
-| [Conditional layout](layout-conditional.md) | future generative | functional audit positive (0123); neural mixed (0124); structural positive (0125) |
+| [Conditional layout](layout-conditional.md) | future generative | functional audit positive (0123); neural mixed (0124); structural positive (0125); graph positive (0126) |
 | [Adaptive intervention selection](active-intervention.md) | `factory-v0.15` | frozen standard |
 | [Latent-confounder robustness](latent-confounder.md) | `factory-v0.16` | frozen standard |
 | [Latent-edge recovery](latent-edge.md) | `factory-v0.17` | frozen standard |
