@@ -245,6 +245,11 @@ from fabline.harness.layout_grammar import (
     run_layout_grammar_audit,
     write_layout_grammar_report,
 )
+from fabline.harness.layout_gru import (
+    LayoutGRUConfig,
+    run_layout_gru,
+    write_layout_gru_report,
+)
 from fabline.harness.layout_shift import (
     LayoutShiftConfig,
     run_layout_shift,
@@ -2371,6 +2376,30 @@ def cmd_crew_layout_ranker(args: argparse.Namespace) -> int:
                     }
                     for name, row in report["results"].items()
                 },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_layout_gru(args: argparse.Namespace) -> int:
+    config = LayoutGRUConfig(
+        train_layouts=args.train_layouts,
+        samples=args.samples,
+        seed_start=args.seed_start,
+        epochs=args.epochs,
+    )
+    report = run_layout_gru(config)
+    path = write_layout_gru_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": report["results"],
             },
             indent=2,
             sort_keys=True,
@@ -5532,6 +5561,19 @@ def build_parser() -> argparse.ArgumentParser:
     layout_actions.add_argument("--samples", type=int, default=200)
     layout_actions.add_argument("--seed-start", type=int, default=30000)
     layout_actions.set_defaults(func=cmd_layout_actions)
+
+    layout_gru = subparsers.add_parser(
+        "layout-gru",
+        help="audit GRU token layout generation",
+    )
+    layout_gru.add_argument(
+        "--out", type=str, default="results/layout-gru"
+    )
+    layout_gru.add_argument("--train-layouts", type=int, default=2000)
+    layout_gru.add_argument("--samples", type=int, default=200)
+    layout_gru.add_argument("--seed-start", type=int, default=30000)
+    layout_gru.add_argument("--epochs", type=int, default=12)
+    layout_gru.set_defaults(func=cmd_layout_gru)
 
     crew_layout_ranker = subparsers.add_parser(
         "crew-layout-ranker",

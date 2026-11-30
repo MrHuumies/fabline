@@ -203,5 +203,7 @@ The current frozen benchmark is documented separately in
 
 - [0120 — Grammar-aware layout actions](0120-layout-actions/summary.md) — positive baseline; frequency policy 100% valid, unique 0.44/0.54, novelty 0.273/0.380; biased control collapses; no freeze.
 
+- [0121 — GRU token layout generation](0121-layout-gru/summary.md) — negative; GRU parse 48.5–63%, validity 29.5–43.5% vs random grammar 100%; unconstrained neural token generation closed.
+
 The `factory-v0.18` card is in
 [`benchmarks/factory-v0.18/card.md`](../../benchmarks/factory-v0.18/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
