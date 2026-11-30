@@ -1,6 +1,6 @@
 # RFC 0042 — Opt-in world splitter/merger entities
 
-- **Status:** accepted; phases 1–2 implemented; 0127 audit splitter-positive/merger-mixed; fixed-budget task design pending
+- **Status:** accepted; phases 1–2 implemented; 0127 audit splitter-positive/merger-mixed; 0128 fixed-downstream ceiling positive; learned ranker/control pending
 - **Author:** FABLINE
 - **Date:** 2026-11-30
 - **Related:** [coverage map](../coverage-map.md),
@@ -222,8 +222,11 @@ Experiment 0127 audits four fixed layouts. Split-only matches two parallel lines
 (52 gears) with one miner and 488 vs 1390 blocked ticks. Split+merge raises gears
 over linear (36 vs 26) but costs 2251 blocked ticks and 2.25 gears/entity; the
 shared assembler is the bottleneck. The merger is a routing/backpressure
-primitive, not a throughput multiplier at these capacities. A fixed-downstream-
-budget task is the next design step.
+primitive, not a throughput multiplier at these capacities. Experiment 0128
+fixes one assembler and a single input corridor; split+merge then becomes the
+scripted ceiling (36 gears vs 26/26; random mean 29.3) at 3131 blocked ticks and
+2.40 gears/entity. A learned ranker or free-form control policy is the next
+method slice.
 
 ## Test plan
 

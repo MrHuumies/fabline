@@ -55,9 +55,10 @@ mechanic under [RFC 0042](rfcs/0042-world-splitter-merger.md) / [ADR 0056](decis
 Phase 1 (state, build actions, logistics, default-hash guard) and phase 2
 (`junctions` observation, base-view rejection) are implemented. The 0127 audit
 is splitter-positive (one miner matches two parallel lines with much less
-blocking) and merger-mixed (the shared assembler is the bottleneck); a
-fixed-downstream-budget task is the next design step. The default world is
-unchanged.
+blocking) and merger-mixed (the shared assembler is the bottleneck). The 0128
+fixed-downstream task makes split+merge the scripted ceiling (36 gears vs
+26/26); a learned ranker or free-form control policy is next. The default world
+is unchanged.
 
 ## Items
 

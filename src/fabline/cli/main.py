@@ -220,6 +220,11 @@ from fabline.harness.junction_route import (
     run_junction_route,
     write_junction_route_report,
 )
+from fabline.harness.junction_task import (
+    JunctionTaskConfig,
+    run_junction_task_audit,
+    write_junction_task_report,
+)
 from fabline.harness.latent_cluster import (
     LatentClusterConfig,
     run_latent_cluster,
@@ -2406,6 +2411,27 @@ def cmd_crew_layout_ranker(args: argparse.Namespace) -> int:
                     }
                     for name, row in report["results"].items()
                 },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_junction_task_audit(args: argparse.Namespace) -> int:
+    report = run_junction_task_audit(
+        JunctionTaskConfig(ticks=args.ticks)
+    )
+    path = write_junction_task_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "random_mean_gears": report["random_mean_gears"],
+                "results": report["results"],
             },
             indent=2,
             sort_keys=True,
@@ -5836,6 +5862,16 @@ def build_parser() -> argparse.ArgumentParser:
     )
     junction_audit.add_argument("--ticks", type=int, default=500)
     junction_audit.set_defaults(func=cmd_junction_audit)
+
+    junction_task_audit = subparsers.add_parser(
+        "junction-task-audit",
+        help="audit the fixed-downstream junction topology task",
+    )
+    junction_task_audit.add_argument(
+        "--out", type=str, default="results/junction-task"
+    )
+    junction_task_audit.add_argument("--ticks", type=int, default=500)
+    junction_task_audit.set_defaults(func=cmd_junction_task_audit)
 
     crew_layout_ranker = subparsers.add_parser(
         "crew-layout-ranker",

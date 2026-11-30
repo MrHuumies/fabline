@@ -217,5 +217,7 @@ The current frozen benchmark is documented separately in
 
 - [0127 — World split/merge throughput and backpressure audit](0127-junction-audit/summary.md) — splitter positive (52 gears, 488 blocked vs parallel 52/1390); merger mixed (36 gears, 2251 blocked); no freeze.
 
+- [0128 — Fixed-downstream junction topology audit](0128-junction-task/summary.md) — scripted ceiling positive; split+merge 36 gears vs linear/merge-miners 26, random mean 29.3; no freeze.
+
 The `factory-v0.18` card is in
 [`benchmarks/factory-v0.18/card.md`](../../benchmarks/factory-v0.18/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

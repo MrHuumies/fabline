@@ -73,7 +73,7 @@ ladder is:
 | Uncertainty / calibration | partial | power/fault calibration; POMDP challenge |
 | Efficiency | partial | cost experiments; not a public benchmark |
 | Multi-agent | partial | sequential-crew challenge; local views/report negative; joint-action BC negative (0114); shallow ranker positive (0116); twin-line ranker mixed (0117) |
-| Generative | partial | grammar feasible (0118); token n-gram/GRU negative (0119/0121); action policies positive but non-discriminating (0120/0122); functional audit below oracle (0123); action-only neural mixed (0124); structural positive (0125); graph/tree positive (0126); world junction audit splitter-positive/merger-mixed (0127); fixed-budget world task next |
+| Generative | partial | grammar feasible (0118); token n-gram/GRU negative (0119/0121); action policies positive but non-discriminating (0120/0122); functional audit below oracle (0123); action-only neural mixed (0124); structural positive (0125); graph/tree positive (0126); world junction audit splitter-positive/merger-mixed (0127); fixed-downstream ceiling positive (0128); learned ranker/control next |
 
 ## Model-family map
 
@@ -135,7 +135,7 @@ Scores are qualitative: **diagnostic value**, **reuse of existing code**, and
 | Routing / trains / long-distance logistics | long-horizon planning, nonlocal dependencies | routing, build-order, throughput under delay | low | medium | **P2** |
 | Adversarial disruptions / sabotage | robustness, recovery, anomaly detection | attack/repair, anomaly detection | medium | medium | **P3** |
 | Weather/environment effects | distribution shift, sensor/power robustness | shifted prediction and control | medium | medium | **P3** |
-| Conditional layout generation (functional target 0123; graph positive 0126) | throughput objective, conditional generation, diversity | world junction task with a fixed downstream budget (0127 splitter-positive/merger-mixed) | medium | high | **P1** |
+| Junction topology (fixed one-assembler downstream; 0128 ceiling positive) | routing, throughput, backpressure, entity efficiency | learned topology ranker or free-form control policy | medium | high | **P1** |
 
 ## Closed lines
 
@@ -198,9 +198,9 @@ pre-registration is required.
   hand-crafted distance/message feature set sufficient?
 - Can a learned multi-agent policy beat scripted triage on a larger,
   randomized layout, or is the task at its practical ceiling?
-- Does a world-level junction task with a fixed downstream budget make
-  split+merge the scripted ceiling, given 0127's splitter-positive/merger-mixed
-  audit? The mechanic and observation are implemented; no task is frozen.
+- Can a learned ranker or free-form controller find the 0128 split+merge
+  ceiling from `junctions.v1` observations, or is the three-way macro choice too
+  shallow? No task is frozen.
 - Is a larger deep/offline RL budget worth a new pre-registration?
 
 ## Maintenance
