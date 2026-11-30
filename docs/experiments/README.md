@@ -199,5 +199,7 @@ The current frozen benchmark is documented separately in
 
 - [0118 — Splitter/merger layout grammar](0118-layout-grammar/summary.md) — positive feasibility; 368–1,407 unique valid layouts per configuration; no benchmark freeze.
 
+- [0119 — Token-level layout generation](0119-layout-generation/summary.md) — negative; order-3 n-gram parse 3.0–5.5%, validity 0.5–2.5% vs random grammar 100%; n-gram line closed.
+
 The `factory-v0.18` card is in
 [`benchmarks/factory-v0.18/card.md`](../../benchmarks/factory-v0.18/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

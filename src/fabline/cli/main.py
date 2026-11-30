@@ -230,6 +230,11 @@ from fabline.harness.latent_edge import (
     run_latent_edge,
     write_latent_edge_report,
 )
+from fabline.harness.layout_generation import (
+    LayoutGenerationConfig,
+    run_layout_generation_audit,
+    write_layout_generation_report,
+)
 from fabline.harness.layout_grammar import (
     LayoutGrammarAuditConfig,
     run_layout_grammar_audit,
@@ -2361,6 +2366,30 @@ def cmd_crew_layout_ranker(args: argparse.Namespace) -> int:
                     }
                     for name, row in report["results"].items()
                 },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_layout_generation(args: argparse.Namespace) -> int:
+    config = LayoutGenerationConfig(
+        train_layouts=args.train_layouts,
+        samples=args.samples,
+        seed_start=args.seed_start,
+        order=args.order,
+    )
+    report = run_layout_generation_audit(config)
+    path = write_layout_generation_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": report["results"],
             },
             indent=2,
             sort_keys=True,
@@ -5450,6 +5479,19 @@ def build_parser() -> argparse.ArgumentParser:
     layout_grammar.add_argument("--seeds", type=int, default=2000)
     layout_grammar.add_argument("--seed-start", type=int, default=0)
     layout_grammar.set_defaults(func=cmd_layout_grammar)
+
+    layout_generation = subparsers.add_parser(
+        "layout-generation",
+        help="audit token-level layout generation",
+    )
+    layout_generation.add_argument(
+        "--out", type=str, default="results/layout-generation"
+    )
+    layout_generation.add_argument("--train-layouts", type=int, default=2000)
+    layout_generation.add_argument("--samples", type=int, default=200)
+    layout_generation.add_argument("--seed-start", type=int, default=20000)
+    layout_generation.add_argument("--order", type=int, default=3)
+    layout_generation.set_defaults(func=cmd_layout_generation)
 
     crew_layout_ranker = subparsers.add_parser(
         "crew-layout-ranker",
