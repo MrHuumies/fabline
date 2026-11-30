@@ -240,6 +240,11 @@ from fabline.harness.layout_actions import (
     run_layout_action_audit,
     write_layout_action_report,
 )
+from fabline.harness.layout_conditional import (
+    LayoutConditionalConfig,
+    run_layout_conditional,
+    write_layout_conditional_report,
+)
 from fabline.harness.layout_generation import (
     LayoutGenerationConfig,
     run_layout_generation_audit,
@@ -2381,6 +2386,30 @@ def cmd_crew_layout_ranker(args: argparse.Namespace) -> int:
                     }
                     for name, row in report["results"].items()
                 },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_layout_conditional(args: argparse.Namespace) -> int:
+    config = LayoutConditionalConfig(
+        train_layouts=args.train_layouts,
+        samples=args.samples,
+        seed_start=args.seed_start,
+        eval_start=args.eval_start,
+    )
+    report = run_layout_conditional(config)
+    path = write_layout_conditional_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": report["results"],
             },
             indent=2,
             sort_keys=True,
@@ -5616,6 +5645,19 @@ def build_parser() -> argparse.ArgumentParser:
     layout_action_neural.add_argument("--seed-start", type=int, default=40000)
     layout_action_neural.add_argument("--epochs", type=int, default=60)
     layout_action_neural.set_defaults(func=cmd_layout_action_neural)
+
+    layout_conditional = subparsers.add_parser(
+        "layout-conditional",
+        help="audit maximum-throughput conditional layout generation",
+    )
+    layout_conditional.add_argument(
+        "--out", type=str, default="results/layout-conditional"
+    )
+    layout_conditional.add_argument("--train-layouts", type=int, default=2000)
+    layout_conditional.add_argument("--samples", type=int, default=200)
+    layout_conditional.add_argument("--seed-start", type=int, default=70000)
+    layout_conditional.add_argument("--eval-start", type=int, default=80000)
+    layout_conditional.set_defaults(func=cmd_layout_conditional)
 
     crew_layout_ranker = subparsers.add_parser(
         "crew-layout-ranker",

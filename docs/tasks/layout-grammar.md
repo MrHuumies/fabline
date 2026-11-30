@@ -35,7 +35,11 @@ modules, determinism.
 ## Baselines
 
 - Random valid grammar (the current generator).
-- Future: n-gram/autoregressive model, CEM, small graph generative model.
+- Token n-gram and GRU token generation are negative (0119/0121).
+- Frequency and neural rewrite-action policies are positive but
+  non-discriminating (0120/0122).
+- The functional follow-up is
+  [`factory.layout.conditional.v1`](layout-conditional.md) (0123).
 
 ## Gates (feasibility)
 

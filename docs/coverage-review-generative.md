@@ -10,6 +10,12 @@
 > **Point-in-time review.** The living coverage map is
 > [`coverage-map.md`](coverage-map.md).
 
+> **Follow-up (0123).** The functional target was implemented as
+> [`factory.layout.conditional.v1`](tasks/layout-conditional.md). A
+> high-throughput frequency policy beats random but stays 0.37–0.55 below the
+> scripted spine oracle and collapses diversity on small budgets. No benchmark
+> freeze; a learned conditional policy is the next slice.
+
 ## Summary
 
 The splitter/merger grammar solved the content problem: 0118 gives **368–1,407
@@ -75,7 +81,9 @@ The next scope should be one of:
 
 Recommendation: **functional target first**. It uses the existing grammar and
 creates a real objective without touching canonical world physics. World
-entities are the larger follow-up if the functional task discriminates.
+entities are the larger follow-up if the functional task discriminates. The
+functional target is now implemented (0123); a learned conditional policy is
+the current next step.
 
 ## Do not
 

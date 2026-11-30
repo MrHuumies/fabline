@@ -207,5 +207,7 @@ The current frozen benchmark is documented separately in
 
 - [0122 — Neural rewrite-action layout policy](0122-layout-action-neural/summary.md) — positive baseline; neural 100% valid, unique 0.525/0.705, novelty 0.295/0.355; no freeze.
 
+- [0123 — Maximum-throughput conditional layout generation](0123-layout-conditional/summary.md) — positive functional baseline; frequency success 0.455–0.630 vs random 0.160–0.440, oracle 1.000; no freeze.
+
 The `factory-v0.18` card is in
 [`benchmarks/factory-v0.18/card.md`](../../benchmarks/factory-v0.18/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
