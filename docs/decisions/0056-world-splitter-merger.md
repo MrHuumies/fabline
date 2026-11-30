@@ -1,6 +1,6 @@
 # ADR 0056 — Opt-in world splitter/merger entities
 
-- **Status:** accepted; phases 1–2 implemented (core routing, action mask, default-hash guard, `junctions.v1` observation); throughput audit pending
+- **Status:** accepted; phases 1–2 implemented; 0127 audit splitter-positive/merger-mixed; fixed-budget task design pending
 - **Date:** 2026-11-30
 - **Related:** RFC 0042, RFC 0041, ADR 0055, experiments 0118–0126,
   [generative coverage review](../coverage-review-generative.md)
@@ -78,6 +78,8 @@ next. A benchmark freeze is a separate decision.
 - [x] Implement core state/config/actions/logistics, junction action mask, and
   default-hash tests.
 - [x] Add `junctions` observation, base-view rejection, and headless smoke tests.
+- [x] Audit throughput/backpressure (0127): splitter positive, merger mixed.
+- [ ] Design a world-level task with a fixed downstream budget.
 - [ ] Pin `JunctionConfig` in replay manifests for junction-enabled runs.
 - [ ] Audit throughput/backpressure against the 0123–0126 proxy.
 - [ ] Decide separately whether a benchmark freeze is justified.

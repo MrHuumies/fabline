@@ -89,8 +89,10 @@ functional target is now implemented (0123–0126); opt-in world splitter/merger
 entities are the next scope decision after the graph/tree positive result. The
 design is accepted in [RFC 0042](rfcs/0042-world-splitter-merger.md) /
 [ADR 0056](decisions/0056-world-splitter-merger.md); core routing and the
-`junctions` observation are implemented, and the throughput/backpressure audit
-is pending.
+`junctions` observation are implemented. The 0127 audit is splitter-positive
+(52 gears, 488 blocked vs parallel 52/1390) and merger-mixed (36 gears, 2251
+blocked; the shared assembler is the bottleneck). A fixed-downstream-budget task
+is the next design step; no benchmark freeze.
 
 ## Do not
 

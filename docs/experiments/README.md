@@ -215,5 +215,7 @@ The current frozen benchmark is documented separately in
 
 - [0126 — Graph/tree conditional layout policy](0126-layout-graph/summary.md) — positive baseline; mean success 0.8075 vs frequency 0.555 (+0.2525), matching/beating structural 0.800 without ancestor features; no freeze.
 
+- [0127 — World split/merge throughput and backpressure audit](0127-junction-audit/summary.md) — splitter positive (52 gears, 488 blocked vs parallel 52/1390); merger mixed (36 gears, 2251 blocked); no freeze.
+
 The `factory-v0.18` card is in
 [`benchmarks/factory-v0.18/card.md`](../../benchmarks/factory-v0.18/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

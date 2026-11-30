@@ -1,6 +1,6 @@
 # RFC 0042 — Opt-in world splitter/merger entities
 
-- **Status:** accepted; phases 1–2 implemented (core routing, action mask, default-hash guard, `junctions.v1` observation, base-view rejection); throughput audit pending
+- **Status:** accepted; phases 1–2 implemented; 0127 audit splitter-positive/merger-mixed; fixed-budget task design pending
 - **Author:** FABLINE
 - **Date:** 2026-11-30
 - **Related:** [coverage map](../coverage-map.md),
@@ -216,8 +216,14 @@ Implemented in `src/fabline/worlds/factory/junctions.py`,
 `tests/unit/test_junctions.py` covers the default hashes, opt-in build rules,
 splitter alternation/backpressure, merger conflict resolution, and determinism.
 `tests/unit/test_junction_observation.py` covers the `junctions.v1` features and
-adjacency, base-view rejection, the builder, and determinism. The
-throughput/backpressure audit is the remaining phase.
+adjacency, base-view rejection, the builder, and determinism.
+
+Experiment 0127 audits four fixed layouts. Split-only matches two parallel lines
+(52 gears) with one miner and 488 vs 1390 blocked ticks. Split+merge raises gears
+over linear (36 vs 26) but costs 2251 blocked ticks and 2.25 gears/entity; the
+shared assembler is the bottleneck. The merger is a routing/backpressure
+primitive, not a throughput multiplier at these capacities. A fixed-downstream-
+budget task is the next design step.
 
 ## Test plan
 

@@ -211,6 +211,11 @@ from fabline.harness.human_demos import (
     train_human_bc,
     write_human_bc_report,
 )
+from fabline.harness.junction_audit import (
+    JunctionAuditConfig,
+    run_junction_audit,
+    write_junction_audit_report,
+)
 from fabline.harness.junction_route import (
     run_junction_route,
     write_junction_route_report,
@@ -2401,6 +2406,24 @@ def cmd_crew_layout_ranker(args: argparse.Namespace) -> int:
                     }
                     for name, row in report["results"].items()
                 },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_junction_audit(args: argparse.Namespace) -> int:
+    report = run_junction_audit(JunctionAuditConfig(ticks=args.ticks))
+    path = write_junction_audit_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": report["results"],
             },
             indent=2,
             sort_keys=True,
@@ -5803,6 +5826,16 @@ def build_parser() -> argparse.ArgumentParser:
     layout_graph.add_argument("--epochs", type=int, default=60)
     layout_graph.add_argument("--layers", type=int, default=3)
     layout_graph.set_defaults(func=cmd_layout_graph)
+
+    junction_audit = subparsers.add_parser(
+        "junction-audit",
+        help="audit world split/merge throughput and backpressure",
+    )
+    junction_audit.add_argument(
+        "--out", type=str, default="results/junction-audit"
+    )
+    junction_audit.add_argument("--ticks", type=int, default=500)
+    junction_audit.set_defaults(func=cmd_junction_audit)
 
     crew_layout_ranker = subparsers.add_parser(
         "crew-layout-ranker",

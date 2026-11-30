@@ -53,8 +53,11 @@ pipe, repair bot. Generators are pre-placed infrastructure in the current power
 mechanic, not entities. Splitter/merger entities are an opt-in
 mechanic under [RFC 0042](rfcs/0042-world-splitter-merger.md) / [ADR 0056](decisions/0056-world-splitter-merger.md).
 Phase 1 (state, build actions, logistics, default-hash guard) and phase 2
-(`junctions` observation, base-view rejection) are implemented; the
-throughput/backpressure audit is pending. The default world is unchanged.
+(`junctions` observation, base-view rejection) are implemented. The 0127 audit
+is splitter-positive (one miner matches two parallel lines with much less
+blocking) and merger-mixed (the shared assembler is the bottleneck); a
+fixed-downstream-budget task is the next design step. The default world is
+unchanged.
 
 ## Items
 
