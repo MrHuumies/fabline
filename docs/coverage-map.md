@@ -72,7 +72,7 @@ ladder is:
 | Uncertainty / calibration | partial | power/fault calibration; POMDP challenge |
 | Efficiency | partial | cost experiments; not a public benchmark |
 | Multi-agent | partial | sequential-crew challenge; local views/report negative; joint-action BC negative (0114); shallow ranker positive (0116); twin-line ranker mixed (0117) |
-| Generative | absent | no layout/recipe generation task |
+| Generative | partial | splitter/merger layout grammar feasible (0118); no model task yet |
 
 ## Model-family map
 
@@ -90,7 +90,7 @@ ladder is:
 | Offline RL / BC | offline policy learning | scripted demos + BC | distribution shift, extrapolation, recovery | offline shift tasks |
 | Multi-agent RL | coordination/communication | centralized assignment and recall (debug) | shared resources, partial views, repeated failure | multi-agent workers |
 | Causal models | interventions and counterfactuals | removal, root-cause diagnosis, edge recovery, active intervention, confounder robustness, pair-level latent edges, latent clusters | hidden-node identities, full latent graph | hidden-node task |
-| Generative models | distribution matching | none | validity, diversity, constraint satisfaction | layout/recipe generation |
+| Generative models | distribution matching | splitter/merger layout grammar (0118) | validity, diversity, constraint satisfaction | layout-generation model task |
 
 ## Model × benchmark matrix
 
@@ -134,7 +134,7 @@ Scores are qualitative: **diagnostic value**, **reuse of existing code**, and
 | Routing / trains / long-distance logistics | long-horizon planning, nonlocal dependencies | routing, build-order, throughput under delay | low | medium | **P2** |
 | Adversarial disruptions / sabotage | robustness, recovery, anomaly detection | attack/repair, anomaly detection | medium | medium | **P3** |
 | Weather/environment effects | distribution shift, sensor/power robustness | shifted prediction and control | medium | medium | **P3** |
-| Generative layout/recipe tasks | distribution matching, validity, diversity | layout/recipe generation | low | medium | **P3** |
+| Layout-generation model (grammar ready 0118) | distribution matching, validity, diversity | conditional layout generation | medium | medium | **P1** |
 
 ## Closed lines
 
@@ -162,7 +162,7 @@ pre-registration is required.
    and joint-action BC is negative; a harder-but-solvable task is a new
    pre-registration.
 3. Deep/offline RL through 100k PPO is closed; a different objective is a new pre-registration.
-4. Generative grammar needs a richer content grammar before a model task.
+4. The splitter/merger grammar is content-ready; a layout-generation model task is the next generative slice.
 
 ## What not to add yet
 

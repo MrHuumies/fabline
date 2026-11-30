@@ -33,6 +33,7 @@ is complete and its splits are audited.
 | [Dynamic order arrivals](order-arrival.md) | `factory-v0.12` | frozen standard |
 | [Root-cause diagnosis](root-cause.md) | `factory-v0.13` | frozen standard |
 | [Edge recovery](edge-recovery.md) | `factory-v0.14` | frozen standard |
+| [Layout grammar](layout-grammar.md) | future generative | feasibility positive (0118) |
 | [Adaptive intervention selection](active-intervention.md) | `factory-v0.15` | frozen standard |
 | [Latent-confounder robustness](latent-confounder.md) | `factory-v0.16` | frozen standard |
 | [Latent-edge recovery](latent-edge.md) | `factory-v0.17` | frozen standard |

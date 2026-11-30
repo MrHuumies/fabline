@@ -197,5 +197,7 @@ The current frozen benchmark is documented separately in
 
 - [0117 — Rollout ranker on twin-line layouts](0117-crew-layout-ranker/summary.md) — mixed; ranker 448.0/0.60 matches oracle, beats greedy 427.0, but H3 success 0.85 is unattainable (oracle 0.60); no freeze.
 
+- [0118 — Splitter/merger layout grammar](0118-layout-grammar/summary.md) — positive feasibility; 368–1,407 unique valid layouts per configuration; no benchmark freeze.
+
 The `factory-v0.18` card is in
 [`benchmarks/factory-v0.18/card.md`](../../benchmarks/factory-v0.18/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

@@ -230,6 +230,11 @@ from fabline.harness.latent_edge import (
     run_latent_edge,
     write_latent_edge_report,
 )
+from fabline.harness.layout_grammar import (
+    LayoutGrammarAuditConfig,
+    run_layout_grammar_audit,
+    write_layout_grammar_report,
+)
 from fabline.harness.layout_shift import (
     LayoutShiftConfig,
     run_layout_shift,
@@ -2356,6 +2361,28 @@ def cmd_crew_layout_ranker(args: argparse.Namespace) -> int:
                     }
                     for name, row in report["results"].items()
                 },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_layout_grammar(args: argparse.Namespace) -> int:
+    config = LayoutGrammarAuditConfig(
+        seeds_per_configuration=args.seeds,
+        seed_start=args.seed_start,
+    )
+    report = run_layout_grammar_audit(config)
+    path = write_layout_grammar_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": report["results"],
             },
             indent=2,
             sort_keys=True,
@@ -5412,6 +5439,17 @@ def build_parser() -> argparse.ArgumentParser:
     crew_ranker.add_argument("--large-failure", type=int, default=130)
     crew_ranker.add_argument("--success-score", type=int, default=150)
     crew_ranker.set_defaults(func=cmd_crew_ranker)
+
+    layout_grammar = subparsers.add_parser(
+        "layout-grammar",
+        help="audit the splitter/merger layout grammar",
+    )
+    layout_grammar.add_argument(
+        "--out", type=str, default="results/layout-grammar"
+    )
+    layout_grammar.add_argument("--seeds", type=int, default=2000)
+    layout_grammar.add_argument("--seed-start", type=int, default=0)
+    layout_grammar.set_defaults(func=cmd_layout_grammar)
 
     crew_layout_ranker = subparsers.add_parser(
         "crew-layout-ranker",
