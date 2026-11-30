@@ -6,6 +6,7 @@
   specific model weakness, not because they add content or serve one consumer.
 - **Related:** [`testbed.md`](testbed.md), [`research-axes.md`](research-axes.md),
   [`coverage-review-0.8.0.md`](coverage-review-0.8.0.md),
+  [`coverage-review-0.19.0.md`](coverage-review-0.19.0.md),
   [`benchmarks/factory-v0.14/card.md`](../benchmarks/factory-v0.14/card.md)
 
 Historical reviews are point-in-time records. This map is the current view.

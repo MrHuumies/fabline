@@ -1,0 +1,123 @@
+# Coverage review — 0.19.0 (causal, multi-agent, RL, generative)
+
+- **Status:** complete; scope recommendation
+- **Date:** 2026-11-30
+- **Scope:** experiments 0107–0117 and the frozen ladder through `factory-v0.18`
+- **Related:** [coverage map](coverage-map.md),
+  [`factory-v0.18`](../benchmarks/factory-v0.18/card.md),
+  [0.8.0 review](coverage-review-0.8.0.md)
+
+> **Current status.** This is a point-in-time review. The living coverage map is
+> [`coverage-map.md`](coverage-map.md).
+
+## Summary
+
+The causal line produced six frozen standard tasks (`factory-v0.12`–`v0.18`) and
+is now saturated at the current content. The multi-agent and deep-RL follow-ups
+are negative or mixed, and generative coverage is still blocked by a content
+grammar that is too small. The next step should be a **new world/content
+mechanic**, not another causal variant or another budget tune.
+
+## What was added
+
+| Experiment | Benchmark | Result |
+|---|---|---|
+| 0107 dynamic order arrivals | `factory-v0.12` | standard; Q 271.1/0.70, oracle 316.2/0.90 |
+| 0108 root-cause diagnosis | `factory-v0.13` | standard; graph MLP 0.6625 top-1 |
+| 0109 edge recovery | `factory-v0.14` | standard; logistic AUROC 0.914 / AP 0.835 |
+| 0110 active intervention | `factory-v0.15` | standard; active-low AUROC 0.834 / AP 0.776 |
+| 0111 latent-confounder robustness | `factory-v0.16` | standard; GBDT 0.800 / 0.681 |
+| 0112 latent-edge recovery | `factory-v0.17` | standard; combined GBDT 0.975 / 0.911 |
+| 0113 latent-cluster recovery | `factory-v0.18` | standard; combined MLP ARI 0.852 |
+
+The causal ladder is internally consistent:
+
+- known graph, root-cause diagnosis (0108);
+- observed-edge recovery under sampled interventions (0109);
+- active selection of interventions (0110);
+- confounder-robust observed edges (0111);
+- pair-level latent edges (0112);
+- cluster-level latent groups (0113).
+
+Each adds a distinct label or assumption. None recovers hidden node identities
+or a full latent graph; 0113 is the practical limit of the current graph model.
+
+## Negative and mixed follow-ups
+
+| Experiment | Result | Decision |
+|---|---|---|
+| 0114 joint-action BC on sequential crews | 0.0/0.04 vs assigned 33.6/1.00 | negative; joint-BC line closed |
+| 0115 PPO on order control at 100k | 247.3/1.00 vs random 243.2, BC 257.2 | negative; PPO closed at 100k |
+| 0116 rollout-ranked two-crew assignment | 260.0/1.00 vs nearest 255.5, oracle 260.0 | positive but shallow; no freeze |
+| 0117 twin-line rollout ranker | 448.0/0.60 vs greedy 427.0, oracle 448.0/0.60 | mixed; success gate unattainable; no freeze |
+
+The multi-agent picture is:
+
+- centralized one-shot assignment is easy for scripted rules and the rollout
+  ranker;
+- sequential joint control is hard for BC;
+- the twin-line layout is score-learnable but not success-solvable on the
+  9000–9009 block;
+- no result justifies a general multi-agent claim.
+
+## Generative status
+
+The 0087 audit found 7 unique line sequences. A quick enumeration with a richer
+task-layer grammar (one miner, one furnace, optional assembler, belts, depot;
+length 5–9) gives **25** unique sequences. That is better than 7 but still too
+small for a meaningful generative benchmark; a model would mostly memorize the
+grammar. Generative coverage remains **blocked by content**, not by model
+choice.
+
+## Saturation and gaps
+
+**Saturated / closed:**
+
+- linear and nonlinear transition planning;
+- local-policy multi-agent control and tabular CTDE;
+- joint-action sequential-crew BC;
+- PPO through 100k;
+- retention/view gating and the guarded adaptation cost line;
+- causal variants on the current 10-node graph.
+
+**Open but large:**
+
+- a harder-but-solvable multi-agent layout with partial views or agent failure;
+- generative layout/recipe grammar with enough unique content;
+- root-cause/full latent graph with hidden node identities;
+- deep RL with a different objective (not another 100k PPO run).
+
+## Recommendation
+
+The next scope should be a **new content mechanic**, not another task on the
+current 10-node causal graph or another multi-agent budget tune.
+
+Leading options:
+
+1. **Splitter/merger or byproduct content grammar.** Adds real spatial/recipe
+   structure and creates enough unique sequences for a generative task.
+2. **Dynamic demand shocks / cancellations** on the order line. Adds a new
+   demand axis, but risks saturating like order control.
+3. **Harder multi-agent layout with partial views/agent failure.** High cost;
+   previous visibility/communication results are negative on the current
+   layouts.
+
+Recommendation: **splitter/merger content grammar** first. It serves both the
+spatial and generative gaps, and it can be scoped as an opt-in mechanic without
+changing the frozen ladder.
+
+## Do not
+
+- Add another causal variant on the same 10-node graph.
+- Tune 0114/0115/0116/0117.
+- Lower the multi-agent success gate.
+- Call the shallow ranker a general multi-agent solution.
+- Freeze a generative task on 25 sequences.
+
+## Next
+
+1. Owner decision: approve a new content mechanic (splitter/merger or
+   byproduct grammar) or a harder multi-agent layout.
+2. Write an RFC and ADR before implementation.
+3. Keep `factory-v0.7`–`factory-v0.18` frozen.
+4. Re-run the full check and export after the scope decision.
