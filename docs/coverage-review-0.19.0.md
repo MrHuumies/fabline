@@ -15,7 +15,8 @@
 > decoder is a challenge (ARI 0.756, exact 0.263, count 0.313). The 0135
 > count-aware decoder is standard under its protocol (ARI 0.872, count 0.613,
 > edge F1 0.871, exact 0.550) and is frozen as `factory-v0.19`. Overlapping
-> children and a full latent graph remain open.
+> children are a challenge (0136: edge F1 0.716, exact 0.000, count 0.200); a
+> full latent graph remains open.
 
 ## Summary
 

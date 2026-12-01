@@ -233,5 +233,7 @@ The current frozen benchmark is documented separately in
 
 - [0135 — Count-aware hidden-node decoder](0135-hidden-count/summary.md) — positive; hybrid ARI 0.872, count 0.613, exact 0.550; frozen as `factory-v0.19` standard.
 
+- [0136 — Overlapping hidden children audit](0136-hidden-overlap/summary.md) — challenge; edge F1 0.716, pair AP 0.650, count 0.200, exact 0.000; no freeze.
+
 The `factory-v0.18` card is in
 [`benchmarks/factory-v0.18/card.md`](../../benchmarks/factory-v0.18/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

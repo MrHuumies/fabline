@@ -219,6 +219,11 @@ from fabline.harness.hidden_node import (
     run_hidden_node,
     write_hidden_node_report,
 )
+from fabline.harness.hidden_overlap import (
+    HiddenOverlapConfig,
+    run_hidden_overlap,
+    write_hidden_overlap_report,
+)
 from fabline.harness.human_demos import (
     make_scripted_demos,
     train_human_bc,
@@ -3084,6 +3089,34 @@ def cmd_hidden_count(args: argparse.Namespace) -> int:
                 "selected": report["selected"],
                 "gates": report["gates"],
                 "standard": report["standard"],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_hidden_overlap(args: argparse.Namespace) -> int:
+    if args.pilot:
+        config = HiddenOverlapConfig(
+            train_graphs_per_family=20,
+            val_graphs=10,
+            test_graphs=20,
+        )
+    else:
+        config = HiddenOverlapConfig()
+    report = run_hidden_overlap(config)
+    path = write_hidden_overlap_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "data": report["data"],
+                "selected": report["selected"],
+                "gates": report["gates"],
+                "standard": report["standard"],
+                "challenge": report["challenge"],
             },
             indent=2,
             sort_keys=True,
@@ -6387,6 +6420,16 @@ def build_parser() -> argparse.ArgumentParser:
     )
     hidden_count.add_argument("--pilot", action="store_true")
     hidden_count.set_defaults(func=cmd_hidden_count)
+
+    hidden_overlap = subparsers.add_parser(
+        "hidden-overlap",
+        help="audit overlapping hidden-child recovery",
+    )
+    hidden_overlap.add_argument(
+        "--out", type=str, default="results/hidden-overlap"
+    )
+    hidden_overlap.add_argument("--pilot", action="store_true")
+    hidden_overlap.set_defaults(func=cmd_hidden_overlap)
 
     benchmark_v02 = subparsers.add_parser(
         "benchmark-v02",
