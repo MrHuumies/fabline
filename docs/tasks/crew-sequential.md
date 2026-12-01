@@ -102,6 +102,11 @@ See
 and
 [`experiments/0142-crew-assignment-bc`](../experiments/0142-crew-assignment-bc/summary.md).
 
+A separate terrain-observation diagnostic
+([`factory.power.crew-terrain.v1`](crew-terrain.md), 0143) learns both assignment
+and movement and reaches 27.2/0.68 with a local 7×7 view; it is not the frozen
+28-feature task and does not change `factory-v0.6`.
+
 ## Known pitfalls
 
 - **Action-space growth.** Two crews; factorize the policy for larger teams.

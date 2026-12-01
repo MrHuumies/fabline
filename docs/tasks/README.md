@@ -23,6 +23,7 @@ is complete and its splits are audited.
 | [Assembly BOM forecast](assembly-bom.md) | `factory-v0.5` | frozen |
 | [Assembly recipe intervention](assembly-intervention.md) | `factory-v0.5` | frozen |
 | [Sequential crew repair](crew-sequential.md) | `factory-v0.6` | frozen challenge; assignment hybrid partial (0142) |
+| [Terrain-aware sequential crews](crew-terrain.md) | diagnostic | terrain end-to-end positive but partial (0143); no freeze |
 | [Path-shift throughput](path-shift.md) | `factory-v0.7` | frozen standard |
 | [Merge-topology throughput](merge-topology.md) | `factory-v0.7` | frozen challenge |
 | [Stochastic fault detection](stochastic-fault-detection.md) | `factory-v0.8` | frozen standard |

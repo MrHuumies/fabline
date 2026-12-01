@@ -146,6 +146,11 @@ from fabline.harness.crew_schedule import (
     run_crew_schedule,
     write_crew_report,
 )
+from fabline.harness.crew_terrain import (
+    CrewTerrainConfig,
+    run_crew_terrain,
+    write_crew_terrain_report,
+)
 from fabline.harness.crew_three import (
     run_three_crew,
     write_three_crew_report,
@@ -891,6 +896,62 @@ def cmd_crew_assignment_bc(args: argparse.Namespace) -> int:
                 "report": str(path),
                 "gates": report["gates"],
                 "negative": report["negative"],
+                "results": {
+                    name: {
+                        "score": row["mean_score"],
+                        "success": row["success_rate"],
+                    }
+                    for name, row in report["results"].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_crew_terrain(args: argparse.Namespace) -> int:
+    config = FactoryConfig(
+        width=args.width,
+        height=args.height,
+        ticks_per_episode=args.episode_ticks,
+        decision_interval=args.decision_interval,
+        entity_budget=args.entity_budget,
+        rock_density=args.rock_density,
+        ore_patches=args.ore_patches,
+        starter_line=True,
+        emit_events=True,
+    )
+    crew = SequentialCrewConfig(
+        episode_ticks=args.episode_ticks,
+        decision_interval=args.decision_interval,
+        target_count=args.targets,
+        repair_ticks=args.repair_ticks,
+    )
+    cfg = CrewTerrainConfig(
+        train_episodes=args.train_episodes,
+        train_seed_start=args.train_seed_start,
+        eval_episodes=args.episodes,
+        assign_max_iter=args.assign_max_iter,
+        move_max_iter=args.move_max_iter,
+        bc_episodes=args.bc_episodes,
+        grid_radius=args.grid_radius,
+    )
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    report = run_crew_terrain(
+        config,
+        crew,
+        seeds=seeds,
+        cfg=cfg,
+    )
+    path = write_crew_terrain_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "terrain_positive": report["terrain_positive"],
                 "results": {
                     name: {
                         "score": row["mean_score"],
@@ -5476,6 +5537,46 @@ def build_parser() -> argparse.ArgumentParser:
     crew_assignment_bc.add_argument("--rock-density", type=float, default=0.06)
     crew_assignment_bc.add_argument("--ore-patches", type=int, default=4)
     crew_assignment_bc.set_defaults(func=cmd_crew_assignment_bc)
+
+    crew_terrain = subparsers.add_parser(
+        "crew-terrain",
+        help="run terrain-aware end-to-end sequential crew control",
+    )
+    crew_terrain.add_argument(
+        "--out", type=str, default="results/crew-terrain"
+    )
+    crew_terrain.add_argument(
+        "--seeds",
+        type=str,
+        default="110150,110151,110152,110153,110154",
+    )
+    crew_terrain.add_argument("--episodes", type=int, default=5)
+    crew_terrain.add_argument(
+        "--train-episodes", type=int, default=300
+    )
+    crew_terrain.add_argument(
+        "--train-seed-start", type=int, default=31000
+    )
+    crew_terrain.add_argument(
+        "--assign-max-iter", type=int, default=200
+    )
+    crew_terrain.add_argument(
+        "--move-max-iter", type=int, default=200
+    )
+    crew_terrain.add_argument("--bc-episodes", type=int, default=50)
+    crew_terrain.add_argument("--grid-radius", type=int, default=3)
+    crew_terrain.add_argument("--targets", type=int, default=5)
+    crew_terrain.add_argument("--repair-ticks", type=int, default=6)
+    crew_terrain.add_argument("--episode-ticks", type=int, default=500)
+    crew_terrain.add_argument(
+        "--decision-interval", type=int, default=10
+    )
+    crew_terrain.add_argument("--width", type=int, default=32)
+    crew_terrain.add_argument("--height", type=int, default=32)
+    crew_terrain.add_argument("--entity-budget", type=int, default=64)
+    crew_terrain.add_argument("--rock-density", type=float, default=0.06)
+    crew_terrain.add_argument("--ore-patches", type=int, default=4)
+    crew_terrain.set_defaults(func=cmd_crew_terrain)
 
     sequential_crew = subparsers.add_parser(
         "sequential-crew",

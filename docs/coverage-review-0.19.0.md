@@ -25,8 +25,10 @@
 > closed. PPO at 300k is positive under its gates (259.45/1.00 vs BC 257.2,
 > random 243.2) but shallow: it still trails value 272.5 and EDF 270.6 and ties
 > Q 259.5. Learned assignment with scripted control is positive but partial
-> (0142: 28.8/0.68 vs BC 9.2/0.20 and assigned 33.6/1.00). End-to-end learned
-> multi-agent control is the remaining open method axis.
+> (0142: 28.8/0.68 vs BC 9.2/0.20 and assigned 33.6/1.00). A terrain-aware
+> end-to-end variant is also positive but partial (0143: 27.2/0.68 vs frozen
+> 14.8/0.28 and assigned 33.6/1.00). End-to-end learned multi-agent control
+> under partial views is the remaining open method axis.
 
 ## Summary
 
@@ -70,6 +72,7 @@ or a full latent graph; 0113 is the practical limit of the current graph model.
 | 0116 rollout-ranked two-crew assignment | 260.0/1.00 vs nearest 255.5, oracle 260.0 | positive but shallow; no freeze |
 | 0117 twin-line rollout ranker | 448.0/0.60 vs greedy 427.0, oracle 448.0/0.60 | mixed; success gate unattainable; no freeze |
 | 0142 assignment BC with scripted control | 28.8/0.68 vs BC 9.2/0.20, assigned 33.6/1.00 | positive hybrid but partial; end-to-end remains open |
+| 0143 terrain-aware end-to-end | 27.2/0.68 vs frozen 14.8/0.28, assigned 33.6/1.00 | positive diagnostic but partial; no freeze |
 
 The multi-agent picture is:
 
@@ -80,6 +83,8 @@ The multi-agent picture is:
   9000–9009 block;
 - learned assignment is the first positive learned coordination layer (0142),
   but it relies on scripted movement and still trails the scripted assignment;
+- a local terrain view enables learned movement (0143: 0.68 success vs 0.28
+  without terrain) but is still below scripted control;
 - no result justifies a general multi-agent claim.
 
 ## Generative status
@@ -104,7 +109,7 @@ choice.
 
 **Open but large:**
 
-- end-to-end learned multi-agent control, including partial views or agent failure;
+- end-to-end learned multi-agent control under partial views, larger local views, or agent failure;
 - generative layout/recipe grammar with enough unique content;
 - root-cause/full latent graph with hidden node identities;
 - deep RL with a different objective (not another budget extension).

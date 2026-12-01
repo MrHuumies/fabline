@@ -247,5 +247,7 @@ The current frozen benchmark is documented separately in
 
 - [0142 — Learned assignment with scripted control on sequential crews](0142-crew-assignment-bc/summary.md) — positive hybrid, partial; assignment BC 28.8/0.68 vs BC 9.2/0.20, assigned 33.6/1.00; no freeze.
 
+- [0143 — Terrain-aware end-to-end sequential crews](0143-crew-terrain/summary.md) — positive terrain diagnostic; terrain 27.2/0.68 vs frozen 14.8/0.28, assigned 33.6/1.00; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
