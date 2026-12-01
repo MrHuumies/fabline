@@ -67,7 +67,7 @@ ladder is:
 | Control / RL | partial | small discrete tasks; deep RL negative at 10k; dynamic demand standard |
 | Offline / imitation | partial | scripted demos + BC; no offline RL |
 | Planning / world models | partial | true-simulator planning positive; linear and nonlinear learned transition models negative |
-| Causal / counterfactual | strong | task-level removal, root-cause diagnosis, edge recovery, active intervention, confounder robustness, pair-level latent edges, latent clusters; hidden-node identity recovery absent |
+| Causal / counterfactual | strong | task-level removal, root-cause diagnosis, edge recovery, active intervention, confounder robustness, pair-level latent edges, latent clusters, hidden-node identity (challenge 0134); full/overlapping latent graph absent |
 | Self-supervised | strong | next-state, masked-grid, control-dynamics |
 | Robustness / OOD | partial | path shift, stochastic power, dynamic demand; no adversarial shift |
 | Uncertainty / calibration | partial | power/fault calibration; POMDP challenge |
@@ -90,7 +90,7 @@ ladder is:
 | Model-free RL | sequential credit assignment | small tabular/scripted tasks; deep RL negative | sparse rewards, partial observability, multi-objective | dynamic demand, multi-agent |
 | Offline RL / BC | offline policy learning | scripted demos + BC | distribution shift, extrapolation, recovery | offline shift tasks |
 | Multi-agent RL | coordination/communication | centralized assignment and recall (debug) | shared resources, partial views, repeated failure | multi-agent workers |
-| Causal models | interventions and counterfactuals | removal, root-cause diagnosis, edge recovery, active intervention, confounder robustness, pair-level latent edges, latent clusters | hidden-node identities, full latent graph | hidden-node task |
+| Causal models | interventions and counterfactuals | removal, root-cause diagnosis, edge recovery, active intervention, confounder robustness, pair-level latent edges, latent clusters, hidden-node identity (challenge 0134) | hidden-node count/exact identity, full/overlapping latent graph | hidden-node count or full latent graph |
 | Generative models | distribution matching | grammar (0118), token n-gram/GRU negative (0119/0121), action-frequency (0120), neural action (0122), functional audit (0123), neural conditional mixed (0124), structural features (0125), graph/tree (0126) | world-level throughput/backpressure | opt-in world splitter/merger entities |
 
 ## Model × benchmark matrix
@@ -129,7 +129,7 @@ Scores are qualitative: **diagnostic value**, **reuse of existing code**, and
 | Latent-confounder robustness (implemented 0111) | hidden confounding | confounder-robust edge recovery | medium | medium | **P1** |
 | Latent-edge recovery (implemented 0112) | latent pair structure | pair-level latent-edge recovery | medium | medium | **P1** |
 | Latent-cluster recovery (implemented 0113) | latent group structure | cluster recovery | medium | medium | **P1** |
-| Hidden-node identity recovery | hidden nodes, unknown node sets | hidden-node and edge recovery | medium | high | **P1** |
+| Hidden-node identity recovery (implemented 0134) | hidden nodes, unknown count/sets | hidden count + exact identity | medium | high | **P1** |
 | Multi-agent workers/vehicles | coordination, communication, credit assignment, partial views | cooperative control, communication limits, agent failure | low | high | **P1** |
 | Deep/offline RL at a larger budget | sample efficiency, credit assignment | control under shift | medium | high | **P2** |
 | Routing / trains / long-distance logistics | long-horizon planning, nonlocal dependencies | routing, build-order, throughput under delay | low | medium | **P2** |
@@ -190,8 +190,9 @@ pre-registration is required.
 
 ## Open questions
 
-- Can a model recover hidden node identities and the full latent graph, not only
-  pair-level edges or clusters? 0112/0113 are partial latent-structure tasks.
+- Can a model improve hidden-count and exact-identity recovery beyond 0134
+  (0.313/0.263), or extend to overlapping children and a full latent graph?
+  0112/0113/0134 are partial latent-structure tasks.
 - Does a learned acquisition policy beat the active-low heuristic on 0110, or is
   upstream-first sufficient?
 - Does an end-to-end MPNN improve on the 0108 graph-feature baseline, or is the

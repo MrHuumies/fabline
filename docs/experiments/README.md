@@ -229,5 +229,7 @@ The current frozen benchmark is documented separately in
 
 - [0133 — Build-order-aware junction control audit](0133-junction-order/summary.md) — positive; flow/interleave 31, reverse 28, random mean 9.04 (max 29); order effect 3 gears; no freeze.
 
+- [0134 — Hidden-node identity recovery](0134-hidden-node/summary.md) — challenge; ARI 0.756, edge F1 0.738, exact 0.263, hidden count 0.313; H2/H4 fail; no freeze.
+
 The `factory-v0.18` card is in
 [`benchmarks/factory-v0.18/card.md`](../../benchmarks/factory-v0.18/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

@@ -206,6 +206,11 @@ from fabline.harness.generative_audit import (
     run_generative_audit,
     write_generative_audit_report,
 )
+from fabline.harness.hidden_node import (
+    HiddenNodeConfig,
+    run_hidden_node,
+    write_hidden_node_report,
+)
 from fabline.harness.human_demos import (
     make_scripted_demos,
     train_human_bc,
@@ -2961,6 +2966,43 @@ def cmd_latent_cluster(args: argparse.Namespace) -> int:
                 "data": report["data"],
                 "selected": report["selected"],
                 "gates": report["gates"],
+                "challenge": report["challenge"],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_hidden_node(args: argparse.Namespace) -> int:
+    if args.pilot:
+        config = HiddenNodeConfig(
+            train_graphs_per_family=20,
+            val_graphs=10,
+            test_graphs=20,
+        )
+    else:
+        config = HiddenNodeConfig(
+            train_seed_start=args.train_seed_start,
+            val_seed_start=args.val_seed_start,
+            test_seed_start=args.test_seed_start,
+            train_graphs_per_family=args.train_graphs,
+            val_graphs=args.val_graphs,
+            test_graphs=args.test_graphs,
+            interventions=args.interventions,
+            noise=args.noise,
+        )
+    report = run_hidden_node(config)
+    path = write_hidden_node_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "data": report["data"],
+                "selected": report["selected"],
+                "gates": report["gates"],
+                "standard": report["standard"],
                 "challenge": report["challenge"],
             },
             indent=2,
@@ -6227,6 +6269,24 @@ def build_parser() -> argparse.ArgumentParser:
     latent_cluster.add_argument("--interventions", type=int, default=16)
     latent_cluster.add_argument("--noise", type=float, default=0.05)
     latent_cluster.set_defaults(func=cmd_latent_cluster)
+
+    hidden_node = subparsers.add_parser(
+        "hidden-node",
+        help="run hidden-node identity recovery",
+    )
+    hidden_node.add_argument(
+        "--out", type=str, default="results/hidden-node"
+    )
+    hidden_node.add_argument("--pilot", action="store_true")
+    hidden_node.add_argument("--train-seed-start", type=int, default=130000)
+    hidden_node.add_argument("--val-seed-start", type=int, default=132000)
+    hidden_node.add_argument("--test-seed-start", type=int, default=133000)
+    hidden_node.add_argument("--train-graphs", type=int, default=80)
+    hidden_node.add_argument("--val-graphs", type=int, default=40)
+    hidden_node.add_argument("--test-graphs", type=int, default=80)
+    hidden_node.add_argument("--interventions", type=int, default=16)
+    hidden_node.add_argument("--noise", type=float, default=0.05)
+    hidden_node.set_defaults(func=cmd_hidden_node)
 
     benchmark_v02 = subparsers.add_parser(
         "benchmark-v02",

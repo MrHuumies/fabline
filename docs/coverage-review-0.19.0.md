@@ -10,6 +10,11 @@
 > **Current status.** This is a point-in-time review. The living coverage map is
 > [`coverage-map.md`](coverage-map.md).
 
+> **Follow-up (0134).** Hidden-node identity recovery is now implemented as
+> [`factory.causal.hidden-node.v1`](tasks/hidden-node.md). It is a challenge:
+> ARI 0.756, edge F1 0.738, exact identity 0.263, hidden-count accuracy 0.313;
+> H2/H4 fail. Overlapping children and a full latent graph remain open.
+
 ## Summary
 
 The causal line produced six frozen standard tasks (`factory-v0.12`–`v0.18`) and
