@@ -73,7 +73,7 @@ ladder is:
 | Uncertainty / calibration | partial | power/fault calibration; POMDP challenge |
 | Efficiency | partial | cost experiments; not a public benchmark |
 | Multi-agent | partial | sequential-crew challenge; local views/report negative; joint-action BC negative (0114); shallow ranker positive (0116); twin-line ranker mixed (0117) |
-| Generative | partial | grammar feasible (0118); token n-gram/GRU negative (0119/0121); action policies positive but non-discriminating (0120/0122); functional audit below oracle (0123); action-only neural mixed (0124); structural positive (0125); graph/tree positive (0126); world junction audit splitter-positive/merger-mixed (0127); fixed-downstream ceiling positive (0128); macro ranker negative (0129); backpressure prediction positive on 14 variants (0130); larger dataset/free-form control next |
+| Generative | partial | grammar feasible (0118); token n-gram/GRU negative (0119/0121); action policies positive but non-discriminating (0120/0122); functional audit below oracle (0123); action-only neural mixed (0124); structural positive (0125); graph/tree positive (0126); world junction audit splitter-positive/merger-mixed (0127); fixed-downstream ceiling positive (0128); macro ranker negative (0129); backpressure positive (0130); free-form control env positive, random gap (0131); BC/search policy next |
 
 ## Model-family map
 
@@ -135,7 +135,7 @@ Scores are qualitative: **diagnostic value**, **reuse of existing code**, and
 | Routing / trains / long-distance logistics | long-horizon planning, nonlocal dependencies | routing, build-order, throughput under delay | low | medium | **P2** |
 | Adversarial disruptions / sabotage | robustness, recovery, anomaly detection | attack/repair, anomaly detection | medium | medium | **P3** |
 | Weather/environment effects | distribution shift, sensor/power robustness | shifted prediction and control | medium | medium | **P3** |
-| Junction topology (fixed one-assembler downstream; 0128 ceiling positive; 0129 macro ranker negative; 0130 backpressure positive) | routing, throughput, backpressure, entity efficiency | larger backpressure dataset or free-form control | medium | high | **P1** |
+| Junction control (fixed one-assembler downstream; 0131 env baseline positive) | build planning, routing, throughput, backpressure | behavior-cloning or search policy | medium | high | **P1** |
 
 ## Closed lines
 
@@ -198,9 +198,9 @@ pre-registration is required.
   hand-crafted distance/message feature set sufficient?
 - Can a learned multi-agent policy beat scripted triage on a larger,
   randomized layout, or is the task at its practical ceiling?
-- Can a larger backpressure dataset or a free-form controller turn the 0130
-  graph signal into a frozen world-level task? The current 14-variant dataset is
-  diagnostic only.
+- Can behavior cloning or search close the 0131 random gap (mean 10.84 vs
+  scripted 36) without hand-coding the split+merge build order? No task is
+  frozen.
 - Is a larger deep/offline RL budget worth a new pre-registration?
 
 ## Maintenance

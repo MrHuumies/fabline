@@ -229,8 +229,9 @@ scripted ceiling (36 gears vs 26/26; random mean 29.3) at 3131 blocked ticks and
 across 14 variants the gear label is only 26/36, while blocked ticks have 14
 distinct levels. Experiment 0130 predicts blocked-per-entity from the initial
 `junctions.v1` graph and is positive: graph MAE 18.94 vs mean 31.30, Spearman
-0.864, beating count and positional baselines. The dataset is only 14
-hand-specified variants; a larger dataset or free-form control is next.
+0.864, beating count and positional baselines. Experiment 0131 adds a free-form
+control env: scripted split 36, linear/merge 26, random mean 10.84 over 50
+episodes. The env and baselines are positive; a BC/search policy is next.
 
 ## Test plan
 

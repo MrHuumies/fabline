@@ -59,8 +59,9 @@ blocking) and merger-mixed (the shared assembler is the bottleneck). The 0128
 fixed-downstream task makes split+merge the scripted ceiling (36 gears vs
 26/26). The 0129 macro ranker is negative: gear labels are only 26/36 across 14
 variants. The 0130 backpressure prediction is positive on the same variants
-(graph MAE 18.94 vs mean 31.30, Spearman 0.864). A larger dataset or free-form
-control is next. The default world is unchanged.
+(graph MAE 18.94 vs mean 31.30, Spearman 0.864). The 0131 free-form control env
+is positive: scripted split 36, linear/merge 26, random mean 10.84. A BC/search
+policy is next. The default world is unchanged.
 
 ## Items
 

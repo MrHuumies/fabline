@@ -97,8 +97,9 @@ the cost of 3131 blocked ticks and 2.40 gears/entity. The 0129 macro ranker is
 negative: gear labels are only 26/36 across 14 variants, while blocked ticks
 have 14 levels. The 0130 backpressure prediction is positive on the same 14
 variants: graph MAE 18.94 vs mean 31.30, Spearman 0.864, beating count and
-positional baselines. The dataset is still small; no benchmark freeze. A larger
-backpressure dataset or free-form control is the next method slice.
+positional baselines. The 0131 free-form control env is positive: scripted
+split 36, linear/merge 26, random mean 10.84. No benchmark freeze; a BC/search
+policy over the 25-action space is the next method slice.
 
 ## Do not
 
