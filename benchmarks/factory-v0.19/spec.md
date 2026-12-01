@@ -2,7 +2,7 @@
 
 - **Status:** frozen; causal-hidden-node tier; **standard**
 - **Version:** 0.19.0
-- **Package release:** pending (0.20.0)
+- **Package release:** 0.20.0
 - **Date:** 2026-12-01
 - **World:** task-layer causal graph; default factory world unchanged
 - **Plan:** `hidden-node-v0.19`

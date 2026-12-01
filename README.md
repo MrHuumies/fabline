@@ -11,8 +11,8 @@ furnaces, assemblers, depots, optional machine faults, and an optional power
 grid. The same episode can be viewed as a grid, entity graph, vector, sensor
 field, or power grid.
 
-**Status:** 0.19.0; latest public release
-[`v0.19.0`](https://github.com/MrHuumies/fabline/releases/tag/v0.19.0).
+**Status:** 0.20.0; latest public release
+[`v0.20.0`](https://github.com/MrHuumies/fabline/releases/tag/v0.20.0).
 
 ## Quickstart
 

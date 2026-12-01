@@ -3,10 +3,22 @@
 All notable changes to FABLINE are recorded here. World and benchmark versions
 are pinned separately; see [`benchmarks/factory-v0.19/card.md`](benchmarks/factory-v0.19/card.md).
 
-## [Unreleased]
+## [0.20.0] — 2026-12-01
 
-- Freeze `factory-v0.19` as a causal hidden-node identity standard under the
-  0135 count-aware decoder. The package release is pending.
+0.20.0 is the hidden-node release. It freezes `factory-v0.19` as a causal
+**standard** task beside the immutable `factory-v0.7`–`factory-v0.18`.
+
+- Add the hidden-node identity task (0134): recover an unknown number of hidden
+  confounders, their observed child sets, and the hidden-to-observed edges.
+  Train has two hidden nodes, validation three, test four.
+- The 0134 threshold decoder is a challenge: ARI **0.756**, exact **0.263**,
+  hidden count **0.313**.
+- The 0135 count-aware decoder (spectral k estimate + threshold membership) is
+  standard: combined MLP hybrid **0.872 ARI / 0.613 count / 0.871 edge F1 /
+  0.550 exact**, versus threshold 0.776/0.287/0.740/0.263 and oracle-k
+  0.874/0.625/0.874/0.562. All nine gates pass.
+- Add the `benchmark-v19` runner, expected summary, and CI workflow.
+- `factory-v0.18` and earlier benchmarks remain immutable.
 
 ## [0.19.0] — 2026-11-30
 

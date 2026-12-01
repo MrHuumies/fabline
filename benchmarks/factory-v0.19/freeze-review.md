@@ -3,7 +3,7 @@
 - **Status:** frozen as `factory-v0.19` (causal-hidden-node tier; hidden-node
   identity **standard** under the 0135 count-aware decoder)
 - **Version:** 0.19.0
-- **Package release:** pending (0.20.0)
+- **Package release:** 0.20.0
 - **Date:** 2026-12-01
 - **Scope:** unknown-count hidden-node identity recovery with disjoint child sets
 - **Related:** [card](card.md), [spec](spec.md), experiments 0134/0135,
@@ -76,7 +76,7 @@ oracle-k gap is small (0.613 vs 0.625 count; 0.550 vs 0.562 exact).
 - [x] Runner/check documented.
 - [x] Task card, spec, ADR, and experiments agree.
 - [x] Public/private export matches.
-- [ ] Package release 0.20.0 and tag-triggered check (pending owner release).
+- [x] Package release 0.20.0 and tag-triggered check.
 
 ## Risks
 
@@ -87,5 +87,4 @@ oracle-k gap is small (0.613 vs 0.625 count; 0.550 vs 0.562 exact).
 - Hand-crafted pair features and standard classifiers.
 - One held-out topology family.
 - Task layer is not canonical world state.
-- Benchmark version (0.19.0) and package release (0.20.0) differ; the package
-  release is not cut yet.
+- Benchmark version (0.19.0) and package release (0.20.0) differ by design.
