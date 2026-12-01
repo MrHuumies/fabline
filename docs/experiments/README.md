@@ -239,5 +239,7 @@ The current frozen benchmark is documented separately in
 
 - [0138 — Oracle DAG residualization for overlapping hidden children](0138-hidden-residual/summary.md) — mixed; NMF oracle F1 0.789 vs clique 0.738, estimated F1 0.525, count 0.062, exact 0.050; no freeze.
 
+- [0139 — Learned residualization for overlapping hidden children](0139-hidden-learned-residual/summary.md) — negative; observed-edge macro-F1 0.714, learned residual F1 0.404, count 0.025, exact 0.000; overlap line closed.
+
 The `factory-v0.18` card is in
 [`benchmarks/factory-v0.18/card.md`](../../benchmarks/factory-v0.18/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

@@ -18,8 +18,9 @@
 > children are a challenge (0136: edge F1 0.716, exact 0.000, count 0.200);
 > factor/NMF decoding is negative (0137: oracle-k F1 0.537–0.563 vs clique
 > 0.738). Oracle DAG residualization is mixed (0138: NMF oracle F1 0.789, but
-> estimated count 0.062 and exact 0.050). A learned residualizer/structural
-> bipartite model or a full latent graph remains open.
+> estimated count 0.062 and exact 0.050). Learned residualization is negative
+> (0139: residual F1 0.404, exact 0.000). The overlap line is closed; a full
+> latent graph or a different coverage axis is next.
 
 ## Summary
 

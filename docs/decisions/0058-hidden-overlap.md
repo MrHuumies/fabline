@@ -1,6 +1,6 @@
 # ADR 0058 — Overlapping hidden-children task
 
-- **Status:** accepted; challenge (0136); factor negative (0137); oracle residualization mixed (0138); no benchmark freeze
+- **Status:** accepted; challenge (0136); factor negative (0137); oracle residualization mixed (0138); learned residualization negative (0139); line closed; no benchmark freeze
 - **Date:** 2026-12-01
 - **Related:** ADR 0057, experiments 0134–0136,
   [coverage map](../coverage-map.md),
@@ -33,7 +33,9 @@ edge F1 is 0.537–0.563 and estimated-k is 0.378–0.415, both below the clique
 baseline 0.738. The low-rank factor line is closed. Experiment 0138 subtracts the
 true DAG propagation before NMF: oracle-k F1 rises to 0.789 (above clique 0.738),
 but estimated-k F1 is 0.525, count 0.062, exact 0.050. This is an oracle upper
-bound, not a deployable method; count/exact identity remains unsolved.
+bound, not a deployable method. Experiment 0139 replaces the true severity with
+learned observed-edge propagation: edge macro-F1 0.714, but residual F1 0.404,
+count 0.025, exact 0.000. The deployable residualizer line is closed.
 
 ## Consequences
 
@@ -56,8 +58,9 @@ bound, not a deployable method; count/exact identity remains unsolved.
 
 - [x] Try factor analysis/NMF (0137): negative; close the low-rank line.
 - [x] Try oracle DAG residualization (0138): mixed; edge gain, count/exact fail.
-- [ ] Try a learned residualizer with a count-aware bipartite/graph model, or
-  close the overlap line as a structural challenge.
+- [x] Try learned residualization (0139): negative; close the overlap line.
+- [ ] Move to full latent graph, multi-agent policies, or a larger deep-RL
+  budget.
 - [ ] Add hidden-hidden edges/full latent graph as a separate task.
 - [ ] Keep 0136 as a challenge; do not retune it.
 - [ ] Keep `factory-v0.19` and earlier frozen.

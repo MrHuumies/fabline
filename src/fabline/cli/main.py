@@ -219,6 +219,11 @@ from fabline.harness.hidden_factor import (
     run_hidden_factor,
     write_hidden_factor_report,
 )
+from fabline.harness.hidden_learned_residual import (
+    HiddenLearnedResidualConfig,
+    run_hidden_learned_residual,
+    write_hidden_learned_residual_report,
+)
 from fabline.harness.hidden_node import (
     HiddenNodeConfig,
     run_hidden_node,
@@ -3173,6 +3178,35 @@ def cmd_hidden_residual(args: argparse.Namespace) -> int:
         data = HiddenOverlapConfig()
     report = run_hidden_residual(HiddenResidualConfig(data=data))
     path = write_hidden_residual_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "data": report["data"],
+                "gates": report["gates"],
+                "standard": report["standard"],
+                "challenge": report["challenge"],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_hidden_learned_residual(args: argparse.Namespace) -> int:
+    if args.pilot:
+        data = HiddenOverlapConfig(
+            train_graphs_per_family=20,
+            val_graphs=10,
+            test_graphs=20,
+        )
+    else:
+        data = HiddenOverlapConfig()
+    report = run_hidden_learned_residual(
+        HiddenLearnedResidualConfig(data=data)
+    )
+    path = write_hidden_learned_residual_report(args.out, report)
     print(
         json.dumps(
             {
@@ -6514,6 +6548,18 @@ def build_parser() -> argparse.ArgumentParser:
     )
     hidden_residual.add_argument("--pilot", action="store_true")
     hidden_residual.set_defaults(func=cmd_hidden_residual)
+
+    hidden_learned_residual = subparsers.add_parser(
+        "hidden-learned-residual",
+        help="audit learned-edge residualization for overlapping hidden children",
+    )
+    hidden_learned_residual.add_argument(
+        "--out", type=str, default="results/hidden-learned-residual"
+    )
+    hidden_learned_residual.add_argument("--pilot", action="store_true")
+    hidden_learned_residual.set_defaults(
+        func=cmd_hidden_learned_residual
+    )
 
     benchmark_v02 = subparsers.add_parser(
         "benchmark-v02",
