@@ -10,10 +10,12 @@
 > **Current status.** This is a point-in-time review. The living coverage map is
 > [`coverage-map.md`](coverage-map.md).
 
-> **Follow-up (0134).** Hidden-node identity recovery is now implemented as
-> [`factory.causal.hidden-node.v1`](tasks/hidden-node.md). It is a challenge:
-> ARI 0.756, edge F1 0.738, exact identity 0.263, hidden-count accuracy 0.313;
-> H2/H4 fail. Overlapping children and a full latent graph remain open.
+> **Follow-up (0134/0135).** Hidden-node identity recovery is implemented as
+> [`factory.causal.hidden-node.v1`](tasks/hidden-node.md). The 0134 threshold
+> decoder is a challenge (ARI 0.756, exact 0.263, count 0.313). The 0135
+> count-aware decoder is standard under its protocol (ARI 0.872, count 0.613,
+> edge F1 0.871, exact 0.550); no freeze. Overlapping children and a full latent
+> graph remain open.
 
 ## Summary
 

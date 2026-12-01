@@ -206,6 +206,11 @@ from fabline.harness.generative_audit import (
     run_generative_audit,
     write_generative_audit_report,
 )
+from fabline.harness.hidden_count import (
+    HiddenCountConfig,
+    run_hidden_count,
+    write_hidden_count_report,
+)
 from fabline.harness.hidden_node import (
     HiddenNodeConfig,
     run_hidden_node,
@@ -3004,6 +3009,33 @@ def cmd_hidden_node(args: argparse.Namespace) -> int:
                 "gates": report["gates"],
                 "standard": report["standard"],
                 "challenge": report["challenge"],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_hidden_count(args: argparse.Namespace) -> int:
+    if args.pilot:
+        data = HiddenNodeConfig(
+            train_graphs_per_family=20,
+            val_graphs=10,
+            test_graphs=20,
+        )
+    else:
+        data = HiddenNodeConfig()
+    report = run_hidden_count(HiddenCountConfig(data=data))
+    path = write_hidden_count_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "data": report["data"],
+                "selected": report["selected"],
+                "gates": report["gates"],
+                "standard": report["standard"],
             },
             indent=2,
             sort_keys=True,
@@ -6287,6 +6319,16 @@ def build_parser() -> argparse.ArgumentParser:
     hidden_node.add_argument("--interventions", type=int, default=16)
     hidden_node.add_argument("--noise", type=float, default=0.05)
     hidden_node.set_defaults(func=cmd_hidden_node)
+
+    hidden_count = subparsers.add_parser(
+        "hidden-count",
+        help="run count-aware hidden-node decoding",
+    )
+    hidden_count.add_argument(
+        "--out", type=str, default="results/hidden-count"
+    )
+    hidden_count.add_argument("--pilot", action="store_true")
+    hidden_count.set_defaults(func=cmd_hidden_count)
 
     benchmark_v02 = subparsers.add_parser(
         "benchmark-v02",

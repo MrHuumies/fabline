@@ -1,6 +1,6 @@
 # ADR 0057 — Hidden-node identity recovery task
 
-- **Status:** accepted; challenge (0134); no benchmark freeze
+- **Status:** accepted; challenge under the 0134 threshold decoder; standard under the 0135 count-aware decoder; no benchmark freeze
 - **Date:** 2026-12-01
 - **Related:** ADR 0054 (latent cluster), experiment 0134,
   [coverage map](../coverage-map.md),
@@ -28,17 +28,22 @@ Accept `factory.causal.hidden-node.v1` as a task-layer causal task:
 - Metrics: ARI, hidden-count accuracy, edge F1, exact identity, pair AP.
 - Gates H1–H9 as in experiment 0134.
 
-The result is a **challenge**: ARI 0.756, edge F1 0.738, exact 0.263, but hidden
-count 0.313 and combined gain +0.015 (below +0.03). No gate is lowered and no
-benchmark is frozen.
+The 0134 threshold decoder is a **challenge**: ARI 0.756, edge F1 0.738, exact
+0.263, but hidden count 0.313 and combined gain +0.015. Experiment 0135 adds a
+count-aware decoder (spectral k estimate + threshold membership) and reaches ARI
+0.872, count 0.613, edge F1 0.871, exact 0.550; all nine 0135 gates pass. The
+task is **standard under the 0135 decoder**, but no benchmark is frozen.
 
 ## Consequences
 
 - The causal coverage now includes unknown-count hidden-node identity, not only
   fixed clusters.
-- The hidden-count and exact-identity gaps are explicit.
-- Correlation remains the dominant signal; intervention-only pair features are
-  weak.
+- The 0134 hidden-count/exact-identity gap is explicit; the 0135 count-aware
+  decoder resolves it on the current split.
+- Correlation is strong; combined features add a modest gain that becomes
+  significant under the count-aware decoder.
+- The standard result is decoder-specific; a benchmark freeze is a separate
+  decision.
 - Overlapping child sets, hidden-hidden edges, and full latent-graph recovery
   remain separate tasks.
 - The task layer is not canonical world state.
@@ -57,8 +62,9 @@ benchmark is frozen.
 
 ## Follow-ups
 
-- [ ] Improve hidden-count estimation (eigengap, count head, or model selection)
-  in a new pre-registration.
+- [x] Improve hidden-count estimation (0135 count-aware decoder): standard
+  under the new decoder.
 - [ ] Add overlapping child sets or hidden-hidden edges as a separate task.
-- [ ] Keep the challenge and do not retune 0134.
+- [ ] Decide separately whether the 0135 standard result justifies a freeze.
+- [ ] Keep the 0134 challenge and do not retune it.
 - [ ] Keep the frozen ladder unchanged.

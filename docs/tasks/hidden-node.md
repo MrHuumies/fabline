@@ -2,7 +2,7 @@
 
 - **Task ID:** `factory.causal.hidden-node.v1`
 - **Version:** 0.1.0
-- **Status:** challenge (experiment 0134); no benchmark freeze
+- **Status:** challenge under the 0134 threshold decoder; standard under the 0135 count-aware decoder; no benchmark freeze
 - **World:** task-layer causal graph; default factory world unchanged
 - **Owner:** FABLINE
 - **Date:** 2026-12-01
@@ -51,6 +51,24 @@ are out of scope.
 The selected model is chosen by validation ARI; combined MLP has a higher test
 ARI but a lower validation ARI and is not re-selected.
 
+## Count-aware decoder — 0135
+
+The 0134 threshold decoder failed hidden count (0.313) and exact identity (0.263).
+A spectral count estimate plus threshold membership fixes both:
+
+| Model | Hybrid ARI | Count | Edge F1 | Exact |
+|---|---:|---:|---:|---:|
+| correlation | 0.816 | 0.562 | 0.840 | 0.350 |
+| combined logistic | 0.858 | 0.637 | 0.871 | 0.500 |
+| combined GBDT | 0.826 | 0.500 | 0.822 | 0.412 |
+| **combined MLP (selected)** | **0.872** | **0.613** | **0.871** | **0.550** |
+| oracle-k MLP | 0.874 | 0.625 | 0.874 | 0.562 |
+
+All nine 0135 gates pass: count ≥0.50, ARI ≥0.80, edge F1 ≥0.75, exact ≥0.40,
+hybrid count/exact > threshold, combined gain ≥+0.03, oracle-k retention ≥0.90,
+and replay/hash. The task is **standard under the 0135 decoder**, but no
+benchmark is frozen.
+
 ## Gates
 
 | Gate | Threshold | 0134 |
@@ -67,13 +85,14 @@ ARI but a lower validation ARI and is not re-selected.
 
 ## Known pitfalls
 
-- The hidden count is the bottleneck: count accuracy 0.313, and the best
-  combined count is 0.350, still below 0.40.
+- The 0134 threshold decoder's hidden count is the bottleneck (0.313); the 0135
+  spectral count-aware decoder raises it to 0.613 but is a decoder-specific
+  standard. Do not call the task solved without the decoder.
 - Exact identity is rare (26.3% of test graphs).
 - Correlation is the dominant signal; intervention features without correlation
   are weak.
-- Model selection is sensitive: combined MLP has a higher test ARI but a lower
-  validation ARI. Do not re-select after test.
+- Model selection is sensitive: 0134 selected GBDT by ARI; 0135 selects MLP by
+  validation count/exact/ARI. Do not re-select after test.
 - Disjoint child sets only; overlapping children and hidden-hidden edges are a
   separate task.
 - Task-layer only; not canonical world state.
@@ -81,11 +100,13 @@ ARI but a lower validation ARI and is not re-selected.
 
 ## Next
 
-1. Keep the challenge; do not lower H2/H4 or tune the decoder on test.
-2. A new pre-registration can add count estimation (eigengap, count head, or
-   model selection) or overlapping child sets.
-3. Do not freeze without a separate decision.
-4. Keep the frozen ladder unchanged.
+1. Keep the 0135 standard result and the 0134 challenge reference.
+2. A new pre-registration can extend to overlapping child sets or a full latent
+   graph.
+3. Decide separately whether the 0135 standard result justifies a benchmark
+   freeze.
+4. Do not retune the spectral k range, threshold grid, or selection rule on
+   test. Keep the frozen ladder unchanged.
 
 ## Version
 
