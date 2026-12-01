@@ -225,5 +225,7 @@ The current frozen benchmark is documented separately in
 
 - [0131 — Free-form junction control baseline audit](0131-junction-control/summary.md) — positive env baseline; scripted split 36, linear/merge 26, random mean 10.84; no freeze.
 
+- [0132 — Junction control search efficiency audit](0132-junction-search/summary.md) — negative; CEM first 36 at episode 126 vs random 81, final 0/64 at 36; shallow-control line closed.
+
 The `factory-v0.18` card is in
 [`benchmarks/factory-v0.18/card.md`](../../benchmarks/factory-v0.18/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

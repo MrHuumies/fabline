@@ -2,7 +2,7 @@
 
 - **Task ID:** `factory.junction.control.v1`
 - **Version:** 0.1.0
-- **Status:** diagnostic; control-env baseline positive (0131); no benchmark freeze
+- **Status:** diagnostic; env baseline positive (0131); search negative (0132); no benchmark freeze
 - **World:** `FactoryWorld` + `JunctionConfig(enabled=True)`
 - **Owner:** FABLINE
 - **Date:** 2026-12-01
@@ -61,6 +61,15 @@ step fraction and entity-budget fraction.
 Random min 0, max 36, 21/50 nonzero. The random policy can hit the ceiling by
 chance, but the mean gap is large.
 
+## Search audit — 0132
+
+CEM and random search were compared over 25 actions and 12 build steps. Both
+find the 36-gear ceiling, but random reaches it first (**episode 81 vs 126**),
+and CEM's final population has **0/64** sequences at 36 (final mean 15.20). The
+best CEM sequence is a valid split layout, but the task is easy for best-of-N
+and the search distribution is not a reliable policy. Do not train BC/RL on the
+current env without a difficulty change; close or redesign the line.
+
 ## Gates
 
 | Gate | Threshold | 0131 |
@@ -81,6 +90,8 @@ chance, but the mean gap is large.
 - No learned policy has been evaluated; the random baseline is not a method.
 - Random can hit 36 by chance (1/50); report the mean and nonzero rate, not only
   the max.
+- The 0132 search audit shows random reaches 36 faster than CEM and CEM's final
+  distribution has no 36-reward samples. The env is too shallow for BC/RL as-is.
 - No frozen split, seed, or expected summary.
 - Do not tune sites, budget, or ticks to make the split ceiling look better.
 

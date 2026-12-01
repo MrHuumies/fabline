@@ -234,6 +234,11 @@ from fabline.harness.junction_route import (
     run_junction_route,
     write_junction_route_report,
 )
+from fabline.harness.junction_search import (
+    JunctionSearchConfig,
+    run_junction_search_audit,
+    write_junction_search_report,
+)
 from fabline.harness.junction_task import (
     JunctionTaskConfig,
     run_junction_task_audit,
@@ -2425,6 +2430,32 @@ def cmd_crew_layout_ranker(args: argparse.Namespace) -> int:
                     }
                     for name, row in report["results"].items()
                 },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_junction_search_audit(args: argparse.Namespace) -> int:
+    report = run_junction_search_audit(
+        JunctionSearchConfig(
+            population=args.population,
+            iterations=args.iterations,
+            random_episodes=args.random_episodes,
+        )
+    )
+    path = write_junction_search_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "audit_complete": report["audit_complete"],
+                "cem": report["cem"],
+                "random": report["random"],
             },
             indent=2,
             sort_keys=True,
@@ -5990,6 +6021,22 @@ def build_parser() -> argparse.ArgumentParser:
     )
     junction_control_audit.set_defaults(
         func=cmd_junction_control_audit
+    )
+
+    junction_search_audit = subparsers.add_parser(
+        "junction-search-audit",
+        help="compare CEM and random search on junction control",
+    )
+    junction_search_audit.add_argument(
+        "--out", type=str, default="results/junction-search"
+    )
+    junction_search_audit.add_argument("--population", type=int, default=64)
+    junction_search_audit.add_argument("--iterations", type=int, default=30)
+    junction_search_audit.add_argument(
+        "--random-episodes", type=int, default=200
+    )
+    junction_search_audit.set_defaults(
+        func=cmd_junction_search_audit
     )
 
     crew_layout_ranker = subparsers.add_parser(

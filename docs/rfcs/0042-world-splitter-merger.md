@@ -231,7 +231,9 @@ distinct levels. Experiment 0130 predicts blocked-per-entity from the initial
 `junctions.v1` graph and is positive: graph MAE 18.94 vs mean 31.30, Spearman
 0.864, beating count and positional baselines. Experiment 0131 adds a free-form
 control env: scripted split 36, linear/merge 26, random mean 10.84 over 50
-episodes. The env and baselines are positive; a BC/search policy is next.
+episodes. Experiment 0132 compares CEM and random search: CEM first hits 36 at
+episode 126 vs random 81, and CEM's final population has 0/64 at 36. The env is
+too shallow for BC/RL; redesign difficulty or close the control line.
 
 ## Test plan
 
