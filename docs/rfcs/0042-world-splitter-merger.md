@@ -1,6 +1,6 @@
 # RFC 0042 — Opt-in world splitter/merger entities
 
-- **Status:** accepted; phases 1–2 implemented; 0127 splitter-positive/merger-mixed; 0128 ceiling positive; 0129 macro ranker negative; free-form control/backpressure prediction next
+- **Status:** accepted; phases 1–2 implemented; 0127 splitter-positive/merger-mixed; 0128 ceiling positive; 0129 macro ranker negative; 0130 backpressure prediction positive (14 variants); larger dataset/free-form control next
 - **Author:** FABLINE
 - **Date:** 2026-11-30
 - **Related:** [coverage map](../coverage-map.md),
@@ -227,8 +227,10 @@ fixes one assembler and a single input corridor; split+merge then becomes the
 scripted ceiling (36 gears vs 26/26; random mean 29.3) at 3131 blocked ticks and
 2.40 gears/entity. Experiment 0129 finds the macro throughput ranker negative:
 across 14 variants the gear label is only 26/36, while blocked ticks have 14
-distinct levels. Free-form control or backpressure prediction is the next real
-objective.
+distinct levels. Experiment 0130 predicts blocked-per-entity from the initial
+`junctions.v1` graph and is positive: graph MAE 18.94 vs mean 31.30, Spearman
+0.864, beating count and positional baselines. The dataset is only 14
+hand-specified variants; a larger dataset or free-form control is next.
 
 ## Test plan
 

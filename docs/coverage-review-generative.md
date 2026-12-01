@@ -95,8 +95,10 @@ blocked; the shared assembler is the bottleneck). The 0128 fixed-downstream
 task makes split+merge the scripted ceiling (36 vs 26/26; random mean 29.3), at
 the cost of 3131 blocked ticks and 2.40 gears/entity. The 0129 macro ranker is
 negative: gear labels are only 26/36 across 14 variants, while blocked ticks
-have 14 levels. No benchmark freeze; free-form control or backpressure
-prediction is the next method slice.
+have 14 levels. The 0130 backpressure prediction is positive on the same 14
+variants: graph MAE 18.94 vs mean 31.30, Spearman 0.864, beating count and
+positional baselines. The dataset is still small; no benchmark freeze. A larger
+backpressure dataset or free-form control is the next method slice.
 
 ## Do not
 

@@ -221,5 +221,7 @@ The current frozen benchmark is documented separately in
 
 - [0129 — Macro junction throughput ranker feasibility](0129-junction-ranking/summary.md) — negative; gear labels only 26/36 across 14 variants, blocked ticks 14 levels; macro ranker line closed.
 
+- [0130 — World junction backpressure prediction](0130-junction-backpressure/summary.md) — positive diagnostic; graph MAE 18.94 vs mean 31.30, Spearman 0.864; 14 variants, no freeze.
+
 The `factory-v0.18` card is in
 [`benchmarks/factory-v0.18/card.md`](../../benchmarks/factory-v0.18/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

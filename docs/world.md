@@ -58,8 +58,9 @@ is splitter-positive (one miner matches two parallel lines with much less
 blocking) and merger-mixed (the shared assembler is the bottleneck). The 0128
 fixed-downstream task makes split+merge the scripted ceiling (36 gears vs
 26/26). The 0129 macro ranker is negative: gear labels are only 26/36 across 14
-variants. Free-form control or backpressure prediction is next. The default
-world is unchanged.
+variants. The 0130 backpressure prediction is positive on the same variants
+(graph MAE 18.94 vs mean 31.30, Spearman 0.864). A larger dataset or free-form
+control is next. The default world is unchanged.
 
 ## Items
 

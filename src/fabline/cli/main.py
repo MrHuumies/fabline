@@ -216,6 +216,11 @@ from fabline.harness.junction_audit import (
     run_junction_audit,
     write_junction_audit_report,
 )
+from fabline.harness.junction_backpressure import (
+    JunctionBackpressureConfig,
+    run_junction_backpressure,
+    write_junction_backpressure_report,
+)
 from fabline.harness.junction_ranking import (
     run_junction_ranking_audit,
     write_junction_ranking_report,
@@ -2415,6 +2420,26 @@ def cmd_crew_layout_ranker(args: argparse.Namespace) -> int:
                     }
                     for name, row in report["results"].items()
                 },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_junction_backpressure(args: argparse.Namespace) -> int:
+    report = run_junction_backpressure(
+        JunctionBackpressureConfig(ticks=args.ticks)
+    )
+    path = write_junction_backpressure_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "metrics": report["metrics"],
             },
             indent=2,
             sort_keys=True,
@@ -5909,6 +5934,18 @@ def build_parser() -> argparse.ArgumentParser:
     junction_ranking_audit.add_argument("--ticks", type=int, default=500)
     junction_ranking_audit.set_defaults(
         func=cmd_junction_ranking_audit
+    )
+
+    junction_backpressure = subparsers.add_parser(
+        "junction-backpressure",
+        help="predict world junction backpressure from layout graphs",
+    )
+    junction_backpressure.add_argument(
+        "--out", type=str, default="results/junction-backpressure"
+    )
+    junction_backpressure.add_argument("--ticks", type=int, default=500)
+    junction_backpressure.set_defaults(
+        func=cmd_junction_backpressure
     )
 
     crew_layout_ranker = subparsers.add_parser(
