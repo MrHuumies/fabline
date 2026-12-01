@@ -2,7 +2,7 @@
 
 - **Task ID:** `factory.causal.active-intervention.v1`
 - **Version:** 0.1.0
-- **Status:** frozen standard in `factory-v0.15` (experiment 0110)
+- **Status:** frozen standard in `factory-v0.15` (experiment 0110); learned acquisition negative (0144)
 - **World:** task-layer causal graph; default factory world unchanged
 - **Owner:** FABLINE
 - **Date:** 2026-11-29
@@ -60,12 +60,32 @@ beats a random subset at the same budget.
 | H6 replay | all policy digests match |
 | H7 frozen hash | default world hash unchanged |
 
+## Learned acquisition (0144)
+
+A response-based node scorer predicts true node degree from the current
+intervention responses and chooses the highest predicted candidate. It never
+sees the graph at execution.
+
+| Policy | Test AUROC | Test AP | ECE |
+|---|---:|---:|---:|
+| oracle-degree | **0.859** | **0.804** | 0.026 |
+| active-low | **0.834** | **0.776** | 0.041 |
+| **learned** | **0.800** | **0.736** | **0.053** |
+| random | 0.772 | 0.701 | 0.064 |
+
+The learned gain over random is +0.028, below the +0.03 gate, and it trails
+active-low by 0.034 AUROC. H2/H3 fail; H1/H4/H5/H6/H7/H8 pass. The
+learned-acquisition line is closed at this representation. See
+[`experiments/0144-active-learned`](../experiments/0144-active-learned/summary.md).
+
 ## Known pitfalls
 
 - Active selection on a known node set; no latent variables or unknown nodes.
 - The random subset is a strong baseline; the expected gain is modest.
 - The acquisition model is a simple logistic uncertainty baseline, not a full
   learned intervention policy.
+- The learned acquisition policy is a degree proxy, not a value-of-information
+  policy; it does not beat active-low (0144).
 - The graph families, budget, and noise are design choices, not tuned per
   policy.
 - The task layer is not canonical world state.
@@ -74,3 +94,8 @@ beats a random subset at the same budget.
 ## Version
 
 `factory.causal.active-intervention.v1` / 0.1.0; frozen in `factory-v0.15`.
+
+## Changelog
+
+- 2026-11-29 — frozen as standard in `factory-v0.15`.
+- 2026-12-02 — learned acquisition negative (0144); active-low unchanged.

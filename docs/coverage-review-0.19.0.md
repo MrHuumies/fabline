@@ -27,8 +27,9 @@
 > Q 259.5. Learned assignment with scripted control is positive but partial
 > (0142: 28.8/0.68 vs BC 9.2/0.20 and assigned 33.6/1.00). A terrain-aware
 > end-to-end variant is also positive but partial (0143: 27.2/0.68 vs frozen
-> 14.8/0.28 and assigned 33.6/1.00). End-to-end learned multi-agent control
-> under partial views is the remaining open method axis.
+> 14.8/0.28 and assigned 33.6/1.00). Learned acquisition on active intervention
+> is negative (0144: 0.800 AUROC vs active-low 0.834). End-to-end learned
+> multi-agent control under partial views is the remaining open method axis.
 
 ## Summary
 
@@ -73,6 +74,7 @@ or a full latent graph; 0113 is the practical limit of the current graph model.
 | 0117 twin-line rollout ranker | 448.0/0.60 vs greedy 427.0, oracle 448.0/0.60 | mixed; success gate unattainable; no freeze |
 | 0142 assignment BC with scripted control | 28.8/0.68 vs BC 9.2/0.20, assigned 33.6/1.00 | positive hybrid but partial; end-to-end remains open |
 | 0143 terrain-aware end-to-end | 27.2/0.68 vs frozen 14.8/0.28, assigned 33.6/1.00 | positive diagnostic but partial; no freeze |
+| 0144 learned acquisition | 0.800 AUROC vs random 0.772, active-low 0.834 | negative; learned-acquisition line closed |
 
 The multi-agent picture is:
 
@@ -85,6 +87,8 @@ The multi-agent picture is:
   but it relies on scripted movement and still trails the scripted assignment;
 - a local terrain view enables learned movement (0143: 0.68 success vs 0.28
   without terrain) but is still below scripted control;
+- learned acquisition does not beat active-low (0144: 0.800 vs 0.834); the
+  upstream-first heuristic remains the causal active-design standard;
 - no result justifies a general multi-agent claim.
 
 ## Generative status
@@ -112,7 +116,8 @@ choice.
 - end-to-end learned multi-agent control under partial views, larger local views, or agent failure;
 - generative layout/recipe grammar with enough unique content;
 - root-cause/full latent graph with hidden node identities;
-- deep RL with a different objective (not another budget extension).
+- deep RL with a different objective (not another budget extension);
+- value-of-information acquisition or latent-node active design.
 
 ## Recommendation
 

@@ -45,6 +45,11 @@ from fabline.harness.active_intervention import (
     run_active_intervention,
     write_active_intervention_report,
 )
+from fabline.harness.active_learned import (
+    ActiveLearnedConfig,
+    run_active_learned,
+    write_active_learned_report,
+)
 from fabline.harness.assembly_bom import (
     AssemblyBOMConfig,
     run_assembly_bom,
@@ -3451,6 +3456,44 @@ def cmd_latent_confounder(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_active_learned(args: argparse.Namespace) -> int:
+    if args.pilot:
+        data = ActiveInterventionConfig(
+            train_graphs_per_family=20,
+            val_graphs=10,
+            test_graphs=20,
+        )
+        cfg = ActiveLearnedConfig(
+            data=data,
+            source_sets=5,
+            max_iter=100,
+        )
+    else:
+        cfg = ActiveLearnedConfig()
+    report = run_active_learned(cfg)
+    path = write_active_learned_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "negative": report["negative"],
+                "results": {
+                    name: {
+                        "auroc": row["test"]["auroc"],
+                        "ap": row["test"]["average_precision"],
+                        "ece": row["test"]["ece"],
+                    }
+                    for name, row in report["results"].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
 def cmd_active_intervention(args: argparse.Namespace) -> int:
     if args.pilot:
         config = ActiveInterventionConfig(
@@ -6636,6 +6679,16 @@ def build_parser() -> argparse.ArgumentParser:
     edge_recovery.add_argument("--interventions", type=int, default=16)
     edge_recovery.add_argument("--noise", type=float, default=0.05)
     edge_recovery.set_defaults(func=cmd_edge_recovery)
+
+    active_learned = subparsers.add_parser(
+        "active-learned",
+        help="run learned acquisition for active intervention",
+    )
+    active_learned.add_argument(
+        "--out", type=str, default="results/active-learned"
+    )
+    active_learned.add_argument("--pilot", action="store_true")
+    active_learned.set_defaults(func=cmd_active_learned)
 
     active_intervention = subparsers.add_parser(
         "active-intervention",

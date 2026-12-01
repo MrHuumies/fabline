@@ -249,5 +249,7 @@ The current frozen benchmark is documented separately in
 
 - [0143 — Terrain-aware end-to-end sequential crews](0143-crew-terrain/summary.md) — positive terrain diagnostic; terrain 27.2/0.68 vs frozen 14.8/0.28, assigned 33.6/1.00; no freeze.
 
+- [0144 — Learned acquisition for active intervention](0144-active-learned/summary.md) — negative; learned AUROC 0.800 vs random 0.772, active-low 0.834; H2/H3 fail; line closed.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

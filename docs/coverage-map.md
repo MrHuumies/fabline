@@ -68,7 +68,7 @@ ladder is:
 | Control / RL | partial | small discrete tasks; deep RL negative at 10k; dynamic demand standard |
 | Offline / imitation | partial | scripted demos + BC; no offline RL |
 | Planning / world models | partial | true-simulator planning positive; linear and nonlinear learned transition models negative |
-| Causal / counterfactual | strong | task-level removal, root-cause diagnosis, edge recovery, active intervention, confounder robustness, pair-level latent edges, latent clusters, hidden-node identity (frozen `factory-v0.19`), overlapping children (challenge 0136–0139, line closed); full latent graph (challenge 0140, line closed) |
+| Causal / counterfactual | strong | task-level removal, root-cause diagnosis, edge recovery, active intervention (frozen `factory-v0.15`; learned acquisition negative 0144), confounder robustness, pair-level latent edges, latent clusters, hidden-node identity (frozen `factory-v0.19`), overlapping children (challenge 0136–0139, line closed); full latent graph (challenge 0140, line closed) |
 | Self-supervised | strong | next-state, masked-grid, control-dynamics |
 | Robustness / OOD | partial | path shift, stochastic power, dynamic demand; no adversarial shift |
 | Uncertainty / calibration | partial | power/fault calibration; POMDP challenge |
@@ -91,7 +91,7 @@ ladder is:
 | Model-free RL | sequential credit assignment | small tabular/scripted tasks; deep RL negative | sparse rewards, partial observability, multi-objective | dynamic demand, multi-agent |
 | Offline RL / BC | offline policy learning | scripted demos + BC | distribution shift, extrapolation, recovery | offline shift tasks |
 | Multi-agent RL | coordination/communication | centralized assignment and recall (debug); learned assignment hybrid partial (0142); terrain end-to-end partial (0143) | shared resources, partial views, larger local views, end-to-end sequential control | multi-agent workers / partial-view control |
-| Causal models | interventions and counterfactuals | removal, root-cause diagnosis, edge recovery, active intervention, confounder robustness, pair-level latent edges, latent clusters, hidden-node identity (`factory-v0.19`), overlapping children (challenge 0136–0139) and full latent graph (challenge 0140) | latent-edge direction, deployable latent identity, hidden interventions | hidden interventions / structural equations |
+| Causal models | interventions and counterfactuals | removal, root-cause diagnosis, edge recovery, active intervention (`factory-v0.15`), learned acquisition negative (0144), confounder robustness, pair-level latent edges, latent clusters, hidden-node identity (`factory-v0.19`), overlapping children (challenge 0136–0139) and full latent graph (challenge 0140) | latent-edge direction, deployable latent identity, hidden interventions | hidden interventions / structural equations |
 | Generative models | distribution matching | grammar (0118), token n-gram/GRU negative (0119/0121), action-frequency (0120), neural action (0122), functional audit (0123), neural conditional mixed (0124), structural features (0125), graph/tree (0126) | world-level throughput/backpressure | line closed at the recorded budgets |
 
 ## Model × benchmark matrix
@@ -126,7 +126,7 @@ Scores are qualitative: **diagnostic value**, **reuse of existing code**, and
 
 | Mechanic | Weaknesses exposed | Benchmark types | Reuse | Cost | Priority |
 |---|---|---|---|---|---|
-| Adaptive intervention (implemented 0110) | active selection, budget allocation | intervention selection | medium | medium | **P1** |
+| Adaptive intervention (implemented 0110; learned acquisition negative 0144) | active selection, budget allocation | intervention selection | medium | medium | **P1** |
 | Latent-confounder robustness (implemented 0111) | hidden confounding | confounder-robust edge recovery | medium | medium | **P1** |
 | Latent-edge recovery (implemented 0112) | latent pair structure | pair-level latent-edge recovery | medium | medium | **P1** |
 | Latent-cluster recovery (implemented 0113) | latent group structure | cluster recovery | medium | medium | **P1** |
@@ -204,8 +204,9 @@ pre-registration is required.
 - Can learned multi-agent policies or a larger deep-RL budget produce a
   discriminating result, now that the latent-graph lines are closed
   (0136–0140)? 0112/0113/0134–0140 are partial latent tasks.
-- Does a learned acquisition policy beat the active-low heuristic on 0110, or is
-  upstream-first sufficient?
+- Does a value-of-information acquisition policy beat active-low on 0110? The
+  degree-proxy learned policy is negative (0144); upstream-first remains
+  sufficient at this representation.
 - Does an end-to-end MPNN improve on the 0108 graph-feature baseline, or is the
   hand-crafted distance/message feature set sufficient?
 - Can a learned multi-agent policy beat scripted triage on a larger,
