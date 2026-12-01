@@ -1,6 +1,6 @@
 # ADR 0058 — Overlapping hidden-children task
 
-- **Status:** accepted; challenge (0136); no benchmark freeze
+- **Status:** accepted; challenge (0136); low-rank factor decoder negative (0137); no benchmark freeze
 - **Date:** 2026-12-01
 - **Related:** ADR 0057, experiments 0134–0136,
   [coverage map](../coverage-map.md),
@@ -28,6 +28,9 @@ Accept `factory.causal.hidden-overlap.v1` as a task-layer causal **challenge**:
 
 The formal result is a challenge: edge F1 **0.716**, pair AP **0.650**, hidden
 count **0.200**, exact bipartite **0.000**. H4/H5 fail; gates are not lowered.
+Experiment 0137 tests PCA/factor analysis/NMF on the response matrix; oracle-k
+edge F1 is 0.537–0.563 and estimated-k is 0.378–0.415, both below the clique
+baseline 0.738. The low-rank factor line is closed.
 
 ## Consequences
 
@@ -48,8 +51,8 @@ count **0.200**, exact bipartite **0.000**. H4/H5 fail; gates are not lowered.
 
 ## Follow-ups
 
-- [ ] Try factor analysis/NMF or a count-aware bipartite decoder in a new
-  pre-registration.
+- [x] Try factor analysis/NMF (0137): negative; close the low-rank line.
+- [ ] Try observed-DAG residualization or a count-aware bipartite/graph model.
 - [ ] Add hidden-hidden edges/full latent graph as a separate task.
 - [ ] Keep 0136 as a challenge; do not retune it.
 - [ ] Keep `factory-v0.19` and earlier frozen.

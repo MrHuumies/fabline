@@ -68,7 +68,7 @@ ladder is:
 | Control / RL | partial | small discrete tasks; deep RL negative at 10k; dynamic demand standard |
 | Offline / imitation | partial | scripted demos + BC; no offline RL |
 | Planning / world models | partial | true-simulator planning positive; linear and nonlinear learned transition models negative |
-| Causal / counterfactual | strong | task-level removal, root-cause diagnosis, edge recovery, active intervention, confounder robustness, pair-level latent edges, latent clusters, hidden-node identity (frozen `factory-v0.19`), overlapping children (challenge 0136); full latent graph absent |
+| Causal / counterfactual | strong | task-level removal, root-cause diagnosis, edge recovery, active intervention, confounder robustness, pair-level latent edges, latent clusters, hidden-node identity (frozen `factory-v0.19`), overlapping children (challenge 0136; low-rank factor negative 0137); full latent graph absent |
 | Self-supervised | strong | next-state, masked-grid, control-dynamics |
 | Robustness / OOD | partial | path shift, stochastic power, dynamic demand; no adversarial shift |
 | Uncertainty / calibration | partial | power/fault calibration; POMDP challenge |
@@ -91,7 +91,7 @@ ladder is:
 | Model-free RL | sequential credit assignment | small tabular/scripted tasks; deep RL negative | sparse rewards, partial observability, multi-objective | dynamic demand, multi-agent |
 | Offline RL / BC | offline policy learning | scripted demos + BC | distribution shift, extrapolation, recovery | offline shift tasks |
 | Multi-agent RL | coordination/communication | centralized assignment and recall (debug) | shared resources, partial views, repeated failure | multi-agent workers |
-| Causal models | interventions and counterfactuals | removal, root-cause diagnosis, edge recovery, active intervention, confounder robustness, pair-level latent edges, latent clusters, hidden-node identity (`factory-v0.19`), overlapping children (challenge 0136) | full latent graph, exact overlapping identity | full latent graph |
+| Causal models | interventions and counterfactuals | removal, root-cause diagnosis, edge recovery, active intervention, confounder robustness, pair-level latent edges, latent clusters, hidden-node identity (`factory-v0.19`), overlapping children (challenge 0136; factor negative 0137) | full latent graph, exact overlapping identity | structural latent-graph model |
 | Generative models | distribution matching | grammar (0118), token n-gram/GRU negative (0119/0121), action-frequency (0120), neural action (0122), functional audit (0123), neural conditional mixed (0124), structural features (0125), graph/tree (0126) | world-level throughput/backpressure | opt-in world splitter/merger entities |
 
 ## Model × benchmark matrix
@@ -191,9 +191,9 @@ pre-registration is required.
 
 ## Open questions
 
-- Can factor analysis/NMF or a count-aware bipartite decoder recover overlapping
-  hidden identities beyond 0136's exact 0.000, or is a full latent graph the
-  next tractable target? 0112/0113/0134–0136 are partial latent tasks.
+- Can observed-DAG residualization or a structural bipartite model recover
+  overlapping hidden identities beyond 0136's exact 0.000, or is a full latent
+  graph the next tractable target? 0112/0113/0134–0137 are partial latent tasks.
 - Does a learned acquisition policy beat the active-low heuristic on 0110, or is
   upstream-first sufficient?
 - Does an end-to-end MPNN improve on the 0108 graph-feature baseline, or is the

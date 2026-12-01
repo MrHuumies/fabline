@@ -235,5 +235,7 @@ The current frozen benchmark is documented separately in
 
 - [0136 — Overlapping hidden children audit](0136-hidden-overlap/summary.md) — challenge; edge F1 0.716, pair AP 0.650, count 0.200, exact 0.000; no freeze.
 
+- [0137 — Factor/NMF hidden-overlap audit](0137-hidden-factor/summary.md) — negative; oracle-k factor F1 0.537–0.563 vs clique 0.738, estimated-k 0.378–0.415; low-rank line closed.
+
 The `factory-v0.18` card is in
 [`benchmarks/factory-v0.18/card.md`](../../benchmarks/factory-v0.18/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

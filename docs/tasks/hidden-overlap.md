@@ -2,7 +2,7 @@
 
 - **Task ID:** `factory.causal.hidden-overlap.v1`
 - **Version:** 0.1.0
-- **Status:** challenge (experiment 0136); no benchmark freeze
+- **Status:** challenge (0136); low-rank factor decoder negative (0137); no benchmark freeze
 - **World:** task-layer causal graph; default factory world unchanged
 - **Owner:** FABLINE
 - **Date:** 2026-12-01
@@ -42,6 +42,15 @@ maximal-clique decoding recover some edges, but not the hidden identities.
 
 Overlap rate 0.70; positive pair rate 0.104.
 
+## Factor/NMF audit — 0137
+
+PCA, factor analysis, and NMF were fitted to the 16×10 response matrix, with
+oracle and estimated hidden counts. Oracle-k edge F1 is 0.537–0.563 (clique:
+0.738); estimated-k edge F1 is 0.378–0.415 with count 0.025–0.100; exact is
+0.000 for all. Low-rank factors do not recover overlapping identities. The
+factor line is closed; a structural/bipartite model or observed-DAG
+residualization is the next attempt.
+
 ## Gates
 
 | Gate | Threshold | 0136 |
@@ -65,14 +74,16 @@ Overlap rate 0.70; positive pair rate 0.104.
 - Overlap makes the pair label ambiguous: a pair can share one or two hidden
   parents, and a partition cannot represent either.
 - The decoder threshold is selected on validation edge F1, not exact identity.
+- Low-rank factor/NMF decoding is worse than clique (edge F1 0.54–0.56 vs 0.74);
+  do not retune it. Oracle-k factor count is trivial, not identity recovery.
 - No frozen split, seed, or expected summary.
 - Task-layer only; hidden-hidden edges and full latent graphs are out of scope.
 
 ## Next
 
 1. Keep the challenge; do not lower H4/H5 or tune the clique decoder on test.
-2. A new pre-registration can try factor analysis/NMF on the response covariance,
-   a count-aware bipartite decoder, or a different representation.
+2. A new pre-registration can try observed-DAG residualization or a
+   count-aware bipartite/graph model.
 3. Full latent graphs with hidden-hidden edges are a separate task.
 4. Do not freeze without a separate decision.
 

@@ -214,6 +214,11 @@ from fabline.harness.hidden_count import (
 from fabline.harness.hidden_count import (
     build_expected_summary as build_hidden_count_expected,
 )
+from fabline.harness.hidden_factor import (
+    HiddenFactorConfig,
+    run_hidden_factor,
+    write_hidden_factor_report,
+)
 from fabline.harness.hidden_node import (
     HiddenNodeConfig,
     run_hidden_node,
@@ -3114,6 +3119,33 @@ def cmd_hidden_overlap(args: argparse.Namespace) -> int:
                 "report": str(path),
                 "data": report["data"],
                 "selected": report["selected"],
+                "gates": report["gates"],
+                "standard": report["standard"],
+                "challenge": report["challenge"],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_hidden_factor(args: argparse.Namespace) -> int:
+    if args.pilot:
+        data = HiddenOverlapConfig(
+            train_graphs_per_family=20,
+            val_graphs=10,
+            test_graphs=20,
+        )
+    else:
+        data = HiddenOverlapConfig()
+    report = run_hidden_factor(HiddenFactorConfig(data=data))
+    path = write_hidden_factor_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "data": report["data"],
                 "gates": report["gates"],
                 "standard": report["standard"],
                 "challenge": report["challenge"],
@@ -6430,6 +6462,16 @@ def build_parser() -> argparse.ArgumentParser:
     )
     hidden_overlap.add_argument("--pilot", action="store_true")
     hidden_overlap.set_defaults(func=cmd_hidden_overlap)
+
+    hidden_factor = subparsers.add_parser(
+        "hidden-factor",
+        help="audit factor/NMF decoding for overlapping hidden children",
+    )
+    hidden_factor.add_argument(
+        "--out", type=str, default="results/hidden-factor"
+    )
+    hidden_factor.add_argument("--pilot", action="store_true")
+    hidden_factor.set_defaults(func=cmd_hidden_factor)
 
     benchmark_v02 = subparsers.add_parser(
         "benchmark-v02",
