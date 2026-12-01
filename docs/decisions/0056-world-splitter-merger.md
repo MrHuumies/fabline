@@ -1,6 +1,6 @@
 # ADR 0056 — Opt-in world splitter/merger entities
 
-- **Status:** accepted; phases 1–2 implemented; 0127 splitter-positive/merger-mixed; 0128 fixed-downstream ceiling positive; learned ranker/control pending
+- **Status:** accepted; phases 1–2 implemented; 0127 splitter-positive/merger-mixed; 0128 ceiling positive; 0129 macro ranker negative; free-form control/backpressure prediction next
 - **Date:** 2026-11-30
 - **Related:** RFC 0042, RFC 0041, ADR 0055, experiments 0118–0126,
   [generative coverage review](../coverage-review-generative.md)
@@ -80,7 +80,8 @@ next. A benchmark freeze is a separate decision.
 - [x] Add `junctions` observation, base-view rejection, and headless smoke tests.
 - [x] Audit throughput/backpressure (0127): splitter positive, merger mixed.
 - [x] Design and audit a fixed-downstream task (0128): split+merge ceiling.
-- [ ] Add a learned topology ranker or free-form control policy.
+- [x] Audit the macro ranker (0129): negative, binary gear label.
+- [ ] Add a free-form control policy or a backpressure prediction task.
 - [ ] Pin `JunctionConfig` in replay manifests for junction-enabled runs.
 - [ ] Audit throughput/backpressure against the 0123–0126 proxy.
 - [ ] Decide separately whether a benchmark freeze is justified.

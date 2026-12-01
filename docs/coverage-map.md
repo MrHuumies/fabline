@@ -73,7 +73,7 @@ ladder is:
 | Uncertainty / calibration | partial | power/fault calibration; POMDP challenge |
 | Efficiency | partial | cost experiments; not a public benchmark |
 | Multi-agent | partial | sequential-crew challenge; local views/report negative; joint-action BC negative (0114); shallow ranker positive (0116); twin-line ranker mixed (0117) |
-| Generative | partial | grammar feasible (0118); token n-gram/GRU negative (0119/0121); action policies positive but non-discriminating (0120/0122); functional audit below oracle (0123); action-only neural mixed (0124); structural positive (0125); graph/tree positive (0126); world junction audit splitter-positive/merger-mixed (0127); fixed-downstream ceiling positive (0128); learned ranker/control next |
+| Generative | partial | grammar feasible (0118); token n-gram/GRU negative (0119/0121); action policies positive but non-discriminating (0120/0122); functional audit below oracle (0123); action-only neural mixed (0124); structural positive (0125); graph/tree positive (0126); world junction audit splitter-positive/merger-mixed (0127); fixed-downstream ceiling positive (0128); macro ranker negative (0129); free-form control/backpressure next |
 
 ## Model-family map
 
@@ -135,7 +135,7 @@ Scores are qualitative: **diagnostic value**, **reuse of existing code**, and
 | Routing / trains / long-distance logistics | long-horizon planning, nonlocal dependencies | routing, build-order, throughput under delay | low | medium | **P2** |
 | Adversarial disruptions / sabotage | robustness, recovery, anomaly detection | attack/repair, anomaly detection | medium | medium | **P3** |
 | Weather/environment effects | distribution shift, sensor/power robustness | shifted prediction and control | medium | medium | **P3** |
-| Junction topology (fixed one-assembler downstream; 0128 ceiling positive) | routing, throughput, backpressure, entity efficiency | learned topology ranker or free-form control policy | medium | high | **P1** |
+| Junction topology (fixed one-assembler downstream; 0128 ceiling positive; 0129 macro ranker negative) | routing, throughput, backpressure, entity efficiency | free-form control or backpressure prediction | medium | high | **P1** |
 
 ## Closed lines
 
@@ -198,9 +198,9 @@ pre-registration is required.
   hand-crafted distance/message feature set sufficient?
 - Can a learned multi-agent policy beat scripted triage on a larger,
   randomized layout, or is the task at its practical ceiling?
-- Can a learned ranker or free-form controller find the 0128 split+merge
-  ceiling from `junctions.v1` observations, or is the three-way macro choice too
-  shallow? No task is frozen.
+- Can a free-form controller build the 0128 split+merge line under a fixed
+  downstream and entity budget, or does a backpressure prediction task carry the
+  richer 0129 label signal? No task is frozen.
 - Is a larger deep/offline RL budget worth a new pre-registration?
 
 ## Maintenance

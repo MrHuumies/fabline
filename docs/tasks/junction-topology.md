@@ -2,7 +2,7 @@
 
 - **Task ID:** `factory.junction.topology.v1`
 - **Version:** 0.1.0
-- **Status:** diagnostic; scripted-ceiling positive (0128); no benchmark freeze
+- **Status:** diagnostic; scripted ceiling positive (0128); macro ranker negative (0129); no benchmark freeze
 - **World:** `FactoryWorld` + `JunctionConfig(enabled=True)`
 - **Owner:** FABLINE
 - **Date:** 2026-12-01
@@ -61,6 +61,16 @@ here.
 
 Split+merge is the scripted ceiling. It uses the merger to combine two furnace
 streams into the single input belt; the assembler is then the bottleneck.
+
+## Ranker feasibility — 0129
+
+Fourteen upstream variants (four linear, nine split+merge, one merge-miners)
+were audited for label diversity. Delivered gears take only **two values: 26
+and 36**; blocked ticks take **14 distinct values (695–3162)**. A throughput
+ranker would learn the topology family, not a continuous structural signal. The
+macro throughput-ranker line is closed; do not train a model on this binary
+label. A free-form control task or a backpressure prediction task is the next
+real objective.
 
 ## Gates
 

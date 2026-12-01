@@ -219,5 +219,7 @@ The current frozen benchmark is documented separately in
 
 - [0128 — Fixed-downstream junction topology audit](0128-junction-task/summary.md) — scripted ceiling positive; split+merge 36 gears vs linear/merge-miners 26, random mean 29.3; no freeze.
 
+- [0129 — Macro junction throughput ranker feasibility](0129-junction-ranking/summary.md) — negative; gear labels only 26/36 across 14 variants, blocked ticks 14 levels; macro ranker line closed.
+
 The `factory-v0.18` card is in
 [`benchmarks/factory-v0.18/card.md`](../../benchmarks/factory-v0.18/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

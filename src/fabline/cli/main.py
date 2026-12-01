@@ -216,6 +216,10 @@ from fabline.harness.junction_audit import (
     run_junction_audit,
     write_junction_audit_report,
 )
+from fabline.harness.junction_ranking import (
+    run_junction_ranking_audit,
+    write_junction_ranking_report,
+)
 from fabline.harness.junction_route import (
     run_junction_route,
     write_junction_route_report,
@@ -2411,6 +2415,28 @@ def cmd_crew_layout_ranker(args: argparse.Namespace) -> int:
                     }
                     for name, row in report["results"].items()
                 },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_junction_ranking_audit(args: argparse.Namespace) -> int:
+    report = run_junction_ranking_audit(
+        JunctionTaskConfig(ticks=args.ticks)
+    )
+    path = write_junction_ranking_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "audit_complete": report["audit_complete"],
+                "gear_levels": report["gear_levels"],
+                "blocked_levels": len(report["blocked_levels"]),
             },
             indent=2,
             sort_keys=True,
@@ -5872,6 +5898,18 @@ def build_parser() -> argparse.ArgumentParser:
     )
     junction_task_audit.add_argument("--ticks", type=int, default=500)
     junction_task_audit.set_defaults(func=cmd_junction_task_audit)
+
+    junction_ranking_audit = subparsers.add_parser(
+        "junction-ranking-audit",
+        help="check macro junction throughput-ranker label diversity",
+    )
+    junction_ranking_audit.add_argument(
+        "--out", type=str, default="results/junction-ranking"
+    )
+    junction_ranking_audit.add_argument("--ticks", type=int, default=500)
+    junction_ranking_audit.set_defaults(
+        func=cmd_junction_ranking_audit
+    )
 
     crew_layout_ranker = subparsers.add_parser(
         "crew-layout-ranker",
