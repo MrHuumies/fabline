@@ -245,5 +245,7 @@ The current frozen benchmark is documented separately in
 
 - [0141 — PPO at 300k on order control](0141-order-ppo-300k/summary.md) — positive but shallow; PPO300k 259.45/1.00 vs random 243.2, BC 257.2, Q 259.5, value 272.5; all gates pass; no freeze.
 
+- [0142 — Learned assignment with scripted control on sequential crews](0142-crew-assignment-bc/summary.md) — positive hybrid, partial; assignment BC 28.8/0.68 vs BC 9.2/0.20, assigned 33.6/1.00; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

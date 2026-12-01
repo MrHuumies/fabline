@@ -85,6 +85,23 @@ clearly insufficient (3.48 of 5 targets) while two crews complete all five.
 The 0093/0094 pilots were optimistic; the formal single crew was stronger on
 fresh seeds.
 
+## Learned follow-ups (0114 / 0142)
+
+- **0114 centralized joint-action BC is negative.** 300 teacher episodes,
+  15,000 rows, 36-class MLP: 0.0 / 0.04 vs assigned 33.6 / 1.00; H2/H3 fail.
+  The joint-BC line is closed at that budget.
+- **0142 learned assignment with scripted control is positive but partial.**
+  A pair classifier learns which target each crew should pursue; movement and
+  repair stay scripted. It scores 28.8 / 0.68 vs frozen BC 9.2 / 0.20 and
+  random 0.0, but trails assigned 33.6 / 1.00 and greedy 32.4 / 1.00. The
+  success 95% CI is [0.48, 0.84]. This isolates a learnable coordination layer;
+  it is not an end-to-end solution.
+
+See
+[`experiments/0114-crew-joint-bc`](../experiments/0114-crew-joint-bc/summary.md)
+and
+[`experiments/0142-crew-assignment-bc`](../experiments/0142-crew-assignment-bc/summary.md).
+
 ## Known pitfalls
 
 - **Action-space growth.** Two crews; factorize the policy for larger teams.
@@ -106,3 +123,6 @@ fresh seeds.
 - 2026-11-28 — 0093 (3 targets) and 0094 (4 targets) negative on H1.
 - 2026-11-28 — 0095 (5 targets) valid; H3/H4 fail; frozen as a challenge in
   `factory-v0.6`.
+- 2026-12-01 — 0114 joint-action BC negative; joint-BC line closed.
+- 2026-12-01 — 0142 learned assignment + scripted control positive but partial;
+  end-to-end control remains a challenge.
