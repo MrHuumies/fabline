@@ -22,7 +22,9 @@
 > (0139: residual F1 0.404, exact 0.000). The overlap line is closed. The full
 > latent-graph audit is also a challenge (0140: oracle skeleton F1 0.745, factor
 > hidden→obs 0.622, hidden skeleton 0.000, exact 0.000); the latent-graph line is
-> closed. Multi-agent policies or deep RL are next.
+> closed. PPO at 300k is positive under its gates (259.45/1.00 vs BC 257.2,
+> random 243.2) but shallow: it still trails value 272.5 and EDF 270.6 and ties
+> Q 259.5. Multi-agent policies are the remaining open method axis.
 
 ## Summary
 
@@ -62,6 +64,7 @@ or a full latent graph; 0113 is the practical limit of the current graph model.
 |---|---|---|
 | 0114 joint-action BC on sequential crews | 0.0/0.04 vs assigned 33.6/1.00 | negative; joint-BC line closed |
 | 0115 PPO on order control at 100k | 247.3/1.00 vs random 243.2, BC 257.2 | negative; PPO closed at 100k |
+| 0141 PPO on order control at 300k | 259.45/1.00 vs random 243.2, BC 257.2, Q 259.5 | positive but shallow; all gates pass; no freeze |
 | 0116 rollout-ranked two-crew assignment | 260.0/1.00 vs nearest 255.5, oracle 260.0 | positive but shallow; no freeze |
 | 0117 twin-line rollout ranker | 448.0/0.60 vs greedy 427.0, oracle 448.0/0.60 | mixed; success gate unattainable; no freeze |
 
@@ -90,7 +93,7 @@ choice.
 - linear and nonlinear transition planning;
 - local-policy multi-agent control and tabular CTDE;
 - joint-action sequential-crew BC;
-- PPO through 100k;
+- PPO through 100k (300k is positive but shallow, 0141);
 - retention/view gating and the guarded adaptation cost line;
 - causal variants on the current 10-node graph.
 
@@ -99,7 +102,7 @@ choice.
 - a harder-but-solvable multi-agent layout with partial views or agent failure;
 - generative layout/recipe grammar with enough unique content;
 - root-cause/full latent graph with hidden node identities;
-- deep RL with a different objective (not another 100k PPO run).
+- deep RL with a different objective (not another budget extension).
 
 ## Recommendation
 

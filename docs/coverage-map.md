@@ -132,7 +132,7 @@ Scores are qualitative: **diagnostic value**, **reuse of existing code**, and
 | Latent-cluster recovery (implemented 0113) | latent group structure | cluster recovery | medium | medium | **P1** |
 | Hidden-node identity recovery (frozen `factory-v0.19`) | hidden nodes, unknown count/sets | hidden sets (frozen); overlap/full-graph lines closed | medium | high | **frozen** |
 | Multi-agent workers/vehicles | coordination, communication, credit assignment, partial views | cooperative control, communication limits, agent failure | low | high | **P1** |
-| Deep/offline RL at a larger budget | sample efficiency, credit assignment | control under shift | medium | high | **P2** |
+| Deep/offline RL with a different objective | sample efficiency, credit assignment | control under shift | medium | high | **P2** |
 | Routing / trains / long-distance logistics | long-horizon planning, nonlocal dependencies | routing, build-order, throughput under delay | low | medium | **P2** |
 | Adversarial disruptions / sabotage | robustness, recovery, anomaly detection | attack/repair, anomaly detection | medium | medium | **P3** |
 | Weather/environment effects | distribution shift, sensor/power robustness | shifted prediction and control | medium | medium | **P3** |
@@ -150,7 +150,7 @@ pre-registration is required.
 - Deep/offline RL at 10k steps (0092).
 - Fixed-graph junction route control (0105): challenge; H3 not lowered.
 - Joint-action BC on sequential crews (0114): 0.0/0.04 vs assigned 33.6/1.00; H2/H3 fail.
-- PPO on order control (0115): 247.3/1.00 at 100k vs random 243.2, BC 257.2, Q 259.5; H1/H3 fail.
+- PPO on order control (0115/0141): 247.3/1.00 at 100k (H1/H3 fail); 259.45/1.00 at 300k (all gates pass, but shallow: +2.3 over BC, still below value/EDF, tied with Q). Do not extend the budget without a new pre-registration.
 - POMDP maintenance (0101): challenge; H3 not lowered.
 - Merge-topology (0102): challenge; H3 not lowered.
 - Free-form junction control (0131–0133): scripted split 36 vs random 10.84;
@@ -167,8 +167,8 @@ pre-registration is required.
    shallow rollout ranker is positive but non-discriminating, and joint-action
    BC is negative; a harder-but-solvable coordination task is a new
    pre-registration.
-2. **Deep RL at a larger budget** is open beyond the closed 100k PPO run; a
-   different objective or budget is a new pre-registration.
+2. **Deep RL at 300k is positive but shallow**; a different objective or a
+   further budget is a separate pre-registration, not a retune.
 3. **Causal latent structure is closed** through 0140: hidden-node identity is
    frozen (`factory-v0.19`); overlap, factor, residualization, and full-graph
    lines are challenges. Do not retune them.

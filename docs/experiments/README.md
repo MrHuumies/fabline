@@ -243,5 +243,7 @@ The current frozen benchmark is documented separately in
 
 - [0140 — Full latent-graph feasibility audit](0140-hidden-graph/summary.md) — challenge; oracle skeleton F1 0.745, factor hidden→obs 0.622, hidden skeleton 0.000, exact 0.000; full-graph line closed.
 
-The `factory-v0.18` card is in
-[`benchmarks/factory-v0.18/card.md`](../../benchmarks/factory-v0.18/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
+- [0141 — PPO at 300k on order control](0141-order-ppo-300k/summary.md) — positive but shallow; PPO300k 259.45/1.00 vs random 243.2, BC 257.2, Q 259.5, value 272.5; all gates pass; no freeze.
+
+The `factory-v0.19` card is in
+[`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
