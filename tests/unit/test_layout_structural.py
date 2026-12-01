@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import random
 
+import pytest
+
 from fabline.harness.layout_structural import (
     LAYOUT_STRUCTURAL_EXPERIMENT,
     LayoutStructuralConfig,
@@ -16,6 +18,7 @@ from fabline.tasks.layout_grammar import (
     validate_layout,
 )
 
+pytest.importorskip("torch")
 
 def test_belt_features_include_structure() -> None:
     base = _base("ingot")

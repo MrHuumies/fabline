@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import random
 
+import pytest
+
 from fabline.harness.layout_conditional_neural import (
     LAYOUT_CONDITIONAL_NEURAL_EXPERIMENT,
     ConditionalNeuralPolicy,
@@ -10,6 +12,7 @@ from fabline.harness.layout_conditional_neural import (
 )
 from fabline.tasks.layout_grammar import validate_layout
 
+pytest.importorskip("torch")
 
 def test_conditional_neural_policy_smoke() -> None:
     cfg = LayoutConditionalNeuralConfig(

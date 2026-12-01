@@ -1,11 +1,14 @@
 from __future__ import annotations
 
+import pytest
+
 from fabline.harness.layout_gru import (
     LAYOUT_GRU_EXPERIMENT,
     LayoutGRUConfig,
     run_layout_gru,
 )
 
+pytest.importorskip("torch")
 
 def test_layout_gru_smoke() -> None:
     report = run_layout_gru(

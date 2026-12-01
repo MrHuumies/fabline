@@ -3,6 +3,7 @@ from __future__ import annotations
 import random
 
 import numpy as np
+import pytest
 
 from fabline.harness.layout_graph import (
     LAYOUT_GRAPH_EXPERIMENT,
@@ -13,6 +14,7 @@ from fabline.harness.layout_graph import (
 )
 from fabline.tasks.layout_grammar import _base, validate_layout
 
+pytest.importorskip("torch")
 
 def test_graph_has_belt_nodes_and_symmetric_edges() -> None:
     features, adjacency, belts = _build_graph(_base("ingot"))

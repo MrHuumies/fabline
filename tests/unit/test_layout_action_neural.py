@@ -1,11 +1,14 @@
 from __future__ import annotations
 
+import pytest
+
 from fabline.harness.layout_action_neural import (
     LAYOUT_ACTION_NEURAL_EXPERIMENT,
     LayoutActionNeuralConfig,
     run_layout_action_neural,
 )
 
+pytest.importorskip("torch")
 
 def test_layout_action_neural_smoke() -> None:
     report = run_layout_action_neural(
