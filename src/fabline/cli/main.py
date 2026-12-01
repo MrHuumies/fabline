@@ -219,6 +219,11 @@ from fabline.harness.hidden_factor import (
     run_hidden_factor,
     write_hidden_factor_report,
 )
+from fabline.harness.hidden_graph import (
+    HiddenGraphConfig,
+    run_hidden_graph,
+    write_hidden_graph_report,
+)
 from fabline.harness.hidden_learned_residual import (
     HiddenLearnedResidualConfig,
     run_hidden_learned_residual,
@@ -3207,6 +3212,33 @@ def cmd_hidden_learned_residual(args: argparse.Namespace) -> int:
         HiddenLearnedResidualConfig(data=data)
     )
     path = write_hidden_learned_residual_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "data": report["data"],
+                "gates": report["gates"],
+                "standard": report["standard"],
+                "challenge": report["challenge"],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_hidden_graph(args: argparse.Namespace) -> int:
+    if args.pilot:
+        config = HiddenGraphConfig(
+            train_graphs_per_family=20,
+            val_graphs=10,
+            test_graphs=20,
+        )
+    else:
+        config = HiddenGraphConfig()
+    report = run_hidden_graph(config)
+    path = write_hidden_graph_report(args.out, report)
     print(
         json.dumps(
             {
@@ -6560,6 +6592,16 @@ def build_parser() -> argparse.ArgumentParser:
     hidden_learned_residual.set_defaults(
         func=cmd_hidden_learned_residual
     )
+
+    hidden_graph = subparsers.add_parser(
+        "hidden-graph",
+        help="audit full latent-graph skeleton recovery",
+    )
+    hidden_graph.add_argument(
+        "--out", type=str, default="results/hidden-graph"
+    )
+    hidden_graph.add_argument("--pilot", action="store_true")
+    hidden_graph.set_defaults(func=cmd_hidden_graph)
 
     benchmark_v02 = subparsers.add_parser(
         "benchmark-v02",

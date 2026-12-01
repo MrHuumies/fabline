@@ -45,6 +45,7 @@ is complete and its splits are audited.
 | [Latent-cluster recovery](latent-cluster.md) | `factory-v0.18` | frozen standard |
 | [Hidden-node identity recovery](hidden-node.md) | `factory-v0.19` | frozen standard (0135 decoder) |
 | [Overlapping hidden children](hidden-overlap.md) | task-layer causal | challenge (0136); no freeze |
+| [Full latent graph](hidden-graph.md) | task-layer causal | challenge (0140); line closed; no freeze |
 
 ## Diagnostic and legacy tasks
 

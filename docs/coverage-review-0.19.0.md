@@ -19,8 +19,10 @@
 > factor/NMF decoding is negative (0137: oracle-k F1 0.537–0.563 vs clique
 > 0.738). Oracle DAG residualization is mixed (0138: NMF oracle F1 0.789, but
 > estimated count 0.062 and exact 0.050). Learned residualization is negative
-> (0139: residual F1 0.404, exact 0.000). The overlap line is closed; a full
-> latent graph or a different coverage axis is next.
+> (0139: residual F1 0.404, exact 0.000). The overlap line is closed. The full
+> latent-graph audit is also a challenge (0140: oracle skeleton F1 0.745, factor
+> hidden→obs 0.622, hidden skeleton 0.000, exact 0.000); the latent-graph line is
+> closed. Multi-agent policies or deep RL are next.
 
 ## Summary
 

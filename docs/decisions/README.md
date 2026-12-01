@@ -59,3 +59,4 @@ Architecture decision records. New behavior or scope changes need an ADR.
 - [0056 — Opt-in world splitter/merger entities](0056-world-splitter-merger.md) — accepted; phases 1–2 implemented; no freeze.
 - [0057 — Hidden-node identity recovery](0057-hidden-node.md) — accepted; frozen standard `factory-v0.19`.
 - [0058 — Overlapping hidden children](0058-hidden-overlap.md) — accepted; challenge (0136); no freeze.
+- [0059 — Full latent-graph feasibility](0059-hidden-graph.md) — accepted; challenge (0140); line closed; no freeze.

@@ -241,5 +241,7 @@ The current frozen benchmark is documented separately in
 
 - [0139 — Learned residualization for overlapping hidden children](0139-hidden-learned-residual/summary.md) — negative; observed-edge macro-F1 0.714, learned residual F1 0.404, count 0.025, exact 0.000; overlap line closed.
 
+- [0140 — Full latent-graph feasibility audit](0140-hidden-graph/summary.md) — challenge; oracle skeleton F1 0.745, factor hidden→obs 0.622, hidden skeleton 0.000, exact 0.000; full-graph line closed.
+
 The `factory-v0.18` card is in
 [`benchmarks/factory-v0.18/card.md`](../../benchmarks/factory-v0.18/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

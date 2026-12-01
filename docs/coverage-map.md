@@ -68,13 +68,13 @@ ladder is:
 | Control / RL | partial | small discrete tasks; deep RL negative at 10k; dynamic demand standard |
 | Offline / imitation | partial | scripted demos + BC; no offline RL |
 | Planning / world models | partial | true-simulator planning positive; linear and nonlinear learned transition models negative |
-| Causal / counterfactual | strong | task-level removal, root-cause diagnosis, edge recovery, active intervention, confounder robustness, pair-level latent edges, latent clusters, hidden-node identity (frozen `factory-v0.19`), overlapping children (challenge 0136–0139, line closed); full latent graph absent |
+| Causal / counterfactual | strong | task-level removal, root-cause diagnosis, edge recovery, active intervention, confounder robustness, pair-level latent edges, latent clusters, hidden-node identity (frozen `factory-v0.19`), overlapping children (challenge 0136–0139, line closed); full latent graph (challenge 0140, line closed) |
 | Self-supervised | strong | next-state, masked-grid, control-dynamics |
 | Robustness / OOD | partial | path shift, stochastic power, dynamic demand; no adversarial shift |
 | Uncertainty / calibration | partial | power/fault calibration; POMDP challenge |
 | Efficiency | partial | cost experiments; not a public benchmark |
 | Multi-agent | partial | sequential-crew challenge; local views/report negative; joint-action BC negative (0114); shallow ranker positive (0116); twin-line ranker mixed (0117) |
-| Generative | partial | grammar feasible (0118); token n-gram/GRU negative (0119/0121); action policies positive but non-discriminating (0120/0122); functional audit below oracle (0123); action-only neural mixed (0124); structural positive (0125); graph/tree positive (0126); world junction audit splitter-positive/merger-mixed (0127); fixed-downstream ceiling positive (0128); macro ranker negative (0129); backpressure positive (0130); control env positive (0131); search negative (0132); order-aware positive but modest (0133); BC/search or close |
+| Generative | partial | grammar feasible (0118); token n-gram/GRU negative (0119/0121); action policies positive but non-discriminating (0120/0122); functional audit below oracle (0123); action-only neural mixed (0124); structural positive (0125); graph/tree positive (0126); world junction audit splitter-positive/merger-mixed (0127); fixed-downstream ceiling positive (0128); macro ranker negative (0129); backpressure positive (0130); control env positive (0131); search negative (0132); order-aware positive but modest (0133); line closed |
 
 ## Model-family map
 
@@ -91,8 +91,8 @@ ladder is:
 | Model-free RL | sequential credit assignment | small tabular/scripted tasks; deep RL negative | sparse rewards, partial observability, multi-objective | dynamic demand, multi-agent |
 | Offline RL / BC | offline policy learning | scripted demos + BC | distribution shift, extrapolation, recovery | offline shift tasks |
 | Multi-agent RL | coordination/communication | centralized assignment and recall (debug) | shared resources, partial views, repeated failure | multi-agent workers |
-| Causal models | interventions and counterfactuals | removal, root-cause diagnosis, edge recovery, active intervention, confounder robustness, pair-level latent edges, latent clusters, hidden-node identity (`factory-v0.19`), overlapping children (challenge 0136–0139, line closed) | full latent graph, exact overlapping identity | full latent graph or different representation |
-| Generative models | distribution matching | grammar (0118), token n-gram/GRU negative (0119/0121), action-frequency (0120), neural action (0122), functional audit (0123), neural conditional mixed (0124), structural features (0125), graph/tree (0126) | world-level throughput/backpressure | opt-in world splitter/merger entities |
+| Causal models | interventions and counterfactuals | removal, root-cause diagnosis, edge recovery, active intervention, confounder robustness, pair-level latent edges, latent clusters, hidden-node identity (`factory-v0.19`), overlapping children (challenge 0136–0139) and full latent graph (challenge 0140) | latent-edge direction, deployable latent identity, hidden interventions | hidden interventions / structural equations |
+| Generative models | distribution matching | grammar (0118), token n-gram/GRU negative (0119/0121), action-frequency (0120), neural action (0122), functional audit (0123), neural conditional mixed (0124), structural features (0125), graph/tree (0126) | world-level throughput/backpressure | line closed at the recorded budgets |
 
 ## Model × benchmark matrix
 
@@ -130,13 +130,13 @@ Scores are qualitative: **diagnostic value**, **reuse of existing code**, and
 | Latent-confounder robustness (implemented 0111) | hidden confounding | confounder-robust edge recovery | medium | medium | **P1** |
 | Latent-edge recovery (implemented 0112) | latent pair structure | pair-level latent-edge recovery | medium | medium | **P1** |
 | Latent-cluster recovery (implemented 0113) | latent group structure | cluster recovery | medium | medium | **P1** |
-| Hidden-node identity recovery (frozen `factory-v0.19`) | hidden nodes, unknown count/sets | overlapping children / full latent graph | medium | high | **P1** |
+| Hidden-node identity recovery (frozen `factory-v0.19`) | hidden nodes, unknown count/sets | hidden sets (frozen); overlap/full-graph lines closed | medium | high | **frozen** |
 | Multi-agent workers/vehicles | coordination, communication, credit assignment, partial views | cooperative control, communication limits, agent failure | low | high | **P1** |
 | Deep/offline RL at a larger budget | sample efficiency, credit assignment | control under shift | medium | high | **P2** |
 | Routing / trains / long-distance logistics | long-horizon planning, nonlocal dependencies | routing, build-order, throughput under delay | low | medium | **P2** |
 | Adversarial disruptions / sabotage | robustness, recovery, anomaly detection | attack/repair, anomaly detection | medium | medium | **P3** |
 | Weather/environment effects | distribution shift, sensor/power robustness | shifted prediction and control | medium | medium | **P3** |
-| Junction control (fixed one-assembler downstream; 0133 order-aware positive but modest) | build planning, order, routing, throughput | BC/search or close the line | medium | high | **P1** |
+
 
 ## Closed lines
 
@@ -153,18 +153,27 @@ pre-registration is required.
 - PPO on order control (0115): 247.3/1.00 at 100k vs random 243.2, BC 257.2, Q 259.5; H1/H3 fail.
 - POMDP maintenance (0101): challenge; H3 not lowered.
 - Merge-topology (0102): challenge; H3 not lowered.
+- Free-form junction control (0131–0133): scripted split 36 vs random 10.84;
+  CEM search negative (0/64 sequences at the ceiling); build-order effect is
+  3 gears. Closed at the recorded budget.
+- Latent-node identity and latent-graph structure (0134–0140): count-aware
+  hidden-node identity is frozen as `factory-v0.19`; overlapping children,
+  factor/NMF, oracle/learned residualization, and full latent-graph skeleton
+  recovery are closed as challenges.
 
 ## Next
 
-1. The strongest remaining causal candidate is **hidden-node identity
-   recovery**: recover hidden nodes and a full latent graph, not only pair-level
-   edges or clusters.
-2. Learned multi-agent methods are mixed: rollout-ranked assignment matches the
-   oracle on a shallow task and on twin-line score, but success is layout-limited
-   and joint-action BC is negative; a harder-but-solvable task is a new
+1. **Learned multi-agent policies** are the strongest open method axis: the
+   shallow rollout ranker is positive but non-discriminating, and joint-action
+   BC is negative; a harder-but-solvable coordination task is a new
    pre-registration.
-3. Deep/offline RL through 100k PPO is closed; a different objective is a new pre-registration.
-4. The task-layer generative line is saturated; a functional throughput/constraint target or opt-in world splitter/merger entities is the next scope.
+2. **Deep RL at a larger budget** is open beyond the closed 100k PPO run; a
+   different objective or budget is a new pre-registration.
+3. **Causal latent structure is closed** through 0140: hidden-node identity is
+   frozen (`factory-v0.19`); overlap, factor, residualization, and full-graph
+   lines are challenges. Do not retune them.
+4. **The generative and junction/control lines are closed** (0118–0133); a new
+   mechanism or representation needs a new pre-registration.
 
 ## What not to add yet
 
@@ -191,9 +200,9 @@ pre-registration is required.
 
 ## Open questions
 
-- Is a full latent graph the next tractable latent target now that the
-  overlapping-child line is closed (0136–0139)? 0112/0113/0134–0139 are partial
-  latent tasks.
+- Can learned multi-agent policies or a larger deep-RL budget produce a
+  discriminating result, now that the latent-graph lines are closed
+  (0136–0140)? 0112/0113/0134–0140 are partial latent tasks.
 - Does a learned acquisition policy beat the active-low heuristic on 0110, or is
   upstream-first sufficient?
 - Does an end-to-end MPNN improve on the 0108 graph-feature baseline, or is the
