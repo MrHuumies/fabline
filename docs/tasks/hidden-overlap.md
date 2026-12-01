@@ -2,7 +2,7 @@
 
 - **Task ID:** `factory.causal.hidden-overlap.v1`
 - **Version:** 0.1.0
-- **Status:** challenge (0136); low-rank factor decoder negative (0137); no benchmark freeze
+- **Status:** challenge (0136); low-rank factor negative (0137); oracle residualization mixed (0138); no benchmark freeze
 - **World:** task-layer causal graph; default factory world unchanged
 - **Owner:** FABLINE
 - **Date:** 2026-12-01
@@ -51,6 +51,14 @@ oracle and estimated hidden counts. Oracle-k edge F1 is 0.537–0.563 (clique:
 factor line is closed; a structural/bipartite model or observed-DAG
 residualization is the next attempt.
 
+## Oracle residualization — 0138
+
+Subtracting the true observed-DAG propagation before factor analysis lifts NMF
+oracle-k edge F1 to **0.789** (clique 0.738), but estimated-k F1 is 0.525,
+hidden count 0.062, and exact 0.050. H2/H3/H4/H7 pass; H5/H6 fail. This is an
+oracle upper bound, not a deployable method. Observed propagation is part of the
+factor failure, but count/exact identity is still unsolved.
+
 ## Gates
 
 | Gate | Threshold | 0136 |
@@ -76,14 +84,16 @@ residualization is the next attempt.
 - The decoder threshold is selected on validation edge F1, not exact identity.
 - Low-rank factor/NMF decoding is worse than clique (edge F1 0.54–0.56 vs 0.74);
   do not retune it. Oracle-k factor count is trivial, not identity recovery.
+- Oracle residualization improves edge F1 (0.789) but uses the true severity;
+  it is not a learned method, and count/exact still fail.
 - No frozen split, seed, or expected summary.
 - Task-layer only; hidden-hidden edges and full latent graphs are out of scope.
 
 ## Next
 
 1. Keep the challenge; do not lower H4/H5 or tune the clique decoder on test.
-2. A new pre-registration can try observed-DAG residualization or a
-   count-aware bipartite/graph model.
+2. A new pre-registration can try a learned residualizer with a count-aware
+   bipartite/graph model, or close the overlap line as a structural challenge.
 3. Full latent graphs with hidden-hidden edges are a separate task.
 4. Do not freeze without a separate decision.
 

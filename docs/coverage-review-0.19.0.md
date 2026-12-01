@@ -17,7 +17,9 @@
 > edge F1 0.871, exact 0.550) and is frozen as `factory-v0.19`. Overlapping
 > children are a challenge (0136: edge F1 0.716, exact 0.000, count 0.200);
 > factor/NMF decoding is negative (0137: oracle-k F1 0.537–0.563 vs clique
-> 0.738). A full latent graph or a structural bipartite model remains open.
+> 0.738). Oracle DAG residualization is mixed (0138: NMF oracle F1 0.789, but
+> estimated count 0.062 and exact 0.050). A learned residualizer/structural
+> bipartite model or a full latent graph remains open.
 
 ## Summary
 

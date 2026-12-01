@@ -113,6 +113,8 @@ def _simulate(
         for group in groups
     ]
     responses = np.zeros((len(sources), NODE_COUNT), dtype=np.float32)
+    severity_rows = np.zeros((len(sources), NODE_COUNT), dtype=np.float32)
+    residual_rows = np.zeros((len(sources), NODE_COUNT), dtype=np.float32)
     for index, source in enumerate(sources):
         severity = np.zeros(NODE_COUNT, dtype=np.float32)
         severity[source] = 1.0
@@ -127,15 +129,13 @@ def _simulate(
             state = rng.gauss(0.0, 1.0)
             for child, loading in group_loadings.items():
                 observed[child] += state * loading
-        responses[index] = np.clip(
-            observed
-            + np.asarray(
-                [rng.gauss(0.0, config.noise) for _ in range(NODE_COUNT)],
-                dtype=np.float32,
-            ),
-            0.0,
-            1.0,
+        raw = observed + np.asarray(
+            [rng.gauss(0.0, config.noise) for _ in range(NODE_COUNT)],
+            dtype=np.float32,
         )
+        responses[index] = np.clip(raw, 0.0, 1.0)
+        severity_rows[index] = severity
+        residual_rows[index] = raw - severity
     shared = np.asarray(
         [
             1.0
@@ -156,6 +156,8 @@ def _simulate(
         "shared": shared,
         "groups": groups,
         "bipartite": bipartite,
+        "severity": severity_rows,
+        "residual": residual_rows,
     }
 
 

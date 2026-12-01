@@ -229,6 +229,11 @@ from fabline.harness.hidden_overlap import (
     run_hidden_overlap,
     write_hidden_overlap_report,
 )
+from fabline.harness.hidden_residual import (
+    HiddenResidualConfig,
+    run_hidden_residual,
+    write_hidden_residual_report,
+)
 from fabline.harness.human_demos import (
     make_scripted_demos,
     train_human_bc,
@@ -3141,6 +3146,33 @@ def cmd_hidden_factor(args: argparse.Namespace) -> int:
         data = HiddenOverlapConfig()
     report = run_hidden_factor(HiddenFactorConfig(data=data))
     path = write_hidden_factor_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "data": report["data"],
+                "gates": report["gates"],
+                "standard": report["standard"],
+                "challenge": report["challenge"],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_hidden_residual(args: argparse.Namespace) -> int:
+    if args.pilot:
+        data = HiddenOverlapConfig(
+            train_graphs_per_family=20,
+            val_graphs=10,
+            test_graphs=20,
+        )
+    else:
+        data = HiddenOverlapConfig()
+    report = run_hidden_residual(HiddenResidualConfig(data=data))
+    path = write_hidden_residual_report(args.out, report)
     print(
         json.dumps(
             {
@@ -6472,6 +6504,16 @@ def build_parser() -> argparse.ArgumentParser:
     )
     hidden_factor.add_argument("--pilot", action="store_true")
     hidden_factor.set_defaults(func=cmd_hidden_factor)
+
+    hidden_residual = subparsers.add_parser(
+        "hidden-residual",
+        help="audit oracle DAG residualization for overlapping hidden children",
+    )
+    hidden_residual.add_argument(
+        "--out", type=str, default="results/hidden-residual"
+    )
+    hidden_residual.add_argument("--pilot", action="store_true")
+    hidden_residual.set_defaults(func=cmd_hidden_residual)
 
     benchmark_v02 = subparsers.add_parser(
         "benchmark-v02",
