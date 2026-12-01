@@ -231,7 +231,7 @@ The current frozen benchmark is documented separately in
 
 - [0134 — Hidden-node identity recovery](0134-hidden-node/summary.md) — challenge; ARI 0.756, edge F1 0.738, exact 0.263, hidden count 0.313; H2/H4 fail; no freeze.
 
-- [0135 — Count-aware hidden-node decoder](0135-hidden-count/summary.md) — positive; hybrid ARI 0.872, count 0.613, exact 0.550; standard under the decoder; no freeze.
+- [0135 — Count-aware hidden-node decoder](0135-hidden-count/summary.md) — positive; hybrid ARI 0.872, count 0.613, exact 0.550; frozen as `factory-v0.19` standard.
 
 The `factory-v0.18` card is in
 [`benchmarks/factory-v0.18/card.md`](../../benchmarks/factory-v0.18/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

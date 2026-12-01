@@ -1,6 +1,6 @@
 # Experiment 0135 — Count-aware hidden-node decoder
 
-- **Status:** complete (positive; standard under this decoder; no benchmark freeze)
+- **Status:** complete (positive; frozen as `factory-v0.19` standard)
 - **Date:** 2026-12-01
 - **Type:** causal / decoder method
 - **Task:** `factory.causal.hidden-node.v1` (task-layer; no frozen benchmark)
@@ -19,7 +19,7 @@ identity 0.55**, versus the 0134 threshold decoder's 0.776 / 0.287 / 0.740 /
 0.263. Correlation-hybrid reaches 0.816 / 0.562 / 0.840 / 0.350; oracle-k reaches
 0.874 / 0.625 / 0.874 / 0.562, so the spectral estimate retains most of the
 oracle count. All nine gates pass, making the hidden-node task **standard under
-this decoder**. **No benchmark freeze.**
+this decoder**. **Frozen as `factory-v0.19`.**
 
 ## Method
 
@@ -77,14 +77,13 @@ the combined-gain baseline; the selected hybrid gains +0.056 ARI.
   spectral estimate retains ~98% of the oracle count on this split.
 - **Combined features matter.** Correlation-hybrid is 0.816 ARI; combined MLP
   adds +0.056 and also improves exact identity.
-- **Standard under this decoder, not frozen.** The decoder is a method result;
-  a benchmark freeze is a separate owner decision. The task remains task-layer
-  and uses disjoint child sets only.
+- **Frozen as `factory-v0.19`.** The decoder-specific standard is the frozen
+  protocol; the 0134 threshold challenge remains the ablation. The task remains
+  task-layer and uses disjoint child sets only.
 
 ## Next
 
-1. Do not freeze automatically; decide separately whether the 0135 standard
-   result justifies a new benchmark.
+1. Keep `factory-v0.19` frozen; do not retune the decoder.
 2. Extend to overlapping child sets or a full latent graph as a separate task.
 3. Keep the 0134 challenge as the threshold-decoder reference.
 4. Do not retune the spectral k range, threshold grid, or selection rule on test.

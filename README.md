@@ -22,8 +22,8 @@ field, or power grid.
 .venv/bin/python -m pytest -q
 .venv/bin/python -m fabline smoke --ticks 200
 
-.venv/bin/python -m fabline benchmark-v18 \
-  --out results/factory-v0.18
+.venv/bin/python -m fabline benchmark-v19 \
+  --out results/factory-v0.19
 
 .venv/bin/python -m fabline wizard
 make render-install                              # optional pygame viewer
@@ -38,7 +38,7 @@ historical research record.
 
 | Benchmark | Tier | Status |
 |---|---|---|
-| [`factory-v0.18`](benchmarks/factory-v0.18/card.md) | causal | latent-cluster recovery standard |
+| [`factory-v0.19`](benchmarks/factory-v0.19/card.md) | causal | hidden-node identity standard |
 | [`factory-v0.17`](benchmarks/factory-v0.17/card.md) | causal | latent-edge recovery standard |
 | [`factory-v0.16`](benchmarks/factory-v0.16/card.md) | causal | latent-confounder robustness standard |
 | [`factory-v0.15`](benchmarks/factory-v0.15/card.md) | causal | adaptive intervention selection standard |

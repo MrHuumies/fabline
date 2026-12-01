@@ -4,7 +4,7 @@
 - **Date:** 2026-11-30
 - **Related:** RFC 0042, RFC 0041, ADR 0055, experiments 0118–0126,
   [generative coverage review](../coverage-review-generative.md)
-- **Predecessor:** `factory-v0.18` remains the latest frozen benchmark
+- **Predecessor:** `factory-v0.18` and earlier benchmarks remain immutable
 
 ## Context
 

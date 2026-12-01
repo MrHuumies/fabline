@@ -55,3 +55,6 @@ Architecture decision records. New behavior or scope changes need an ADR.
 - [0052 — Latent-confounder robustness](0052-latent-confounder.md) — accepted; standard `factory-v0.16` task.
 - [0053 — Latent-edge recovery](0053-latent-edge.md) — accepted; standard `factory-v0.17` task.
 - [0054 — Latent-cluster recovery](0054-latent-cluster.md) — accepted; standard `factory-v0.18` task.
+- [0055 — Splitter/merger layout grammar](0055-layout-grammar.md) — accepted; task-layer feasibility positive (0118).
+- [0056 — Opt-in world splitter/merger entities](0056-world-splitter-merger.md) — accepted; phases 1–2 implemented; no freeze.
+- [0057 — Hidden-node identity recovery](0057-hidden-node.md) — accepted; frozen standard `factory-v0.19`.

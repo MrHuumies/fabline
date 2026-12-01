@@ -2,7 +2,7 @@
 
 - **Task ID:** `factory.causal.hidden-node.v1`
 - **Version:** 0.1.0
-- **Status:** challenge under the 0134 threshold decoder; standard under the 0135 count-aware decoder; no benchmark freeze
+- **Status:** frozen standard in `factory-v0.19` under the 0135 count-aware decoder; 0134 threshold decoder remains a challenge
 - **World:** task-layer causal graph; default factory world unchanged
 - **Owner:** FABLINE
 - **Date:** 2026-12-01
@@ -66,8 +66,7 @@ A spectral count estimate plus threshold membership fixes both:
 
 All nine 0135 gates pass: count ≥0.50, ARI ≥0.80, edge F1 ≥0.75, exact ≥0.40,
 hybrid count/exact > threshold, combined gain ≥+0.03, oracle-k retention ≥0.90,
-and replay/hash. The task is **standard under the 0135 decoder**, but no
-benchmark is frozen.
+and replay/hash. The task is **frozen as `factory-v0.19` standard** under the 0135 decoder.
 
 ## Gates
 
@@ -100,13 +99,12 @@ benchmark is frozen.
 
 ## Next
 
-1. Keep the 0135 standard result and the 0134 challenge reference.
+1. `factory-v0.19` is frozen; do not retune the spectral k range, threshold
+   grid, or selection rule.
 2. A new pre-registration can extend to overlapping child sets or a full latent
    graph.
-3. Decide separately whether the 0135 standard result justifies a benchmark
-   freeze.
-4. Do not retune the spectral k range, threshold grid, or selection rule on
-   test. Keep the frozen ladder unchanged.
+3. Keep the 0134 threshold challenge as a reference.
+4. Keep the earlier frozen ladder unchanged.
 
 ## Version
 

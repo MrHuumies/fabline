@@ -211,6 +211,9 @@ from fabline.harness.hidden_count import (
     run_hidden_count,
     write_hidden_count_report,
 )
+from fabline.harness.hidden_count import (
+    build_expected_summary as build_hidden_count_expected,
+)
 from fabline.harness.hidden_node import (
     HiddenNodeConfig,
     run_hidden_node,
@@ -1006,6 +1009,51 @@ def cmd_junction_route(args: argparse.Namespace) -> int:
             sort_keys=True,
         )
     )
+    return 0
+
+
+def cmd_benchmark_v19(args: argparse.Namespace) -> int:
+    result = run_hidden_count(HiddenCountConfig())
+    path = write_hidden_count_report(args.out, result)
+    selected = result["selected"]
+    hybrid = result["results"][selected]["hybrid_test"]
+    threshold = result["results"][selected]["threshold_test"]
+    oracle = result["results"][selected]["oracle_k_test"]
+    payload: dict[str, object] = {
+        "report": str(path),
+        "out": str(args.out),
+        "gates": result["gates"],
+        "standard": result["standard"],
+        "selected": selected,
+        "hybrid_ari": hybrid["ari"],
+        "hybrid_count": hybrid["count_accuracy"],
+        "hybrid_edge_f1": hybrid["edge_f1"],
+        "hybrid_exact": hybrid["exact_identity"],
+        "threshold_count": threshold["count_accuracy"],
+        "oracle_count": oracle["count_accuracy"],
+    }
+    summary = build_hidden_count_expected(result)
+    if args.check_expected:
+        try:
+            expected = json.loads(
+                Path(args.check_expected).read_text(encoding="utf-8")
+            )
+        except (OSError, json.JSONDecodeError) as exc:
+            print(
+                f"error: could not read expected summary "
+                f"{args.check_expected}: {exc}",
+                file=sys.stderr,
+            )
+            return 2
+        mismatches = compare_expected_summary(expected, summary)
+        payload["check"] = {
+            "ok": not mismatches,
+            "mismatches": mismatches[:50],
+            "mismatch_count": len(mismatches),
+        }
+        print(json.dumps(payload, indent=2, sort_keys=True))
+        return 0 if not mismatches else 1
+    print(json.dumps(payload, indent=2, sort_keys=True))
     return 0
 
 
@@ -5426,6 +5474,16 @@ def build_parser() -> argparse.ArgumentParser:
     )
     benchmark_v18.add_argument("--check-expected", type=str, default=None)
     benchmark_v18.set_defaults(func=cmd_benchmark_v18)
+
+    benchmark_v19 = subparsers.add_parser(
+        "benchmark-v19",
+        help="run the factory-v0.19 hidden-node benchmark",
+    )
+    benchmark_v19.add_argument(
+        "--out", type=str, default="results/factory-v0.19"
+    )
+    benchmark_v19.add_argument("--check-expected", type=str, default=None)
+    benchmark_v19.set_defaults(func=cmd_benchmark_v19)
 
     stochastic_fault = subparsers.add_parser(
         "stochastic-fault",

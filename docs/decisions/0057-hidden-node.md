@@ -1,11 +1,11 @@
 # ADR 0057 — Hidden-node identity recovery task
 
-- **Status:** accepted; challenge under the 0134 threshold decoder; standard under the 0135 count-aware decoder; no benchmark freeze
+- **Status:** accepted; frozen standard in `factory-v0.19` under the 0135 count-aware decoder; 0134 threshold decoder remains a challenge
 - **Date:** 2026-12-01
 - **Related:** ADR 0054 (latent cluster), experiment 0134,
   [coverage map](../coverage-map.md),
   [task card](../tasks/hidden-node.md)
-- **Predecessor:** `factory-v0.18` remains the latest frozen benchmark
+- **Predecessor:** `factory-v0.18` and earlier benchmarks remain immutable
 
 ## Context
 
@@ -47,7 +47,7 @@ task is **standard under the 0135 decoder**, but no benchmark is frozen.
 - Overlapping child sets, hidden-hidden edges, and full latent-graph recovery
   remain separate tasks.
 - The task layer is not canonical world state.
-- `factory-v0.18` and the frozen ladder are unchanged.
+- `factory-v0.18` and earlier remain unchanged; `factory-v0.19` is the new frozen benchmark.
 
 ## Alternatives
 
@@ -65,6 +65,6 @@ task is **standard under the 0135 decoder**, but no benchmark is frozen.
 - [x] Improve hidden-count estimation (0135 count-aware decoder): standard
   under the new decoder.
 - [ ] Add overlapping child sets or hidden-hidden edges as a separate task.
-- [ ] Decide separately whether the 0135 standard result justifies a freeze.
+- [x] Freeze `factory-v0.19` on the 0135 standard result.
 - [ ] Keep the 0134 challenge and do not retune it.
 - [ ] Keep the frozen ladder unchanged.

@@ -1,0 +1,72 @@
+# factory-v0.19 benchmark specification.
+
+[benchmark]
+name = "factory-v0.19"
+status = "frozen"
+tier = "causal-hidden-node"
+version = "0.19.0"
+date = "2026-12-01"
+world_version = "factory-0.1.0"
+plan = "hidden-node-v0.19"
+target_release = "0.20.0"
+command = ".venv/bin/python -m fabline benchmark-v19 --out results/factory-v0.19"
+expected = "benchmarks/factory-v0.19/expected/summary.json"
+check = ".venv/bin/python -m fabline benchmark-v19 --out results/factory-v0.19 --check-expected benchmarks/factory-v0.19/expected/summary.json"
+
+[task.hidden-node]
+id = "factory.causal.hidden-node.v1"
+status = "standard"
+node_count = 10
+pair_count = 45
+hidden_counts = { train = 2, val = 3, test = 4 }
+child_sizes = { train = [2, 3, 4], val = [2, 3], test = [2] }
+train_families = [0, 1]
+val_family = 2
+test_family = 3
+train_graphs_per_family = 80
+val_graphs = 40
+test_graphs = 80
+train_seed_start = 130000
+val_seed_start = 132000
+test_seed_start = 133000
+interventions = 16
+noise = 0.05
+decoder = "spectral-k-threshold-hybrid"
+k_min = 2
+k_max = 4
+selection = "val_count_exact_ari"
+metrics = [
+  "ari",
+  "count_accuracy",
+  "edge_f1",
+  "exact_identity",
+  "auroc",
+  "average_precision",
+  "accuracy",
+  "balanced_accuracy",
+  "macro_f1",
+  "ece",
+  "brier",
+]
+models = [
+  "correlation",
+  "combined_logistic",
+  "combined_gbdt",
+  "combined_mlp",
+]
+gates = [
+  "H1_hidden_count",
+  "H2_identity_recovery",
+  "H3_edge_f1",
+  "H4_exact_identity",
+  "H5_count_gain",
+  "H6_exact_gain",
+  "H7_combined_gain",
+  "H8_oracle_k_retention",
+  "H9_replay_hash",
+]
+
+[expected]
+# Deterministic task layer; the checker uses its standard tolerance.
+rtol = 0.03
+atol = 0.02

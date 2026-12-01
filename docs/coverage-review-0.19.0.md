@@ -14,8 +14,8 @@
 > [`factory.causal.hidden-node.v1`](tasks/hidden-node.md). The 0134 threshold
 > decoder is a challenge (ARI 0.756, exact 0.263, count 0.313). The 0135
 > count-aware decoder is standard under its protocol (ARI 0.872, count 0.613,
-> edge F1 0.871, exact 0.550); no freeze. Overlapping children and a full latent
-> graph remain open.
+> edge F1 0.871, exact 0.550) and is frozen as `factory-v0.19`. Overlapping
+> children and a full latent graph remain open.
 
 ## Summary
 

@@ -310,6 +310,36 @@ def run_hidden_count(
     }
 
 
+def build_expected_summary(report: dict[str, Any]) -> dict[str, Any]:
+    """Build the compact frozen summary for factory-v0.19."""
+
+    config = json.loads(json.dumps(report["config"]))
+    results: dict[str, Any] = {}
+    for name, result in report["results"].items():
+        results[name] = {
+            "hybrid_val": result["hybrid_val"],
+            "hybrid_test": result["hybrid_test"],
+            "threshold_test": result["threshold_test"],
+            "oracle_k_test": result["oracle_k_test"],
+            "pair": result["pair"],
+        }
+    return {
+        "benchmark": "factory-v0.19",
+        "version": "0.19.0",
+        "date": "2026-12-01",
+        "world_version": "factory-0.1.0",
+        "plan": "hidden-node-v0.19",
+        "task": report["task"],
+        "tolerance": {"rtol": 0.03, "atol": 0.02},
+        "config": config,
+        "data": report["data"],
+        "selected": report["selected"],
+        "results": results,
+        "gates": report["gates"],
+        "standard": report["standard"],
+    }
+
+
 def write_hidden_count_report(
     out: str | Path,
     report: dict[str, Any],

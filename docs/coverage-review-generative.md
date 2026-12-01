@@ -118,5 +118,5 @@ is 3 gears; no benchmark freeze. BC/search or closure is next.
 1. Owner decision: functional layout target or world entities.
 2. Functional target: define a small flow model and a conditional/throughput
    task before any model benchmark.
-3. Keep `factory-v0.18` and earlier benchmarks frozen.
+3. Keep `factory-v0.19` and earlier benchmarks frozen.
 4. Re-run the full check and export after the scope decision.

@@ -1,13 +1,13 @@
 # Experiment 0134 — Hidden-node identity recovery
 
-- **Status:** complete (challenge; no benchmark freeze)
+- **Status:** complete (challenge; threshold-decoder reference for `factory-v0.19`)
 - **Date:** 2026-12-01
 - **Type:** causal / latent-structure recovery
 - **Task:** `factory.causal.hidden-node.v1` (task-layer; no frozen benchmark)
 - **Code:** `src/fabline/harness/hidden_node.py`
 - **CLI:** `python -m fabline hidden-node`
 - **Pre-registration:** [`preregistration.md`](preregistration.md)
-- **Benchmark:** none; frozen ladder unchanged
+- **Benchmark:** none; 0135 later freezes `factory-v0.19` under the count-aware decoder
 - **Related:** ADR 0057, experiments 0111–0113, 0129
 
 ## Result in one paragraph

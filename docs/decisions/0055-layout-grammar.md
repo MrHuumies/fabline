@@ -4,7 +4,7 @@
 - **Date:** 2026-11-30
 - **Related:** RFC 0041, experiment 0118,
   [0.19.0 coverage review](../coverage-review-0.19.0.md)
-- **Predecessor:** `factory-v0.18` remains the latest frozen benchmark
+- **Predecessor:** `factory-v0.18` and earlier benchmarks remain immutable
 
 ## Context
 

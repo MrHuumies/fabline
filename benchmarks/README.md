@@ -1,8 +1,8 @@
 # Benchmarks
 
 Frozen benchmark releases live here as versioned specs and expected results.
-**Current benchmark:** [`factory-v0.18`](factory-v0.18/card.md) (latent-cluster
-recovery, standard).
+**Current benchmark:** [`factory-v0.19`](factory-v0.19/card.md) (hidden-node
+identity, standard).
 
 ## Rules
 
@@ -36,15 +36,16 @@ recovery, standard).
 | [`factory-v0.16`](factory-v0.16/spec.md) | causal | frozen | latent-confounder robustness standard |
 | [`factory-v0.17`](factory-v0.17/spec.md) | causal | frozen | latent-edge recovery standard |
 | [`factory-v0.18`](factory-v0.18/spec.md) | causal | frozen | latent-cluster recovery standard |
+| [`factory-v0.19`](factory-v0.19/spec.md) | causal | frozen | hidden-node identity standard |
 
-`factory-v0.1`–`factory-v0.18` are all immutable. New work belongs in a new
+`factory-v0.1`–`factory-v0.19` are all immutable. New work belongs in a new
 benchmark version or an experiment.
 
 ## Layout
 
 ```text
 benchmarks/
-  factory-v0.18/
+  factory-v0.19/
     benchmark.toml        # tasks, splits, seeds, budgets
     card.md               # benchmark card
     spec.md               # contract and expected result

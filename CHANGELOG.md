@@ -1,9 +1,12 @@
 # Changelog
 
 All notable changes to FABLINE are recorded here. World and benchmark versions
-are pinned separately; see [`benchmarks/factory-v0.18/card.md`](benchmarks/factory-v0.18/card.md).
+are pinned separately; see [`benchmarks/factory-v0.19/card.md`](benchmarks/factory-v0.19/card.md).
 
 ## [Unreleased]
+
+- Freeze `factory-v0.19` as a causal hidden-node identity standard under the
+  0135 count-aware decoder. The package release is pending.
 
 ## [0.19.0] — 2026-11-30
 
