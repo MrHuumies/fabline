@@ -232,8 +232,10 @@ distinct levels. Experiment 0130 predicts blocked-per-entity from the initial
 0.864, beating count and positional baselines. Experiment 0131 adds a free-form
 control env: scripted split 36, linear/merge 26, random mean 10.84 over 50
 episodes. Experiment 0132 compares CEM and random search: CEM first hits 36 at
-episode 126 vs random 81, and CEM's final population has 0/64 at 36. The env is
-too shallow for BC/RL; redesign difficulty or close the control line.
+episode 126 vs random 81, and CEM's final population has 0/64 at 36. Experiment
+0133 makes the world tick between builds: flow/interleave 31, reverse 28,
+random mean 9.04 (max 29), interval-0 parity 36/26. The order effect is only 3
+gears; BC/search or closure is next.
 
 ## Test plan
 

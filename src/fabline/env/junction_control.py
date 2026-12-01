@@ -95,6 +95,7 @@ class JunctionControlConfig:
     max_builds: int = 12
     entity_budget: int = 16
     seed: int = 0
+    build_interval: int = 0
 
     def __post_init__(self) -> None:
         if self.ticks <= 0:
@@ -103,6 +104,8 @@ class JunctionControlConfig:
             raise ValueError("max_builds must be positive")
         if self.entity_budget < len(FIXED_DOWNSTREAM) + 1:
             raise ValueError("entity_budget is too small")
+        if self.build_interval < 0 or self.build_interval >= self.ticks:
+            raise ValueError("build_interval must be in [0, ticks)")
 
 
 def build_action_for(site_index: int, entity_type: EntityType) -> int:
@@ -198,20 +201,8 @@ class JunctionControlEnv:
         if action < 0 or action >= len(BUILD_ACTIONS) + 1:
             raise ValueError("action index is out of range")
         if action == COMMIT_INDEX:
-            world.run_ticks(self.config.ticks)
-            self.done = True
-            self.reward = float(world.state.delivered.get(Item.GEAR, 0))
-            info = {
-                "gears": int(self.reward),
-                "score": world.state.score,
-                "blocked_ticks": sum(
-                    entity.blocked_ticks
-                    for entity in world.state.entities.values()
-                ),
-                "state_hash": world.state_hash(),
-                "builds": self.steps,
-            }
-            return self.observe(), self.reward, True, info
+            world.run_ticks(max(0, self.config.ticks - world.state.tick))
+            return self._finish()
         if self.steps >= self.config.max_builds:
             raise ValueError("build limit reached; commit is required")
         if not self.action_mask()[action]:
@@ -228,7 +219,33 @@ class JunctionControlEnv:
             )
         )
         self.steps += 1
+        if self.config.build_interval:
+            world.run_ticks(
+                min(
+                    self.config.build_interval,
+                    max(0, self.config.ticks - world.state.tick),
+                )
+            )
+        if world.done:
+            return self._finish()
         return self.observe(), 0.0, False, {"builds": self.steps}
+
+    def _finish(self) -> tuple[np.ndarray, float, bool, dict[str, Any]]:
+        world = self._require_world()
+        self.done = True
+        self.reward = float(world.state.delivered.get(Item.GEAR, 0))
+        info = {
+            "gears": int(self.reward),
+            "score": world.state.score,
+            "blocked_ticks": sum(
+                entity.blocked_ticks
+                for entity in world.state.entities.values()
+            ),
+            "state_hash": world.state_hash(),
+            "builds": self.steps,
+            "tick": world.state.tick,
+        }
+        return self.observe(), self.reward, True, info
 
     def state_hash(self) -> str:
         return self._require_world().state_hash()

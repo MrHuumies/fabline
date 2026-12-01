@@ -227,5 +227,7 @@ The current frozen benchmark is documented separately in
 
 - [0132 — Junction control search efficiency audit](0132-junction-search/summary.md) — negative; CEM first 36 at episode 126 vs random 81, final 0/64 at 36; shallow-control line closed.
 
+- [0133 — Build-order-aware junction control audit](0133-junction-order/summary.md) — positive; flow/interleave 31, reverse 28, random mean 9.04 (max 29); order effect 3 gears; no freeze.
+
 The `factory-v0.18` card is in
 [`benchmarks/factory-v0.18/card.md`](../../benchmarks/factory-v0.18/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

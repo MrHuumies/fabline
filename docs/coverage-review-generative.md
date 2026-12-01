@@ -100,8 +100,9 @@ variants: graph MAE 18.94 vs mean 31.30, Spearman 0.864, beating count and
 positional baselines. The 0131 free-form control env is positive: scripted
 split 36, linear/merge 26, random mean 10.84. The 0132 search audit is negative:
 CEM first hits 36 at episode 126 vs random 81, and CEM's final population has
-0/64 at 36. The current env is too shallow for BC/RL; redesign difficulty or
-close the control line. No benchmark freeze.
+0/64 at 36. The 0133 order-aware env is positive but modest: flow/interleave 31,
+reverse 28, random mean 9.04 (max 29), interval-0 parity 36/26. The order effect
+is 3 gears; no benchmark freeze. BC/search or closure is next.
 
 ## Do not
 

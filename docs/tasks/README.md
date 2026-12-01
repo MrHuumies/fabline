@@ -38,6 +38,7 @@ is complete and its splits are audited.
 | [Junction topology](junction-topology.md) | future world task | scripted ceiling positive (0128); macro ranker negative (0129); no freeze |
 | [Junction backpressure](junction-backpressure.md) | future world task | positive diagnostic (0130); no freeze |
 | [Junction control](junction-control.md) | future world task | env baseline positive (0131); search negative (0132); no freeze |
+| [Junction build order](junction-order.md) | future world task | order-aware baseline positive (0133); no freeze |
 | [Adaptive intervention selection](active-intervention.md) | `factory-v0.15` | frozen standard |
 | [Latent-confounder robustness](latent-confounder.md) | `factory-v0.16` | frozen standard |
 | [Latent-edge recovery](latent-edge.md) | `factory-v0.17` | frozen standard |

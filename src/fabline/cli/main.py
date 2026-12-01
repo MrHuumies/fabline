@@ -226,6 +226,11 @@ from fabline.harness.junction_control_audit import (
     run_junction_control_audit,
     write_junction_control_report,
 )
+from fabline.harness.junction_order_audit import (
+    JunctionOrderAuditConfig,
+    run_junction_order_audit,
+    write_junction_order_report,
+)
 from fabline.harness.junction_ranking import (
     run_junction_ranking_audit,
     write_junction_ranking_report,
@@ -2430,6 +2435,31 @@ def cmd_crew_layout_ranker(args: argparse.Namespace) -> int:
                     }
                     for name, row in report["results"].items()
                 },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_junction_order_audit(args: argparse.Namespace) -> int:
+    report = run_junction_order_audit(
+        JunctionOrderAuditConfig(
+            ticks=args.ticks,
+            build_interval=args.build_interval,
+            random_episodes=args.random_episodes,
+        )
+    )
+    path = write_junction_order_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "scripted": report["scripted"],
+                "random": report["random"],
             },
             indent=2,
             sort_keys=True,
@@ -6037,6 +6067,24 @@ def build_parser() -> argparse.ArgumentParser:
     )
     junction_search_audit.set_defaults(
         func=cmd_junction_search_audit
+    )
+
+    junction_order_audit = subparsers.add_parser(
+        "junction-order-audit",
+        help="audit build-order-aware junction control",
+    )
+    junction_order_audit.add_argument(
+        "--out", type=str, default="results/junction-order"
+    )
+    junction_order_audit.add_argument("--ticks", type=int, default=500)
+    junction_order_audit.add_argument(
+        "--build-interval", type=int, default=10
+    )
+    junction_order_audit.add_argument(
+        "--random-episodes", type=int, default=50
+    )
+    junction_order_audit.set_defaults(
+        func=cmd_junction_order_audit
     )
 
     crew_layout_ranker = subparsers.add_parser(
