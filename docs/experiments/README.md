@@ -257,5 +257,7 @@ The current frozen benchmark is documented separately in
 
 - [0147 — Value-of-information acquisition at 16 nodes](0147-active-scale-voi/summary.md) — negative; VOI 0.8081 vs random 0.7788 (+0.0293), active-low 0.8161; H2/H3 fail; line closed.
 
+- [0148 — Three-crew shared repair kits pilot](0148-shared-kit-pilot/summary.md) — pilot negative/ceiling; greedy matches 2-kit oracle (326); radius-10 greedy 250 vs oracle 254; not promoted.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
