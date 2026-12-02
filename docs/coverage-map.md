@@ -73,7 +73,7 @@ ladder is:
 | Robustness / OOD | partial | path shift, stochastic power, dynamic demand; no adversarial shift |
 | Uncertainty / calibration | partial | power/fault calibration; POMDP challenge |
 | Efficiency | partial | cost experiments; not a public benchmark |
-| Multi-agent | partial | sequential-crew challenge; local views/report negative; joint-action BC negative (0114); shallow ranker positive (0116); twin-line ranker mixed (0117); assignment hybrid positive but partial (0142); terrain end-to-end partial (0143); shared bay baseline positive (0149); factored BC negative (0150); assignment hybrid positive (0151); one-shot shared-kit control (0148 pilot) |
+| Multi-agent | partial | sequential-crew challenge; local views/report negative; joint-action BC negative (0114); shallow ranker positive (0116); twin-line ranker mixed (0117); assignment hybrid positive but partial (0142); terrain end-to-end partial (0143); shared bay baseline positive (0149); factored BC negative (0150); assignment hybrid positive (0151); factored-Q pilot collapsed (0152); one-shot shared-kit control (0148 pilot) |
 | Generative | partial | grammar feasible (0118); token n-gram/GRU negative (0119/0121); action policies positive but non-discriminating (0120/0122); functional audit below oracle (0123); action-only neural mixed (0124); structural positive (0125); graph/tree positive (0126); world junction audit splitter-positive/merger-mixed (0127); fixed-downstream ceiling positive (0128); macro ranker negative (0129); backpressure positive (0130); control env positive (0131); search negative (0132); order-aware positive but modest (0133); line closed |
 
 ## Model-family map
@@ -90,7 +90,7 @@ ladder is:
 | World model | action-conditioned rollout | MLP transition/sequence planning (0106), negative | compounding error, stochasticity, constraints | multi-step objective, uncertainty-aware planning |
 | Model-free RL | sequential credit assignment | small tabular/scripted tasks; deep RL negative | sparse rewards, partial observability, multi-objective | dynamic demand, multi-agent |
 | Offline RL / BC | offline policy learning | scripted demos + BC | distribution shift, extrapolation, recovery | offline shift tasks |
-| Multi-agent RL | coordination/communication | centralized assignment and recall (debug); learned assignment hybrid partial (0142); terrain end-to-end partial (0143); shared bay baseline positive (0149); factored BC negative (0150); assignment hybrid positive (0151); one-shot shared-kit control (0148 pilot) | shared resources, partial views, larger local views, end-to-end sequential control | multi-agent workers / partial-view control |
+| Multi-agent RL | coordination/communication | centralized assignment and recall (debug); learned assignment hybrid partial (0142); terrain end-to-end partial (0143); shared bay baseline positive (0149); factored BC negative (0150); assignment hybrid positive (0151); factored-Q pilot collapsed (0152); one-shot shared-kit control (0148 pilot) | shared resources, partial views, larger local views, end-to-end sequential control | multi-agent workers / partial-view control |
 | Causal models | interventions and counterfactuals | removal, root-cause diagnosis, edge recovery, active intervention (`factory-v0.15`), learned acquisition negative (0144), VOI near-tie (0145), 16-node active scale (0146), learned VOI negative (0147), confounder robustness, pair-level latent edges, latent clusters, hidden-node identity (`factory-v0.19`), overlapping children (challenge 0136–0139) and full latent graph (challenge 0140) | latent-edge direction, deployable latent identity, hidden interventions | hidden interventions / structural equations |
 | Generative models | distribution matching | grammar (0118), token n-gram/GRU negative (0119/0121), action-frequency (0120), neural action (0122), functional audit (0123), neural conditional mixed (0124), structural features (0125), graph/tree (0126) | world-level throughput/backpressure | line closed at the recorded budgets |
 
@@ -212,9 +212,10 @@ pre-registration is required.
   hand-crafted distance/message feature set sufficient?
 - Can a learned multi-agent policy beat scripted triage on a larger,
   randomized layout? The shared bay is valid (0149); factored BC is negative
-  (0150: 23.6/0.36) but the assignment hybrid is positive (0151: 46.0/0.88). A
-  CTDE/graph or learned-movement policy is open. The one-shot shared-kit task is
-  a control (0148 pilot).
+  (0150: 23.6/0.36), the assignment hybrid is positive (0151: 46.0/0.88), and a
+  naive factored-Q pilot collapsed (0152). A proper centralized-critic
+  actor-critic or graph policy is open. The one-shot shared-kit task is a control
+  (0148 pilot).
 - Can a BC/search policy close the 0133 3-gear order gap, or is the env still
   too shallow (random max 29 vs flow 31)? No task is frozen.
 - Is a larger deep/offline RL budget worth a new pre-registration?

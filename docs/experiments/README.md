@@ -265,5 +265,7 @@ The current frozen benchmark is documented separately in
 
 - [0151 — Learned assignment with scripted slot control](0151-shared-assignment/summary.md) — positive hybrid; 46.0/0.88 vs single 26.8/0.28, factored 23.6/0.36, assigned 84.4/1.00; all gates pass.
 
+- [0152 — Centralized-state factored Q pilot](0152-shared-q-pilot/summary.md) — pilot negative; Q 0.0/0.00 vs assigned 84.4/1.00; not promoted.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
