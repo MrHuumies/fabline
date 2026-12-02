@@ -55,6 +55,11 @@ from fabline.harness.active_scale import (
     run_active_scale,
     write_active_scale_report,
 )
+from fabline.harness.active_scale_voi import (
+    ActiveScaleVOIConfig,
+    run_active_scale_voi,
+    write_active_scale_voi_report,
+)
 from fabline.harness.active_voi import (
     ActiveVOIConfig,
     run_active_voi,
@@ -3576,6 +3581,44 @@ def cmd_active_scale(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_active_scale_voi(args: argparse.Namespace) -> int:
+    if args.pilot:
+        data = ActiveScaleConfig(
+            train_graphs_per_family=20,
+            val_graphs=10,
+            test_graphs=20,
+        )
+        cfg = ActiveScaleVOIConfig(
+            data=data,
+            states_per_graph=5,
+            max_iter=100,
+        )
+    else:
+        cfg = ActiveScaleVOIConfig()
+    report = run_active_scale_voi(cfg)
+    path = write_active_scale_voi_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "negative": report["negative"],
+                "results": {
+                    name: {
+                        "auroc": row["test"]["auroc"],
+                        "ap": row["test"]["average_precision"],
+                        "ece": row["test"]["ece"],
+                    }
+                    for name, row in report["results"].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
 def cmd_active_intervention(args: argparse.Namespace) -> int:
     if args.pilot:
         config = ActiveInterventionConfig(
@@ -6761,6 +6804,16 @@ def build_parser() -> argparse.ArgumentParser:
     edge_recovery.add_argument("--interventions", type=int, default=16)
     edge_recovery.add_argument("--noise", type=float, default=0.05)
     edge_recovery.set_defaults(func=cmd_edge_recovery)
+
+    active_scale_voi = subparsers.add_parser(
+        "active-scale-voi",
+        help="run VOI acquisition at the sixteen-node scale",
+    )
+    active_scale_voi.add_argument(
+        "--out", type=str, default="results/active-scale-voi"
+    )
+    active_scale_voi.add_argument("--pilot", action="store_true")
+    active_scale_voi.set_defaults(func=cmd_active_scale_voi)
 
     active_scale = subparsers.add_parser(
         "active-scale",

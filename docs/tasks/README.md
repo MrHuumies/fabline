@@ -41,7 +41,7 @@ is complete and its splits are audited.
 | [Junction control](junction-control.md) | future world task | env baseline positive (0131); search negative (0132); no freeze |
 | [Junction build order](junction-order.md) | future world task | order-aware baseline positive (0133); no freeze |
 | [Adaptive intervention selection](active-intervention.md) | `factory-v0.15` | frozen standard; learned acquisition negative (0144); VOI near-tie (0145) |
-| [Sixteen-node active intervention](active-intervention-16.md) | diagnostic | positive scale result (0146); no freeze |
+| [Sixteen-node active intervention](active-intervention-16.md) | diagnostic | positive scale result (0146); learned VOI negative (0147); no freeze |
 | [Latent-confounder robustness](latent-confounder.md) | `factory-v0.16` | frozen standard |
 | [Latent-edge recovery](latent-edge.md) | `factory-v0.17` | frozen standard |
 | [Latent-cluster recovery](latent-cluster.md) | `factory-v0.18` | frozen standard |
