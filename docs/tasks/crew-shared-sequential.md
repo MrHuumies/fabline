@@ -5,12 +5,13 @@
 - **Status:** Phase 1 baseline audit positive (0149); factored BC negative
   (0150); assignment hybrid positive (0151); one-shot critic mixed (0153);
   per-step slot critic positive (0154); combined/co-trained pilots negative
-  (0155/0156); no frozen benchmark
+  (0155/0156); scope review: no Phase 1 freeze (ADR 0063); no frozen benchmark
 - **World:** `factory-0.1.0` + wired power (task-layer crews)
 - **Owner:** FABLINE
 - **Date:** 2026-12-02
 - **RFC:** [`0043-shared-repair-bay.md`](../rfcs/0043-shared-repair-bay.md)
 - **ADR:** [`0062-shared-repair-bay.md`](../decisions/0062-shared-repair-bay.md)
+- **Scope review:** [`coverage-review-shared-bay.md`](../coverage-review-shared-bay.md)
 - **Related:** `factory-v0.6`, experiments 0142/0143/0148/0149
 
 ## Phenomenon
@@ -135,8 +136,8 @@ variants are closed. See
 
 ## Next
 
-1. A joint actor-critic, learned movement, or a scope/freeze review is the next
-   decision; combined-head variants are closed.
+1. A joint actor-critic or learned movement is the next method; the scope review
+   recommends no Phase 1 freeze (ADR 0063).
 2. Phase 2 local views/report channel is a separate scope decision.
 3. A freeze decision requires a separate review.
 4. Keep `factory-v0.6` frozen.
