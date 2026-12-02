@@ -251,5 +251,7 @@ The current frozen benchmark is documented separately in
 
 - [0144 — Learned acquisition for active intervention](0144-active-learned/summary.md) — negative; learned AUROC 0.800 vs random 0.772, active-low 0.834; H2/H3 fail; line closed.
 
+- [0145 — Value-of-information acquisition](0145-active-voi/summary.md) — negative near-tie; VOI 0.8331 vs active-low 0.8336, random 0.7718; H3 fails; line closed.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

@@ -50,6 +50,11 @@ from fabline.harness.active_learned import (
     run_active_learned,
     write_active_learned_report,
 )
+from fabline.harness.active_voi import (
+    ActiveVOIConfig,
+    run_active_voi,
+    write_active_voi_report,
+)
 from fabline.harness.assembly_bom import (
     AssemblyBOMConfig,
     run_assembly_bom,
@@ -3494,6 +3499,44 @@ def cmd_active_learned(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_active_voi(args: argparse.Namespace) -> int:
+    if args.pilot:
+        data = ActiveInterventionConfig(
+            train_graphs_per_family=20,
+            val_graphs=10,
+            test_graphs=20,
+        )
+        cfg = ActiveVOIConfig(
+            data=data,
+            states_per_graph=5,
+            max_iter=100,
+        )
+    else:
+        cfg = ActiveVOIConfig()
+    report = run_active_voi(cfg)
+    path = write_active_voi_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "negative": report["negative"],
+                "results": {
+                    name: {
+                        "auroc": row["test"]["auroc"],
+                        "ap": row["test"]["average_precision"],
+                        "ece": row["test"]["ece"],
+                    }
+                    for name, row in report["results"].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
 def cmd_active_intervention(args: argparse.Namespace) -> int:
     if args.pilot:
         config = ActiveInterventionConfig(
@@ -6679,6 +6722,16 @@ def build_parser() -> argparse.ArgumentParser:
     edge_recovery.add_argument("--interventions", type=int, default=16)
     edge_recovery.add_argument("--noise", type=float, default=0.05)
     edge_recovery.set_defaults(func=cmd_edge_recovery)
+
+    active_voi = subparsers.add_parser(
+        "active-voi",
+        help="run value-of-information acquisition for active intervention",
+    )
+    active_voi.add_argument(
+        "--out", type=str, default="results/active-voi"
+    )
+    active_voi.add_argument("--pilot", action="store_true")
+    active_voi.set_defaults(func=cmd_active_voi)
 
     active_learned = subparsers.add_parser(
         "active-learned",

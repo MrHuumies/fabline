@@ -2,7 +2,7 @@
 
 - **Task ID:** `factory.causal.active-intervention.v1`
 - **Version:** 0.1.0
-- **Status:** frozen standard in `factory-v0.15` (experiment 0110); learned acquisition negative (0144)
+- **Status:** frozen standard in `factory-v0.15` (experiment 0110); learned acquisition negative (0144); VOI near-tie (0145)
 - **World:** task-layer causal graph; default factory world unchanged
 - **Owner:** FABLINE
 - **Date:** 2026-11-29
@@ -78,6 +78,24 @@ active-low by 0.034 AUROC. H2/H3 fail; H1/H4/H5/H6/H7/H8 pass. The
 learned-acquisition line is closed at this representation. See
 [`experiments/0144-active-learned`](../experiments/0144-active-learned/summary.md).
 
+## Value-of-information acquisition (0145)
+
+Each candidate is labeled by the edge-recovery AUROC after adding it and
+completing the budget with active-low; a regressor ranks candidates from the
+current response state.
+
+| Policy | Test AUROC | Test AP | ECE |
+|---|---:|---:|---:|
+| oracle-degree | **0.8595** | **0.8040** | 0.026 |
+| active-low | **0.8336** | **0.7757** | 0.041 |
+| **VOI** | **0.8331** | **0.7686** | **0.048** |
+| random | 0.7718 | 0.7006 | 0.064 |
+
+VOI passes the random-gain gate (+0.061) but fails H3 by 0.0005 AUROC. It
+recovers the active-low heuristic but does not beat it. H2/H4/H5/H6/H7/H8 pass;
+H3 fails. The VOI line is closed at this representation. See
+[`experiments/0145-active-voi`](../experiments/0145-active-voi/summary.md).
+
 ## Known pitfalls
 
 - Active selection on a known node set; no latent variables or unknown nodes.
@@ -86,6 +104,8 @@ learned-acquisition line is closed at this representation. See
   learned intervention policy.
 - The learned acquisition policy is a degree proxy, not a value-of-information
   policy; it does not beat active-low (0144).
+- The VOI policy recovers active-low but does not beat it (0145); a different
+  objective or graph family is a new pre-registration.
 - The graph families, budget, and noise are design choices, not tuned per
   policy.
 - The task layer is not canonical world state.
@@ -99,3 +119,4 @@ learned-acquisition line is closed at this representation. See
 
 - 2026-11-29 — frozen as standard in `factory-v0.15`.
 - 2026-12-02 — learned acquisition negative (0144); active-low unchanged.
+- 2026-12-02 — value-of-information near-tie (0145); active-low unchanged.
