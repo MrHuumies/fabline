@@ -261,5 +261,7 @@ The current frozen benchmark is documented separately in
 
 - [0149 — Sequential three-crew shared repair bay](0149-shared-sequential/summary.md) — positive task audit; assigned 84.4/1.00, 3-slot 126.8, slot gap 42.4; no learned baseline; no freeze.
 
+- [0150 — Factored per-crew BC on the shared repair bay](0150-shared-bc/summary.md) — negative; factored BC 23.6/0.36 vs single 26.8/0.28, assigned 84.4/1.00; H3/H4 fail; line closed.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

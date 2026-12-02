@@ -34,9 +34,9 @@
 > VOI at 16 nodes is negative (0147: 0.8081 vs active-low 0.8161). A one-shot
 > 3-crew shared-kit task is a control (0148 pilot: greedy matches the 2-kit
 > oracle; radius-10 greedy 250 vs oracle 254). The sequential shared repair bay
-> is valid (0149: assigned 84.4/1.00, slot gap 42.4) but lacks a learned
-> baseline. End-to-end learned multi-agent control under partial views is the
-> remaining open method axis.
+> is valid (0149: assigned 84.4/1.00, slot gap 42.4) but factored BC is negative
+> (0150: 23.6/0.36 vs single 26.8/0.28). End-to-end learned multi-agent control
+> under partial views is the remaining open method axis.
 
 ## Summary
 
@@ -87,6 +87,7 @@ or a full latent graph; 0113 is the practical limit of the current graph model.
 | 0147 VOI at 16 nodes | 0.8081 AUROC vs random 0.7788, active-low 0.8161 | negative; learned-acquisition scale line closed |
 | 0148 shared-kit 3-crew pilot | greedy 326 vs oracle 326; radius-10 greedy 250 vs oracle 254 | control; not promoted |
 | 0149 sequential shared repair bay | assigned 84.4/1.00; slot gap 42.4 | positive task audit; no learned baseline |
+| 0150 factored BC on shared bay | 23.6/0.36 vs single 26.8/0.28, assigned 84.4/1.00 | negative; factored-BC line closed |
 
 The multi-agent picture is:
 
@@ -111,6 +112,8 @@ The multi-agent picture is:
   need a sequential task and a new RFC;
 - the sequential shared repair bay is valid (0149) but still needs a learned
   baseline; `factory-v0.6` remains the frozen challenge;
+- factored per-crew BC is negative on the shared bay (0150); a CTDE/graph
+  policy is the next learned-baseline pre-registration;
 - no result justifies a general multi-agent claim.
 
 ## Generative status
