@@ -179,6 +179,11 @@ from fabline.harness.crew_shared_bc import (
     run_shared_bc,
     write_shared_bc_report,
 )
+from fabline.harness.crew_shared_critic import (
+    SharedCriticConfig,
+    run_shared_critic,
+    write_shared_critic_report,
+)
 from fabline.harness.crew_shared_sequential import (
     run_shared_sequential,
     write_shared_sequential_report,
@@ -1141,6 +1146,60 @@ def cmd_crew_shared_assignment(args: argparse.Namespace) -> int:
         cfg=cfg,
     )
     path = write_shared_assignment_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": {
+                    name: {
+                        "score": row["mean_score"],
+                        "success": row["success_rate"],
+                    }
+                    for name, row in report["results"].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_crew_shared_critic(args: argparse.Namespace) -> int:
+    config = FactoryConfig(
+        width=args.width,
+        height=args.height,
+        ticks_per_episode=args.episode_ticks,
+        decision_interval=args.decision_interval,
+        entity_budget=args.entity_budget,
+        rock_density=args.rock_density,
+        ore_patches=args.ore_patches,
+        starter_line=True,
+        emit_events=True,
+    )
+    crew = SharedSequentialCrewConfig(
+        episode_ticks=args.episode_ticks,
+        decision_interval=args.decision_interval,
+        target_count=args.targets,
+        repair_ticks=args.repair_ticks,
+        repair_slots=args.repair_slots,
+    )
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    cfg = SharedCriticConfig(
+        train_seeds=args.train_seeds,
+        train_seed_start=args.train_seed_start,
+        eval_episodes=args.episodes,
+        max_iter=args.max_iter,
+    )
+    report = run_shared_critic(
+        config,
+        crew,
+        seeds=seeds,
+        cfg=cfg,
+    )
+    path = write_shared_critic_report(args.out, report)
     print(
         json.dumps(
             {
@@ -6039,6 +6098,48 @@ def build_parser() -> argparse.ArgumentParser:
     crew_shared_assignment.set_defaults(
         func=cmd_crew_shared_assignment
     )
+
+    crew_shared_critic = subparsers.add_parser(
+        "crew-shared-critic",
+        help="run centralized assignment critic on the shared repair bay",
+    )
+    crew_shared_critic.add_argument(
+        "--out", type=str, default="results/crew-shared-critic"
+    )
+    crew_shared_critic.add_argument(
+        "--seeds",
+        type=str,
+        default="110150,110151,110152,110153,110154",
+    )
+    crew_shared_critic.add_argument("--episodes", type=int, default=5)
+    crew_shared_critic.add_argument(
+        "--train-seeds", type=int, default=150
+    )
+    crew_shared_critic.add_argument(
+        "--train-seed-start", type=int, default=31000
+    )
+    crew_shared_critic.add_argument("--max-iter", type=int, default=200)
+    crew_shared_critic.add_argument("--targets", type=int, default=5)
+    crew_shared_critic.add_argument("--repair-ticks", type=int, default=6)
+    crew_shared_critic.add_argument(
+        "--repair-slots", type=int, default=1
+    )
+    crew_shared_critic.add_argument(
+        "--episode-ticks", type=int, default=600
+    )
+    crew_shared_critic.add_argument(
+        "--decision-interval", type=int, default=10
+    )
+    crew_shared_critic.add_argument("--width", type=int, default=32)
+    crew_shared_critic.add_argument("--height", type=int, default=32)
+    crew_shared_critic.add_argument(
+        "--entity-budget", type=int, default=64
+    )
+    crew_shared_critic.add_argument(
+        "--rock-density", type=float, default=0.06
+    )
+    crew_shared_critic.add_argument("--ore-patches", type=int, default=4)
+    crew_shared_critic.set_defaults(func=cmd_crew_shared_critic)
 
     sequential_crew = subparsers.add_parser(
         "sequential-crew",

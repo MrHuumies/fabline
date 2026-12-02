@@ -3,7 +3,8 @@
 - **Task ID:** `factory.power.crew-shared-sequential.v1`
 - **Version:** 0.1.0
 - **Status:** Phase 1 baseline audit positive (0149); factored BC negative
-  (0150); learned-assignment hybrid positive (0151); no frozen benchmark
+  (0150); learned-assignment hybrid positive (0151); centralized critic mixed
+  (0153); no frozen benchmark
 - **World:** `factory-0.1.0` + wired power (task-layer crews)
 - **Owner:** FABLINE
 - **Date:** 2026-12-02
@@ -85,6 +86,15 @@ A pairwise crew→target classifier plus scripted slot-aware movement scores
 38.4 points below the assigned ceiling. See
 [`experiments/0151-shared-assignment`](../experiments/0151-shared-assignment/summary.md).
 
+## Centralized assignment critic (0153)
+
+A rollout critic ranks the 60 initial assignments and runs a fixed-assignment
+scripted controller. It scores 37.6 / 0.84 vs the 0151 hybrid 46.0 / 0.88,
+single 26.8 / 0.28, and assigned 84.4 / 1.00. H1/H2/H3/H6 pass; H4/H5 fail. The
+27-seed pilot (67.6) was optimistic. The critic line is closed at this
+representation; a per-step critic or proper actor-critic is the next method. See
+[`experiments/0153-shared-critic`](../experiments/0153-shared-critic/summary.md).
+
 ## Known pitfalls
 
 - One repair slot is a strong constraint; two slots are a different task.
@@ -92,14 +102,15 @@ A pairwise crew→target classifier plus scripted slot-aware movement scores
   baseline.
 - Phase 1 is full-observation; it does not test local views or communication.
 - Factored BC is negative (0150); the assignment hybrid is positive but
-  scripted at the movement layer (0151).
+  scripted at the movement layer (0151); the centralized assignment critic is
+  mixed (0153).
 - Task-layer crews are not canonical world state.
 - Not part of the frozen ladder.
 
 ## Next
 
-1. A CTDE/graph policy or learned movement on the shared bay is a new
-   pre-registration; factored BC is closed at 0150.
+1. A per-step centralized critic, proper actor-critic, or learned movement on
+   the shared bay is a new pre-registration.
 2. Phase 2 local views/report channel is a separate scope decision.
 3. A freeze decision requires a separate review.
 4. Keep `factory-v0.6` frozen.

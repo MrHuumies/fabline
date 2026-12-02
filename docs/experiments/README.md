@@ -267,5 +267,7 @@ The current frozen benchmark is documented separately in
 
 - [0152 — Centralized-state factored Q pilot](0152-shared-q-pilot/summary.md) — pilot negative; Q 0.0/0.00 vs assigned 84.4/1.00; not promoted.
 
+- [0153 — Centralized assignment critic on the shared bay](0153-shared-critic/summary.md) — mixed; critic 37.6/0.84 vs hybrid 46.0/0.88, assigned 84.4/1.00; H4/H5 fail.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
