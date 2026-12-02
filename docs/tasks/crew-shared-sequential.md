@@ -4,8 +4,8 @@
 - **Version:** 0.1.0
 - **Status:** Phase 1 baseline audit positive (0149); factored BC negative
   (0150); assignment hybrid positive (0151); one-shot critic mixed (0153);
-  per-step slot critic positive (0154); combined pilot negative (0155); no
-  frozen benchmark
+  per-step slot critic positive (0154); combined/co-trained pilots negative
+  (0155/0156); no frozen benchmark
 - **World:** `factory-0.1.0` + wired power (task-layer crews)
 - **Owner:** FABLINE
 - **Date:** 2026-12-02
@@ -113,6 +113,14 @@ critic does not transfer from assigned-teacher to hybrid states. Not promoted;
 a joint/co-trained actor-critic is the next pre-registration. See
 [`experiments/0155-shared-combined-pilot`](../experiments/0155-shared-combined-pilot/summary.md).
 
+## Co-trained combination (0156)
+
+Training the slot critic on assignment-hybrid states scores 62.4 / 0.80 vs the
+slot critic 75.6 / 1.00 and the 0155 combination 64.8 / 0.68. The assignment
+model’s state distribution remains the weak link. Not promoted; combined-head
+variants are closed. See
+[`experiments/0156-shared-cotrain-pilot`](../experiments/0156-shared-cotrain-pilot/summary.md).
+
 ## Known pitfalls
 
 - One repair slot is a strong constraint; two slots are a different task.
@@ -127,8 +135,8 @@ a joint/co-trained actor-critic is the next pre-registration. See
 
 ## Next
 
-1. A joint/co-trained actor-critic or learned movement is a new
-   pre-registration; naive head combination is closed.
+1. A joint actor-critic, learned movement, or a scope/freeze review is the next
+   decision; combined-head variants are closed.
 2. Phase 2 local views/report channel is a separate scope decision.
 3. A freeze decision requires a separate review.
 4. Keep `factory-v0.6` frozen.
