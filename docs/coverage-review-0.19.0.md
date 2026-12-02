@@ -38,9 +38,10 @@
 > (0150: 23.6/0.36 vs single 26.8/0.28), but the assignment hybrid is positive
 > (0151: 46.0/0.88). A naive factored-Q pilot collapsed (0152: 0.0/0.00), and a
 > centralized assignment critic is mixed (0153: 37.6/0.84), but a per-step slot
-> critic is positive (0154: 75.6/1.00). Combining the assignment/slot critics or
-> learning movement is the remaining learned-baseline question. End-to-end
-> learned multi-agent control under partial views is the open method axis.
+> critic is positive (0154: 75.6/1.00); a naive combined policy is negative
+> (0155: 64.8/0.68). A joint/co-trained actor-critic or learned movement is the
+> remaining learned-baseline question. End-to-end learned multi-agent control
+> under partial views is the open method axis.
 
 ## Summary
 
@@ -96,6 +97,7 @@ or a full latent graph; 0113 is the practical limit of the current graph model.
 | 0152 factored-Q pilot | 0.0/0.00 vs assigned 84.4/1.00 | pilot negative; not promoted |
 | 0153 centralized assignment critic | 37.6/0.84 vs hybrid 46.0/0.88 | mixed; H4/H5 fail |
 | 0154 per-step slot critic | 75.6/1.00 vs assigned 84.4/1.00, hybrid 46.0/0.88 | positive hybrid; movement scripted |
+| 0155 combined assignment + slot pilot | 64.8/0.68 vs slot critic 75.6/1.00 | pilot negative; not promoted |
 
 The multi-agent picture is:
 
@@ -130,6 +132,8 @@ The multi-agent picture is:
   the best learned baseline, and a per-step critic/actor-critic is needed;
 - a per-step slot critic is positive (0154: 75.6/1.00), but assignment and
   movement are still scripted;
+- a naive combination of the assignment and slot heads is negative (0155); a
+  joint/co-trained actor-critic is needed;
 - no result justifies a general multi-agent claim.
 
 ## Generative status

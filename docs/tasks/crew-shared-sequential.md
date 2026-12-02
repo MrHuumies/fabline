@@ -4,7 +4,8 @@
 - **Version:** 0.1.0
 - **Status:** Phase 1 baseline audit positive (0149); factored BC negative
   (0150); assignment hybrid positive (0151); one-shot critic mixed (0153);
-  per-step slot critic positive (0154); no frozen benchmark
+  per-step slot critic positive (0154); combined pilot negative (0155); no
+  frozen benchmark
 - **World:** `factory-0.1.0` + wired power (task-layer crews)
 - **Owner:** FABLINE
 - **Date:** 2026-12-02
@@ -104,6 +105,14 @@ Assignment and movement stay scripted. This is the best learned result on the
 task but not end-to-end control. See
 [`experiments/0154-shared-slot`](../experiments/0154-shared-slot/summary.md).
 
+## Combined pilot (0155)
+
+Naively combining the assignment model and slot critic scores 64.8 / 0.68 vs
+the slot critic 75.6 / 1.00 and the assignment hybrid 46.0 / 0.88. The slot
+critic does not transfer from assigned-teacher to hybrid states. Not promoted;
+a joint/co-trained actor-critic is the next pre-registration. See
+[`experiments/0155-shared-combined-pilot`](../experiments/0155-shared-combined-pilot/summary.md).
+
 ## Known pitfalls
 
 - One repair slot is a strong constraint; two slots are a different task.
@@ -118,8 +127,8 @@ task but not end-to-end control. See
 
 ## Next
 
-1. Combine the assignment hybrid and slot critic, or learn movement, in a new
-   pre-registration.
+1. A joint/co-trained actor-critic or learned movement is a new
+   pre-registration; naive head combination is closed.
 2. Phase 2 local views/report channel is a separate scope decision.
 3. A freeze decision requires a separate review.
 4. Keep `factory-v0.6` frozen.

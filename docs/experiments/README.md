@@ -271,5 +271,7 @@ The current frozen benchmark is documented separately in
 
 - [0154 — Per-step slot critic on the shared bay](0154-shared-slot/summary.md) — positive hybrid; 75.6/1.00 vs assigned 84.4/1.00, hybrid 46.0/0.88; all gates pass.
 
+- [0155 — Combined assignment + slot critic pilot](0155-shared-combined-pilot/summary.md) — pilot negative; 64.8/0.68 vs slot critic 75.6/1.00; distribution shift; not promoted.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
