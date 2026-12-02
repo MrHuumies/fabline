@@ -29,8 +29,10 @@
 > end-to-end variant is also positive but partial (0143: 27.2/0.68 vs frozen
 > 14.8/0.28 and assigned 33.6/1.00). Learned acquisition on active intervention
 > is negative (0144: 0.800 AUROC vs active-low 0.834); the VOI variant ties
-> active-low but does not beat it (0145: 0.8331 vs 0.8336). End-to-end learned
-> multi-agent control under partial views is the remaining open method axis.
+> active-low but does not beat it (0145: 0.8331 vs 0.8336). The 16-node active
+> scale is positive for active-low (0146: 0.8161 vs random 0.7788, +0.037).
+> End-to-end learned multi-agent control under partial views is the remaining
+> open method axis.
 
 ## Summary
 
@@ -77,6 +79,7 @@ or a full latent graph; 0113 is the practical limit of the current graph model.
 | 0143 terrain-aware end-to-end | 27.2/0.68 vs frozen 14.8/0.28, assigned 33.6/1.00 | positive diagnostic but partial; no freeze |
 | 0144 learned acquisition | 0.800 AUROC vs random 0.772, active-low 0.834 | negative; learned-acquisition line closed |
 | 0145 value-of-information acquisition | 0.8331 AUROC vs active-low 0.8336, random 0.7718 | negative near-tie; VOI line closed |
+| 0146 sixteen-node active intervention | 0.8161 AUROC vs random 0.7788, oracle 0.8392 | positive scale diagnostic; no freeze |
 
 The multi-agent picture is:
 
@@ -93,6 +96,8 @@ The multi-agent picture is:
   upstream-first heuristic remains the causal active-design standard;
 - value-of-information acquisition ties active-low but does not beat it (0145:
   0.8331 vs 0.8336); the upstream-first heuristic remains the standard;
+- active-low still helps at 16 nodes with a 12-node budget (0146: +0.037
+  AUROC), but the gain shrinks with scale; no learned policy yet;
 - no result justifies a general multi-agent claim.
 
 ## Generative status
@@ -121,7 +126,8 @@ choice.
 - generative layout/recipe grammar with enough unique content;
 - root-cause/full latent graph with hidden node identities;
 - deep RL with a different objective (not another budget extension);
-- a different acquisition objective, graph family, or latent-node active design.
+- a learned acquisition policy at the 16-node scale, a different objective, or
+  latent-node active design.
 
 ## Recommendation
 

@@ -253,5 +253,7 @@ The current frozen benchmark is documented separately in
 
 - [0145 — Value-of-information acquisition](0145-active-voi/summary.md) — negative near-tie; VOI 0.8331 vs active-low 0.8336, random 0.7718; H3 fails; line closed.
 
+- [0146 — Sixteen-node active intervention scale](0146-active-scale/summary.md) — positive scale diagnostic; active-low 0.8161 vs random 0.7788, oracle 0.8392; gain +0.037; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

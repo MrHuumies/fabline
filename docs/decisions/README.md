@@ -61,3 +61,4 @@ Architecture decision records. New behavior or scope changes need an ADR.
 - [0058 — Overlapping hidden children](0058-hidden-overlap.md) — accepted; challenge (0136); no freeze.
 - [0059 — Full latent-graph feasibility](0059-hidden-graph.md) — accepted; challenge (0140); line closed; no freeze.
 - [0060 — Terrain-aware crew observation](0060-terrain-crew-observation.md) — accepted; diagnostic (0143); positive but partial; no freeze.
+- [0061 — Sixteen-node active-intervention scale](0061-active-intervention-16.md) — accepted; diagnostic (0146); positive scale result; no freeze.
