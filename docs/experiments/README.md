@@ -259,5 +259,7 @@ The current frozen benchmark is documented separately in
 
 - [0148 — Three-crew shared repair kits pilot](0148-shared-kit-pilot/summary.md) — pilot negative/ceiling; greedy matches 2-kit oracle (326); radius-10 greedy 250 vs oracle 254; not promoted.
 
+- [0149 — Sequential three-crew shared repair bay](0149-shared-sequential/summary.md) — positive task audit; assigned 84.4/1.00, 3-slot 126.8, slot gap 42.4; no learned baseline; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

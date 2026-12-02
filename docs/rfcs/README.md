@@ -44,3 +44,4 @@ One RFC per new mechanic or major world change. Use
 - [0040 — Latent-cluster recovery](0040-latent-cluster.md) — accepted; standard `factory-v0.18` task.
 - [0041 — Splitter/merger layout grammar](0041-layout-grammar.md) — accepted; task-layer feasibility positive (0118).
 - [0042 — Opt-in world splitter/merger entities](0042-world-splitter-merger.md) — accepted; implementation pending.
+- [0043 — Shared repair bay for sequential crews](0043-shared-repair-bay.md) — accepted; Phase 1 implemented; 0149 baseline audit positive.

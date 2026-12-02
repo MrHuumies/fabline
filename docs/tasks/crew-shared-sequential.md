@@ -1,0 +1,90 @@
+# Task card — sequential three-crew shared repair bay
+
+- **Task ID:** `factory.power.crew-shared-sequential.v1`
+- **Version:** 0.1.0
+- **Status:** Phase 1 baseline audit positive (0149); no learned baseline; no
+  frozen benchmark
+- **World:** `factory-0.1.0` + wired power (task-layer crews)
+- **Owner:** FABLINE
+- **Date:** 2026-12-02
+- **RFC:** [`0043-shared-repair-bay.md`](../rfcs/0043-shared-repair-bay.md)
+- **ADR:** [`0062-shared-repair-bay.md`](../decisions/0062-shared-repair-bay.md)
+- **Related:** `factory-v0.6`, experiments 0142/0143/0148/0149
+
+## Phenomenon
+
+Three repair crews move through a repair yard with five failed wires. A single
+shared repair bay allows only one crew to repair per decision step; the other
+two must move or wait. The task tests sequential movement, repair progress, and
+slot coordination, not a one-shot assignment.
+
+## Contract (Phase 1)
+
+- **Crews:** 3 task-layer crews; positions serialized for replay.
+- **Targets:** 5 failed wires selected by outage.
+- **Action per crew:** move N/E/S/W, wait, repair.
+- **Joint action:** `6^3 = 216`, masked so at most one crew repairs per step.
+- **Episode:** 600 ticks; decision interval 10; repair ticks 6.
+- **Observation:** 35 features: tick, score, 3 crew positions, per-target failed
+  state, distances from all 3 crews, progress, repaired fraction, budget.
+- **Reward:** production score change plus progress/repair bonuses.
+- **Success:** all five targets repaired within 600 ticks.
+- **No local views or messages in Phase 1.**
+
+## Baselines
+
+| Baseline | Rule |
+|---|---|
+| noop | all crews wait |
+| single_crew | crew 0 pursues nearest; others wait |
+| greedy | each crew pursues its nearest failed target |
+| assigned | distinct nearest assignment over 3 crews and 5 targets |
+| random | uniform legal joint action |
+| 3-slot assigned/greedy | same policy with the shared constraint removed |
+
+## Results — 0149
+
+Seeds 110150–110154, 5 episodes each.
+
+| Policy | Score | Success | Repairs |
+|---|---:|---:|---:|
+| assigned | **84.4** | **1.00** | 5.0 |
+| greedy | 70.4 | 1.00 | 5.0 |
+| single crew | 26.8 | 0.28 | 3.6 |
+| random | 0.0 | 0.00 | 0.04 |
+| 3-slot assigned | **126.8** | **1.00** | 5.0 |
+
+Slot gap (3-slot minus 1-slot assigned): **42.4**.
+
+## Gates
+
+| Gate | Threshold | 0149 |
+|---|---|---|
+| H1 coordination | best scripted ≥ single +10 | pass, +57.6 |
+| H2 scripted success | ≥0.60 | pass, 1.00 |
+| H3 slot pressure | 3-slot ≥ 1-slot +10 | pass, +42.4 |
+| H4 replay | frozen hash unchanged | pass |
+| H5 cost | seeds/episodes/slots reported | pass |
+
+All five gates pass; `positive = true`; `control = false`.
+
+## Known pitfalls
+
+- One repair slot is a strong constraint; two slots are a different task.
+- The 600-tick budget is a design choice; do not tune it after a learned
+  baseline.
+- Phase 1 is full-observation; it does not test local views or communication.
+- No learned policy yet; a learned failure is a method result.
+- Task-layer crews are not canonical world state.
+- Not part of the frozen ladder.
+
+## Next
+
+1. A learned baseline (joint BC, factored BC, or CTDE) is a new pre-registration.
+2. Phase 2 local views/report channel is a separate scope decision.
+3. A freeze decision requires a separate review.
+4. Keep `factory-v0.6` frozen.
+
+## Version
+
+`factory.power.crew-shared-sequential.v1` / 0.1.0. Not a frozen benchmark.

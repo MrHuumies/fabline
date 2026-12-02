@@ -62,3 +62,4 @@ Architecture decision records. New behavior or scope changes need an ADR.
 - [0059 — Full latent-graph feasibility](0059-hidden-graph.md) — accepted; challenge (0140); line closed; no freeze.
 - [0060 — Terrain-aware crew observation](0060-terrain-crew-observation.md) — accepted; diagnostic (0143); positive but partial; no freeze.
 - [0061 — Sixteen-node active-intervention scale](0061-active-intervention-16.md) — accepted; diagnostic (0146); positive scale result; no freeze.
+- [0062 — Shared repair bay for sequential crews](0062-shared-repair-bay.md) — accepted; Phase 1 diagnostic (0149); positive task audit; no freeze.
