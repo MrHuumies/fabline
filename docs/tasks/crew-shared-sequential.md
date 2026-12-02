@@ -3,7 +3,7 @@
 - **Task ID:** `factory.power.crew-shared-sequential.v1`
 - **Version:** 0.1.0
 - **Status:** Phase 1 baseline audit positive (0149); factored BC negative
-  (0150); no positive learned baseline; no frozen benchmark
+  (0150); learned-assignment hybrid positive (0151); no frozen benchmark
 - **World:** `factory-0.1.0` + wired power (task-layer crews)
 - **Owner:** FABLINE
 - **Date:** 2026-12-02
@@ -77,21 +77,29 @@ single crew 26.8 / 0.28. H2 passes; H3/H4 fail. Two DAgger rounds were worse
 a CTDE/graph policy or a larger budget is a new pre-registration. See
 [`experiments/0150-shared-bc`](../experiments/0150-shared-bc/summary.md).
 
+## Learned assignment (0151)
+
+A pairwise crew→target classifier plus scripted slot-aware movement scores
+46.0 / 0.88 vs single 26.8 / 0.28, factored BC 23.6 / 0.36, and assigned 84.4 /
+1.00. All six gates pass. Movement/repair are still scripted; this is a hybrid,
+38.4 points below the assigned ceiling. See
+[`experiments/0151-shared-assignment`](../experiments/0151-shared-assignment/summary.md).
+
 ## Known pitfalls
 
 - One repair slot is a strong constraint; two slots are a different task.
 - The 600-tick budget is a design choice; do not tune it after a learned
   baseline.
 - Phase 1 is full-observation; it does not test local views or communication.
-- Factored BC is negative (0150); a learned failure is a method result, not a
-  task change.
+- Factored BC is negative (0150); the assignment hybrid is positive but
+  scripted at the movement layer (0151).
 - Task-layer crews are not canonical world state.
 - Not part of the frozen ladder.
 
 ## Next
 
-1. A CTDE/graph policy on the shared bay is a new pre-registration; factored BC
-   is closed at 0150.
+1. A CTDE/graph policy or learned movement on the shared bay is a new
+   pre-registration; factored BC is closed at 0150.
 2. Phase 2 local views/report channel is a separate scope decision.
 3. A freeze decision requires a separate review.
 4. Keep `factory-v0.6` frozen.
