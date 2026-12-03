@@ -198,6 +198,12 @@ from fabline.harness.crew_shared_slot import (
     run_shared_slot,
     write_shared_slot_report,
 )
+from fabline.harness.crew_shared_stability import (
+    SHARED_STABILITY_SEEDS,
+    SharedStabilityConfig,
+    run_shared_stability,
+    write_shared_stability_report,
+)
 from fabline.harness.crew_terrain import (
     CrewTerrainConfig,
     run_crew_terrain,
@@ -1325,6 +1331,65 @@ def cmd_crew_shared_movement(args: argparse.Namespace) -> int:
                 "report": str(path),
                 "gates": report["gates"],
                 "positive": report["positive"],
+                "results": {
+                    name: {
+                        "score": row["mean_score"],
+                        "success": row["success_rate"],
+                    }
+                    for name, row in report["results"].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_crew_shared_stability(args: argparse.Namespace) -> int:
+    config = FactoryConfig(
+        width=args.width,
+        height=args.height,
+        ticks_per_episode=args.episode_ticks,
+        decision_interval=args.decision_interval,
+        entity_budget=args.entity_budget,
+        rock_density=args.rock_density,
+        ore_patches=args.ore_patches,
+        starter_line=True,
+        emit_events=True,
+    )
+    crew = SharedSequentialCrewConfig(
+        episode_ticks=args.episode_ticks,
+        decision_interval=args.decision_interval,
+        target_count=args.targets,
+        repair_ticks=args.repair_ticks,
+        repair_slots=args.repair_slots,
+    )
+    if args.seeds:
+        seeds = tuple(int(value) for value in args.seeds.split(","))
+    else:
+        seeds = SHARED_STABILITY_SEEDS
+    cfg = SharedStabilityConfig(
+        eval_episodes=args.episodes,
+        movement_train_episodes=args.movement_train_episodes,
+        slot_train_episodes=args.slot_train_episodes,
+        max_states=args.max_states,
+        max_iter=args.max_iter,
+    )
+    report = run_shared_stability(
+        config,
+        crew,
+        seeds=seeds,
+        cfg=cfg,
+    )
+    path = write_shared_stability_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "stable": report["stable"],
+                "slot_gap": report["slot_gap"],
                 "results": {
                     name: {
                         "score": row["mean_score"],
@@ -6344,6 +6409,51 @@ def build_parser() -> argparse.ArgumentParser:
         "--ore-patches", type=int, default=4
     )
     crew_shared_movement.set_defaults(func=cmd_crew_shared_movement)
+
+    crew_shared_stability = subparsers.add_parser(
+        "crew-shared-stability",
+        help="run the 40-seed shared-bay stability audit",
+    )
+    crew_shared_stability.add_argument(
+        "--out", type=str, default="results/crew-shared-stability"
+    )
+    crew_shared_stability.add_argument(
+        "--seeds", type=str, default=""
+    )
+    crew_shared_stability.add_argument("--episodes", type=int, default=5)
+    crew_shared_stability.add_argument(
+        "--movement-train-episodes", type=int, default=300
+    )
+    crew_shared_stability.add_argument(
+        "--slot-train-episodes", type=int, default=100
+    )
+    crew_shared_stability.add_argument(
+        "--max-states", type=int, default=200
+    )
+    crew_shared_stability.add_argument("--max-iter", type=int, default=200)
+    crew_shared_stability.add_argument("--targets", type=int, default=5)
+    crew_shared_stability.add_argument("--repair-ticks", type=int, default=6)
+    crew_shared_stability.add_argument(
+        "--repair-slots", type=int, default=1
+    )
+    crew_shared_stability.add_argument(
+        "--episode-ticks", type=int, default=600
+    )
+    crew_shared_stability.add_argument(
+        "--decision-interval", type=int, default=10
+    )
+    crew_shared_stability.add_argument("--width", type=int, default=32)
+    crew_shared_stability.add_argument("--height", type=int, default=32)
+    crew_shared_stability.add_argument(
+        "--entity-budget", type=int, default=64
+    )
+    crew_shared_stability.add_argument(
+        "--rock-density", type=float, default=0.06
+    )
+    crew_shared_stability.add_argument(
+        "--ore-patches", type=int, default=4
+    )
+    crew_shared_stability.set_defaults(func=cmd_crew_shared_stability)
 
     sequential_crew = subparsers.add_parser(
         "sequential-crew",

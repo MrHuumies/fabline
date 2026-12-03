@@ -5,8 +5,8 @@
 - **Status:** Phase 1 baseline audit positive (0149); factored BC negative
   (0150); assignment hybrid positive (0151); one-shot critic mixed (0153);
   slot critic positive (0154); combined/co-trained pilots negative (0155/0156);
-  learned movement positive (0157); scope review: no Phase 1 freeze (ADR 0063);
-  no frozen benchmark
+  learned movement positive (0157); 40-seed block stable (0158); scope review:
+  no Phase 1 freeze (ADR 0063); no frozen benchmark
 - **World:** `factory-0.1.0` + wired power (task-layer crews)
 - **Owner:** FABLINE
 - **Date:** 2026-12-02
@@ -132,6 +132,15 @@ gates pass; it is 3.6 below the assigned ceiling. This is the best learned
 result but still a hybrid. See
 [`experiments/0157-shared-movement`](../experiments/0157-shared-movement/summary.md).
 
+## 40-seed stability (0158)
+
+Fresh 40-seed block, 5 episodes each: assigned 90.9/1.00, learned movement
+88.7/1.00 (97.6% of assigned), slot critic 87.25/1.00, greedy 81.75/1.00,
+single 48.9/0.73, 3-slot ceiling 116.05, slot gap 25.15. All seven stability
+gates pass. This supports a separate freeze review but does not freeze the task.
+See
+[`experiments/0158-shared-stability`](../experiments/0158-shared-stability/summary.md).
+
 ## Known pitfalls
 
 - One repair slot is a strong constraint; two slots are a different task.
@@ -145,8 +154,9 @@ result but still a hybrid. See
 
 ## Next
 
-1. A joint actor-critic or co-trained end-to-end policy is the next method; the
-   scope review recommends no Phase 1 freeze (ADR 0063).
+1. Re-run the scope review with the 40-seed block; decide between an end-to-end
+   actor-critic, Phase 2 local views, or a Phase 1 freeze with expected-summary
+   work.
 2. Phase 2 local views/report channel is a separate scope decision.
 3. A freeze decision requires a separate review.
 4. Keep `factory-v0.6` frozen.

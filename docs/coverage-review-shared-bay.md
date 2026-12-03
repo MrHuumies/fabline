@@ -10,11 +10,11 @@
 
 ## Recommendation
 
-**Do not freeze the shared repair bay as a benchmark yet.** The task is valid
-and the resource effect is real, but the evidence is not a benchmark contract:
-the best learned result is a hybrid with scripted assignment and movement,
-Phase 2 local views are unimplemented, and the frozen expected-summary/runner
-surface does not exist.
+**Do not freeze the shared repair bay as a benchmark yet.** The 40-seed block is
+stable and strengthens the case, but the evidence is still not a benchmark
+contract: the best learned result is a hybrid with scripted assignment/slot
+choice, Phase 2 local views are unimplemented, and the frozen expected-summary/
+runner surface does not exist.
 
 Keep it as a Phase 1 diagnostic. Revisit after one of:
 
@@ -48,10 +48,14 @@ control. Five seeds × five episodes.
 | combined pilot (0155) | 64.8 | 0.68 | movement |
 | co-trained combined pilot (0156) | 62.4 | 0.80 | movement |
 | learned movement (0157) | **80.8** | **1.00** | assignment/slot |
+| 40-seed movement (0158) | **88.7** | **1.00** | assignment/slot |
+| 40-seed assigned (0158) | **90.9** | **1.00** | — |
 
-The best learned result is a **movement hybrid at 80.8 / 1.00**, 3.6 below
-assigned. Assignment and slot choice remain scripted. Factored BC and naive Q
-fail; combined/co-trained heads regress.
+The 40-seed block is stable: assigned 90.9/1.00, movement 88.7/1.00 (97.6%),
+slot critic 87.25/1.00, slot gap 25.15. The best learned result is a **movement
+hybrid**, now only 2.2 below assigned on the stability block. Assignment and
+slot choice remain scripted. Factored BC and naive Q fail; combined/co-trained
+heads regress.
 
 ## Freeze criteria
 
@@ -61,7 +65,7 @@ fail; combined/co-trained heads regress.
 | Scripted standard/challenge decision | **unresolved**: best learned is hybrid |
 | End-to-end learned baseline | **missing** (best is assignment/slot/movement hybrid) |
 | Phase 2 observation contract | **missing** (local views/report) |
-| 40-seed stability block | **missing** (5 seeds ×5) |
+| 40-seed stability block | **pass** (0158: all seven gates) |
 | Expected-summary builder | **missing** |
 | Immutable benchmark spec/card | **not created** |
 | Freeze review + explicit approval | **not requested** |
@@ -73,7 +77,7 @@ fail; combined/co-trained heads regress.
   - standard only if an end-to-end learned policy reaches the scripted
     success/score gates;
   - challenge if the best learned policy remains a hybrid or success-limited.
-- Run a 40-seed block (or document why 5×5 is the frozen block).
+- 40-seed block now passes (0158); keep it in the freeze evidence.
 - Add `benchmark.toml`, card, spec, expected summary, runner/check, and freeze
   review.
 - Verify v0.1–v0.19 assets and default world hash unchanged.
@@ -87,7 +91,8 @@ fail; combined/co-trained heads regress.
   assignment/slot; a future end-to-end policy would force a new version.
 - **Locks Phase 1.** Local views/report are a planned observation extension;
   freezing now makes a Phase 2 benchmark likely.
-- **Small seed block.** 5 seeds ×5 episodes is an audit, not a stability block.
+- **The 40-seed block is stable**, but it covers baselines/hybrids, not an
+  end-to-end policy.
 - **No expected-summary surface.** A freeze without it is not reproducible.
 
 ## Next

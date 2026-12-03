@@ -277,5 +277,7 @@ The current frozen benchmark is documented separately in
 
 - [0157 — Learned movement on the shared bay](0157-shared-movement/summary.md) — positive hybrid; 80.8/1.00 vs assigned 84.4/1.00, slot critic 75.6/1.00; all gates pass.
 
+- [0158 — Shared-bay 40-seed stability block](0158-shared-stability/summary.md) — stable; assigned 90.9/1.00, movement 88.7/1.00, slot critic 87.25/1.00; all gates pass.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
