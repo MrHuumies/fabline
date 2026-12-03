@@ -2,8 +2,9 @@
 
 - **Task ID:** `factory.power.crew-shared-local.v1`
 - **Version:** 0.1.0
-- **Status:** Phase 2a audit positive (0159); learned local movement parity
-  (0160); learned local assignment negative (0161); no frozen benchmark
+- **Status:** Phase 2a audit positive (0159); local movement parity (0160);
+  local assignment negative (0161); shared report memory control (0162); no
+  frozen benchmark
 - **World:** `factory-0.1.0` + wired power (task-layer crews)
 - **Owner:** FABLINE
 - **Date:** 2026-12-03
@@ -83,6 +84,15 @@ movement 69.6 / 0.80, and full oracle 84.4 / 1.00. H3/H4/H5 fail; the
 local-assignment line is closed at this representation. See
 [`experiments/0161-shared-local-assignment`](../experiments/0161-shared-local-assignment/summary.md).
 
+## Report memory pilot (0162)
+
+One report per crew with age limits 50–200 ticks leaves local assigned at
+69.6 / 0.80, local greedy 53.6 / 0.68, and full oracle 84.4 / 1.00. Phase 2a
+already shares the union of current views, so stale reports cannot reveal
+unseen targets. Not promoted; a meaningful communication task needs per-crew
+observations. See
+[`experiments/0162-shared-report-pilot`](../experiments/0162-shared-report-pilot/summary.md).
+
 ## Known pitfalls
 
 - Radius 10 is a design choice; do not tune it after the audit.
@@ -90,14 +100,15 @@ local-assignment line is closed at this representation. See
   task, not a search task.
 - Full-view assigned is privileged; do not compare it as a local baseline.
 - Learned local movement matches local assigned but does not improve it; learned
-  local assignment collapses. Phase 2b report channel is deferred.
+  local assignment collapses. Shared report memory is a control at the Phase 2a
+  union contract; per-crew observations are needed for real communication.
 - Task-layer only; not canonical world state.
 - Not part of the frozen ladder.
 
 ## Next
 
-1. A graph/uncertainty-aware local assignment or Phase 2b report channel is a
-   new pre-registration.
+1. A per-crew-observation + report task (Phase 2c) or a
+   graph/uncertainty-aware local assignment is a new pre-registration.
 2. Phase 2b report channel is a separate scope decision.
 3. A freeze decision requires a separate review and explicit approval.
 

@@ -44,9 +44,10 @@
 > 90.9/1.00, movement 88.7/1.00, slot gap 25.15). Phase 2a local views are valid
 > (0159: local assigned 69.6/0.80 vs full oracle 84.4/1.00, gap 14.8); learned
 > local movement is at parity (0160: 69.6/0.80), but learned local assignment is
-> negative (0161: 30.8/0.48). The scope review still recommends **no Phase 1
-> freeze** (ADR 0063); a graph/uncertainty-aware local assignment, Phase 2b, or
-> a fully end-to-end policy is next. End-to-end learned multi-agent control under
+> negative (0161: 30.8/0.48), and shared report memory is a control (0162). The
+> scope review still recommends **no Phase 1 freeze** (ADR 0063); a
+> per-crew-observation + report task, graph/uncertainty-aware assignment, or a
+> fully end-to-end policy is next. End-to-end learned multi-agent control under
 > partial views is the open method axis.
 
 ## Summary
@@ -111,6 +112,7 @@ or a full latent graph; 0113 is the practical limit of the current graph model.
 | 0159 local-view shared bay | local assigned 69.6/0.80 vs full oracle 84.4/1.00, gap 14.8 | positive Phase 2a; no learned local policy |
 | 0160 learned local movement | 69.6/0.80 vs local assigned 69.6/0.80, full oracle 84.4/1.00 | positive baseline; parity |
 | 0161 learned local assignment | 30.8/0.48 vs local assigned 69.6/0.80, local greedy 53.6/0.68 | negative; line closed |
+| 0162 report memory pilot | local assigned 69.6/0.80 across ages 50–200 | control; not promoted |
 
 The multi-agent picture is:
 
@@ -161,6 +163,8 @@ The multi-agent picture is:
   report channel is still open;
 - learned local assignment is negative (0161); a graph/uncertainty-aware model
   or report channel is still open;
+- shared report memory is a control (0162); real communication needs per-crew
+  observations, not a union;
 - no result justifies a general multi-agent claim.
 
 ## Generative status
