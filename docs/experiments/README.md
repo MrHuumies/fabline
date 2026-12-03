@@ -283,5 +283,7 @@ The current frozen benchmark is documented separately in
 
 - [0160 — Learned local movement on the shared bay](0160-shared-local-movement/summary.md) — positive baseline; 69.6/0.80 at parity with local assigned; all gates pass.
 
+- [0161 — Learned local assignment on the shared bay](0161-shared-local-assignment/summary.md) — negative; 30.8/0.48 vs local assigned 69.6/0.80, local greedy 53.6/0.68; line closed.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

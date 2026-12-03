@@ -13,8 +13,8 @@
 **Do not freeze the shared repair bay as a benchmark yet.** The 40-seed Phase 1
 block is stable and Phase 2a local views are valid, but the evidence is still not
 a benchmark contract: the best learned results are hybrids with scripted
-assignment/slot choice, there is no learned local assignment or report channel,
-and the frozen expected-summary/runner surface does not exist.
+assignment/slot choice, learned local assignment collapses, there is no report
+channel, and the frozen expected-summary/runner surface does not exist.
 
 Keep it as a Phase 1 diagnostic. Revisit after one of:
 
@@ -53,6 +53,7 @@ control. Five seeds × five episodes.
 | local assigned (0159) | **69.6** | **0.80** | local radius 10 |
 | full assigned oracle (0159) | **84.4** | **1.00** | — |
 | local movement (0160) | **69.6** | **0.80** | local assignment/slot |
+| local assignment (0161) | 30.8 | 0.48 | local movement/slot |
 
 The 40-seed block is stable: assigned 90.9/1.00, movement 88.7/1.00 (97.6%),
 slot critic 87.25/1.00, slot gap 25.15. The best learned result is a **movement
