@@ -44,12 +44,14 @@ control. Five seeds × five episodes.
 | factored BC (0150) | 23.6 | 0.36 | none (factored actor) |
 | assignment hybrid (0151) | 46.0 | 0.88 | movement/repair |
 | one-shot assignment critic (0153) | 37.6 | 0.84 | movement/repair |
-| per-step slot critic (0154) | **75.6** | **1.00** | assignment/movement |
+| per-step slot critic (0154) | 75.6 | 1.00 | assignment/movement |
 | combined pilot (0155) | 64.8 | 0.68 | movement |
 | co-trained combined pilot (0156) | 62.4 | 0.80 | movement |
+| learned movement (0157) | **80.8** | **1.00** | assignment/slot |
 
-The best learned result is a **slot-routing hybrid**, not end-to-end control.
-Factored BC and naive Q fail; combined/co-trained heads regress.
+The best learned result is a **movement hybrid at 80.8 / 1.00**, 3.6 below
+assigned. Assignment and slot choice remain scripted. Factored BC and naive Q
+fail; combined/co-trained heads regress.
 
 ## Freeze criteria
 
@@ -57,7 +59,7 @@ Factored BC and naive Q fail; combined/co-trained heads regress.
 |---|---|
 | Task valid and resource-sensitive | **pass** (0149) |
 | Scripted standard/challenge decision | **unresolved**: best learned is hybrid |
-| End-to-end learned baseline | **missing** |
+| End-to-end learned baseline | **missing** (best is assignment/slot/movement hybrid) |
 | Phase 2 observation contract | **missing** (local views/report) |
 | 40-seed stability block | **missing** (5 seeds ×5) |
 | Expected-summary builder | **missing** |
@@ -81,8 +83,8 @@ Factored BC and naive Q fail; combined/co-trained heads regress.
 
 ## Risks of freezing now
 
-- **Locks a hybrid result.** The 75.6 slot critic depends on scripted assignment
-  and movement; a future end-to-end policy would force a new version.
+- **Locks a hybrid result.** The best 80.8 movement policy depends on scripted
+  assignment/slot; a future end-to-end policy would force a new version.
 - **Locks Phase 1.** Local views/report are a planned observation extension;
   freezing now makes a Phase 2 benchmark likely.
 - **Small seed block.** 5 seeds ×5 episodes is an audit, not a stability block.

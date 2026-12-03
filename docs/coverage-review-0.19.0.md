@@ -39,8 +39,9 @@
 > (0151: 46.0/0.88). A naive factored-Q pilot collapsed (0152: 0.0/0.00), and a
 > centralized assignment critic is mixed (0153: 37.6/0.84), but a per-step slot
 > critic is positive (0154: 75.6/1.00); naive combined and co-trained policies
-> are negative (0155: 64.8/0.68; 0156: 62.4/0.80). The scope review recommends
-> **no Phase 1 freeze** (ADR 0063); a joint actor-critic, learned movement, or
+> are negative (0155: 64.8/0.68; 0156: 62.4/0.80), but learned movement is
+> positive (0157: 80.8/1.00, 3.6 below assigned). The scope review still
+> recommends **no Phase 1 freeze** (ADR 0063); a fully end-to-end policy or
 > Phase 2 is next. End-to-end learned multi-agent control under partial views is
 > the open method axis.
 
@@ -101,6 +102,7 @@ or a full latent graph; 0113 is the practical limit of the current graph model.
 | 0155 combined assignment + slot pilot | 64.8/0.68 vs slot critic 75.6/1.00 | pilot negative; not promoted |
 | 0156 co-trained slot critic pilot | 62.4/0.80 vs slot critic 75.6/1.00 | pilot negative; not promoted |
 | shared-bay scope review | criteria: learned hybrid, Phase 2, expected summary | no Phase 1 freeze (0063) |
+| 0157 learned movement | 80.8/1.00 vs assigned 84.4/1.00, slot critic 75.6/1.00 | positive hybrid; no freeze |
 
 The multi-agent picture is:
 
@@ -141,6 +143,8 @@ The multi-agent picture is:
   combined-head line is closed;
 - the shared-bay scope review recommends no Phase 1 freeze (0063); the task
   remains diagnostic until a joint actor-critic/learned movement or Phase 2;
+- learned movement is positive (0157: 80.8/1.00) but still hybrid; a fully
+  end-to-end policy or Phase 2 remains open;
 - no result justifies a general multi-agent claim.
 
 ## Generative status

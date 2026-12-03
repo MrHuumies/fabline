@@ -18,9 +18,11 @@ The three-crew shared repair bay is valid and resource-sensitive: assigned
 - assignment hybrid 46.0/0.88 (0151);
 - one-shot assignment critic 37.6/0.84 (0153);
 - per-step slot critic 75.6/1.00 (0154);
-- combined 64.8/0.68 and co-trained 62.4/0.80 (0155/0156).
+- combined 64.8/0.68 and co-trained 62.4/0.80 (0155/0156);
+- learned movement 80.8/1.00 (0157).
 
-The best learned result is a hybrid with scripted assignment and movement.
+The best learned result is a movement hybrid with scripted assignment and slot
+choice, 3.6 below assigned.
 Phase 2 local views are unimplemented, and no benchmark runner/expected summary
 exists.
 
@@ -39,7 +41,7 @@ Any future freeze requires a separate explicit owner approval and a new ADR.
 
 - The frozen ladder stays at `factory-v0.19`; `factory-v0.6` is unchanged.
 - The shared bay remains available for method work and is not a public benchmark.
-- The best learned result (slot critic 75.6/1.00) is recorded as a hybrid
+- The best learned result (movement 80.8/1.00) is recorded as a hybrid
   boundary, not a standard.
 - A future freeze must decide standard vs challenge and may require a new
   observation contract.

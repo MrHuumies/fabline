@@ -275,5 +275,7 @@ The current frozen benchmark is documented separately in
 
 - [0156 — Co-trained slot critic pilot](0156-shared-cotrain-pilot/summary.md) — pilot negative; 62.4/0.80 vs slot critic 75.6/1.00; not promoted.
 
+- [0157 — Learned movement on the shared bay](0157-shared-movement/summary.md) — positive hybrid; 80.8/1.00 vs assigned 84.4/1.00, slot critic 75.6/1.00; all gates pass.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

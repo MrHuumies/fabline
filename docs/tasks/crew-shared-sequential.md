@@ -4,8 +4,9 @@
 - **Version:** 0.1.0
 - **Status:** Phase 1 baseline audit positive (0149); factored BC negative
   (0150); assignment hybrid positive (0151); one-shot critic mixed (0153);
-  per-step slot critic positive (0154); combined/co-trained pilots negative
-  (0155/0156); scope review: no Phase 1 freeze (ADR 0063); no frozen benchmark
+  slot critic positive (0154); combined/co-trained pilots negative (0155/0156);
+  learned movement positive (0157); scope review: no Phase 1 freeze (ADR 0063);
+  no frozen benchmark
 - **World:** `factory-0.1.0` + wired power (task-layer crews)
 - **Owner:** FABLINE
 - **Date:** 2026-12-02
@@ -122,22 +123,30 @@ model’s state distribution remains the weak link. Not promoted; combined-head
 variants are closed. See
 [`experiments/0156-shared-cotrain-pilot`](../experiments/0156-shared-cotrain-pilot/summary.md).
 
+## Learned movement (0157)
+
+A terrain-aware move classifier replaces BFS movement; assignment and slot
+repair stay scripted. It scores 80.8 / 1.00 vs assigned 84.4 / 1.00, the 0154
+slot critic 75.6 / 1.00, and the 0151 assignment hybrid 46.0 / 0.88. All six
+gates pass; it is 3.6 below the assigned ceiling. This is the best learned
+result but still a hybrid. See
+[`experiments/0157-shared-movement`](../experiments/0157-shared-movement/summary.md).
+
 ## Known pitfalls
 
 - One repair slot is a strong constraint; two slots are a different task.
 - The 600-tick budget is a design choice; do not tune it after a learned
   baseline.
 - Phase 1 is full-observation; it does not test local views or communication.
-- Factored BC is negative (0150); the assignment hybrid (0151) and per-step
-  slot critic (0154) are positive but scripted at the movement layer; the
-  one-shot assignment critic is mixed (0153).
+- Factored BC is negative (0150); assignment (0151), slot (0154), and movement
+  (0157) heads are positive separately, but no fully end-to-end policy exists.
 - Task-layer crews are not canonical world state.
 - Not part of the frozen ladder.
 
 ## Next
 
-1. A joint actor-critic or learned movement is the next method; the scope review
-   recommends no Phase 1 freeze (ADR 0063).
+1. A joint actor-critic or co-trained end-to-end policy is the next method; the
+   scope review recommends no Phase 1 freeze (ADR 0063).
 2. Phase 2 local views/report channel is a separate scope decision.
 3. A freeze decision requires a separate review.
 4. Keep `factory-v0.6` frozen.
