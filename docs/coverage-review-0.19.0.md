@@ -41,10 +41,11 @@
 > critic is positive (0154: 75.6/1.00); naive combined and co-trained policies
 > are negative (0155: 64.8/0.68; 0156: 62.4/0.80), but learned movement is
 > positive (0157: 80.8/1.00); the 40-seed block is stable (0158: assigned
-> 90.9/1.00, movement 88.7/1.00, slot gap 25.15). The scope review still
-> recommends **no Phase 1 freeze** (ADR 0063); a fully end-to-end policy or
-> Phase 2 is next. End-to-end learned multi-agent control under partial views is
-> the open method axis.
+> 90.9/1.00, movement 88.7/1.00, slot gap 25.15). Phase 2a local views are valid
+> (0159: local assigned 69.6/0.80 vs full oracle 84.4/1.00, gap 14.8). The scope
+> review still recommends **no Phase 1 freeze** (ADR 0063); a learned local
+> policy, Phase 2b, or a fully end-to-end policy is next. End-to-end learned
+> multi-agent control under partial views is the open method axis.
 
 ## Summary
 
@@ -105,6 +106,7 @@ or a full latent graph; 0113 is the practical limit of the current graph model.
 | shared-bay scope review | criteria: learned hybrid, Phase 2, expected summary | no Phase 1 freeze (0063) |
 | 0157 learned movement | 80.8/1.00 vs assigned 84.4/1.00, slot critic 75.6/1.00 | positive hybrid; no freeze |
 | 0158 40-seed stability | assigned 90.9/1.00, movement 88.7/1.00, slot gap 25.15 | stable; no freeze |
+| 0159 local-view shared bay | local assigned 69.6/0.80 vs full oracle 84.4/1.00, gap 14.8 | positive Phase 2a; no learned local policy |
 
 The multi-agent picture is:
 
@@ -149,6 +151,8 @@ The multi-agent picture is:
   end-to-end policy or Phase 2 remains open;
 - the 40-seed block is stable (0158), strengthening the freeze case but not
   satisfying the end-to-end/Phase 2/expected-summary criteria;
+- Phase 2a local views are valid (0159), but no learned local policy or report
+  channel exists yet;
 - no result justifies a general multi-agent claim.
 
 ## Generative status

@@ -45,3 +45,4 @@ One RFC per new mechanic or major world change. Use
 - [0041 — Splitter/merger layout grammar](0041-layout-grammar.md) — accepted; task-layer feasibility positive (0118).
 - [0042 — Opt-in world splitter/merger entities](0042-world-splitter-merger.md) — accepted; implementation pending.
 - [0043 — Shared repair bay for sequential crews](0043-shared-repair-bay.md) — accepted; Phase 1 implemented; 0149 baseline audit positive.
+- [0044 — Local views for the shared repair bay](0044-shared-local-views.md) — accepted; Phase 2a implemented; 0159 audit positive.

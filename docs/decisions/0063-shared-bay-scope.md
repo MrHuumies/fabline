@@ -21,7 +21,9 @@ The three-crew shared repair bay is valid and resource-sensitive: assigned
 - combined 64.8/0.68 and co-trained 62.4/0.80 (0155/0156);
 - learned movement 80.8/1.00 (0157);
 - 40-seed block: assigned 90.9/1.00, movement 88.7/1.00, slot critic 87.25/1.00,
-  slot gap 25.15 (0158).
+  slot gap 25.15 (0158);
+- Phase 2a local views: local assigned 69.6/0.80 vs full oracle 84.4/1.00,
+  information gap 14.8 (0159).
 
 The 40-seed block is stable and all seven gates pass. The best learned result is
 a movement hybrid with scripted assignment and slot choice, 2.2 below assigned on
@@ -46,8 +48,9 @@ Any future freeze requires a separate explicit owner approval and a new ADR.
 - The shared bay remains available for method work and is not a public benchmark.
 - The best learned result (movement 88.7/1.00 on 40 seeds) is recorded as a
   hybrid boundary, not a standard.
-- The 40-seed block passes; an end-to-end policy, Phase 2, and the expected-
-  summary surface are still missing.
+- The 40-seed block passes and Phase 2a local views are valid; a learned local
+  policy, Phase 2b report channel, and the expected-summary surface are still
+  missing.
 - A future freeze must decide standard vs challenge and may require a new
   observation contract.
 

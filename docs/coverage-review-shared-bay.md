@@ -10,11 +10,11 @@
 
 ## Recommendation
 
-**Do not freeze the shared repair bay as a benchmark yet.** The 40-seed block is
-stable and strengthens the case, but the evidence is still not a benchmark
-contract: the best learned result is a hybrid with scripted assignment/slot
-choice, Phase 2 local views are unimplemented, and the frozen expected-summary/
-runner surface does not exist.
+**Do not freeze the shared repair bay as a benchmark yet.** The 40-seed Phase 1
+block is stable and Phase 2a local views are valid, but the evidence is still not
+a benchmark contract: the best learned result is a hybrid with scripted
+assignment/slot choice, there is no learned local policy or report channel, and
+the frozen expected-summary/runner surface does not exist.
 
 Keep it as a Phase 1 diagnostic. Revisit after one of:
 
@@ -50,6 +50,8 @@ control. Five seeds × five episodes.
 | learned movement (0157) | **80.8** | **1.00** | assignment/slot |
 | 40-seed movement (0158) | **88.7** | **1.00** | assignment/slot |
 | 40-seed assigned (0158) | **90.9** | **1.00** | — |
+| local assigned (0159) | **69.6** | **0.80** | local radius 10 |
+| full assigned oracle (0159) | **84.4** | **1.00** | — |
 
 The 40-seed block is stable: assigned 90.9/1.00, movement 88.7/1.00 (97.6%),
 slot critic 87.25/1.00, slot gap 25.15. The best learned result is a **movement
@@ -64,7 +66,7 @@ heads regress.
 | Task valid and resource-sensitive | **pass** (0149) |
 | Scripted standard/challenge decision | **unresolved**: best learned is hybrid |
 | End-to-end learned baseline | **missing** (best is assignment/slot/movement hybrid) |
-| Phase 2 observation contract | **missing** (local views/report) |
+| Phase 2 observation contract | **Phase 2a pass** (0159); report channel missing |
 | 40-seed stability block | **pass** (0158: all seven gates) |
 | Expected-summary builder | **missing** |
 | Immutable benchmark spec/card | **not created** |

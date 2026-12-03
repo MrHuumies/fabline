@@ -25,6 +25,9 @@ from fabline.env.control import ControlConfig
 from fabline.env.crew_communication import CrewCommConfig
 from fabline.env.crew_replan import CrewReplanConfig
 from fabline.env.crew_schedule import CrewScheduleConfig
+from fabline.env.crew_shared_local import (
+    SharedLocalCrewConfig,
+)
 from fabline.env.crew_shared_sequential import (
     SharedSequentialCrewConfig,
 )
@@ -183,6 +186,10 @@ from fabline.harness.crew_shared_critic import (
     SharedCriticConfig,
     run_shared_critic,
     write_shared_critic_report,
+)
+from fabline.harness.crew_shared_local import (
+    run_shared_local,
+    write_shared_local_report,
 )
 from fabline.harness.crew_shared_movement import (
     SharedMovementConfig,
@@ -1390,6 +1397,56 @@ def cmd_crew_shared_stability(args: argparse.Namespace) -> int:
                 "gates": report["gates"],
                 "stable": report["stable"],
                 "slot_gap": report["slot_gap"],
+                "results": {
+                    name: {
+                        "score": row["mean_score"],
+                        "success": row["success_rate"],
+                    }
+                    for name, row in report["results"].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_crew_shared_local(args: argparse.Namespace) -> int:
+    config = FactoryConfig(
+        width=args.width,
+        height=args.height,
+        ticks_per_episode=args.episode_ticks,
+        decision_interval=args.decision_interval,
+        entity_budget=args.entity_budget,
+        rock_density=args.rock_density,
+        ore_patches=args.ore_patches,
+        starter_line=True,
+        emit_events=True,
+    )
+    crew = SharedLocalCrewConfig(
+        episode_ticks=args.episode_ticks,
+        decision_interval=args.decision_interval,
+        target_count=args.targets,
+        repair_ticks=args.repair_ticks,
+        repair_slots=args.repair_slots,
+        radius=args.radius,
+    )
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    report = run_shared_local(
+        config,
+        crew,
+        seeds=seeds,
+        episodes=args.episodes,
+    )
+    path = write_shared_local_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "information_gap": report["information_gap"],
                 "results": {
                     name: {
                         "score": row["mean_score"],
@@ -6454,6 +6511,40 @@ def build_parser() -> argparse.ArgumentParser:
         "--ore-patches", type=int, default=4
     )
     crew_shared_stability.set_defaults(func=cmd_crew_shared_stability)
+
+    crew_shared_local = subparsers.add_parser(
+        "crew-shared-local",
+        help="run the local-view shared repair bay audit",
+    )
+    crew_shared_local.add_argument(
+        "--out", type=str, default="results/crew-shared-local"
+    )
+    crew_shared_local.add_argument(
+        "--seeds",
+        type=str,
+        default="110150,110151,110152,110153,110154",
+    )
+    crew_shared_local.add_argument("--episodes", type=int, default=5)
+    crew_shared_local.add_argument("--radius", type=int, default=10)
+    crew_shared_local.add_argument("--targets", type=int, default=5)
+    crew_shared_local.add_argument("--repair-ticks", type=int, default=6)
+    crew_shared_local.add_argument("--repair-slots", type=int, default=1)
+    crew_shared_local.add_argument(
+        "--episode-ticks", type=int, default=600
+    )
+    crew_shared_local.add_argument(
+        "--decision-interval", type=int, default=10
+    )
+    crew_shared_local.add_argument("--width", type=int, default=32)
+    crew_shared_local.add_argument("--height", type=int, default=32)
+    crew_shared_local.add_argument(
+        "--entity-budget", type=int, default=64
+    )
+    crew_shared_local.add_argument(
+        "--rock-density", type=float, default=0.06
+    )
+    crew_shared_local.add_argument("--ore-patches", type=int, default=4)
+    crew_shared_local.set_defaults(func=cmd_crew_shared_local)
 
     sequential_crew = subparsers.add_parser(
         "sequential-crew",

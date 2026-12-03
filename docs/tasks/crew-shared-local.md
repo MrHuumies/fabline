@@ -1,0 +1,87 @@
+# Task card — local-view shared repair bay
+
+- **Task ID:** `factory.power.crew-shared-local.v1`
+- **Version:** 0.1.0
+- **Status:** Phase 2a audit positive (0159); no learned local policy; no frozen
+  benchmark
+- **World:** `factory-0.1.0` + wired power (task-layer crews)
+- **Owner:** FABLINE
+- **Date:** 2026-12-03
+- **RFC:** [`0044-shared-local-views.md`](../rfcs/0044-shared-local-views.md)
+- **ADR:** [`0064-shared-local-views.md`](../decisions/0064-shared-local-views.md)
+- **Related:** Phase 1 `crew-shared-sequential.md`, experiments 0149–0159
+
+## Phenomenon
+
+Three crews repair five failed wires through a single shared repair slot. A crew
+only observes a target’s failed state and repair progress when within radius 10;
+distances from a crew that cannot see a target are hidden. The task tests
+partial-observation coordination with the same actions and resource constraint
+as Phase 1.
+
+## Contract
+
+- **Crews:** 3 task-layer crews.
+- **Targets:** 5 failed wires.
+- **Actions:** move N/E/S/W, wait, repair; joint `6^3 = 216`; at most one repair
+  per step.
+- **Observation:** Phase 1 35-feature vector, with target status/progress
+  zeroed outside the union of crew views and non-visible distances zeroed.
+- **Radius:** 10.
+- **Episode:** 600 ticks; decision interval 10; repair ticks 6.
+- **Success:** all five targets repaired within 600 ticks.
+- **No report channel in Phase 2a.**
+
+## Baselines
+
+| Baseline | Rule |
+|---|---|
+| local assigned | distinct assignment over known failed targets; explore unknown targets when none known |
+| local greedy | each crew nearest known failed target; explore unknown otherwise |
+| local single | crew 0 only |
+| random | uniform legal joint action |
+| full assigned | privileged full-view oracle, not a local baseline |
+
+## Results — 0159
+
+Seeds 110150–110154, 5 episodes each; radius 10.
+
+| Policy | Score | Success |
+|---|---:|---:|
+| full assigned (oracle) | **84.4** | **1.00** |
+| local assigned | **69.6** | **0.80** |
+| local greedy | 53.6 | 0.68 |
+| local single | 26.8 | 0.28 |
+| random | 0.0 | 0.00 |
+
+Information gap: **14.8**.
+
+## Gates
+
+| Gate | Threshold | 0159 |
+|---|---|---|
+| H1 local coordination | local assigned ≥ single +10 | pass, +42.8 |
+| H2 local success | ≥0.60 | pass, 0.80 |
+| H3 information cost | full ≥ local +10 | pass, +14.8 |
+| H4 replay/hash | frozen hash unchanged | pass |
+| H5 cost | seeds/episodes/radius reported | pass |
+
+## Known pitfalls
+
+- Radius 10 is a design choice; do not tune it after the audit.
+- Target positions are known; only status/progress is local. This is a sensor
+  task, not a search task.
+- Full-view assigned is privileged; do not compare it as a local baseline.
+- No learned local policy yet; Phase 2b report channel is deferred.
+- Task-layer only; not canonical world state.
+- Not part of the frozen ladder.
+
+## Next
+
+1. A learned local policy is a new pre-registration.
+2. Phase 2b report channel is a separate scope decision.
+3. A freeze decision requires a separate review and explicit approval.
+
+## Version
+
+`factory.power.crew-shared-local.v1` / 0.1.0. Not a frozen benchmark.

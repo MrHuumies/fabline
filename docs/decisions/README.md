@@ -64,3 +64,4 @@ Architecture decision records. New behavior or scope changes need an ADR.
 - [0061 — Sixteen-node active-intervention scale](0061-active-intervention-16.md) — accepted; diagnostic (0146); positive scale result; no freeze.
 - [0062 — Shared repair bay for sequential crews](0062-shared-repair-bay.md) — accepted; Phase 1 diagnostic (0149); positive task audit; no freeze.
 - [0063 — Shared-bay scope review: no Phase 1 freeze](0063-shared-bay-scope.md) — accepted; diagnostic; freeze criteria unmet; no freeze.
+- [0064 — Local-view shared repair bay Phase 2a](0064-shared-local-views.md) — accepted; 0159 audit positive; no freeze.

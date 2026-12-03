@@ -279,5 +279,7 @@ The current frozen benchmark is documented separately in
 
 - [0158 — Shared-bay 40-seed stability block](0158-shared-stability/summary.md) — stable; assigned 90.9/1.00, movement 88.7/1.00, slot critic 87.25/1.00; all gates pass.
 
+- [0159 — Local-view shared repair bay](0159-shared-local/summary.md) — positive audit; local assigned 69.6/0.80 vs full oracle 84.4/1.00, gap 14.8; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
