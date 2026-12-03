@@ -289,5 +289,7 @@ The current frozen benchmark is documented separately in
 
 - [0163 — Per-crew report channel](0163-shared-report-channel/summary.md) — positive audit; report greedy 53.6/0.68 vs union 69.6/0.80, full 84.4/1.00; communication cost 16.0.
 
+- [0164 — Centralized joint-report critic](0164-shared-reporter/summary.md) — negative; joint reporter 20.8/0.20 vs report greedy 53.6/0.68; line closed.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

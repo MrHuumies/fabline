@@ -2,8 +2,8 @@
 
 - **Task ID:** `factory.power.crew-shared-report.v1`
 - **Version:** 0.1.0
-- **Status:** Phase 2c audit positive (0163); no learned reporter; no frozen
-  benchmark
+- **Status:** Phase 2c audit positive (0163); learned reporter negative (0164);
+  no frozen benchmark
 - **World:** `factory-0.1.0` + wired power (task-layer crews)
 - **Owner:** FABLINE
 - **Date:** 2026-12-03
@@ -67,9 +67,18 @@ Communication cost vs union-local: **16.0**; full-view gap: **30.8**.
 | H5 replay/hash | frozen hash unchanged | pass |
 | H6 cost | radius/seeds/episodes reported | pass |
 
+## Learned reporter (0164)
+
+A centralized joint-report tuple critic scores 20.8 / 0.20 vs report greedy
+53.6 / 0.68, report assigned 45.6 / 0.68, union-local 69.6 / 0.80, and full
+84.4 / 1.00. H3/H4/H5 fail; the learned-reporter line is closed at this
+representation. See
+[`experiments/0164-shared-reporter`](../experiments/0164-shared-reporter/summary.md).
+
 ## Known pitfalls
 
-- The nearest-failed report rule is fixed; a learned reporter is untested.
+- The nearest-failed report rule remains stronger than the learned tuple critic
+  (0164).
 - Map distances for reported targets are known; this is not local sensing.
 - No action-level messages; reports are automatic.
 - No exploration-aware reporter; unseen targets remain a gap.
@@ -78,7 +87,8 @@ Communication cost vs union-local: **16.0**; full-view gap: **30.8**.
 
 ## Next
 
-1. A learned reporter is a new pre-registration.
+1. A different communication objective or graph/uncertainty-aware assignment is
+   a new pre-registration.
 2. A per-crew observation + action-level message task is a separate contract.
 3. A freeze decision requires a separate review.
 

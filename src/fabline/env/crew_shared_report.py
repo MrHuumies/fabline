@@ -96,6 +96,15 @@ class ReportChannelSharedCrewEnv(LocalViewSharedCrewEnv):
         info["reports"] = list(self.reports)
         return self._overlay(observation), info
 
+    def clone(self) -> ReportChannelSharedCrewEnv:
+        base = super().clone()
+        clone = object.__new__(ReportChannelSharedCrewEnv)
+        clone.__dict__ = dict(base.__dict__)
+        clone.local_crew = self.local_crew
+        clone.radius = self.radius
+        clone.reports = list(self.reports)
+        return clone
+
     def step(
         self, action: tuple[int, int, int] | int
     ) -> tuple[np.ndarray, float, bool, bool, dict[str, Any]]:
