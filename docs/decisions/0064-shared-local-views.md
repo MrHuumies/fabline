@@ -27,13 +27,14 @@ Add `factory.power.crew-shared-local.v1` as a task-layer Phase 2a diagnostic:
 
 The audit is positive: local assigned **69.6 / 0.80**, local greedy 53.6 / 0.68,
 single 26.8 / 0.28, full-view assigned 84.4 / 1.00, information gap **14.8**.
-H1–H3 pass.
+H1–H3 pass. Learned local movement (0160) is at parity: 69.6 / 0.80.
 
 ## Consequences
 
 - Local views create a measurable information cost; the task is valid.
 - A full-view oracle must not be reported as a local baseline.
-- No learned local policy yet; Phase 2b report channel is deferred.
+- Learned local movement is at parity; a learned local assignment and Phase 2b
+  report channel are deferred.
 - Phase 1 remains diagnostic; `factory-v0.6` and the frozen ladder unchanged.
 - A learned local policy or Phase 2b is a new pre-registration.
 

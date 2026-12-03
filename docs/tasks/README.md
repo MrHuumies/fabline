@@ -24,7 +24,7 @@ is complete and its splits are audited.
 | [Assembly recipe intervention](assembly-intervention.md) | `factory-v0.5` | frozen |
 | [Sequential crew repair](crew-sequential.md) | `factory-v0.6` | frozen challenge; assignment hybrid partial (0142) |
 | [Sequential three-crew shared repair](crew-shared-sequential.md) | diagnostic | Phase 1 audit positive (0149); slot critic positive (0154); learned movement positive (0157); 40-seed stable (0158); scope review: no freeze (0063) |
-| [Local-view shared repair bay](crew-shared-local.md) | diagnostic | Phase 2a audit positive (0159); no learned local policy; no freeze |
+| [Local-view shared repair bay](crew-shared-local.md) | diagnostic | Phase 2a audit positive (0159); learned local movement parity (0160); no freeze |
 | [Terrain-aware sequential crews](crew-terrain.md) | diagnostic | terrain end-to-end positive but partial (0143); no freeze |
 | [Path-shift throughput](path-shift.md) | `factory-v0.7` | frozen standard |
 | [Merge-topology throughput](merge-topology.md) | `factory-v0.7` | frozen challenge |

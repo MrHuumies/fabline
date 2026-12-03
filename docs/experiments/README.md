@@ -281,5 +281,7 @@ The current frozen benchmark is documented separately in
 
 - [0159 — Local-view shared repair bay](0159-shared-local/summary.md) — positive audit; local assigned 69.6/0.80 vs full oracle 84.4/1.00, gap 14.8; no freeze.
 
+- [0160 — Learned local movement on the shared bay](0160-shared-local-movement/summary.md) — positive baseline; 69.6/0.80 at parity with local assigned; all gates pass.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

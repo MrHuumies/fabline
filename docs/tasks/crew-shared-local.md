@@ -2,8 +2,8 @@
 
 - **Task ID:** `factory.power.crew-shared-local.v1`
 - **Version:** 0.1.0
-- **Status:** Phase 2a audit positive (0159); no learned local policy; no frozen
-  benchmark
+- **Status:** Phase 2a audit positive (0159); learned local movement parity
+  (0160); no frozen benchmark
 - **World:** `factory-0.1.0` + wired power (task-layer crews)
 - **Owner:** FABLINE
 - **Date:** 2026-12-03
@@ -66,19 +66,30 @@ Information gap: **14.8**.
 | H4 replay/hash | frozen hash unchanged | pass |
 | H5 cost | seeds/episodes/radius reported | pass |
 
+## Learned local movement (0160)
+
+A terrain-aware local move classifier with scripted local assignment/slot scores
+69.6 / 0.80, matching local assigned 69.6 / 0.80, beating local greedy
+53.6 / 0.68, and trailing the full-view oracle 84.4 / 1.00. All six gates pass;
+the 100-episode pilot (76.8) was optimistic. The 14.8-point information gap
+remains. See
+[`experiments/0160-shared-local-movement`](../experiments/0160-shared-local-movement/summary.md).
+
 ## Known pitfalls
 
 - Radius 10 is a design choice; do not tune it after the audit.
 - Target positions are known; only status/progress is local. This is a sensor
   task, not a search task.
 - Full-view assigned is privileged; do not compare it as a local baseline.
-- No learned local policy yet; Phase 2b report channel is deferred.
+- Learned local movement matches but does not improve local assigned; Phase 2b
+  report channel is deferred.
 - Task-layer only; not canonical world state.
 - Not part of the frozen ladder.
 
 ## Next
 
-1. A learned local policy is a new pre-registration.
+1. A learned local assignment or Phase 2b report channel is a new
+   pre-registration.
 2. Phase 2b report channel is a separate scope decision.
 3. A freeze decision requires a separate review and explicit approval.
 
