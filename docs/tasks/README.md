@@ -23,9 +23,9 @@ is complete and its splits are audited.
 | [Assembly BOM forecast](assembly-bom.md) | `factory-v0.5` | frozen |
 | [Assembly recipe intervention](assembly-intervention.md) | `factory-v0.5` | frozen |
 | [Sequential crew repair](crew-sequential.md) | `factory-v0.6` | frozen challenge; assignment hybrid partial (0142) |
-| [Sequential three-crew shared repair](crew-shared-sequential.md) | diagnostic | Phase 1 audit positive (0149); slot critic positive (0154); learned movement positive (0157); 40-seed stable (0158); scope review: no freeze (0063) |
-| [Local-view shared repair bay](crew-shared-local.md) | diagnostic | Phase 2a audit positive (0159); local movement parity (0160); local assignment negative (0161); report memory control (0162); no freeze |
-| [Per-crew report channel](crew-shared-report.md) | diagnostic | Phase 2c audit positive (0163); learned reporter negative (0164); no freeze |
+| [Sequential three-crew shared repair](crew-shared-sequential.md) | diagnostic | Phase 1 audit positive (0149); slot critic (0154) and movement (0157) positive; 40-seed stable (0158); line closed diagnostic (0066) |
+| [Local-view shared repair bay](crew-shared-local.md) | diagnostic | Phase 2a valid (0159); movement parity (0160); assignment negative (0161); report memory control (0162); line closed diagnostic (0066) |
+| [Per-crew report channel](crew-shared-report.md) | diagnostic | Phase 2c valid (0163); learned reporter negative (0164); line closed diagnostic (0066) |
 | [Terrain-aware sequential crews](crew-terrain.md) | diagnostic | terrain end-to-end positive but partial (0143); no freeze |
 | [Path-shift throughput](path-shift.md) | `factory-v0.7` | frozen standard |
 | [Merge-topology throughput](merge-topology.md) | `factory-v0.7` | frozen challenge |

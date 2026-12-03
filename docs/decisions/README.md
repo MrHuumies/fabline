@@ -66,3 +66,4 @@ Architecture decision records. New behavior or scope changes need an ADR.
 - [0063 — Shared-bay scope review: no Phase 1 freeze](0063-shared-bay-scope.md) — accepted; diagnostic; freeze criteria unmet; no freeze.
 - [0064 — Local-view shared repair bay Phase 2a](0064-shared-local-views.md) — accepted; 0159 audit positive; no freeze.
 - [0065 — Per-crew report channel Phase 2c](0065-shared-report-channel.md) — accepted; 0163 audit positive; no freeze.
+- [0066 — Close the shared-bay method line](0066-close-shared-bay-line.md) — accepted; diagnostic; no freeze; no further head variants.

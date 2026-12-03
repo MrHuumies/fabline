@@ -8,6 +8,7 @@
 - **World:** `factory-0.1.0` + wired power (task-layer crews)
 - **Owner:** FABLINE
 - **Date:** 2026-12-03
+- **Closeout:** [`0066-close-shared-bay-line.md`](../decisions/0066-close-shared-bay-line.md)
 - **RFC:** [`0044-shared-local-views.md`](../rfcs/0044-shared-local-views.md)
 - **ADR:** [`0064-shared-local-views.md`](../decisions/0064-shared-local-views.md)
 - **Related:** Phase 1 `crew-shared-sequential.md`, experiments 0149–0159

@@ -10,6 +10,7 @@
 - **World:** `factory-0.1.0` + wired power (task-layer crews)
 - **Owner:** FABLINE
 - **Date:** 2026-12-02
+- **Closeout:** [`0066-close-shared-bay-line.md`](../decisions/0066-close-shared-bay-line.md)
 - **RFC:** [`0043-shared-repair-bay.md`](../rfcs/0043-shared-repair-bay.md)
 - **ADR:** [`0062-shared-repair-bay.md`](../decisions/0062-shared-repair-bay.md)
 - **Scope review:** [`coverage-review-shared-bay.md`](../coverage-review-shared-bay.md)

@@ -47,11 +47,11 @@
 > negative (0161: 30.8/0.48), shared report memory is a control (0162), and the
 > Phase 2c per-crew report channel is valid (0163: report greedy 53.6/0.68 vs
 > union 69.6/0.80, communication cost 16.0), but the learned joint reporter is
-> negative (0164: 20.8/0.20). The scope review still recommends **no Phase 1
-> freeze** (ADR 0063); a different communication objective,
-> graph/uncertainty-aware assignment, or a fully end-to-end policy is next.
-> End-to-end learned multi-agent control under partial views is the open method
-> axis.
+> negative (0164: 20.8/0.20). The shared-bay method line is **closed as
+> diagnostic** (ADR 0066); no freeze. A new game/content mechanic or a proper
+> actor-critic at a much larger budget requires a separate scope decision.
+> End-to-end learned multi-agent control under partial views remains the open
+> method axis.
 
 ## Summary
 
@@ -118,6 +118,7 @@ or a full latent graph; 0113 is the practical limit of the current graph model.
 | 0162 report memory pilot | local assigned 69.6/0.80 across ages 50–200 | control; not promoted |
 | 0163 per-crew report channel | report greedy 53.6/0.68 vs union 69.6/0.80, full 84.4/1.00 | positive audit; no learned reporter |
 | 0164 centralized joint reporter | 20.8/0.20 vs report greedy 53.6/0.68 | negative; learned-reporter line closed |
+| shared-bay closeout | Phase 1/2a/2c diagnostics; best learned hybrid | line closed (0066); no freeze |
 
 The multi-agent picture is:
 
@@ -174,6 +175,8 @@ The multi-agent picture is:
   the next communication method;
 - the learned joint reporter is negative (0164); a different communication
   objective is needed;
+- the shared-bay method line is closed as diagnostic (0066); no further head
+  variants on the recorded budgets;
 - no result justifies a general multi-agent claim.
 
 ## Generative status

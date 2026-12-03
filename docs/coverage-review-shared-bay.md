@@ -1,6 +1,6 @@
 # Scope review — three-crew shared repair bay
 
-- **Status:** complete; recommendation: **do not freeze Phase 1**
+- **Status:** complete; **line closed as diagnostic (ADR 0066); no freeze**
 - **Date:** 2026-12-03
 - **Task:** `factory.power.crew-shared-sequential.v1`
 - **Related:** RFC 0043, ADR 0062, ADR 0063,
@@ -9,6 +9,15 @@
 - **Predecessor:** `factory-v0.6` remains the frozen two-crew challenge
 
 ## Recommendation
+
+**Close the shared-bay method line as diagnostic (ADR 0066).** The task is valid
+and the 40-seed block is stable, but the best learned result is a hybrid, learned
+local assignment/reporting are negative, and the expected-summary/runner
+contract is not built. Do not freeze; do not run further head combinations on
+the recorded budgets.
+
+The detailed freeze assessment below is retained as the record.
+
 
 **Do not freeze the shared repair bay as a benchmark yet.** The 40-seed Phase 1
 block is stable and Phase 2a/2c observation contracts are valid, but the evidence
@@ -110,3 +119,9 @@ heads regress.
 2. Run a proper joint actor-critic or learned-movement slice, or scope Phase 2.
 3. Re-run this review with a 40-seed block before any freeze.
 4. Keep `factory-v0.6` frozen and `factory-v0.19` current.
+
+## Final decision
+
+The method line is closed. Phase 1/2a/2c remain diagnostic. A future freeze or
+new method needs a separate scope decision and explicit owner approval (ADR
+0066).
