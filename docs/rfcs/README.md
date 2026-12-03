@@ -46,3 +46,4 @@ One RFC per new mechanic or major world change. Use
 - [0042 — Opt-in world splitter/merger entities](0042-world-splitter-merger.md) — accepted; implementation pending.
 - [0043 — Shared repair bay for sequential crews](0043-shared-repair-bay.md) — accepted; Phase 1 implemented; 0149 baseline audit positive.
 - [0044 — Local views for the shared repair bay](0044-shared-local-views.md) — accepted; Phase 2a implemented; 0159 audit positive.
+- [0045 — Per-crew observations with a one-report channel](0045-shared-report-channel.md) — accepted; Phase 2c implemented; 0163 audit positive.

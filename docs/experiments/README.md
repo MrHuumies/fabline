@@ -287,5 +287,7 @@ The current frozen benchmark is documented separately in
 
 - [0162 — Shared report memory pilot](0162-shared-report-pilot/summary.md) — pilot control; local assigned stays 69.6/0.80 across report ages 50–200; not promoted.
 
+- [0163 — Per-crew report channel](0163-shared-report-channel/summary.md) — positive audit; report greedy 53.6/0.68 vs union 69.6/0.80, full 84.4/1.00; communication cost 16.0.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

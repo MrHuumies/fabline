@@ -11,10 +11,10 @@
 ## Recommendation
 
 **Do not freeze the shared repair bay as a benchmark yet.** The 40-seed Phase 1
-block is stable and Phase 2a local views are valid, but the evidence is still not
-a benchmark contract: the best learned results are hybrids with scripted
-assignment/slot choice, learned local assignment collapses, report memory is a
-control, and the frozen expected-summary/runner surface does not exist.
+block is stable and Phase 2a/2c observation contracts are valid, but the evidence
+is still not a benchmark contract: the best learned results are hybrids with
+scripted assignment/slot choice, learned local assignment collapses, there is no
+learned reporter, and the frozen expected-summary/runner surface does not exist.
 
 Keep it as a Phase 1 diagnostic. Revisit after one of:
 
@@ -55,6 +55,8 @@ control. Five seeds × five episodes.
 | local movement (0160) | **69.6** | **0.80** | local assignment/slot |
 | local assignment (0161) | 30.8 | 0.48 | local movement/slot |
 | report memory (0162) | 69.6 | 0.80 | local union; stale reports |
+| per-crew report greedy (0163) | 53.6 | 0.68 | one report/crew |
+| union-local assigned (0163) | 69.6 | 0.80 | current union |
 
 The 40-seed block is stable: assigned 90.9/1.00, movement 88.7/1.00 (97.6%),
 slot critic 87.25/1.00, slot gap 25.15. The best learned result is a **movement
@@ -69,7 +71,7 @@ heads regress.
 | Task valid and resource-sensitive | **pass** (0149) |
 | Scripted standard/challenge decision | **unresolved**: best learned is hybrid |
 | End-to-end learned baseline | **missing** (best is assignment/slot/movement hybrid) |
-| Phase 2 observation contract | **Phase 2a pass** (0159/0160); report memory control (0162); per-crew communication missing |
+| Phase 2 observation contract | **Phase 2a pass** (0159/0160); report memory control (0162); **Phase 2c pass** (0163) |
 | 40-seed stability block | **pass** (0158: all seven gates) |
 | Expected-summary builder | **missing** |
 | Immutable benchmark spec/card | **not created** |

@@ -29,7 +29,8 @@ The audit is positive: local assigned **69.6 / 0.80**, local greedy 53.6 / 0.68,
 single 26.8 / 0.28, full-view assigned 84.4 / 1.00, information gap **14.8**.
 H1–H3 pass. Learned local movement (0160) is at parity: 69.6 / 0.80. Learned
 local assignment (0161) is negative: 30.8 / 0.48. Shared report memory (0162) is
-a control: ages 50–200 leave local assigned at 69.6 / 0.80.
+a control: ages 50–200 leave local assigned at 69.6 / 0.80. Phase 2c adds
+per-crew observations with a one-report channel (0163): report greedy 53.6 / 0.68.
 
 ## Consequences
 
@@ -37,8 +38,8 @@ a control: ages 50–200 leave local assigned at 69.6 / 0.80.
 - A full-view oracle must not be reported as a local baseline.
 - Learned local movement is at parity; learned local assignment collapses.
   Shared report memory is a control because Phase 2a already unions current
-  views. A per-crew-observation + report task (Phase 2c) and a
-  graph/uncertainty-aware local assignment are deferred.
+  views. Phase 2c is implemented (0163); a learned reporter
+  and a graph/uncertainty-aware local assignment are deferred.
 - Phase 1 remains diagnostic; `factory-v0.6` and the frozen ladder unchanged.
 - A learned local policy or Phase 2b is a new pre-registration.
 

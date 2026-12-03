@@ -3,8 +3,8 @@
 - **Task ID:** `factory.power.crew-shared-local.v1`
 - **Version:** 0.1.0
 - **Status:** Phase 2a audit positive (0159); local movement parity (0160);
-  local assignment negative (0161); shared report memory control (0162); no
-  frozen benchmark
+  local assignment negative (0161); report memory control (0162); Phase 2c
+  report channel implemented separately (0163); no frozen benchmark
 - **World:** `factory-0.1.0` + wired power (task-layer crews)
 - **Owner:** FABLINE
 - **Date:** 2026-12-03
@@ -107,8 +107,8 @@ observations. See
 
 ## Next
 
-1. A per-crew-observation + report task (Phase 2c) or a
-   graph/uncertainty-aware local assignment is a new pre-registration.
+1. Phase 2c is implemented as `crew-shared-report.md` (0163); a learned reporter
+   or graph/uncertainty-aware local assignment is a new pre-registration.
 2. Phase 2b report channel is a separate scope decision.
 3. A freeze decision requires a separate review and explicit approval.
 
