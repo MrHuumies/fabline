@@ -301,5 +301,7 @@ The current frozen benchmark is documented separately in
 
 - [0169 — BC/DAgger on the blocked-waypoint task](0169-drone-block-bc/summary.md) — positive but saturated; BC 1.00/10.4665, DAgger 1.00/10.4665, teacher 1.00; DAgger adds no gain; no freeze.
 
+- [0170 — Offset-gap drone task](0170-drone-gap/summary.md) — spatial task positive; local 1.00/10.3715 vs PD 0.15/1.6105; BC pilot saturated; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

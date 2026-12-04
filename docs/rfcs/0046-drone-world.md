@@ -105,7 +105,10 @@ factory content.
   first sensing-dependent drone task, but it is one fixed layout.
 - Phase 3 (learned local): BC/DAgger on the blocked layout (0169) reaches 1.00
   success / 10.4665, matching the teacher; BC already saturates, so DAgger adds
-  no gain. A harder layout is needed before a challenge or freeze.
+  no gain.
+- Phase 3 (spatial): the offset-gap wall (0170, ADR 0069) is a harder task:
+  local 1.00 / 10.3715 vs target-only PD 0.15 / 1.6105. A disclosed BC pilot
+  also saturates, so it is a spatial diagnostic rather than a method challenge.
 - No benchmark freeze.
 
 Kill or rescope if:

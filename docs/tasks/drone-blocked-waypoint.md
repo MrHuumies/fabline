@@ -88,9 +88,11 @@ This is a positive baseline, not a challenge. See
 
 ## Next
 
-1. A harder layout (wall with a gap, offset obstacle, or multi-obstacle course)
-   under a new pre-registration.
-2. A limited-data or noisy-sensor variant after the layout is harder.
+1. A harder layout — see
+   [`drone-gap-waypoint.md`](drone-gap-waypoint.md); 0170 adds an offset-gap
+   wall, but its BC pilot also saturates.
+2. An observation-limited variant (delayed target/rays, sensor dropout) is the
+   next challenge.
 3. Multi-drone coverage/communication later.
 
 ## Version

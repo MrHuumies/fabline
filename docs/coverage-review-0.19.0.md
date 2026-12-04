@@ -57,9 +57,11 @@
 > sensing-dependent. The blocked-waypoint task fixes that (0168: local 1.00 vs
 > target-only PD 0.05, zero local collisions), giving the first clean sensing
 > diagnostic. BC/DAgger on it is positive but saturated (0169: BC 1.00/10.4665,
-> DAgger 1.00/10.4665, teacher 1.00; no gain), so a harder layout is needed
-> before a benchmark. There is no benchmark yet. A proper actor-critic at a much
-> larger budget remains a separate decision.
+> DAgger 1.00/10.4665, teacher 1.00; no gain). The offset-gap wall (0170) is
+> harder for target-only control (local 1.00 vs PD 0.15), but its BC pilot also
+> saturates. An observation-limited challenge is the next step before a
+> benchmark. A proper actor-critic at a much larger budget remains a separate
+> decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
 

@@ -28,8 +28,9 @@ Accept `drone` as an isolated world #2 MVP:
 
 The core and determinism/replay tests are implemented. Follow-up experiments
 add the global waypoint task (0165), BC/DAgger (0166), the first local
-range/obstacle scaffold (0167), the blocked-waypoint task (0168, ADR 0068), and
-its BC/DAgger baseline (0169). A renderer is not part of this ADR.
+range/obstacle scaffold (0167), the blocked-waypoint task (0168, ADR 0068), its
+BC/DAgger baseline (0169), and the offset-gap task (0170, ADR 0069). A renderer
+is not part of this ADR.
 
 ## Consequences
 

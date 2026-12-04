@@ -82,20 +82,20 @@ A parallel world for continuous physics, partial views, multi-agent
 coordination, robustness, calibration, offline data, and efficiency. The
 deterministic core, replay record, read-only render state, global waypoint task
 (0165), BC/DAgger baseline (0166), local range/obstacle scaffold (0167),
-blocked-waypoint task (0168), and blocked-waypoint BC/DAgger (0169) are
-implemented; there is **no benchmark** yet. See
-[`worlds/drone.md`](worlds/drone.md), RFC 0046, ADR 0067, ADR 0068.
+blocked-waypoint task (0168), blocked-waypoint BC/DAgger (0169), and offset-gap
+task (0170) are implemented; there is **no benchmark** yet. See
+[`worlds/drone.md`](worlds/drone.md), RFC 0046, ADR 0067, ADR 0068, ADR 0069.
 
 | Axis | Target |
 |---|---|
 | Continuous control | waypoint task (0165); BC/DAgger positive (0166); blocked local BC saturates (0169) |
 | Temporal / world models | next-state, rollout error, delays |
-| Partial observability | 16-ray local scaffold (0167); blocked waypoint (0168): local 1.00 vs target-only PD 0.05; BC/DAgger 1.00 but saturated (0169) |
+| Partial observability | 16-ray local scaffold (0167); blocked waypoint (0168): local 1.00 vs target-only PD 0.05; BC/DAgger 1.00 but saturated (0169); offset gap (0170): local 1.00 vs PD 0.15, BC pilot saturated |
 | Multi-agent | coverage/formation, communication, failure |
 | Robustness / OOD | wind, mass, drag, sensor shift |
 | Uncertainty / calibration | noisy sensors, model error |
 | Offline / imitation | flight logs, behavior shift; blocked local BC/DAgger saturated (0169) |
-| Planning | blocked obstacle navigation (0168); receding horizon open |
+| Planning | blocked obstacle (0168) and offset-gap wall (0170); receding horizon open |
 | Efficiency | control-loop compute, sample cost |
 
 ## Model-family map

@@ -84,8 +84,8 @@ deterministic task audit, not a generalization estimate.
 
 1. Learned local policy — BC/DAgger from the local potential teacher is 0169;
    it saturates at 1.00/10.4665.
-2. Add a second, harder layout (offset obstacle or wall with a gap) under a new
-   pre-registration.
+2. A second, harder layout — 0170 adds an offset-gap wall, but its BC pilot also
+   saturates.
 3. Keep the same seed + action + layout replay contract.
 4. Do not tune the 0168 obstacle, starts, target, rays, gains, or seeds on test.
 5. Do not freeze without a separate review.

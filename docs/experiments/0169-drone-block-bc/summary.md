@@ -80,10 +80,10 @@ audit, not a generalization estimate.
 
 ## Next
 
-1. Add a harder layout (wall with a gap, offset obstacle, or multi-obstacle
-   course) under a new pre-registration.
-2. A limited-data or noisy-sensor variant can test robustness, but only after
-   the layout is harder.
+1. A harder layout — 0170 adds an offset-gap wall (local 1.00 vs PD 0.15) but
+   its BC pilot also saturates.
+2. An observation-limited variant (delayed target/rays, sensor dropout) is the
+   next challenge.
 3. Do not tune MLP size, DAgger rounds, seeds, gains, or layout on test.
 4. Do not freeze without a separate review.
 
