@@ -1,0 +1,129 @@
+from __future__ import annotations
+
+import numpy as np
+import pytest
+
+from fabline.worlds.drone import (
+    DroneConfig,
+    DroneReplay,
+    DroneWorld,
+)
+
+
+def make_world(**kwargs: object) -> DroneWorld:
+    return DroneWorld(DroneConfig(**kwargs))  # type: ignore[arg-type]
+
+
+def test_drone_config_validation() -> None:
+    with pytest.raises(ValueError, match="width and height"):
+        DroneConfig(width=0)
+    with pytest.raises(ValueError, match="n_drones"):
+        DroneConfig(n_drones=0)
+    with pytest.raises(ValueError, match="dt and max_steps"):
+        DroneConfig(dt=0)
+    with pytest.raises(ValueError, match="obstacle_count"):
+        DroneConfig(obstacle_count=-1)
+
+
+def test_reset_is_deterministic() -> None:
+    config = DroneConfig(n_drones=3, obstacle_count=4)
+    first = DroneWorld(config)
+    second = DroneWorld(config)
+    obs_a, info_a = first.reset(1234)
+    obs_b, info_b = second.reset(1234)
+    assert np.array_equal(obs_a, obs_b)
+    assert info_a == info_b
+    assert first.state_hash() == second.state_hash()
+    assert obs_a.shape == (first.observation_size,)
+    assert len(first.feature_names) == first.observation_size
+
+
+def test_step_is_deterministic_and_isolated() -> None:
+    config = DroneConfig(n_drones=2, obstacle_count=2)
+    first = DroneWorld(config)
+    second = DroneWorld(config)
+    first.reset(99)
+    second.reset(99)
+    actions = [
+        [[0.1, -0.2], [0.0, 0.3]],
+        [[-0.4, 0.2], [0.3, -0.1]],
+        [[0.0, 0.0], [0.2, 0.2]],
+    ]
+    for step in actions:
+        first.step(step)
+        second.step(step)
+        assert first.state_hash() == second.state_hash()
+    assert first.state_hash() == second.state_hash()
+
+
+def test_replay_reproduces_state_hash() -> None:
+    config = DroneConfig(n_drones=2, obstacle_count=1)
+    world = DroneWorld(config)
+    world.reset(7)
+    actions: list[tuple[tuple[float, float], ...]] = []
+    for index in range(20):
+        step = (
+            (0.1, -0.05 if index % 2 else 0.05),
+            (-0.1, 0.0),
+        )
+        actions.append(step)
+        world.step([[x, y] for x, y in step])
+    replay = DroneReplay(seed=7, actions=tuple(actions))
+    replayed = replay.run(config)
+    assert replayed.state_hash() == world.state_hash()
+
+
+def test_replay_json_round_trip(tmp_path: object) -> None:
+    import pathlib
+
+    path = pathlib.Path(str(tmp_path)) / "replay.json"
+    replay = DroneReplay(
+        seed=5,
+        actions=(((0.0, 0.0),), (((0.1, 0.0),))),
+        metadata={"source": "test"},
+    )
+    replay.to_json(path)
+    loaded = DroneReplay.from_json(path)
+    assert loaded.seed == replay.seed
+    assert loaded.actions == replay.actions
+    assert loaded.metadata == replay.metadata
+
+
+def test_render_state_does_not_mutate() -> None:
+    world = make_world(n_drones=2)
+    world.reset(3)
+    before = world.state_hash()
+    rendered = world.render_state()
+    assert rendered["drones"]
+    assert world.state_hash() == before
+
+
+def test_large_target_radius_succeeds() -> None:
+    world = make_world(target_radius=1_000.0)
+    world.reset(11)
+    _, _, done, _, info = world.step([[0.0, 0.0]])
+    assert done is True
+    assert info["success"] is True
+
+
+def test_action_shape_and_clipping() -> None:
+    world = make_world(n_drones=2)
+    world.reset(1)
+    with pytest.raises(ValueError, match="shape"):
+        world.step([[0.0, 0.0]])
+    world.step([[10.0, -10.0], [0.0, 0.0]])
+    assert world.state is not None
+    assert all(drone.alive for drone in world.state.drones)
+
+
+def test_battery_exhaustion_terminates() -> None:
+    world = make_world(
+        battery_capacity=0.001,
+        battery_drain=10.0,
+        max_steps=100,
+    )
+    world.reset(2)
+    _, _, done, _, info = world.step([[0.0, 0.0]])
+    assert done is True
+    assert info["success"] is False
+    assert info["drones"][0]["alive"] is False

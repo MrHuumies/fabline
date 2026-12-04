@@ -76,6 +76,26 @@ ladder is:
 | Multi-agent | partial | sequential-crew challenge; local views/report negative; joint-action BC negative (0114); shallow ranker positive (0116); twin-line ranker mixed (0117); assignment hybrid positive but partial (0142); terrain end-to-end partial (0143); shared bay baseline positive (0149); factored BC negative (0150); assignment hybrid positive (0151); factored-Q pilot collapsed (0152); centralized critic mixed (0153); slot critic positive (0154); combined/co-trained pilots negative (0155/0156); learned movement positive (0157); 40-seed stable (0158); local view valid (0159); local movement parity (0160); local assignment negative (0161); report memory control (0162); report channel valid (0163); learned reporter negative (0164); line closed diagnostic (0066); one-shot shared-kit control (0148 pilot) |
 | Generative | partial | grammar feasible (0118); token n-gram/GRU negative (0119/0121); action policies positive but non-discriminating (0120/0122); functional audit below oracle (0123); action-only neural mixed (0124); structural positive (0125); graph/tree positive (0126); world junction audit splitter-positive/merger-mixed (0127); fixed-downstream ceiling positive (0128); macro ranker negative (0129); backpressure positive (0130); control env positive (0131); search negative (0132); order-aware positive but modest (0133); line closed |
 
+## World #2 — 2D drones (MVP core)
+
+A parallel world for continuous physics, partial views, multi-agent
+coordination, robustness, calibration, offline data, and efficiency. The
+deterministic core, replay record, and read-only render state are implemented;
+there is **no task baseline or benchmark** yet. See
+[`worlds/drone.md`](worlds/drone.md), RFC 0046, ADR 0067.
+
+| Axis | Target |
+|---|---|
+| Continuous control | waypoint/hover, thrust limits |
+| Temporal / world models | next-state, rollout error, delays |
+| Partial observability | local range/bearing, belief state |
+| Multi-agent | coverage/formation, communication, failure |
+| Robustness / OOD | wind, mass, drag, sensor shift |
+| Uncertainty / calibration | noisy sensors, model error |
+| Offline / imitation | flight logs, behavior shift |
+| Planning | obstacle navigation, receding horizon |
+| Efficiency | control-loop compute, sample cost |
+
 ## Model-family map
 
 | Family | Inductive bias | Current diagnostics | Where it should fail | Candidate mechanic |

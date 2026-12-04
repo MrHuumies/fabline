@@ -1,0 +1,111 @@
+# RFC 0046 — Minimal 2D drone world (world #2)
+
+- **Status:** accepted; MVP deterministic core implemented; no benchmark freeze
+- **Author:** FABLINE
+- **Date:** 2026-12-04
+- **Related:** ADR 0067, world card
+  [`drone.md`](../worlds/drone.md), [testbed](../testbed.md),
+  [coverage map](../coverage-map.md)
+- **Predecessor:** factory line is closed at its current diagnostic boundary
+  (ADR 0066); `factory-v0.19` remains the current benchmark
+
+## Summary
+
+Add a second, isolated world for continuous control, physics, partial
+observability, multi-agent coordination, robustness, calibration, planning, and
+offline data. The MVP is a **2D point-mass drone world** with continuous thrust,
+drag, wind, battery, circular obstacles, waypoint targets, deterministic
+fixed-step physics, and a portable replay record.
+
+It is not a 3D simulator, a contact/manipulation engine, a photoreal renderer, or
+a sim-to-real claim. It reuses FABLINE's five contracts, not the factory state.
+
+## Why the factory world cannot answer this
+
+The factory world is discrete, task-layer, and largely deterministic at the
+action level. It cannot produce:
+
+- continuous action/state trajectories with physics;
+- underactuated or noisy dynamics;
+- egocentric range/bearing sensor streams;
+- actuator/sensor failure and physics-parameter shift;
+- natural multi-agent formation/communication data.
+
+A parallel world is justified because these are data-generating gaps, not more
+factory content.
+
+## Contracts
+
+1. **World:** canonical `DroneState`; deterministic fixed-step transition.
+2. **Observation:** global vector in the MVP; local range/bearing adapters next.
+3. **Action:** per-drone continuous thrust vector in `[-1, 1]^2`, clipped.
+4. **Task:** target waypoint success, dense distance reward; later local-sensor
+   navigation, multi-drone coverage, robustness, offline control.
+5. **Evaluation:** seed + action replay, canonical state hash, compute cost.
+
+## MVP scope
+
+- 2D bounded plane; 1–64 drones; circular obstacles.
+- State: tick, drones (id, position, velocity, battery, alive), targets,
+  obstacles, wind, done, success, score.
+- Physics: thrust acceleration, linear drag, constant wind, battery drain,
+  bounds, obstacle collision.
+- Episode: fixed `dt`, max steps, success when every live drone is within the
+  target radius.
+- Headless core: NumPy only; no renderer import.
+- Replay: `DroneReplay` carries seed, per-step actions, metadata; replay
+  reproduces the final state hash.
+- Renderer: pure `render_state()` only; visual replay is a later client.
+
+## Determinism and human data
+
+- All randomness comes from `random.Random(seed)` on reset; no global RNG and no
+  time-seeded behavior.
+- Fixed timestep, ordered drone IDs, explicit state hash.
+- `DroneReplay` is the human-data format: seed + config version + action log +
+  metadata. A future play recorder writes the same record; the renderer never
+  mutates state.
+- Tests cover reset determinism, step determinism, interleaved-world isolation,
+  replay, and read-only render state.
+
+## Planned coverage
+
+| Axis | Target |
+|---|---|
+| Continuous control | waypoint/hover, thrust limits |
+| Temporal / world models | next-state, rollout error, delays |
+| Partial observability | local range/bearing sensors, belief state |
+| Multi-agent | coverage/formation, communication, failure |
+| Robustness / OOD | wind, mass, drag, sensor shift |
+| Uncertainty / calibration | noisy sensors, model error |
+| Offline / imitation | flight logs, behavior shift |
+| Planning | obstacle navigation, receding-horizon control |
+| Efficiency | control-loop compute, sample cost |
+
+## Phases and kill criteria
+
+- **Phase 1 (this RFC):** core + smoke + replay + determinism tests.
+- **Phase 2:** global-observation waypoint task and scripted/random baselines.
+- **Phase 3:** local-sensor navigation and multi-drone coverage.
+- **Phase 4:** robustness/offline tasks; renderer/human recording.
+
+Kill or rescope if:
+
+- scripted and learned baselines do not separate on the first task;
+- physics quirks dominate results;
+- replay/hash is not exact;
+- the world becomes 3D/contact/photoreal scope by accident.
+
+## Non-goals
+
+- Full 3D, attitude dynamics, contact, manipulation.
+- Photoreal rendering, multiplayer, progression.
+- Sim-to-real claims.
+- A benchmark freeze before a stable task and baseline.
+
+## Do not
+
+- Mix drone and factory benchmark scores.
+- Add the drone world to the frozen factory ladder.
+- Let the renderer or human recorder mutate canonical state.
+- Add neural methods before scripted and random baselines.

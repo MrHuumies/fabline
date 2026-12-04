@@ -596,11 +596,47 @@ from fabline.record.replay import validate_replay
 from fabline.record.writer import write_dataset
 from fabline.tasks.meta import manifest_meta
 from fabline.tasks.throughput import ThroughputConfig, ThroughputTask
+from fabline.worlds.drone.config import DroneConfig
+from fabline.worlds.drone.world import DroneWorld
 from fabline.worlds.factory.config import FactoryConfig, load_config
 from fabline.worlds.factory.faults import FaultConfig
 from fabline.worlds.factory.power import PowerConfig
 from fabline.worlds.factory.recipe import RecipeConfig
 from fabline.worlds.factory.world import FactoryWorld
+
+
+def cmd_drone_smoke(args: argparse.Namespace) -> int:
+    world = DroneWorld(
+        DroneConfig(
+            n_drones=args.drones,
+            obstacle_count=args.obstacles,
+            max_steps=args.steps,
+        )
+    )
+    _, info = world.reset(args.seed)
+    for _ in range(args.steps):
+        if info["done"]:
+            break
+        _, _, done, _, info = world.step(
+            [[0.0, 0.0] for _ in range(args.drones)]
+        )
+        if done:
+            break
+    print(
+        json.dumps(
+            {
+                "world": "drone",
+                "seed": args.seed,
+                "steps": args.steps,
+                "tick": info["tick"],
+                "success": info["success"],
+                "state_hash": world.state_hash(),
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
 
 
 def cmd_smoke(args: argparse.Namespace) -> int:
@@ -6268,6 +6304,16 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="fabline")
     parser.add_argument("--version", action="version", version=__version__)
     subparsers = parser.add_subparsers(dest="command", required=True)
+
+    drone_smoke = subparsers.add_parser(
+        "drone-smoke",
+        help="run a deterministic headless drone-world smoke",
+    )
+    drone_smoke.add_argument("--seed", type=int, default=0)
+    drone_smoke.add_argument("--steps", type=int, default=100)
+    drone_smoke.add_argument("--drones", type=int, default=1)
+    drone_smoke.add_argument("--obstacles", type=int, default=0)
+    drone_smoke.set_defaults(func=cmd_drone_smoke)
 
     smoke = subparsers.add_parser("smoke", help="run a short deterministic factory")
     smoke.add_argument("--config", type=str, default=None)

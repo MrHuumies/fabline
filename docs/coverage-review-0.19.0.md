@@ -48,8 +48,9 @@
 > Phase 2c per-crew report channel is valid (0163: report greedy 53.6/0.68 vs
 > union 69.6/0.80, communication cost 16.0), but the learned joint reporter is
 > negative (0164: 20.8/0.20). The shared-bay method line is **closed as
-> diagnostic** (ADR 0066); no freeze. A new game/content mechanic or a proper
-> actor-critic at a much larger budget requires a separate scope decision.
+> diagnostic** (ADR 0066); no freeze. World #2 (2D drones) MVP core is
+> implemented for continuous physics/partial-view data; no benchmark yet. A
+> proper actor-critic at a much larger budget remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
 
