@@ -53,9 +53,11 @@
 > audit is positive (0165: PD 1.00 success vs hover/random 0, replay exact), and
 > BC/DAgger is positive (0166: BC 0.90, DAgger 1.00/10.31046 matching PD). The
 > local 16-ray/obstacle audit passes its gates (0167: local 0.70 vs global
-> oracle 0.75), but target-only PD is stronger at 0.85, so partial observability
-> is not yet a discriminator. There is no learned local policy or benchmark yet.
-> A proper actor-critic at a much larger budget remains a separate decision.
+> oracle 0.75), but target-only PD is stronger at 0.85, so that layout is not
+> sensing-dependent. The blocked-waypoint task fixes that (0168: local 1.00 vs
+> target-only PD 0.05, zero local collisions), giving the first clean sensing
+> diagnostic. There is no learned local policy or benchmark yet. A proper
+> actor-critic at a much larger budget remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
 

@@ -3,8 +3,8 @@
 - **World ID:** `drone`
 - **Version:** 0.1.0
 - **Status:** MVP deterministic core + waypoint task (0165) + BC/DAgger
-  baseline (0166) + local range/obstacle audit (0167); no benchmark; renderer
-  pending
+  baseline (0166) + local range/obstacle audit (0167) + blocked-waypoint task
+  (0168); no benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md)
@@ -57,7 +57,8 @@ offline data. It is a parallel world, not a factory benchmark.
 - metadata (source, operator, notes).
 
 A future human-play recorder writes the same format; the renderer reads
-`render_state()` and never mutates state. The replay format is the contract for
+`render_state()` and never mutates state. Task layouts are task-layer content;
+0168 stores its layout in replay metadata. The replay format is the contract for
 human demonstrations.
 
 ## First task — global waypoint (0165)
@@ -76,6 +77,15 @@ so this is a valid local-sensor scaffold, not yet a partial-observability
 discriminator. There is no learned local policy. See
 [`tasks/drone-local-waypoint.md`](../tasks/drone-local-waypoint.md).
 
+## Third task — blocked waypoint (0168)
+
+One large circular obstacle sits on the direct route. Target-only PD reaches only
+0.05 success and collides on 0.95 of seeds; the 16-ray local potential controller
+reaches 1.00 success with zero collisions. This is the first sensing-dependent
+drone task and a clean diagnostic, but it is one fixed layout with a scripted
+controller. There is no learned local policy. See
+[`tasks/drone-blocked-waypoint.md`](../tasks/drone-blocked-waypoint.md).
+
 ## CLI
 
 ```bash
@@ -84,17 +94,18 @@ discriminator. There is no learned local policy. See
 .venv/bin/python -m fabline drone-waypoint --out results/drone-waypoint
 .venv/bin/python -m fabline drone-bc --out results/drone-bc
 .venv/bin/python -m fabline drone-local --out results/drone-local
+.venv/bin/python -m fabline drone-block --out results/drone-block
 ```
 
 ## Planned tasks
 
 1. global waypoint/hover control — done (0165/0166);
-2. local range/bearing navigation — scaffold only (0167); needs a
-   sensing-dependent layout;
-3. multi-drone coverage/formation with communication;
-4. wind/mass/sensor robustness;
-5. offline flight-log control;
-6. next-state/world model.
+2. local range/bearing navigation — scaffold (0167) and blocked layout (0168);
+3. learned local control on the blocked layout;
+4. multi-drone coverage/formation with communication;
+5. wind/mass/sensor robustness;
+6. offline flight-log control;
+7. next-state/world model.
 
 ## Non-goals
 
@@ -110,5 +121,8 @@ discriminator. There is no learned local policy. See
 - No sensor noise/delay in the MVP.
 - The 0167 local task is not yet a sensing discriminator: sparse obstacles let
   target-only PD outperform local potential.
+- The 0168 blocked task is one fixed layout; it is not a general obstacle-course
+  or planning benchmark.
+- No learned local policy yet.
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

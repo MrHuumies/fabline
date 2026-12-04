@@ -78,10 +78,10 @@ adding a learned local policy or multi-agent coverage.
 
 ## Next
 
-1. A sensing-dependent layout (corridor, wall with a gap, or blocked direct
-   path) under a new pre-registration.
-2. A learned local policy only after the layout separates target-only from
-   obstacle-aware control.
+1. A sensing-dependent layout — see
+   [`drone-blocked-waypoint.md`](drone-blocked-waypoint.md); 0168 separates
+   target-only PD (0.05) from local potential (1.00).
+2. A learned local policy on the blocked layout under a new pre-registration.
 3. Multi-drone coverage/communication after the single-drone local task is
    stable.
 

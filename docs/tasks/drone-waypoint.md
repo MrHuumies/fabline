@@ -78,7 +78,9 @@ scaffold is now 0167. See
 1. Local range/bearing sensors and obstacles — see
    [`drone-local-waypoint.md`](drone-local-waypoint.md); the first audit passes
    its gates but is not yet a sensing discriminator.
-2. A sensing-dependent obstacle layout under a new pre-registration.
+2. A sensing-dependent obstacle layout — see
+   [`drone-blocked-waypoint.md`](drone-blocked-waypoint.md); 0168 separates
+   target-only PD (0.05) from local potential (1.00).
 3. Multi-drone coverage/communication after the single-drone local task is
    stable.
 

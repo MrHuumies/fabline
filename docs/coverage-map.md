@@ -81,20 +81,20 @@ ladder is:
 A parallel world for continuous physics, partial views, multi-agent
 coordination, robustness, calibration, offline data, and efficiency. The
 deterministic core, replay record, read-only render state, global waypoint task
-(0165), BC/DAgger baseline (0166), and local range/obstacle scaffold (0167) are
-implemented; there is **no benchmark** yet. See
-[`worlds/drone.md`](worlds/drone.md), RFC 0046, ADR 0067.
+(0165), BC/DAgger baseline (0166), local range/obstacle scaffold (0167), and
+blocked-waypoint task (0168) are implemented; there is **no benchmark** yet. See
+[`worlds/drone.md`](worlds/drone.md), RFC 0046, ADR 0067, ADR 0068.
 
 | Axis | Target |
 |---|---|
 | Continuous control | waypoint task (0165); BC/DAgger positive (0166) |
 | Temporal / world models | next-state, rollout error, delays |
-| Partial observability | 16-ray local scaffold (0167); gates pass but target-only PD 0.85 > local 0.70, so not yet a sensing discriminator |
+| Partial observability | 16-ray local scaffold (0167); blocked waypoint (0168): local 1.00 vs target-only PD 0.05, first sensing-dependent task; no learned local policy |
 | Multi-agent | coverage/formation, communication, failure |
 | Robustness / OOD | wind, mass, drag, sensor shift |
 | Uncertainty / calibration | noisy sensors, model error |
 | Offline / imitation | flight logs, behavior shift |
-| Planning | obstacle navigation, receding horizon |
+| Planning | blocked obstacle navigation (0168); receding horizon open |
 | Efficiency | control-loop compute, sample cost |
 
 ## Model-family map

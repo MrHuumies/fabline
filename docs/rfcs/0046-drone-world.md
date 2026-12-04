@@ -98,7 +98,12 @@ factory content.
   baseline matches PD, so the global task is saturated.
 - Phase 3 (first slice): 16-ray local sensor and obstacle-clearance audit (0167)
   passes its gates, but target-only PD is stronger (0.85 vs 0.70). It is a valid
-  local-sensor scaffold, **not yet a partial-observability discriminator**.
+  local-sensor scaffold, not yet a partial-observability discriminator.
+- Phase 3 (blocked layout): `world.drone.blocked-waypoint.v1` (0168, ADR 0068)
+  places a large obstacle on the route. Local potential reaches 1.00 success vs
+  target-only PD 0.05, with zero local collisions; replay is exact. This is the
+  first sensing-dependent drone task, but it is one fixed layout and has no
+  learned policy.
 - No benchmark freeze.
 
 Kill or rescope if:

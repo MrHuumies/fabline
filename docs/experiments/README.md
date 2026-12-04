@@ -297,5 +297,7 @@ The current frozen benchmark is documented separately in
 
 - [0167 — Local range/bearing drone waypoint](0167-drone-local/summary.md) — gates pass; local potential 0.70/7.2991 vs global oracle 0.75/7.7867, but target-only PD 0.85; not a sensing discriminator; no freeze.
 
+- [0168 — Blocked-waypoint drone task](0168-drone-blocked/summary.md) — sensing-dependent; local potential 1.00/10.4665 vs target-only PD 0.05/0.7047, zero local collisions; no learned local policy; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
