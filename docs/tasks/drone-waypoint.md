@@ -2,7 +2,8 @@
 
 - **Task ID:** `world.drone.waypoint.v1`
 - **Version:** 0.1.0
-- **Status:** task audit positive (0165); no learned policy; no frozen benchmark
+- **Status:** task audit positive (0165); BC/DAgger positive (0166); no frozen
+  benchmark
 - **World:** `drone` world #2 (2D point-mass)
 - **Owner:** FABLINE
 - **Date:** 2026-12-04
@@ -54,10 +55,19 @@ observability, or multiple agents.
 | H4 replay/hash | exact | pass |
 | H5 cost | seeds/steps reported | pass |
 
+## Learned baseline (0166)
+
+BC 64×64: 0.90 success / 9.2723 score / 428.2 steps. Two DAgger rounds: 1.00 /
+10.31046 / 366.1 steps, equal to PD 1.00 / 10.31046 / 364.6; replay exact. All
+seven gates pass. The learned baseline saturates the task; obstacles/sensors are
+the next difficulty. See
+[`experiments/0166-drone-bc`](../experiments/0166-drone-bc/summary.md).
+
 ## Known pitfalls
 
 - No obstacles or wind; this is the simplest waypoint task.
-- PD is a scripted ceiling, not a learned policy.
+- PD is a scripted ceiling; BC/DAgger now matches it, so the task is a baseline,
+  not a challenge.
 - Battery can end the episode; report `alive`.
 - Point-mass/holonomic dynamics; no attitude or contact.
 - Not a benchmark; do not mix with factory scores.
@@ -65,7 +75,7 @@ observability, or multiple agents.
 
 ## Next
 
-1. Learned waypoint baseline under a new pre-registration.
+1. Local range/bearing sensors and obstacles under a new pre-registration.
 2. Local range/bearing sensors and obstacles.
 3. Multi-drone coverage/communication after the single-drone task is stable.
 

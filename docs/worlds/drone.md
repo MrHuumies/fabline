@@ -2,8 +2,8 @@
 
 - **World ID:** `drone`
 - **Version:** 0.1.0
-- **Status:** MVP deterministic core + global waypoint task audit (0165);
-  no benchmark; renderer pending
+- **Status:** MVP deterministic core + waypoint task (0165) + BC/DAgger
+  baseline (0166); no benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md)
@@ -57,9 +57,10 @@ human demonstrations.
 
 ## First task — global waypoint (0165)
 
-PD reaches 1.00 success / 10.3105 score in 364.6 steps; hover/random fail every
-seed; replay hashes match. No learned policy yet. See
-[`tasks/drone-waypoint.md`](../tasks/drone-waypoint.md).
+PD reaches 1.00 success / 10.3105 score in 364.6 steps; BC 0.90 / 9.2723;
+two DAgger rounds 1.00 / 10.31046 / 366.1, matching PD; hover/random fail every
+seed; replay hashes match. The learned baseline saturates the task; sensors and
+obstacles are next. See [`tasks/drone-waypoint.md`](../tasks/drone-waypoint.md).
 
 ## CLI
 
@@ -67,6 +68,7 @@ seed; replay hashes match. No learned policy yet. See
 .venv/bin/python -m fabline drone-smoke --seed 7 --steps 100 \
   --drones 2 --obstacles 2
 .venv/bin/python -m fabline drone-waypoint --out results/drone-waypoint
+.venv/bin/python -m fabline drone-bc --out results/drone-bc
 ```
 
 ## Planned tasks

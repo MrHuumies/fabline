@@ -293,5 +293,7 @@ The current frozen benchmark is documented separately in
 
 - [0165 — Global drone waypoint task](0165-drone-waypoint/summary.md) — positive audit; PD 1.00 success/10.3105 score, hover/random 0; no learned policy.
 
+- [0166 — Behavior cloning + DAgger on drone waypoint](0166-drone-bc/summary.md) — positive; BC 0.90/9.2723, DAgger 1.00/10.31046, PD 1.00/10.31046; all gates pass.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
