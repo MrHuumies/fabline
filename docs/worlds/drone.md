@@ -2,7 +2,8 @@
 
 - **World ID:** `drone`
 - **Version:** 0.1.0
-- **Status:** MVP deterministic core; no benchmark; renderer pending
+- **Status:** MVP deterministic core + global waypoint task audit (0165);
+  no benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md)
@@ -54,11 +55,18 @@ A future human-play recorder writes the same format; the renderer reads
 `render_state()` and never mutates state. The replay format is the contract for
 human demonstrations.
 
+## First task — global waypoint (0165)
+
+PD reaches 1.00 success / 10.3105 score in 364.6 steps; hover/random fail every
+seed; replay hashes match. No learned policy yet. See
+[`tasks/drone-waypoint.md`](../tasks/drone-waypoint.md).
+
 ## CLI
 
 ```bash
 .venv/bin/python -m fabline drone-smoke --seed 7 --steps 100 \
   --drones 2 --obstacles 2
+.venv/bin/python -m fabline drone-waypoint --out results/drone-waypoint
 ```
 
 ## Planned tasks

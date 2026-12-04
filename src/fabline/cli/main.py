@@ -251,6 +251,11 @@ from fabline.harness.crew_visibility import (
     write_crew_visibility_report,
 )
 from fabline.harness.data import load_dataset
+from fabline.harness.drone_waypoint import (
+    DroneWaypointConfig,
+    run_drone_waypoint,
+    write_drone_waypoint_report,
+)
 from fabline.harness.edge_recovery import (
     EdgeRecoveryConfig,
     run_edge_recovery,
@@ -603,6 +608,39 @@ from fabline.worlds.factory.faults import FaultConfig
 from fabline.worlds.factory.power import PowerConfig
 from fabline.worlds.factory.recipe import RecipeConfig
 from fabline.worlds.factory.world import FactoryWorld
+
+
+def cmd_drone_waypoint(args: argparse.Namespace) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    cfg = DroneWaypointConfig(
+        seeds=seeds,
+        n_drones=args.drones,
+        max_steps=args.max_steps,
+        obstacle_count=args.obstacles,
+        target_radius=args.target_radius,
+    )
+    report = run_drone_waypoint(cfg)
+    path = write_drone_waypoint_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": {
+                    name: {
+                        "score": row["mean_score"],
+                        "success": row["success_rate"],
+                        "steps": row["mean_steps"],
+                    }
+                    for name, row in report["results"].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
 
 
 def cmd_drone_smoke(args: argparse.Namespace) -> int:
@@ -6304,6 +6342,24 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="fabline")
     parser.add_argument("--version", action="version", version=__version__)
     subparsers = parser.add_subparsers(dest="command", required=True)
+
+    drone_waypoint = subparsers.add_parser(
+        "drone-waypoint",
+        help="run the global-observation drone waypoint task",
+    )
+    drone_waypoint.add_argument(
+        "--out", type=str, default="results/drone-waypoint"
+    )
+    drone_waypoint.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(110150, 110170)),
+    )
+    drone_waypoint.add_argument("--drones", type=int, default=1)
+    drone_waypoint.add_argument("--max-steps", type=int, default=1000)
+    drone_waypoint.add_argument("--obstacles", type=int, default=0)
+    drone_waypoint.add_argument("--target-radius", type=float, default=1.0)
+    drone_waypoint.set_defaults(func=cmd_drone_waypoint)
 
     drone_smoke = subparsers.add_parser(
         "drone-smoke",

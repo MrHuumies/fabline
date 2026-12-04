@@ -291,5 +291,7 @@ The current frozen benchmark is documented separately in
 
 - [0164 — Centralized joint-report critic](0164-shared-reporter/summary.md) — negative; joint reporter 20.8/0.20 vs report greedy 53.6/0.68; line closed.
 
+- [0165 — Global drone waypoint task](0165-drone-waypoint/summary.md) — positive audit; PD 1.00 success/10.3105 score, hover/random 0; no learned policy.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

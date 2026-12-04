@@ -26,6 +26,7 @@ is complete and its splits are audited.
 | [Sequential three-crew shared repair](crew-shared-sequential.md) | diagnostic | Phase 1 audit positive (0149); slot critic (0154) and movement (0157) positive; 40-seed stable (0158); line closed diagnostic (0066) |
 | [Local-view shared repair bay](crew-shared-local.md) | diagnostic | Phase 2a valid (0159); movement parity (0160); assignment negative (0161); report memory control (0162); line closed diagnostic (0066) |
 | [Per-crew report channel](crew-shared-report.md) | diagnostic | Phase 2c valid (0163); learned reporter negative (0164); line closed diagnostic (0066) |
+| [Drone global waypoint](drone-waypoint.md) | world #2 diagnostic | task audit positive (0165); no learned policy; no freeze |
 | [Terrain-aware sequential crews](crew-terrain.md) | diagnostic | terrain end-to-end positive but partial (0143); no freeze |
 | [Path-shift throughput](path-shift.md) | `factory-v0.7` | frozen standard |
 | [Merge-topology throughput](merge-topology.md) | `factory-v0.7` | frozen challenge |

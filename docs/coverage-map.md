@@ -86,7 +86,7 @@ there is **no task baseline or benchmark** yet. See
 
 | Axis | Target |
 |---|---|
-| Continuous control | waypoint/hover, thrust limits |
+| Continuous control | waypoint task audit positive (0165); no learned policy |
 | Temporal / world models | next-state, rollout error, delays |
 | Partial observability | local range/bearing, belief state |
 | Multi-agent | coverage/formation, communication, failure |
