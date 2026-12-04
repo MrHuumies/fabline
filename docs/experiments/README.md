@@ -307,5 +307,9 @@ The current frozen benchmark is documented separately in
 
 - [0172 — Target-search drone task](0172-drone-search/summary.md) — partial-observation task positive; search 1.00/10.3715, target hidden 20/20; BC pilot not promoted; no freeze.
 
+- [0173 — Randomized-target search task](0173-drone-random-search/summary.md) — search task positive; sweep 1.00/10.3918, target hidden 20/20; no freeze.
+
+- [0174 — BC/DAgger on randomized-target search](0174-drone-random-search-bc/summary.md) — BC 0.05 → DAgger 1.00; strongest world #2 separation; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

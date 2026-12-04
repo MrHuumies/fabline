@@ -115,6 +115,9 @@ factory content.
   (0172, ADR 0070). The search policy is 1.00 / 10.3715 and the target is hidden
   at reset on all seeds. A full-data BC pilot saturates; no separate method
   experiment was promoted.
+- Phase 3 (randomized search): target y is random and the policy must sweep
+  (0173, ADR 0071). Sweep is 1.00 / 10.3918; BC is 0.05 and DAgger recovers to
+  1.00 (0174). This is the strongest BC/DAgger separation in world #2.
 - No benchmark freeze.
 
 Kill or rescope if:

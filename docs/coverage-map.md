@@ -83,20 +83,21 @@ coordination, robustness, calibration, offline data, and efficiency. The
 deterministic core, replay record, read-only render state, global waypoint task
 (0165), BC/DAgger baseline (0166), local range/obstacle scaffold (0167),
 blocked-waypoint task (0168), blocked-waypoint BC/DAgger (0169), offset-gap task
-(0170), limited-data gap BC/DAgger (0171), and target-search task (0172) are
-implemented; there is **no benchmark** yet. See
-[`worlds/drone.md`](worlds/drone.md), RFC 0046, ADR 0067–0070.
+(0170), limited-data gap BC/DAgger (0171), target-search task (0172), randomized-
+target search (0173), and randomized-target BC/DAgger (0174) are implemented;
+there is **no benchmark** yet. See [`worlds/drone.md`](worlds/drone.md),
+RFC 0046, ADR 0067–0071.
 
 | Axis | Target |
 |---|---|
 | Continuous control | waypoint task (0165); BC/DAgger positive (0166); blocked local BC saturates (0169) |
 | Temporal / world models | next-state, rollout error, delays |
-| Partial observability | 16-ray local scaffold (0167); blocked waypoint (0168): local 1.00 vs PD 0.05; offset gap (0170): local 1.00 vs PD 0.15; target hidden beyond 30 units (0172): search 1.00, hidden 20/20 |
+| Partial observability | local scaffold (0167); blocked (0168): local 1.00 vs PD 0.05; offset gap (0170): local 1.00 vs PD 0.15; target hidden (0172): search 1.00, hidden 20/20; random target (0173): sweep 1.00, hidden 20/20 |
 | Multi-agent | coverage/formation, communication, failure |
 | Robustness / OOD | wind, mass, drag, sensor shift |
 | Uncertainty / calibration | noisy sensors, model error |
-| Offline / imitation | full-data BC saturates (0169); limited-data BC 0.60 → DAgger 1.00 (0171); limited budget unstable |
-| Planning | blocked obstacle (0168), offset-gap wall (0170), target search (0172); receding horizon open |
+| Offline / imitation | full-data BC saturates (0169); limited-data BC 0.60 → DAgger 1.00 (0171); randomized search BC 0.05 → DAgger 1.00 (0174) |
+| Planning | blocked obstacle (0168), offset-gap wall (0170), target search (0172), randomized sweep (0173); receding horizon open |
 | Efficiency | control-loop compute, sample cost |
 
 ## Model-family map

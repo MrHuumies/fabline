@@ -30,8 +30,9 @@ The core and determinism/replay tests are implemented. Follow-up experiments
 add the global waypoint task (0165), BC/DAgger (0166), the first local
 range/obstacle scaffold (0167), the blocked-waypoint task (0168, ADR 0068), its
 BC/DAgger baseline (0169), the offset-gap task (0170, ADR 0069), and its
-limited-data BC/DAgger baseline (0171), and the target-search task (0172,
-ADR 0070). A renderer is not part of this ADR.
+limited-data BC/DAgger baseline (0171), the target-search task (0172, ADR 0070),
+and randomized-target search/BC (0173/0174, ADR 0071). A renderer is not part of
+this ADR.
 
 ## Consequences
 

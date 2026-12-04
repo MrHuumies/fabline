@@ -5,8 +5,8 @@
 - **Status:** MVP deterministic core + waypoint task (0165) + BC/DAgger
   baseline (0166) + local range/obstacle audit (0167) + blocked-waypoint task
   (0168) + blocked-waypoint BC/DAgger (0169) + offset-gap task (0170) +
-  limited-data gap BC/DAgger (0171) + target-search task (0172); no benchmark;
-  renderer pending
+  limited-data gap BC/DAgger (0171) + target-search task (0172) +
+  randomized-target search/BC (0173/0174); no benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md)
@@ -108,6 +108,16 @@ comparison only. A full-data BC pilot saturates, so this is a POMDP diagnostic,
 not a method challenge. See
 [`tasks/drone-target-search.md`](../tasks/drone-target-search.md).
 
+## Sixth task — randomized-target search (0173/0174)
+
+The target y is random in [20,80] and hidden beyond 30 units. The observation-
+limited sweep policy reaches 1.00 / 10.3918 / 483.8; the target is hidden at
+reset on all seeds. Feedforward BC fails at 0.05, while two DAgger rounds ×50
+recover 1.00 / 10.3918 / 480.5. This is the strongest BC/DAgger separation in
+world #2, but the learned policy is still feedforward; do not claim recurrence
+is required. See
+[`tasks/drone-random-search.md`](../tasks/drone-random-search.md).
+
 ## CLI
 
 ```bash
@@ -121,6 +131,8 @@ not a method challenge. See
 .venv/bin/python -m fabline drone-gap --out results/drone-gap
 .venv/bin/python -m fabline drone-gap-bc --out results/drone-gap-bc
 .venv/bin/python -m fabline drone-search --out results/drone-search
+.venv/bin/python -m fabline drone-random-search --out results/drone-random-search
+.venv/bin/python -m fabline drone-random-search-bc --out results/drone-random-search-bc
 ```
 
 ## Planned tasks
@@ -131,11 +143,12 @@ not a method challenge. See
 4. harder spatial layout — offset-gap wall (0170);
 5. limited-data BC/DAgger — done, 0.60 → 1.00 (0171);
 6. target search — partial observation, hidden target (0172);
-7. randomized/multi-target search;
-8. multi-drone coverage/formation with communication;
-9. wind/mass/sensor robustness;
-10. offline flight-log control;
-11. next-state/world model.
+7. randomized-target search — done; BC 0.05 → DAgger 1.00 (0173/0174);
+8. frame-stack/recurrent comparison, multi-target search;
+9. multi-drone coverage/formation with communication;
+10. wind/mass/sensor robustness;
+11. offline flight-log control;
+12. next-state/world model.
 
 ## Non-goals
 
@@ -159,5 +172,7 @@ not a method challenge. See
 - Limited-data BC is unstable; do not infer a scaling law.
 - The target-search task hides the target beyond 30 units (0172); full-data BC
   still saturates. It is one fixed layout, not a general search benchmark.
+- Randomized-target search (0173/0174) produces a strong BC/DAgger separation,
+  but the learned policy is feedforward; an explicit memory comparison is open.
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

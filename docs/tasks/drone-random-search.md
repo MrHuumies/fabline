@@ -1,0 +1,99 @@
+# Task card — drone randomized-target search
+
+- **Task ID:** `world.drone.random-search.v1`
+- **Version:** 0.1.0
+- **Status:** partial-observation search task positive (0173); BC 0.05 → DAgger
+  1.00 (0174); no benchmark freeze
+- **World:** `drone` world #2 (2D point-mass)
+- **Owner:** FABLINE
+- **Date:** 2026-12-05
+- **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
+- **ADR:** [`0070-drone-target-search.md`](../decisions/0070-drone-target-search.md),
+  [`0071-drone-random-search.md`](../decisions/0071-drone-random-search.md)
+- **World card:** [`drone.md`](../worlds/drone.md)
+
+## Phenomenon
+
+A drone must pass through an offset gap and find a target whose vertical
+position is randomized. The target offset is hidden until the drone is within a
+limited beacon range, so the policy must sweep the right-side region.
+
+## Contract
+
+- 1 drone; 100×100 plane; dt 0.05; max 2,500 steps.
+- Offset-gap wall: x=50, gap center 40, width 12.
+- Seeded start: `x ~ U(35, 45)`, `y ~ U(10, 25)`.
+- Target: `x=82`, `y ~ U(20, 80)`; hidden when range >30.
+- Local observation: 28 features; target offsets zero while hidden.
+- Action: continuous thrust in `[-1, 1]^2`, clipped.
+- Search policy: virtual target `(100,40)` until past the wall, then `(72,40)`,
+  then vertical sweep 15–85; switch to target when visible.
+- Success: within target radius before max steps.
+- Seeds: 110150–110169; one episode per seed.
+- Layout and beacon: task-layer content; `DroneState` carries the target.
+
+## Baselines
+
+| Baseline | Rule |
+|---|---|
+| hover | zero thrust |
+| random | seeded uniform thrust |
+| pd_privileged | global target feedback (privileged) |
+| sweep | observation-limited search + sweep |
+
+## Results — 0173
+
+| Policy | Score | Success | Collision | Steps | Final distance |
+|---|---:|---:|---:|---:|---:|
+| hover | 0.0000 | 0.00 | 0.00 | 2500.0 | 56.40 |
+| random | 0.0047 | 0.00 | 0.85 | 1290.5 | 55.74 |
+| PD (privileged) | 0.5805 | 0.05 | 0.95 | 71.8 | 45.01 |
+| **sweep** | **10.3918** | **1.00** | **0.00** | **483.8** | **1.00** |
+
+Target hidden at reset: **20/20** seeds.
+
+## Gates
+
+| Gate | Threshold | 0173 |
+|---|---|---|
+| H1 sweep success | sweep ≥0.80 | pass, 1.00 |
+| H2 sweep gap | sweep ≥ random +0.50 | pass, +1.00 |
+| H3 random not trivial | random ≤0.20 | pass, 0.00 |
+| H4 target hidden at reset | 100% | pass, 1.00 |
+| H5 replay/hash | exact | pass |
+| H6 cost | seeds/steps/rays reported | pass |
+
+## Learned baseline (0174)
+
+| Policy | Score | Success | Collision | Steps |
+|---|---:|---:|---:|---:|
+| teacher sweep | 10.3918 | 1.00 | 0.00 | 483.8 |
+| BC | 0.5406 | 0.05 | 0.00 | 2398.3 |
+| **DAgger (2×50)** | **10.3918** | **1.00** | **0.00** | **480.5** |
+
+BC fails to find the target; two DAgger rounds ×50 recover teacher parity. The
+observation has no explicit sweep-direction flag, but position and velocity carry
+enough signal; this is a distribution-shift result, not proof that recurrence is
+required. See
+[`experiments/0174-drone-random-search-bc`](../experiments/0174-drone-random-search-bc/summary.md).
+
+## Known pitfalls
+
+- **One fixed layout and target distribution.** Not a general search benchmark.
+- **Privileged PD is not observation-limited.**
+- **BC failure is distribution shift.** DAgger's policy is still feedforward.
+- **No explicit sweep state in the observation.** Do not claim memory is
+  required without a frame-stack/recurrent comparison.
+- No sensor noise, delay, occlusion, or range dropouts.
+- Not a benchmark; do not mix with factory scores.
+- Do not tune target range, beacon, sweep path, rays, gains, or seeds on test.
+
+## Next
+
+1. A frame-stack or recurrent comparison to test whether explicit memory helps.
+2. A robustness/OOD variant (wind, mass, sensor bias).
+3. Multi-target or multi-drone search later.
+
+## Version
+
+`world.drone.random-search.v1` / 0.1.0. Not a frozen benchmark.

@@ -90,8 +90,10 @@ Target hidden at reset: **20/20** seeds.
 
 ## Next
 
-1. A multi-target or randomized-target search task under a new pre-registration.
-2. Or a robustness/OOD variant (wind, mass, sensor bias).
+1. Randomized-target search — see
+   [`drone-random-search.md`](drone-random-search.md); 0173 sweep 1.00,
+   BC 0.05 → DAgger 1.00 (0174).
+2. A frame-stack/recurrent or robustness/OOD variant next.
 3. Multi-drone coverage/communication later.
 
 ## Version

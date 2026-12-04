@@ -86,9 +86,9 @@ Target hidden at reset: **20/20** seeds.
 
 ## Next
 
-1. A randomized-target or multi-target search task under a new
-   pre-registration.
-2. Or a robustness/OOD variant (wind, mass, sensor bias).
+1. Randomized-target search is 0173: sweep 1.00/10.3918, hidden at reset 20/20;
+   BC 0.05 → DAgger 1.00 (0174).
+2. A frame-stack/recurrent or robustness/OOD variant next.
 3. Multi-drone coverage/communication later.
 
 ## Artifacts
