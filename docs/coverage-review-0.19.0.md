@@ -56,8 +56,10 @@
 > oracle 0.75), but target-only PD is stronger at 0.85, so that layout is not
 > sensing-dependent. The blocked-waypoint task fixes that (0168: local 1.00 vs
 > target-only PD 0.05, zero local collisions), giving the first clean sensing
-> diagnostic. There is no learned local policy or benchmark yet. A proper
-> actor-critic at a much larger budget remains a separate decision.
+> diagnostic. BC/DAgger on it is positive but saturated (0169: BC 1.00/10.4665,
+> DAgger 1.00/10.4665, teacher 1.00; no gain), so a harder layout is needed
+> before a benchmark. There is no benchmark yet. A proper actor-critic at a much
+> larger budget remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
 

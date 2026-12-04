@@ -299,5 +299,7 @@ The current frozen benchmark is documented separately in
 
 - [0168 — Blocked-waypoint drone task](0168-drone-blocked/summary.md) — sensing-dependent; local potential 1.00/10.4665 vs target-only PD 0.05/0.7047, zero local collisions; no learned local policy; no freeze.
 
+- [0169 — BC/DAgger on the blocked-waypoint task](0169-drone-block-bc/summary.md) — positive but saturated; BC 1.00/10.4665, DAgger 1.00/10.4665, teacher 1.00; DAgger adds no gain; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

@@ -2,8 +2,8 @@
 
 - **Task ID:** `world.drone.blocked-waypoint.v1`
 - **Version:** 0.1.0
-- **Status:** sensing-dependent task audit positive (0168); no learned local
-  policy; no frozen benchmark
+- **Status:** sensing-dependent task audit positive (0168); BC/DAgger positive
+  but saturated (0169); no frozen benchmark
 - **World:** `drone` world #2 (2D point-mass)
 - **Owner:** FABLINE
 - **Date:** 2026-12-04
@@ -52,6 +52,15 @@ collides; a 16-ray local range controller can steer around the obstacle.
 | PD (target-only) | 0.7047 | 0.05 | 0.95 | 125.5 | 38.01 |
 | **local potential** | **10.4665** | **1.00** | **0.00** | **539.6** | **0.99** |
 
+## Learned baseline (0169)
+
+BC 64×64 from the local potential teacher reaches **1.00 success / 10.4665 /
+526.2 steps / zero collisions**; two DAgger rounds reach **1.00 / 10.4665 /
+546.1**. The teacher is 1.00 / 10.4665 / 539.6. BC already saturates the task,
+so DAgger adds no measurable gain. All seven gates pass and replay is exact.
+This is a positive baseline, not a challenge. See
+[`experiments/0169-drone-block-bc`](../experiments/0169-drone-block-bc/summary.md).
+
 ## Gates
 
 | Gate | Threshold | 0168 |
@@ -67,7 +76,9 @@ collides; a 16-ray local range controller can steer around the obstacle.
 
 - **One fixed layout.** This is a clean diagnostic, not a general obstacle
   course or planning benchmark.
-- **The local controller is scripted.** No learned local policy exists yet.
+- **The task is saturated for BC.** The learned policy matches the scripted
+  teacher; DAgger adds no gain. Harder layout or observation limits are needed
+  for a challenge.
 - **The layout is task-layer content.** Replay needs seed + action log + layout
   config; the canonical state carries the obstacle.
 - No sensor noise, delay, occlusion, or range dropouts.
@@ -77,10 +88,9 @@ collides; a 16-ray local range controller can steer around the obstacle.
 
 ## Next
 
-1. Learned local policy (BC/DAgger from the local potential teacher) under a new
-   pre-registration.
-2. A second layout (offset obstacle or wall with a gap) after the learned
-   baseline is stable.
+1. A harder layout (wall with a gap, offset obstacle, or multi-obstacle course)
+   under a new pre-registration.
+2. A limited-data or noisy-sensor variant after the layout is harder.
 3. Multi-drone coverage/communication later.
 
 ## Version

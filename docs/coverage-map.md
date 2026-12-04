@@ -81,19 +81,20 @@ ladder is:
 A parallel world for continuous physics, partial views, multi-agent
 coordination, robustness, calibration, offline data, and efficiency. The
 deterministic core, replay record, read-only render state, global waypoint task
-(0165), BC/DAgger baseline (0166), local range/obstacle scaffold (0167), and
-blocked-waypoint task (0168) are implemented; there is **no benchmark** yet. See
+(0165), BC/DAgger baseline (0166), local range/obstacle scaffold (0167),
+blocked-waypoint task (0168), and blocked-waypoint BC/DAgger (0169) are
+implemented; there is **no benchmark** yet. See
 [`worlds/drone.md`](worlds/drone.md), RFC 0046, ADR 0067, ADR 0068.
 
 | Axis | Target |
 |---|---|
-| Continuous control | waypoint task (0165); BC/DAgger positive (0166) |
+| Continuous control | waypoint task (0165); BC/DAgger positive (0166); blocked local BC saturates (0169) |
 | Temporal / world models | next-state, rollout error, delays |
-| Partial observability | 16-ray local scaffold (0167); blocked waypoint (0168): local 1.00 vs target-only PD 0.05, first sensing-dependent task; no learned local policy |
+| Partial observability | 16-ray local scaffold (0167); blocked waypoint (0168): local 1.00 vs target-only PD 0.05; BC/DAgger 1.00 but saturated (0169) |
 | Multi-agent | coverage/formation, communication, failure |
 | Robustness / OOD | wind, mass, drag, sensor shift |
 | Uncertainty / calibration | noisy sensors, model error |
-| Offline / imitation | flight logs, behavior shift |
+| Offline / imitation | flight logs, behavior shift; blocked local BC/DAgger saturated (0169) |
 | Planning | blocked obstacle navigation (0168); receding horizon open |
 | Efficiency | control-loop compute, sample cost |
 

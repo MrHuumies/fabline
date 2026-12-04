@@ -102,8 +102,10 @@ factory content.
 - Phase 3 (blocked layout): `world.drone.blocked-waypoint.v1` (0168, ADR 0068)
   places a large obstacle on the route. Local potential reaches 1.00 success vs
   target-only PD 0.05, with zero local collisions; replay is exact. This is the
-  first sensing-dependent drone task, but it is one fixed layout and has no
-  learned policy.
+  first sensing-dependent drone task, but it is one fixed layout.
+- Phase 3 (learned local): BC/DAgger on the blocked layout (0169) reaches 1.00
+  success / 10.4665, matching the teacher; BC already saturates, so DAgger adds
+  no gain. A harder layout is needed before a challenge or freeze.
 - No benchmark freeze.
 
 Kill or rescope if:

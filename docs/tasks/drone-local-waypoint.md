@@ -81,8 +81,9 @@ adding a learned local policy or multi-agent coverage.
 1. A sensing-dependent layout — see
    [`drone-blocked-waypoint.md`](drone-blocked-waypoint.md); 0168 separates
    target-only PD (0.05) from local potential (1.00).
-2. A learned local policy on the blocked layout under a new pre-registration.
-3. Multi-drone coverage/communication after the single-drone local task is
+2. A learned local policy on the blocked layout — 0169 BC/DAgger saturates at
+   1.00/10.4665.
+3. A harder layout and multi-drone coverage after the single-drone local task is
    stable.
 
 ## Version

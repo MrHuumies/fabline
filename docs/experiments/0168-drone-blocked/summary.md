@@ -18,7 +18,8 @@
 539.6 steps with zero collisions**; target-only PD, which has no obstacle model,
 reaches only **0.05 success / 0.7047 score** and collides on 0.95 of seeds.
 Hover and random fail every seed. All six gates pass, including exact replay
-hash. There is no learned local policy and no benchmark freeze.
+hash. There is no learned local policy in this experiment; 0169 adds BC/DAgger,
+which saturates. No benchmark freeze.
 
 ## Method
 
@@ -71,8 +72,8 @@ deterministic task audit, not a generalization estimate.
   because the direct route is blocked; a local range policy succeeds.
 - **The obstacle is large and centered on the route.** It is a clean diagnostic,
   not a general obstacle-course benchmark.
-- **The local controller is scripted.** No learned local policy exists yet; the
-  next method step is BC/DAgger or RL on this layout.
+- **The local controller is scripted.** 0169 adds BC/DAgger on this layout; it
+  already saturates at teacher parity.
 - **The layout is task-layer content.** The canonical `DroneState` carries the
   obstacle; the task config and replay metadata carry the layout.
 - **Replay is exact.** The action log plus layout config reproduces the state
@@ -81,10 +82,10 @@ deterministic task audit, not a generalization estimate.
 
 ## Next
 
-1. Add a learned local policy (BC/DAgger from the local potential teacher, then
-   maybe an RL baseline) under a new pre-registration.
-2. Add a second layout (offset obstacle or wall with a gap) only after the
-   learned baseline is stable.
+1. Learned local policy — BC/DAgger from the local potential teacher is 0169;
+   it saturates at 1.00/10.4665.
+2. Add a second, harder layout (offset obstacle or wall with a gap) under a new
+   pre-registration.
 3. Keep the same seed + action + layout replay contract.
 4. Do not tune the 0168 obstacle, starts, target, rays, gains, or seeds on test.
 5. Do not freeze without a separate review.

@@ -36,7 +36,8 @@ and has no expected-summary/runner surface.
 
 - 0168 gives a clean sensing-dependent diagnostic: local 1.00 success / 10.4665
   vs PD 0.05 / 0.7047; local collisions are 0.00, PD collisions 0.95.
-- A learned local policy is now the next method step; it does not exist yet.
+- Follow-up BC/DAgger (0169) matches the teacher at 1.00 / 10.4665 but adds no
+  gain; BC already saturates. A harder layout is the next method step.
 - Replay needs the seed, action log, and layout config, not the seed and actions
   alone.
 - The layout is fixed content, not a general obstacle-course benchmark.

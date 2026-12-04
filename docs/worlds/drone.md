@@ -4,7 +4,7 @@
 - **Version:** 0.1.0
 - **Status:** MVP deterministic core + waypoint task (0165) + BC/DAgger
   baseline (0166) + local range/obstacle audit (0167) + blocked-waypoint task
-  (0168); no benchmark; renderer pending
+  (0168) + blocked-waypoint BC/DAgger (0169); no benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md)
@@ -82,8 +82,9 @@ discriminator. There is no learned local policy. See
 One large circular obstacle sits on the direct route. Target-only PD reaches only
 0.05 success and collides on 0.95 of seeds; the 16-ray local potential controller
 reaches 1.00 success with zero collisions. This is the first sensing-dependent
-drone task and a clean diagnostic, but it is one fixed layout with a scripted
-controller. There is no learned local policy. See
+drone task. BC from the teacher also reaches 1.00 / 10.4665 / 526.2, and two
+DAgger rounds do not improve it (1.00 / 10.4665 / 546.1): the fixed layout is
+saturated for this method. See
 [`tasks/drone-blocked-waypoint.md`](../tasks/drone-blocked-waypoint.md).
 
 ## CLI
@@ -95,17 +96,19 @@ controller. There is no learned local policy. See
 .venv/bin/python -m fabline drone-bc --out results/drone-bc
 .venv/bin/python -m fabline drone-local --out results/drone-local
 .venv/bin/python -m fabline drone-block --out results/drone-block
+.venv/bin/python -m fabline drone-block-bc --out results/drone-block-bc
 ```
 
 ## Planned tasks
 
 1. global waypoint/hover control — done (0165/0166);
 2. local range/bearing navigation — scaffold (0167) and blocked layout (0168);
-3. learned local control on the blocked layout;
-4. multi-drone coverage/formation with communication;
-5. wind/mass/sensor robustness;
-6. offline flight-log control;
-7. next-state/world model.
+3. learned local control on the blocked layout — done, saturated (0169);
+4. a harder layout (wall with a gap, offset/multi-obstacle course);
+5. multi-drone coverage/formation with communication;
+6. wind/mass/sensor robustness;
+7. offline flight-log control;
+8. next-state/world model.
 
 ## Non-goals
 
@@ -123,6 +126,7 @@ controller. There is no learned local policy. See
   target-only PD outperform local potential.
 - The 0168 blocked task is one fixed layout; it is not a general obstacle-course
   or planning benchmark.
-- No learned local policy yet.
+- BC saturates the blocked task (0169); DAgger adds no gain. A harder layout or
+  observation limit is needed for a challenge.
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.
