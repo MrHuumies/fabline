@@ -59,8 +59,8 @@ observability, or multiple agents.
 
 BC 64×64: 0.90 success / 9.2723 score / 428.2 steps. Two DAgger rounds: 1.00 /
 10.31046 / 366.1 steps, equal to PD 1.00 / 10.31046 / 364.6; replay exact. All
-seven gates pass. The learned baseline saturates the task; obstacles/sensors are
-the next difficulty. See
+seven gates pass. The learned baseline saturates the task; the local sensor
+scaffold is now 0167. See
 [`experiments/0166-drone-bc`](../experiments/0166-drone-bc/summary.md).
 
 ## Known pitfalls
@@ -75,9 +75,12 @@ the next difficulty. See
 
 ## Next
 
-1. Local range/bearing sensors and obstacles under a new pre-registration.
-2. Local range/bearing sensors and obstacles.
-3. Multi-drone coverage/communication after the single-drone task is stable.
+1. Local range/bearing sensors and obstacles — see
+   [`drone-local-waypoint.md`](drone-local-waypoint.md); the first audit passes
+   its gates but is not yet a sensing discriminator.
+2. A sensing-dependent obstacle layout under a new pre-registration.
+3. Multi-drone coverage/communication after the single-drone local task is
+   stable.
 
 ## Version
 

@@ -27,6 +27,7 @@ is complete and its splits are audited.
 | [Local-view shared repair bay](crew-shared-local.md) | diagnostic | Phase 2a valid (0159); movement parity (0160); assignment negative (0161); report memory control (0162); line closed diagnostic (0066) |
 | [Per-crew report channel](crew-shared-report.md) | diagnostic | Phase 2c valid (0163); learned reporter negative (0164); line closed diagnostic (0066) |
 | [Drone global waypoint](drone-waypoint.md) | world #2 diagnostic | task audit positive (0165); BC/DAgger positive (0166); no freeze |
+| [Drone local waypoint](drone-local-waypoint.md) | world #2 diagnostic | local audit passes gates (0167), but PD 0.85 > local 0.70; not a sensing discriminator; no freeze |
 | [Terrain-aware sequential crews](crew-terrain.md) | diagnostic | terrain end-to-end positive but partial (0143); no freeze |
 | [Path-shift throughput](path-shift.md) | `factory-v0.7` | frozen standard |
 | [Merge-topology throughput](merge-topology.md) | `factory-v0.7` | frozen challenge |

@@ -69,13 +69,27 @@ class DroneWorld:
             )
         obstacles: list[tuple[float, float, float]] = []
         for _ in range(cfg.obstacle_count):
-            obstacles.append(
-                (
+            for _attempt in range(200):
+                candidate = (
                     rng.uniform(margin, cfg.width - margin),
                     rng.uniform(margin, cfg.height - margin),
                     cfg.obstacle_radius,
                 )
-            )
+                if cfg.obstacle_clearance <= 0.0:
+                    obstacles.append(candidate)
+                    break
+                clear = all(
+                    np.hypot(candidate[0] - drone.x, candidate[1] - drone.y)
+                    > cfg.obstacle_clearance + candidate[2]
+                    for drone in drones
+                ) and all(
+                    np.hypot(candidate[0] - target[0], candidate[1] - target[1])
+                    > cfg.obstacle_clearance + candidate[2]
+                    for target in targets
+                )
+                if clear:
+                    obstacles.append(candidate)
+                    break
         self.state = DroneState(
             seed=seed,
             tick=0,

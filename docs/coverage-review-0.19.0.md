@@ -51,9 +51,11 @@
 > diagnostic** (ADR 0066); no freeze. World #2 (2D drones) MVP core is
 > implemented for continuous physics/partial-view data; the global waypoint task
 > audit is positive (0165: PD 1.00 success vs hover/random 0, replay exact), and
-> BC/DAgger is positive (0166: BC 0.90, DAgger 1.00/10.31046 matching PD), but
-> there is no benchmark yet. A proper actor-critic at a much larger budget
-> remains a separate decision.
+> BC/DAgger is positive (0166: BC 0.90, DAgger 1.00/10.31046 matching PD). The
+> local 16-ray/obstacle audit passes its gates (0167: local 0.70 vs global
+> oracle 0.75), but target-only PD is stronger at 0.85, so partial observability
+> is not yet a discriminator. There is no learned local policy or benchmark yet.
+> A proper actor-critic at a much larger budget remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
 

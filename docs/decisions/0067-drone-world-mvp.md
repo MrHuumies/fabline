@@ -1,6 +1,7 @@
 # ADR 0067 — Accept the 2D drone world MVP
 
-- **Status:** accepted; MVP deterministic core implemented; no benchmark freeze
+- **Status:** accepted; MVP core and first task diagnostics implemented; no
+  benchmark freeze
 - **Date:** 2026-12-04
 - **Related:** RFC 0046, [world card](../worlds/drone.md),
   [coverage map](../coverage-map.md), ADR 0066
@@ -25,8 +26,9 @@ Accept `drone` as an isolated world #2 MVP:
 - pure `render_state()` for later visual replay/human recording;
 - no benchmark freeze and no change to the factory ladder.
 
-The core and determinism/replay tests are implemented. A task baseline and a
-renderer are not part of this ADR.
+The core and determinism/replay tests are implemented. Follow-up experiments
+add the global waypoint task (0165), BC/DAgger (0166), and the first local
+range/obstacle scaffold (0167). A renderer is not part of this ADR.
 
 ## Consequences
 
@@ -43,4 +45,6 @@ renderer are not part of this ADR.
   and frozen benchmarks; high coupling.
 - **Full 3D/contact robotics MVP.** Rejected: scope and determinism cost.
 - **Data-only offline logs.** Rejected: no continuous/physics generator.
-- **Freeze a drone benchmark now.** Rejected: no task baseline or renderer.
+- **Freeze a drone benchmark now.** Rejected at the time: no task baseline or
+  renderer. The later waypoint task is saturated and the local task is not yet a
+  sensing discriminator, so the no-freeze decision still holds.

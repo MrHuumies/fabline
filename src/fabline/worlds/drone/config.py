@@ -20,6 +20,7 @@ class DroneConfig:
     target_radius: float = 1.0
     obstacle_count: int = 0
     obstacle_radius: float = 2.0
+    obstacle_clearance: float = 0.0
     drone_radius: float = 0.5
     success_bonus: float = 10.0
 
@@ -38,3 +39,5 @@ class DroneConfig:
             raise ValueError("radii must be positive")
         if self.obstacle_count < 0:
             raise ValueError("obstacle_count must be non-negative")
+        if self.obstacle_clearance < 0:
+            raise ValueError("obstacle_clearance must be non-negative")

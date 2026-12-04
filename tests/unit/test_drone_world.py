@@ -23,6 +23,27 @@ def test_drone_config_validation() -> None:
         DroneConfig(dt=0)
     with pytest.raises(ValueError, match="obstacle_count"):
         DroneConfig(obstacle_count=-1)
+    with pytest.raises(ValueError, match="obstacle_clearance"):
+        DroneConfig(obstacle_clearance=-1)
+
+
+def test_obstacle_clearance_keeps_spawns_clear() -> None:
+    config = DroneConfig(
+        n_drones=3,
+        obstacle_count=4,
+        obstacle_radius=3.0,
+        obstacle_clearance=8.0,
+    )
+    world = DroneWorld(config)
+    world.reset(110150)
+    state = world.state
+    assert state is not None
+    assert len(state.obstacles) == config.obstacle_count
+    for ox, oy, radius in state.obstacles:
+        for drone in state.drones:
+            assert np.hypot(ox - drone.x, oy - drone.y) > 8.0 + radius
+        for tx, ty in state.targets:
+            assert np.hypot(ox - tx, oy - ty) > 8.0 + radius
 
 
 def test_reset_is_deterministic() -> None:

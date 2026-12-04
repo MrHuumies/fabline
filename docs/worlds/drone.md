@@ -3,7 +3,8 @@
 - **World ID:** `drone`
 - **Version:** 0.1.0
 - **Status:** MVP deterministic core + waypoint task (0165) + BC/DAgger
-  baseline (0166); no benchmark; renderer pending
+  baseline (0166) + local range/obstacle audit (0167); no benchmark; renderer
+  pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md)
@@ -32,6 +33,10 @@ offline data. It is a parallel world, not a factory benchmark.
 - **Action:** per-drone continuous thrust vector in `[-1, 1]^2`, clipped.
 - **Observation (MVP):** global vector: tick/score, per-drone position,
   velocity, battery, alive, target offset, wind.
+- **Local observation (0167):** the same 12-feature global vector plus 16
+  normalized range rays; adapter only, not canonical state.
+- **Obstacles:** circular; spawn `obstacle_clearance` keeps them away from
+  drones and targets.
 - **Success:** every live drone within the target radius.
 - **Reward:** distance improvement plus a success bonus.
 
@@ -39,9 +44,9 @@ offline data. It is a parallel world, not a factory benchmark.
 
 - All randomness from `random.Random(seed)` on reset.
 - Fixed timestep; ordered drone IDs; no global RNG or wall clock.
-- Same seed + action log gives the same state hash.
-- Tests cover reset/step determinism, interleaved-world isolation, replay, and
-  read-only render state.
+- Same seed + action log + config gives the same state hash.
+- Tests cover reset/step determinism, obstacle-clearance determinism,
+  interleaved-world isolation, replay, ray geometry, and read-only render state.
 
 ## Replay and human data
 
@@ -59,8 +64,17 @@ human demonstrations.
 
 PD reaches 1.00 success / 10.3105 score in 364.6 steps; BC 0.90 / 9.2723;
 two DAgger rounds 1.00 / 10.31046 / 366.1, matching PD; hover/random fail every
-seed; replay hashes match. The learned baseline saturates the task; sensors and
-obstacles are next. See [`tasks/drone-waypoint.md`](../tasks/drone-waypoint.md).
+seed; replay hashes match. The learned baseline saturates the task. See
+[`tasks/drone-waypoint.md`](../tasks/drone-waypoint.md).
+
+## Second task — local range/bearing (0167)
+
+Six circular obstacles and a 16-ray local sensor. Local potential reaches 0.70
+success / 7.2991, close to the obstacle-aware global potential 0.75 / 7.7867;
+hover/random fail and replay is exact. **But target-only PD still reaches 0.85**,
+so this is a valid local-sensor scaffold, not yet a partial-observability
+discriminator. There is no learned local policy. See
+[`tasks/drone-local-waypoint.md`](../tasks/drone-local-waypoint.md).
 
 ## CLI
 
@@ -69,12 +83,14 @@ obstacles are next. See [`tasks/drone-waypoint.md`](../tasks/drone-waypoint.md).
   --drones 2 --obstacles 2
 .venv/bin/python -m fabline drone-waypoint --out results/drone-waypoint
 .venv/bin/python -m fabline drone-bc --out results/drone-bc
+.venv/bin/python -m fabline drone-local --out results/drone-local
 ```
 
 ## Planned tasks
 
-1. global waypoint/hover control;
-2. local range/bearing navigation;
+1. global waypoint/hover control — done (0165/0166);
+2. local range/bearing navigation — scaffold only (0167); needs a
+   sensing-dependent layout;
 3. multi-drone coverage/formation with communication;
 4. wind/mass/sensor robustness;
 5. offline flight-log control;
@@ -92,5 +108,7 @@ obstacles are next. See [`tasks/drone-waypoint.md`](../tasks/drone-waypoint.md).
 - Point-mass/holonomic; no attitude or contact.
 - Circular obstacles; no occlusion model yet.
 - No sensor noise/delay in the MVP.
-- No task baseline or benchmark yet.
+- The 0167 local task is not yet a sensing discriminator: sparse obstacles let
+  target-only PD outperform local potential.
+- No benchmark yet.
 - Renderer/human recording is planned, not implemented.

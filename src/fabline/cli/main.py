@@ -256,6 +256,11 @@ from fabline.harness.drone_bc import (
     run_drone_bc,
     write_drone_bc_report,
 )
+from fabline.harness.drone_local import (
+    DroneLocalConfig,
+    run_drone_local,
+    write_drone_local_report,
+)
 from fabline.harness.drone_waypoint import (
     DroneWaypointConfig,
     run_drone_waypoint,
@@ -613,6 +618,43 @@ from fabline.worlds.factory.faults import FaultConfig
 from fabline.worlds.factory.power import PowerConfig
 from fabline.worlds.factory.recipe import RecipeConfig
 from fabline.worlds.factory.world import FactoryWorld
+
+
+def cmd_drone_local(args: argparse.Namespace) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    cfg = DroneLocalConfig(
+        seeds=seeds,
+        n_drones=args.drones,
+        max_steps=args.max_steps,
+        obstacle_count=args.obstacles,
+        obstacle_radius=args.obstacle_radius,
+        obstacle_clearance=args.obstacle_clearance,
+        target_radius=args.target_radius,
+        sensor_range=args.sensor_range,
+        rays=args.rays,
+    )
+    report = run_drone_local(cfg)
+    path = write_drone_local_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": {
+                    name: {
+                        "score": row["mean_score"],
+                        "success": row["success_rate"],
+                        "steps": row["mean_steps"],
+                    }
+                    for name, row in report["results"].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
 
 
 def cmd_drone_bc(args: argparse.Namespace) -> int:
@@ -6389,6 +6431,30 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="fabline")
     parser.add_argument("--version", action="version", version=__version__)
     subparsers = parser.add_subparsers(dest="command", required=True)
+
+    drone_local = subparsers.add_parser(
+        "drone-local",
+        help="run the local range/bearing drone waypoint task",
+    )
+    drone_local.add_argument(
+        "--out", type=str, default="results/drone-local"
+    )
+    drone_local.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(110150, 110170)),
+    )
+    drone_local.add_argument("--drones", type=int, default=1)
+    drone_local.add_argument("--max-steps", type=int, default=2000)
+    drone_local.add_argument("--obstacles", type=int, default=6)
+    drone_local.add_argument("--obstacle-radius", type=float, default=3.0)
+    drone_local.add_argument(
+        "--obstacle-clearance", type=float, default=8.0
+    )
+    drone_local.add_argument("--target-radius", type=float, default=1.0)
+    drone_local.add_argument("--sensor-range", type=float, default=20.0)
+    drone_local.add_argument("--rays", type=int, default=16)
+    drone_local.set_defaults(func=cmd_drone_local)
 
     drone_bc = subparsers.add_parser(
         "drone-bc",

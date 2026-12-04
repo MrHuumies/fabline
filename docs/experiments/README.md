@@ -295,5 +295,7 @@ The current frozen benchmark is documented separately in
 
 - [0166 — Behavior cloning + DAgger on drone waypoint](0166-drone-bc/summary.md) — positive; BC 0.90/9.2723, DAgger 1.00/10.31046, PD 1.00/10.31046; all gates pass.
 
+- [0167 — Local range/bearing drone waypoint](0167-drone-local/summary.md) — gates pass; local potential 0.70/7.2991 vs global oracle 0.75/7.7867, but target-only PD 0.85; not a sensing discriminator; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

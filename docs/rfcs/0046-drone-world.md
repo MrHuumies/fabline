@@ -1,6 +1,7 @@
 # RFC 0046 — Minimal 2D drone world (world #2)
 
-- **Status:** accepted; MVP deterministic core implemented; no benchmark freeze
+- **Status:** accepted; MVP core and first task/scaffold diagnostics implemented;
+  no benchmark freeze
 - **Author:** FABLINE
 - **Date:** 2026-12-04
 - **Related:** ADR 0067, world card
@@ -37,7 +38,8 @@ factory content.
 ## Contracts
 
 1. **World:** canonical `DroneState`; deterministic fixed-step transition.
-2. **Observation:** global vector in the MVP; local range/bearing adapters next.
+2. **Observation:** global vector as the base; the local range/bearing adapter
+   is derived, not canonical state.
 3. **Action:** per-drone continuous thrust vector in `[-1, 1]^2`, clipped.
 4. **Task:** target waypoint success, dense distance reward; later local-sensor
    navigation, multi-drone coverage, robustness, offline control.
@@ -88,6 +90,16 @@ factory content.
 - **Phase 2:** global-observation waypoint task and scripted/random baselines.
 - **Phase 3:** local-sensor navigation and multi-drone coverage.
 - **Phase 4:** robustness/offline tasks; renderer/human recording.
+
+## Implementation status (2026-12-04)
+
+- Phase 1: deterministic core, canonical hash, `DroneReplay`, smoke, and tests.
+- Phase 2: global waypoint audit (0165) and BC/DAgger (0166); the learned
+  baseline matches PD, so the global task is saturated.
+- Phase 3 (first slice): 16-ray local sensor and obstacle-clearance audit (0167)
+  passes its gates, but target-only PD is stronger (0.85 vs 0.70). It is a valid
+  local-sensor scaffold, **not yet a partial-observability discriminator**.
+- No benchmark freeze.
 
 Kill or rescope if:
 
