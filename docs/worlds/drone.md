@@ -5,7 +5,8 @@
 - **Status:** MVP deterministic core + waypoint task (0165) + BC/DAgger
   baseline (0166) + local range/obstacle audit (0167) + blocked-waypoint task
   (0168) + blocked-waypoint BC/DAgger (0169) + offset-gap task (0170) +
-  limited-data gap BC/DAgger (0171); no benchmark; renderer pending
+  limited-data gap BC/DAgger (0171) + target-search task (0172); no benchmark;
+  renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md)
@@ -97,6 +98,16 @@ of seeds. Full-data BC saturates, but with only five teacher episodes BC is
 0.60 and two DAgger rounds ×5 recover 1.00 / 10.3715 (0171). See
 [`tasks/drone-gap-waypoint.md`](../tasks/drone-gap-waypoint.md).
 
+## Fifth task — target search (0172)
+
+The target offset is zeroed outside a 30-unit beacon range. An observation-only
+search policy moves toward a virtual point until the target appears, then
+switches to target attraction. It reaches 1.00 success / 10.3715 / 414.1 with
+zero collisions; the target is hidden at reset on all seeds. Privileged PD is a
+comparison only. A full-data BC pilot saturates, so this is a POMDP diagnostic,
+not a method challenge. See
+[`tasks/drone-target-search.md`](../tasks/drone-target-search.md).
+
 ## CLI
 
 ```bash
@@ -109,6 +120,7 @@ of seeds. Full-data BC saturates, but with only five teacher episodes BC is
 .venv/bin/python -m fabline drone-block-bc --out results/drone-block-bc
 .venv/bin/python -m fabline drone-gap --out results/drone-gap
 .venv/bin/python -m fabline drone-gap-bc --out results/drone-gap-bc
+.venv/bin/python -m fabline drone-search --out results/drone-search
 ```
 
 ## Planned tasks
@@ -118,11 +130,12 @@ of seeds. Full-data BC saturates, but with only five teacher episodes BC is
 3. learned local control on the blocked layout — done, saturated (0169);
 4. harder spatial layout — offset-gap wall (0170);
 5. limited-data BC/DAgger — done, 0.60 → 1.00 (0171);
-6. observation limits (delayed target/rays, sensor dropout);
-7. multi-drone coverage/formation with communication;
-8. wind/mass/sensor robustness;
-9. offline flight-log control;
-10. next-state/world model.
+6. target search — partial observation, hidden target (0172);
+7. randomized/multi-target search;
+8. multi-drone coverage/formation with communication;
+9. wind/mass/sensor robustness;
+10. offline flight-log control;
+11. next-state/world model.
 
 ## Non-goals
 
@@ -144,6 +157,7 @@ of seeds. Full-data BC saturates, but with only five teacher episodes BC is
 - The offset-gap task (0170) is harder for target-only control; full-data BC
   saturates, but limited-data BC is weak and DAgger recovers (0171).
 - Limited-data BC is unstable; do not infer a scaling law.
-- An observation limit is the next challenge.
+- The target-search task hides the target beyond 30 units (0172); full-data BC
+  still saturates. It is one fixed layout, not a general search benchmark.
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

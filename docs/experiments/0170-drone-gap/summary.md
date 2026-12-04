@@ -85,8 +85,8 @@ experiment. No benchmark freeze.
 
 1. Limited-data BC/DAgger is 0171: BC 0.60 → DAgger 1.00 with five teacher
    episodes.
-2. An observation limit (delayed target/rays, sensor dropout, or range-only
-   target bearing) remains the next challenge.
+2. Target search is 0172: the target is hidden beyond 30 units; search 1.00,
+   hidden at reset 20/20.
 3. Do not promote the full-data BC pilot; do not tune the 0170 layout.
 4. Do not freeze without a separate review.
 

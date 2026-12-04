@@ -111,6 +111,10 @@ factory content.
 - Phase 3 (data efficiency): with five teacher episodes, BC is 0.60 and two
   DAgger rounds ×5 recover 1.00 (0171). Limited-data BC is unstable, not a
   scaling law.
+- Phase 3 (target search): the target offset is hidden beyond a 30-unit beacon
+  (0172, ADR 0070). The search policy is 1.00 / 10.3715 and the target is hidden
+  at reset on all seeds. A full-data BC pilot saturates; no separate method
+  experiment was promoted.
 - No benchmark freeze.
 
 Kill or rescope if:

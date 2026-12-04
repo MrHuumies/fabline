@@ -281,6 +281,11 @@ from fabline.harness.drone_local import (
     run_drone_local,
     write_drone_local_report,
 )
+from fabline.harness.drone_search import (
+    DroneSearchConfig,
+    run_drone_search,
+    write_drone_search_report,
+)
 from fabline.harness.drone_waypoint import (
     DroneWaypointConfig,
     run_drone_waypoint,
@@ -789,6 +794,49 @@ def cmd_drone_gap_bc(args: argparse.Namespace) -> int:
     )
     report = run_drone_gap_bc(cfg, task)
     path = write_drone_gap_bc_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": {
+                    name: {
+                        "score": row["mean_score"],
+                        "success": row["success_rate"],
+                        "collision": row["collision_rate"],
+                        "steps": row["mean_steps"],
+                    }
+                    for name, row in report["results"].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_search(args: argparse.Namespace) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    cfg = DroneSearchConfig(
+        seeds=seeds,
+        max_steps=args.max_steps,
+        target_radius=args.target_radius,
+        wall_x=args.wall_x,
+        gap_center=args.gap_center,
+        gap_width=args.gap_width,
+        obstacle_radius=args.obstacle_radius,
+        obstacle_spacing=args.obstacle_spacing,
+        sensor_range=args.sensor_range,
+        rays=args.rays,
+        repulsion=args.repulsion,
+        target_sensor_range=args.target_sensor_range,
+        virtual_target=(args.virtual_x, args.virtual_y),
+        search_repulsion=args.search_repulsion,
+    )
+    report = run_drone_search(cfg)
+    path = write_drone_search_report(args.out, report)
     print(
         json.dumps(
             {
@@ -6741,6 +6789,46 @@ def build_parser() -> argparse.ArgumentParser:
     drone_gap_bc.add_argument("--rays", type=int, default=16)
     drone_gap_bc.add_argument("--repulsion", type=float, default=1.0)
     drone_gap_bc.set_defaults(func=cmd_drone_gap_bc)
+
+    drone_search = subparsers.add_parser(
+        "drone-search",
+        help="run the target-search drone waypoint task",
+    )
+    drone_search.add_argument(
+        "--out", type=str, default="results/drone-search"
+    )
+    drone_search.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(110150, 110170)),
+    )
+    drone_search.add_argument("--max-steps", type=int, default=2500)
+    drone_search.add_argument(
+        "--target-radius", type=float, default=1.0
+    )
+    drone_search.add_argument("--wall-x", type=float, default=50.0)
+    drone_search.add_argument("--gap-center", type=float, default=40.0)
+    drone_search.add_argument("--gap-width", type=float, default=12.0)
+    drone_search.add_argument(
+        "--obstacle-radius", type=float, default=3.0
+    )
+    drone_search.add_argument(
+        "--obstacle-spacing", type=float, default=5.0
+    )
+    drone_search.add_argument(
+        "--sensor-range", type=float, default=20.0
+    )
+    drone_search.add_argument("--rays", type=int, default=16)
+    drone_search.add_argument("--repulsion", type=float, default=1.0)
+    drone_search.add_argument(
+        "--target-sensor-range", type=float, default=30.0
+    )
+    drone_search.add_argument("--virtual-x", type=float, default=100.0)
+    drone_search.add_argument("--virtual-y", type=float, default=50.0)
+    drone_search.add_argument(
+        "--search-repulsion", type=float, default=4.0
+    )
+    drone_search.set_defaults(func=cmd_drone_search)
 
     drone_local = subparsers.add_parser(
         "drone-local",

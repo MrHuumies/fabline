@@ -86,9 +86,9 @@ deterministic budget audit, not a generalization estimate.
 
 ## Next
 
-1. An observation-limited task (delayed target/rays, sensor dropout, or
-   range-only target bearing) under a new pre-registration.
-2. Or a robustness/OOD variant (wind, mass, sensor bias).
+1. A target-search task — 0172 hides the target beyond 30 units; search 1.00,
+   hidden at reset 20/20.
+2. A randomized/multi-target search or robustness/OOD variant next.
 3. Do not tune MLP size, DAgger rounds, seeds, or layout on test.
 4. Do not freeze without a separate review.
 

@@ -93,9 +93,10 @@ target.
 
 ## Next
 
-1. An observation limit (delayed target/rays, sensor dropout, or range-only
-   target bearing) under a new pre-registration.
-2. Or a robustness/OOD variant (wind, mass, sensor bias).
+1. A target-search variant — see
+   [`drone-target-search.md`](drone-target-search.md); 0172 hides the target
+   beyond 30 units.
+2. A randomized/multi-target search or robustness/OOD variant next.
 3. Multi-drone coverage/communication later.
 
 ## Version

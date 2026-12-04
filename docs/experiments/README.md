@@ -305,5 +305,7 @@ The current frozen benchmark is documented separately in
 
 - [0171 — Limited-data BC/DAgger on the offset-gap task](0171-drone-gap-bc/summary.md) — positive data-efficiency result; BC 0.60 → DAgger 1.00 with 5 teacher episodes; limited-data BC unstable; no freeze.
 
+- [0172 — Target-search drone task](0172-drone-search/summary.md) — partial-observation task positive; search 1.00/10.3715, target hidden 20/20; BC pilot not promoted; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
