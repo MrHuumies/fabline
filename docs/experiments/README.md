@@ -303,5 +303,7 @@ The current frozen benchmark is documented separately in
 
 - [0170 — Offset-gap drone task](0170-drone-gap/summary.md) — spatial task positive; local 1.00/10.3715 vs PD 0.15/1.6105; BC pilot saturated; no freeze.
 
+- [0171 — Limited-data BC/DAgger on the offset-gap task](0171-drone-gap-bc/summary.md) — positive data-efficiency result; BC 0.60 → DAgger 1.00 with 5 teacher episodes; limited-data BC unstable; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

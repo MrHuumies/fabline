@@ -83,10 +83,11 @@ experiment. No benchmark freeze.
 
 ## Next
 
-1. Add an observation limit (delayed target/rays, sensor dropout, or
-   range-only target bearing) under a new pre-registration.
-2. Or add a dynamic obstacle/actuator delay variant.
-3. Do not promote the disclosed BC pilot; do not tune the 0170 layout.
+1. Limited-data BC/DAgger is 0171: BC 0.60 → DAgger 1.00 with five teacher
+   episodes.
+2. An observation limit (delayed target/rays, sensor dropout, or range-only
+   target bearing) remains the next challenge.
+3. Do not promote the full-data BC pilot; do not tune the 0170 layout.
 4. Do not freeze without a separate review.
 
 ## Artifacts

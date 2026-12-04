@@ -29,7 +29,7 @@ is complete and its splits are audited.
 | [Drone global waypoint](drone-waypoint.md) | world #2 diagnostic | task audit positive (0165); BC/DAgger positive (0166); no freeze |
 | [Drone local waypoint](drone-local-waypoint.md) | world #2 diagnostic | local audit passes gates (0167), but PD 0.85 > local 0.70; not a sensing discriminator; no freeze |
 | [Drone blocked waypoint](drone-blocked-waypoint.md) | world #2 diagnostic | sensing-dependent (0168): local 1.00 vs PD 0.05; BC/DAgger positive but saturated (0169); no freeze |
-| [Drone offset-gap waypoint](drone-gap-waypoint.md) | world #2 diagnostic | spatial task positive (0170): local 1.00 vs PD 0.15; BC pilot saturated; no freeze |
+| [Drone offset-gap waypoint](drone-gap-waypoint.md) | world #2 diagnostic | spatial task positive (0170): local 1.00 vs PD 0.15; limited-data BC 0.60 → DAgger 1.00 (0171); no freeze |
 | [Terrain-aware sequential crews](crew-terrain.md) | diagnostic | terrain end-to-end positive but partial (0143); no freeze |
 | [Path-shift throughput](path-shift.md) | `factory-v0.7` | frozen standard |
 | [Merge-topology throughput](merge-topology.md) | `factory-v0.7` | frozen challenge |

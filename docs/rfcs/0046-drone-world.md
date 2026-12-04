@@ -107,8 +107,10 @@ factory content.
   success / 10.4665, matching the teacher; BC already saturates, so DAgger adds
   no gain.
 - Phase 3 (spatial): the offset-gap wall (0170, ADR 0069) is a harder task:
-  local 1.00 / 10.3715 vs target-only PD 0.15 / 1.6105. A disclosed BC pilot
-  also saturates, so it is a spatial diagnostic rather than a method challenge.
+  local 1.00 / 10.3715 vs target-only PD 0.15 / 1.6105. Full-data BC saturates.
+- Phase 3 (data efficiency): with five teacher episodes, BC is 0.60 and two
+  DAgger rounds ×5 recover 1.00 (0171). Limited-data BC is unstable, not a
+  scaling law.
 - No benchmark freeze.
 
 Kill or rescope if:

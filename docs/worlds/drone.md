@@ -4,8 +4,8 @@
 - **Version:** 0.1.0
 - **Status:** MVP deterministic core + waypoint task (0165) + BC/DAgger
   baseline (0166) + local range/obstacle audit (0167) + blocked-waypoint task
-  (0168) + blocked-waypoint BC/DAgger (0169) + offset-gap task (0170); no
-  benchmark; renderer pending
+  (0168) + blocked-waypoint BC/DAgger (0169) + offset-gap task (0170) +
+  limited-data gap BC/DAgger (0171); no benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md)
@@ -93,8 +93,8 @@ saturated for this method. See
 A vertical wall with a gap below the target line. Local potential must find the
 opening and climb back; it reaches 1.00 success / 10.3715 / 425.6 with zero
 collisions, while target-only PD reaches only 0.15 / 1.6105 and collides on 0.85
-of seeds. A disclosed BC pilot also saturates, so this is a spatial diagnostic,
-not yet a method challenge. See
+of seeds. Full-data BC saturates, but with only five teacher episodes BC is
+0.60 and two DAgger rounds ×5 recover 1.00 / 10.3715 (0171). See
 [`tasks/drone-gap-waypoint.md`](../tasks/drone-gap-waypoint.md).
 
 ## CLI
@@ -108,6 +108,7 @@ not yet a method challenge. See
 .venv/bin/python -m fabline drone-block --out results/drone-block
 .venv/bin/python -m fabline drone-block-bc --out results/drone-block-bc
 .venv/bin/python -m fabline drone-gap --out results/drone-gap
+.venv/bin/python -m fabline drone-gap-bc --out results/drone-gap-bc
 ```
 
 ## Planned tasks
@@ -115,12 +116,13 @@ not yet a method challenge. See
 1. global waypoint/hover control — done (0165/0166);
 2. local range/bearing navigation — scaffold (0167) and blocked layout (0168);
 3. learned local control on the blocked layout — done, saturated (0169);
-4. harder spatial layout — offset-gap wall (0170), BC pilot saturated;
-5. observation limits (delayed target/rays, sensor dropout);
-6. multi-drone coverage/formation with communication;
-7. wind/mass/sensor robustness;
-8. offline flight-log control;
-9. next-state/world model.
+4. harder spatial layout — offset-gap wall (0170);
+5. limited-data BC/DAgger — done, 0.60 → 1.00 (0171);
+6. observation limits (delayed target/rays, sensor dropout);
+7. multi-drone coverage/formation with communication;
+8. wind/mass/sensor robustness;
+9. offline flight-log control;
+10. next-state/world model.
 
 ## Non-goals
 
@@ -139,7 +141,9 @@ not yet a method challenge. See
 - The 0168 blocked task is one fixed layout; it is not a general obstacle-course
   or planning benchmark.
 - BC saturates the blocked task (0169); DAgger adds no gain.
-- The offset-gap task (0170) is harder for target-only control but a disclosed
-  BC pilot also saturates. An observation limit is the next challenge.
+- The offset-gap task (0170) is harder for target-only control; full-data BC
+  saturates, but limited-data BC is weak and DAgger recovers (0171).
+- Limited-data BC is unstable; do not infer a scaling law.
+- An observation limit is the next challenge.
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

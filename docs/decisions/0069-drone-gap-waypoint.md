@@ -35,8 +35,9 @@ and has no expected-summary/runner surface.
 
 - 0170 gives a harder spatial diagnostic: local 1.00 / 10.3715 / 425.6 vs PD
   0.15 / 1.6105; local collisions 0.00, PD collisions 0.85.
-- A disclosed BC pilot also saturates (1.00 / 10.3715), so it was not promoted
-  as a separate method experiment. An observation limit is the next challenge.
+- Full-data BC saturates (1.00 / 10.3715). With five teacher episodes, BC is
+  0.60 and two DAgger rounds ×5 recover 1.00 (0171); limited-data BC is
+  unstable, not a scaling law. An observation limit is the next challenge.
 - Replay needs the seed, action log, and gap layout config.
 - The layout is fixed content, not a general obstacle-course benchmark.
 - A benchmark freeze, renderer, or multi-layout suite requires a separate

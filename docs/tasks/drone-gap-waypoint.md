@@ -2,8 +2,8 @@
 
 - **Task ID:** `world.drone.gap-waypoint.v1`
 - **Version:** 0.1.0
-- **Status:** spatial task audit positive (0170); BC pilot disclosed but
-  saturated; no benchmark freeze
+- **Status:** spatial task audit positive (0170); limited-data BC 0.60 → DAgger
+  1.00 (0171); no benchmark freeze
 - **World:** `drone` world #2 (2D point-mass)
 - **Owner:** FABLINE
 - **Date:** 2026-12-04
@@ -66,13 +66,15 @@ target.
 | H5 replay/hash | exact | pass |
 | H6 cost | seeds/steps/rays reported | pass |
 
-## Learned pilot (disclosed, not promoted)
+## Learned baselines
 
-A 64×64 BC from the local teacher reaches 1.00 / 10.3715 / 435.8; two DAgger
-rounds reach 1.00 / 10.3715 / 423.6, matching teacher 1.00 / 10.3715 / 425.6.
-The task is saturated for imitation, so no separate method experiment was
-promoted. See
-[`experiments/0170-drone-gap`](../experiments/0170-drone-gap/summary.md).
+- **100-episode pilot:** BC 1.00 / 10.3715 / 435.8; DAgger 1.00 / 10.3715 /
+  423.6, matching teacher 1.00 / 10.3715 / 425.6. The task is saturated for
+  full-data imitation, so the pilot was not promoted.
+- **5-episode experiment (0171):** BC 0.60 / 6.2240 / 1261.1; two DAgger
+  rounds ×5 recover 1.00 / 10.3715 / 417.4. This is a positive data-efficiency
+  result, not a new task difficulty. See
+  [`experiments/0171-drone-gap-bc`](../experiments/0171-drone-gap-bc/summary.md).
 
 ## Known pitfalls
 
@@ -80,7 +82,8 @@ promoted. See
   obstacle-course or planning benchmark.
 - **Target-only PD still succeeds on 0.15 of seeds.** The separation is clean
   but not absolute.
-- **BC saturates.** A harder observation limit is the next challenge.
+- **Full-data BC saturates.** The 5-episode budget (0171) is the data-efficiency
+  challenge; limited-data BC is unstable, not a scaling law.
 - **The layout is task-layer content.** Replay needs seed + actions + gap
   metadata; the canonical state carries the wall.
 - No sensor noise, delay, occlusion, or range dropouts.
@@ -92,7 +95,7 @@ promoted. See
 
 1. An observation limit (delayed target/rays, sensor dropout, or range-only
    target bearing) under a new pre-registration.
-2. Or a dynamic obstacle/actuator delay variant.
+2. Or a robustness/OOD variant (wind, mass, sensor bias).
 3. Multi-drone coverage/communication later.
 
 ## Version

@@ -58,10 +58,11 @@
 > target-only PD 0.05, zero local collisions), giving the first clean sensing
 > diagnostic. BC/DAgger on it is positive but saturated (0169: BC 1.00/10.4665,
 > DAgger 1.00/10.4665, teacher 1.00; no gain). The offset-gap wall (0170) is
-> harder for target-only control (local 1.00 vs PD 0.15), but its BC pilot also
-> saturates. An observation-limited challenge is the next step before a
-> benchmark. A proper actor-critic at a much larger budget remains a separate
-> decision.
+> harder for target-only control (local 1.00 vs PD 0.15); full-data BC still
+> saturates, but with five teacher episodes BC is 0.60 and DAgger recovers to
+> 1.00 (0171). Limited-data BC is unstable, not a scaling law. An
+> observation-limited challenge is the next step before a benchmark. A proper
+> actor-critic at a much larger budget remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
 
