@@ -70,8 +70,8 @@ Target hidden at reset: **20/20** seeds.
 ## Next
 
 1. Learned method: BC 0.05 → DAgger 1.00 (0174).
-2. A frame-stack or recurrent comparison if memory is the question.
-3. Robustness/OOD and multi-agent later.
+2. Frame-stack BC is 0.50 and frame-stack DAgger is 1.00 (0175).
+3. A recurrent comparison and robustness/OOD are next.
 
 ## Artifacts
 

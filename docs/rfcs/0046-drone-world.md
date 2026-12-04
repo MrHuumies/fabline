@@ -117,7 +117,8 @@ factory content.
   experiment was promoted.
 - Phase 3 (randomized search): target y is random and the policy must sweep
   (0173, ADR 0071). Sweep is 1.00 / 10.3918; BC is 0.05 and DAgger recovers to
-  1.00 (0174). This is the strongest BC/DAgger separation in world #2.
+  1.00 (0174). A 4-frame stack lifts BC to 0.50 but still needs DAgger for 1.00
+  (0175). The learned policy is feedforward; recurrence is not proven necessary.
 - No benchmark freeze.
 
 Kill or rescope if:

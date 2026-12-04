@@ -63,8 +63,9 @@
 > 1.00 (0171). Limited-data BC is unstable, not a scaling law. The target-search
 > task hides the target beyond 30 units (0172: search 1.00/10.3715, hidden at
 > reset 20/20); full-data BC still saturates. With a randomized target, sweep is
-> 1.00/10.3918, BC is 0.05, and DAgger recovers to 1.00 (0173/0174). The learned
-> policy is feedforward; recurrence is not proven necessary. A frame-stack or
+> 1.00/10.3918, BC is 0.05, and DAgger recovers to 1.00 (0173/0174). A 4-frame
+> stack lifts BC to 0.50 but still needs DAgger for 1.00 (0175). The learned
+> policy is feedforward; recurrence is not proven necessary. A recurrent or
 > robustness task is the next step before a benchmark. A proper actor-critic at
 > a much larger budget remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open

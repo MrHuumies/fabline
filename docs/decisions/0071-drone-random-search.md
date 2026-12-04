@@ -36,6 +36,8 @@ and has no expected-summary/runner surface.
   target hidden at reset 20/20.
 - 0174 gives the strongest BC/DAgger separation in world #2: BC 0.05 vs DAgger
   1.00 with 100 teacher episodes.
+- A 4-frame stack (0175) lifts BC to 0.50 but still needs DAgger to reach 1.00;
+  explicit history helps but is not sufficient.
 - The observation has no explicit sweep-direction flag, but DAgger's feedforward
   policy recovers using position and velocity. This is distribution shift, not
   proof that recurrence is required.

@@ -73,10 +73,10 @@ strong BC-vs-DAgger separation in world #2. No benchmark freeze.
 
 ## Next
 
-1. A frame-stack or recurrent comparison to test whether explicit memory helps
-   beyond the velocity signal.
-2. A robustness/OOD variant (wind, mass, sensor bias) on the randomized task.
-3. Multi-target or multi-drone search later.
+1. A frame-stack comparison — 0175 lifts BC to 0.50 but still needs DAgger for
+   1.00.
+2. A recurrent comparison to test recurrence beyond a 4-frame stack.
+3. A robustness/OOD variant (wind, mass, sensor bias) on the randomized task.
 
 ## Artifacts
 

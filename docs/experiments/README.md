@@ -311,5 +311,7 @@ The current frozen benchmark is documented separately in
 
 - [0174 — BC/DAgger on randomized-target search](0174-drone-random-search-bc/summary.md) — BC 0.05 → DAgger 1.00; strongest world #2 separation; no freeze.
 
+- [0175 — Frame-stack BC/DAgger on randomized-target search](0175-drone-random-search-frame-bc/summary.md) — 4-frame BC 0.50 (vs feedforward 0.05), frame-stack DAgger 1.00; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

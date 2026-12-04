@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FABLINE World #2 — 2D Drone Testbed</title>
+  <style>
+    :root {
+      --ink: #142033;
+      --muted: #50617a;
+      --paper: #f5f7fb;
+      --card: #ffffff;
+      --line: #d9e1ee;
+      --accent: #0b6bcb;
+      --accent-soft: #e7f1ff;
+      --good: #166534;
+      --warn: #8a4b08;
+      --bad: #9f1239;
+      --shadow: 0 12px 36px rgba(20, 32, 51, .08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(1000px 500px at 85% -10%, #dbeafe 0, transparent 60%),
+        radial-gradient(800px 400px at 0% 0%, #eef2ff 0, transparent 55%),
+        var(--paper);
+      font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+    }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    a:hover { text-decoration-thickness: 2px; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header { padding: 56px 0 24px; }
+    .eyebrow {
+      display: inline-flex; gap: 8px; align-items: center;
+      color: var(--accent); font-weight: 700; font-size: 13px;
+      letter-spacing: .08em; text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: ""; width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft);
+    }
+    h1 {
+      margin: 14px 0 12px;
+      font-size: clamp(34px, 5vw, 64px);
+      line-height: 1.02;
+      letter-spacing: -.045em;
+      max-width: 900px;
+    }
+    .lede { margin: 0; max-width: 760px; color: var(--muted); font-size: clamp(17px, 2vw, 21px); }
+    .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .pill {
+      padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px;
+      background: rgba(255,255,255,.8); color: var(--muted); font-size: 13px;
+      font-weight: 600;
+    }
+    .pill strong { color: var(--ink); }
+    .pill.warn { background: #fff7ed; border-color: #fed7aa; color: var(--warn); }
+    main { padding-bottom: 64px; }
+    .grid { display: grid; gap: 18px; }
+    .two { grid-template-columns: 1.15fr .85fr; }
+    .three { grid-template-columns: repeat(3, 1fr); }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 24px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 20px; letter-spacing: -.02em; }
+    .card h3 { margin: 0 0 8px; font-size: 16px; }
+    .card p { margin: 0; color: var(--muted); }
+    .card p + p { margin-top: 10px; }
+    .hero-card { overflow: hidden; padding: 0; }
+    .diagram { display: block; width: 100%; height: auto; background: #fbfdff; }
+    .diagram text { font-family: ui-sans-serif, system-ui, sans-serif; fill: #50617a; font-size: 9px; }
+    .diagram .label { fill: #142033; font-weight: 700; font-size: 10px; }
+    .diagram .path { fill: none; stroke: #0b6bcb; stroke-width: 3; stroke-dasharray: 7 6; stroke-linecap: round; }
+    .diagram .wall { fill: #334155; }
+    .diagram .gap { fill: #bbf7d0; stroke: #22c55e; stroke-width: 1.5; }
+    .diagram .drone { fill: #0b6bcb; }
+    .diagram .target { fill: #16a34a; }
+    .stat {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 16px; padding: 12px 0; border-bottom: 1px dashed var(--line);
+    }
+    .stat:last-child { border-bottom: 0; }
+    .stat span { color: var(--muted); font-size: 14px; }
+    .stat strong { font-size: 18px; letter-spacing: -.02em; }
+    .section { margin-top: 40px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 16px; }
+    .section-head h2 { margin: 0; font-size: clamp(24px, 3vw, 34px); letter-spacing: -.035em; }
+    .section-head p { margin: 0; max-width: 560px; color: var(--muted); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: #f8fafc; }
+    tr:last-child td { border-bottom: 0; }
+    td strong { white-space: nowrap; }
+    .good { color: var(--good); font-weight: 700; }
+    .warn { color: var(--warn); font-weight: 700; }
+    .bad { color: var(--bad); font-weight: 700; }
+    .note {
+      border-left: 4px solid var(--accent); background: var(--accent-soft);
+      padding: 14px 16px; border-radius: 0 12px 12px 0; color: #17365d;
+      margin-top: 16px;
+    }
+    .note p { color: inherit; }
+    .list { margin: 0; padding-left: 18px; color: var(--muted); }
+    .list li + li { margin-top: 7px; }
+    code {
+      font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: #eef2f7; border: 1px solid #e2e8f0; border-radius: 6px;
+      padding: 2px 6px; color: #1e293b;
+    }
+    pre {
+      margin: 0; padding: 18px; overflow-x: auto; border-radius: 14px;
+      background: #0f172a; color: #dbeafe; font-size: 13px; line-height: 1.6;
+      border: 1px solid #1e293b;
+    }
+    pre code { background: transparent; border: 0; padding: 0; color: inherit; }
+    .footer {
+      margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line);
+      color: var(--muted); font-size: 14px; display: flex; justify-content: space-between;
+      gap: 20px; flex-wrap: wrap;
+    }
+    @media (max-width: 860px) {
+      .two, .three { grid-template-columns: 1fr; }
+      header { padding-top: 36px; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">World #2 · Experimental</div>
+      <h1>A deterministic 2D drone testbed for continuous control and partial views.</h1>
+      <p class="lede">
+        FABLINE’s second world is a small, headless point-mass drone simulator.
+        It adds continuous physics, local range sensing, obstacle navigation,
+        target search, and replayable demonstrations without touching the frozen
+        factory benchmarks.
+      </p>
+      <div class="pills">
+        <span class="pill"><strong>2D</strong> point-mass physics</span>
+        <span class="pill"><strong>1–64</strong> drones</span>
+        <span class="pill"><strong>16</strong> range rays</span>
+        <span class="pill"><strong>NumPy</strong> core</span>
+        <span class="pill warn">No benchmark freeze</span>
+      </div>
+    </header>
+
+    <main>
+      <div class="grid two">
+        <div class="card hero-card">
+          <svg class="diagram" viewBox="0 0 600 360" role="img" aria-label="Schematic of the offset-gap drone task">
+            <defs>
+              <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f8fbff"/>
+                <stop offset="1" stop-color="#eef6ff"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="600" height="360" fill="url(#bg)"/>
+            <g opacity=".45" stroke="#cbd5e1" stroke-width="1">
+              <path d="M0 60H600M0 120H600M0 180H600M0 240H600M0 300H600"/>
+              <path d="M60 0V360M120 0V360M180 0V360M240 0V360M300 0V360M360 0V360M420 0V360M480 0V360M540 0V360"/>
+            </g>
+            <!-- wall: x=300, gap y 128..178 -->
+            <rect class="wall" x="294" y="30" width="12" height="96" rx="6"/>
+            <rect class="wall" x="294" y="180" width="12" height="150" rx="6"/>
+            <rect class="gap" x="292" y="128" width="16" height="50" rx="8"/>
+            <path class="path" d="M150 250 C 215 250, 240 205, 270 165 S 320 150, 360 170 S 420 200, 480 170"/>
+            <circle class="drone" cx="150" cy="250" r="9"/>
+            <circle class="target" cx="480" cy="170" r="9"/>
+            <circle cx="480" cy="170" r="20" fill="none" stroke="#16a34a" stroke-width="2" stroke-dasharray="4 5" opacity=".7"/>
+            <circle cx="150" cy="250" r="28" fill="none" stroke="#0b6bcb" stroke-width="1.5" stroke-dasharray="3 5" opacity=".55"/>
+            <text class="label" x="128" y="288">start</text>
+            <text class="label" x="460" y="140">target</text>
+            <text class="label" x="318" y="160">gap</text>
+            <text x="190" y="320">local rays + search</text>
+          </svg>
+        </div>
+
+        <div class="card">
+          <h2>What it is</h2>
+          <p>
+            A minimal continuous-control world: thrust, drag, wind, battery,
+            bounds, circular obstacles, and waypoint targets. Observations,
+            rewards, and local sensors are derived from a canonical state.
+          </p>
+          <div class="stat"><span>Canonical state</span><strong>state hash</strong></div>
+          <div class="stat"><span>Replay</span><strong>seed + actions + layout</strong></div>
+          <div class="stat"><span>Renderer</span><strong>read-only projection</strong></div>
+          <div class="stat"><span>Headless</span><strong>always available</strong></div>
+          <div class="note">
+            <p><strong>Status:</strong> the drone world is experimental. It is not
+            part of the frozen factory ladder, and its scores are not comparable
+            to factory benchmarks.</p>
+          </div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>The task ladder</h2>
+          <p>
+            Each task adds one capability. The table shows why it exists and
+            what separated the baselines; it is not a leaderboard.
+          </p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Task</th>
+                <th>Question</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Global waypoint</strong></td>
+                <td>Can a policy fly to a target with continuous thrust?</td>
+                <td><span class="good">PD 1.00</span>; BC 0.90 → DAgger 1.00; saturated.</td>
+              </tr>
+              <tr>
+                <td><strong>Local range scaffold</strong></td>
+                <td>Does a 16-ray sensor help with sparse obstacles?</td>
+                <td><span class="warn">Local 0.70 vs PD 0.85</span>; not sensing-dependent.</td>
+              </tr>
+              <tr>
+                <td><strong>Blocked waypoint</strong></td>
+                <td>Can local sensing avoid a large obstacle on the route?</td>
+                <td><span class="good">Local 1.00 vs PD 0.05</span>; BC/DAgger 1.00; saturated.</td>
+              </tr>
+              <tr>
+                <td><strong>Offset gap</strong></td>
+                <td>Can a policy find an opening below the target line?</td>
+                <td><span class="good">Local 1.00 vs PD 0.15</span>; 5-episode BC 0.60 → DAgger 1.00.</td>
+              </tr>
+              <tr>
+                <td><strong>Target search</strong></td>
+                <td>What changes when the target is hidden until the beacon range?</td>
+                <td><span class="good">Search 1.00</span>; target hidden 20/20; full-data BC saturates.</td>
+              </tr>
+              <tr>
+                <td><strong>Randomized target</strong></td>
+                <td>Can the policy sweep for an unknown target position?</td>
+                <td><span class="good">Sweep 1.00</span>; feedforward BC 0.05 → DAgger 1.00.</td>
+              </tr>
+              <tr>
+                <td><strong>Frame-stack search</strong></td>
+                <td>Does explicit history help behavior cloning?</td>
+                <td><span class="warn">4-frame BC 0.50</span>; frame-stack DAgger 1.00.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="grid three">
+          <div class="card">
+            <h3>Determinism</h3>
+            <p>
+              All randomness comes from an explicit seeded generator. Fixed
+              timestep, ordered drone IDs, and a canonical state hash. No global
+              RNG and no wall-clock behavior.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Replay and human data</h3>
+            <p>
+              <code>DroneReplay</code> stores the seed, per-step actions, and
+              metadata. Task layouts live in task-layer configs and replay
+              metadata. Same seed, actions, and layout reproduce the state hash.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Renderer boundary</h3>
+            <p>
+              <code>render_state()</code> is a read-only projection. It never
+              mutates canonical state; a future visual client can consume it
+              without becoming the state owner.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="grid two">
+          <div class="card">
+            <h2>Run the world</h2>
+            <p style="margin-bottom:14px">
+              The headless core is NumPy-only. These commands run with the
+              project virtual environment.
+            </p>
+<pre><code>.venv/bin/python -m fabline drone-smoke --seed 7 --steps 100
+.venv/bin/python -m fabline drone-waypoint --out results/drone-waypoint
+.venv/bin/python -m fabline drone-block --out results/drone-block
+.venv/bin/python -m fabline drone-gap --out results/drone-gap
+.venv/bin/python -m fabline drone-search --out results/drone-search
+.venv/bin/python -m fabline drone-random-search --out results/drone-random-search</code></pre>
+          </div>
+          <div class="card">
+            <h2>What it is not</h2>
+            <ul class="list">
+              <li>Not a 3D, attitude, contact, or manipulation simulator.</li>
+              <li>Not a photoreal renderer, multiplayer game, or sim-to-real claim.</li>
+              <li>Not a frozen benchmark; no expected-summary/runner surface yet.</li>
+              <li>Not comparable to factory scores; the worlds stay separate.</li>
+              <li>Not evidence that a method generalizes beyond these layouts.</li>
+            </ul>
+            <div class="note">
+              <p><strong>Read the contracts:</strong>
+              <a href="drone.md">world card</a> ·
+              <a href="../rfcs/0046-drone-world.md">RFC 0046</a> ·
+              <a href="../decisions/0067-drone-world-mvp.md">ADR 0067</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Design notes</h2>
+          <p>
+            The world is intentionally small. The goal is to make continuous
+            control, local sensing, search, and replay contracts auditable before
+            adding a renderer or freezing a benchmark.
+          </p>
+        </div>
+        <div class="grid three">
+          <div class="card">
+            <h3>Canonical state is the source of truth</h3>
+            <p>
+              Observations, rewards, labels, and local sensor adapters are
+              derived. The simulation never depends on an ML model or renderer.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Task-layer content</h3>
+            <p>
+              Layouts, target ranges, and beacon limits live in typed task
+              configs. The canonical state carries the entities; the replay
+              metadata carries the layout.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Report the boundary</h3>
+            <p>
+              The randomized search result is strong for DAgger but not proof
+              that recurrence is required. The learned policy is still
+              feedforward; the task remains one fixed distribution.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Open questions</h2>
+          <p>
+            The current suite is a diagnostic ladder, not a finished benchmark.
+            These are the next axes, in order of scope.
+          </p>
+        </div>
+        <div class="grid three">
+          <div class="card">
+            <h3>Does explicit memory help?</h3>
+            <p>
+              A 4-frame stack lifts BC from 0.05 to 0.50, but still needs DAgger
+              to reach 1.00. A recurrent comparison is the next clean test.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Robustness and OOD</h3>
+            <p>
+              Wind, mass, drag, sensor bias, and sensor dropout are not yet
+              separated from nominal control. They are a distinct robustness
+              axis.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Multi-agent</h3>
+            <p>
+              Coverage, formation, and communication need a task contract with
+              shared observations or reports. They are not implied by the
+              single-drone tasks.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer">
+        <span>FABLINE · World #2 · updated 2026-12-05</span>
+        <span>
+          <a href="drone.md">World card</a> ·
+          <a href="../coverage-map.md">Coverage map</a> ·
+          <a href="../tasks/README.md">Task cards</a> ·
+          <a href="../experiments/README.md">Experiments</a>
+        </span>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
