@@ -26,6 +26,8 @@ def test_drone_multiwind_smoke() -> None:
             train_winds=((0.2, 0.0), (-0.2, 0.0)),
             eval_winds=((0.3, 0.0),),
             direction_challenge=((0.1, 0.1),),
+            gate_direction_challenge=True,
+            multi_bc_gate=0.50,
             episodes_per_wind=1,
             single_episodes=1,
             dagger_rounds=1,
@@ -42,4 +44,6 @@ def test_drone_multiwind_smoke() -> None:
     assert report["gates"]["H5_target_hidden_at_reset"] is True
     assert report["gates"]["H6_replay_hash"] is True
     assert report["gates"]["H7_cost"] is True
+    assert "H8_challenge_teacher_success" in report["gates"]
+    assert "challenge_summary" in report
     assert report["rows"]["dagger"] > 0

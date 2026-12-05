@@ -7,8 +7,8 @@
   (0168) + blocked-waypoint BC/DAgger (0169) + offset-gap task (0170) +
   limited-data gap BC/DAgger (0171) + target-search task (0172) +
   randomized-target search/BC (0173/0174) + frame-stack search BC (0175) + GRU
-  search BC (0176) + wind robustness (0177) + multi-wind generalization (0178);
-  no benchmark; renderer pending
+  search BC (0176) + wind robustness (0177) + multi-wind generalization (0178) +
+  multi-direction wind training (0179); no benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -122,7 +122,9 @@ episodes and 1.00 with one DAgger round ×10 (0176). The GRU is fixed-window, no
 a full-episode hidden-state policy. A wind shift `(0.4, 0)` drops nominal GRU BC
 to 0.15; wind-aware BC reaches 0.85 and wind DAgger 1.00 (0177). Multi-wind
 training on ±0.2/±0.4/±0.6 reaches 0.925 on held-out x-axis magnitudes, but the
-diagonal `(0.3, 0.3)` direction remains a challenge (0.15/0.50; 0178). See
+diagonal `(0.3, 0.3)` direction remains a challenge (0.15/0.50; 0178).
+Multi-direction training raises diagonal BC to 0.475 but drops x-axis BC to
+0.60; DAgger reaches 1.00 on both (0179). See
 [`tasks/drone-random-search.md`](../tasks/drone-random-search.md).
 
 ## CLI
@@ -159,11 +161,12 @@ diagonal `(0.3, 0.3)` direction remains a challenge (0.15/0.50; 0178). See
 9. fixed-window GRU search BC — done; BC 0.70, DAgger 1.00 (0176);
 10. wind robustness — done; nominal BC 0.15, wind DAgger 1.00 (0177);
 11. multi-wind generalization — done; held-out 0.925, diagonal challenge (0178);
-12. multi-direction wind training, sensor-noise/dropout;
-13. true online recurrent policy, multi-target search;
-14. multi-drone coverage/formation with communication;
-15. offline flight-log control;
-16. next-state/world model.
+12. multi-direction wind training — done; BC mixed, DAgger 1.00 both (0179);
+13. sensor-noise/dropout robustness;
+14. true online recurrent policy, multi-target search;
+15. multi-drone coverage/formation with communication;
+16. offline flight-log control;
+17. next-state/world model.
 
 ## Non-goals
 
@@ -193,7 +196,7 @@ diagonal `(0.3, 0.3)` direction remains a challenge (0.15/0.50; 0178). See
   policy is still open.
 - Wind robustness (0177) is one vector on one layout: nominal BC 0.15, wind BC
   0.85, wind DAgger 1.00. Multi-wind (0178) reaches 0.925 on held-out x-axis
-  magnitudes, but the diagonal direction is still weak. Not a general
-  robustness claim.
+  magnitudes. Multi-direction BC (0179) is mixed (0.60 x-axis, 0.475 diagonal),
+  but DAgger reaches 1.00 on both. Not a general robustness claim.
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

@@ -57,6 +57,8 @@ class DroneMultiWindConfig:
         tuple[float, float], ...
     ] = DEFAULT_DIRECTION_CHALLENGE
     single_wind: tuple[float, float] = (0.4, 0.0)
+    gate_direction_challenge: bool = False
+    multi_bc_gate: float = 0.80
     episodes_per_wind: int = 5
     single_episodes: int = 20
     train_seed_start: int = 31_000
@@ -84,6 +86,8 @@ class DroneMultiWindConfig:
         ):
             if not np.isfinite(wind).all():
                 raise ValueError("wind components must be finite")
+        if not 0.0 <= self.multi_bc_gate <= 1.0:
+            raise ValueError("multi_bc_gate must be in [0, 1]")
         if self.episodes_per_wind <= 0 or self.single_episodes <= 0:
             raise ValueError("episode budgets must be positive")
         if self.dagger_episodes_per_wind <= 0:
@@ -425,9 +429,24 @@ def run_drone_multiwind_search(
     single_success = float(
         results["single_wind_bc"]["success_rate"]
     )
+    challenge_summary: dict[str, float] = {}
+    for name in (
+        "wind_teacher",
+        "multi_wind_bc",
+        "multi_wind_dagger",
+    ):
+        challenge_summary[name] = float(
+            np.mean(
+                [
+                    row[name]["success_rate"]
+                    for row in challenge.values()
+                ]
+            )
+        )
     gates = {
         "H1_teacher_success": teacher_success >= 0.80,
-        "H2_multi_bc_success": multi_bc_success >= 0.80,
+        "H2_multi_bc_success": multi_bc_success
+        >= cfg.multi_bc_gate,
         "H3_multi_dagger_success": dagger_success >= 0.90,
         "H4_multi_beats_single": multi_bc_success
         >= single_success + 0.50,
@@ -439,6 +458,23 @@ def run_drone_multiwind_search(
             and time.perf_counter() - started > 0
         ),
     }
+    if cfg.gate_direction_challenge:
+        gates.update(
+            {
+                "H8_challenge_teacher_success": challenge_summary[
+                    "wind_teacher"
+                ]
+                >= 0.80,
+                "H9_challenge_dagger_success": challenge_summary[
+                    "multi_wind_dagger"
+                ]
+                >= 0.90,
+                "H10_challenge_dagger_gain": challenge_summary[
+                    "multi_wind_dagger"
+                ]
+                >= challenge_summary["multi_wind_bc"] + 0.30,
+            }
+        )
     return {
         "experiment": DRONE_MULTIWIND_EXPERIMENT,
         "task": DRONE_RANDOM_SEARCH_TASK_ID,
@@ -455,6 +491,8 @@ def run_drone_multiwind_search(
             "single_wind": list(cfg.single_wind),
             "episodes_per_wind": cfg.episodes_per_wind,
             "single_episodes": cfg.single_episodes,
+            "multi_bc_gate": cfg.multi_bc_gate,
+            "gate_direction_challenge": cfg.gate_direction_challenge,
             "train_seed_start": cfg.train_seed_start,
             "dagger_rounds": cfg.dagger_rounds,
             "dagger_episodes_per_wind": cfg.dagger_episodes_per_wind,
@@ -468,6 +506,7 @@ def run_drone_multiwind_search(
         "results": results,
         "per_wind": per_wind,
         "direction_challenge": challenge,
+        "challenge_summary": challenge_summary,
         "replay": {
             "seed": cfg.seeds[0],
             "wind": list(first_wind),
@@ -532,10 +571,15 @@ def write_drone_multiwind_search_report(
             f"{row['multi_wind_bc']['success_rate']:.2f} | "
             f"{row['multi_wind_dagger']['success_rate']:.2f} |"
         )
+    challenge_title = (
+        "## Direction challenge (gated)"
+        if report["config"].get("gate_direction_challenge")
+        else "## Direction challenge (not gated)"
+    )
     lines.extend(
         [
             "",
-            "## Direction challenge (not gated)",
+            challenge_title,
             "",
             "| wind | teacher | multi | DAgger |",
             "|---|---:|---:|---:|",
@@ -546,6 +590,16 @@ def write_drone_multiwind_search_report(
             f"| {wind} | {row['wind_teacher']['success_rate']:.2f} | "
             f"{row['multi_wind_bc']['success_rate']:.2f} | "
             f"{row['multi_wind_dagger']['success_rate']:.2f} |"
+        )
+    summary = report.get("challenge_summary", {})
+    if summary:
+        lines.extend(
+            [
+                "",
+                f"- challenge teacher: {summary['wind_teacher']:.2f}",
+                f"- challenge multi BC: {summary['multi_wind_bc']:.2f}",
+                f"- challenge DAgger: {summary['multi_wind_dagger']:.2f}",
+            ]
         )
     lines.extend(
         ["", "## Gates", "", "| Gate | Result |", "|---|---|"]

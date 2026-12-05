@@ -869,6 +869,8 @@ def cmd_drone_multiwind_search(
         eval_winds=eval_winds,
         direction_challenge=challenge,
         single_wind=(args.single_wind_x, args.single_wind_y),
+        gate_direction_challenge=args.gate_direction_challenge,
+        multi_bc_gate=args.multi_bc_gate,
         episodes_per_wind=args.episodes_per_wind,
         single_episodes=args.single_episodes,
         train_seed_start=args.train_seed_start,
@@ -7393,6 +7395,13 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_multiwind_search.add_argument(
         "--single-wind-y", type=float, default=0.0
+    )
+    drone_multiwind_search.add_argument(
+        "--multi-bc-gate", type=float, default=0.80
+    )
+    drone_multiwind_search.add_argument(
+        "--gate-direction-challenge",
+        action="store_true",
     )
     drone_multiwind_search.add_argument(
         "--episodes-per-wind", type=int, default=5

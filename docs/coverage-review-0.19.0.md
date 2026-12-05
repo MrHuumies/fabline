@@ -69,8 +69,9 @@
 > full-episode recurrence is not proven necessary. Under wind (0.4, 0), nominal
 > GRU BC is 0.15, wind BC is 0.85, and wind DAgger is 1.00 (0177); this is one
 > OOD vector, not general robustness. Multi-wind training reaches 0.925 on
-> held-out x-axis magnitudes, but the diagonal direction is 0.15/0.50 (0178).
-> Multi-direction wind, sensor-noise, or a true online recurrent task is the
+> held-out x-axis magnitudes; diagonal is 0.15/0.50 (0178). Multi-direction BC
+> is mixed (0.60 x-axis, 0.475 diagonal), but multi-direction DAgger reaches 1.00
+> on both (0179). Sensor-noise/dropout or a true online recurrent task is the
 > next step before a benchmark. A proper actor-critic at a much larger budget
 > remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open

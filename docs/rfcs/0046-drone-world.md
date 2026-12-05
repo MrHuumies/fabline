@@ -125,8 +125,9 @@ factory content.
   GRU BC to 0.15; wind-aware BC reaches 0.85 and wind DAgger 1.00. This is one
   wind vector on one layout, not general robustness.
 - Phase 4 (multi-wind): training on ±0.2/±0.4/±0.6 x-axis winds (0178,
-  ADR 0073) reaches 0.925 on held-out x-axis magnitudes, but the diagonal
-  `(0.3, 0.3)` direction is a challenge (0.15/0.50).
+  ADR 0073) reaches 0.925 on held-out x-axis magnitudes; the diagonal
+  `(0.3, 0.3)` direction is 0.15/0.50. Adding diagonal training (0179) gives
+  mixed BC (0.60 x-axis, 0.475 diagonal) but DAgger reaches 1.00 on both.
 - No benchmark freeze.
 
 Kill or rescope if:

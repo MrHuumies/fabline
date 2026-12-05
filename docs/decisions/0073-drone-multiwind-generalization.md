@@ -34,6 +34,8 @@ change. The condition is task-layer configuration and replay metadata.
   DAgger 1.00 on held-out x-axis winds.
 - Diagonal challenge: multi BC 0.15, multi DAgger 0.50; it is reported, not
   gated, because the direction is outside the training axis.
+- Follow-up 0179 adds diagonal training: BC is mixed (0.60 x-axis, 0.475
+  diagonal), but DAgger reaches 1.00 on both.
 - The result supports cross-magnitude generalization on one axis, not general
   wind robustness.
 - A benchmark freeze, sensor-noise suite, or multi-direction training suite

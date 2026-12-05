@@ -90,8 +90,9 @@ Target hidden at reset: **20/20** seeds per eval wind.
 
 ## Next
 
-1. Multi-direction training to address the diagonal challenge.
-2. Or sensor-bias/dropout robustness.
+1. Multi-direction training — 0179: BC mixed (0.60 x-axis, 0.475 diagonal);
+   DAgger 1.00 on both.
+2. Sensor-bias/dropout robustness next.
 3. Keep the diagonal result visible; do not tune it into a win.
 
 ## Artifacts

@@ -319,5 +319,7 @@ The current frozen benchmark is documented separately in
 
 - [0178 — Multi-wind generalization on randomized-target search](0178-drone-multiwind-search/summary.md) — held-out x-axis: single BC 0.00, multi BC 0.925, DAgger 1.00; diagonal challenge 0.15/0.50; no freeze.
 
+- [0179 — Multi-direction wind training](0179-drone-multidirection-search/summary.md) — mixed BC: x-axis 0.60, diagonal 0.475; DAgger 1.00 on both; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
