@@ -66,9 +66,11 @@
 > 1.00/10.3918, BC is 0.05, and DAgger recovers to 1.00 (0173/0174). A 4-frame
 > stack lifts BC to 0.50 (0175); a 12-step GRU reaches 0.70 BC with 20 teacher
 > episodes and 1.00 with one DAgger round ×10 (0176). The GRU is fixed-window;
-> full-episode recurrence is not proven necessary. A true online recurrent or
-> robustness task is the next step before a benchmark. A proper actor-critic at
-> a much larger budget remains a separate decision.
+> full-episode recurrence is not proven necessary. Under wind (0.4, 0), nominal
+> GRU BC is 0.15, wind BC is 0.85, and wind DAgger is 1.00 (0177); this is one
+> OOD vector, not general robustness. A true online recurrent or multi-wind/
+> sensor-noise task is the next step before a benchmark. A proper actor-critic
+> at a much larger budget remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
 

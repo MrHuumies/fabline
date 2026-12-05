@@ -67,8 +67,9 @@ Architecture decision records. New behavior or scope changes need an ADR.
 - [0064 — Local-view shared repair bay Phase 2a](0064-shared-local-views.md) — accepted; 0159 audit positive; no freeze.
 - [0065 — Per-crew report channel Phase 2c](0065-shared-report-channel.md) — accepted; 0163 audit positive; no freeze.
 - [0066 — Close the shared-bay method line](0066-close-shared-bay-line.md) — accepted; diagnostic; no freeze; no further head variants.
-- [0067 — Accept the 2D drone world MVP](0067-drone-world-mvp.md) — accepted; deterministic core + first tasks (0165–0176); no benchmark freeze.
+- [0067 — Accept the 2D drone world MVP](0067-drone-world-mvp.md) — accepted; deterministic core + first tasks (0165–0177); no benchmark freeze.
 - [0068 — Add the blocked-waypoint drone task](0068-drone-blocked-waypoint.md) — accepted; sensing-dependent layout (0168); BC/DAgger saturated (0169); no benchmark freeze.
 - [0069 — Add the offset-gap drone task](0069-drone-gap-waypoint.md) — accepted; spatial task (0170); limited-data BC 0.60 → DAgger 1.00 (0171); no benchmark freeze.
 - [0070 — Add the target-search drone task](0070-drone-target-search.md) — accepted; target hidden beyond 30 units (0172); no benchmark freeze.
 - [0071 — Add the randomized-target search drone task](0071-drone-random-search.md) — accepted; random target sweep (0173); BC 0.05, frame-stack BC 0.50, GRU BC 0.70 (0174–0176); no benchmark freeze.
+- [0072 — Add a wind-shift robustness diagnostic](0072-drone-wind-robustness.md) — accepted; wind (0.4, 0); nominal BC 0.15 → wind DAgger 1.00 (0177); no benchmark freeze.

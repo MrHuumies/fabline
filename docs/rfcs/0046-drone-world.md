@@ -121,6 +121,9 @@ factory content.
   (0175). A 12-step GRU reaches 0.70 BC with 20 teacher episodes and 1.00 with
   one DAgger round ×10 (0176). The GRU is fixed-window; full-episode recurrence
   is not proven necessary.
+- Phase 4 (robustness): a wind-shift diagnostic (0177, ADR 0072) drops nominal
+  GRU BC to 0.15; wind-aware BC reaches 0.85 and wind DAgger 1.00. This is one
+  wind vector on one layout, not general robustness.
 - No benchmark freeze.
 
 Kill or rescope if:

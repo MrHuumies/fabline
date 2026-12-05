@@ -315,5 +315,7 @@ The current frozen benchmark is documented separately in
 
 - [0176 — Fixed-window GRU BC/DAgger on randomized-target search](0176-drone-random-search-gru-bc/summary.md) — 20-episode GRU BC 0.70 (matched frame-stack 0.15), GRU DAgger 1.00; no freeze.
 
+- [0177 — Wind-shift robustness on randomized-target search](0177-drone-wind-search/summary.md) — nominal GRU BC 0.15 on wind, wind BC 0.85, wind DAgger 1.00; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

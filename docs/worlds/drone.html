@@ -260,6 +260,11 @@
                 <td>Does a recurrent window improve sample efficiency?</td>
                 <td><span class="good">20-episode GRU BC 0.70</span>; matched 4-frame BC 0.15; DAgger 1.00.</td>
               </tr>
+              <tr>
+                <td><strong>Wind shift</strong></td>
+                <td>Does a nominal policy transfer to constant wind?</td>
+                <td><span class="warn">Nominal BC 0.15</span>; wind BC 0.85; wind DAgger 1.00.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -384,9 +389,9 @@
           <div class="card">
             <h3>Robustness and OOD</h3>
             <p>
-              Wind, mass, drag, sensor bias, and sensor dropout are not yet
-              separated from nominal control. They are a distinct robustness
-              axis.
+              A wind shift drops nominal GRU BC to 0.15; wind-aware BC/DAgger
+              recover to 1.00. Sensor bias, dropout, and multi-wind conditions
+              are still open.
             </p>
           </div>
           <div class="card">

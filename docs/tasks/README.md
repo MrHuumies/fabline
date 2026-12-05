@@ -31,7 +31,7 @@ is complete and its splits are audited.
 | [Drone blocked waypoint](drone-blocked-waypoint.md) | world #2 diagnostic | sensing-dependent (0168): local 1.00 vs PD 0.05; BC/DAgger positive but saturated (0169); no freeze |
 | [Drone offset-gap waypoint](drone-gap-waypoint.md) | world #2 diagnostic | spatial task positive (0170): local 1.00 vs PD 0.15; limited-data BC 0.60 → DAgger 1.00 (0171); no freeze |
 | [Drone target search](drone-target-search.md) | world #2 diagnostic | target hidden beyond 30 units; search 1.00, hidden at reset 20/20 (0172); no freeze |
-| [Drone randomized-target search](drone-random-search.md) | world #2 diagnostic | random target y; sweep 1.00 (0173); BC 0.05 → DAgger 1.00 (0174); 4-frame BC 0.50 (0175); 20-episode GRU BC 0.70 (0176); no freeze |
+| [Drone randomized-target search](drone-random-search.md) | world #2 diagnostic | random target y; sweep 1.00 (0173); BC 0.05 → DAgger 1.00 (0174); 4-frame BC 0.50 (0175); 20-episode GRU BC 0.70 (0176); wind BC 0.15 → 1.00 (0177); no freeze |
 | [Terrain-aware sequential crews](crew-terrain.md) | diagnostic | terrain end-to-end positive but partial (0143); no freeze |
 | [Path-shift throughput](path-shift.md) | `factory-v0.7` | frozen standard |
 | [Merge-topology throughput](merge-topology.md) | `factory-v0.7` | frozen challenge |

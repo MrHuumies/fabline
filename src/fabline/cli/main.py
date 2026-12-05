@@ -311,6 +311,11 @@ from fabline.harness.drone_waypoint import (
     run_drone_waypoint,
     write_drone_waypoint_report,
 )
+from fabline.harness.drone_wind_search import (
+    DroneWindSearchConfig,
+    run_drone_wind_search,
+    write_drone_wind_search_report,
+)
 from fabline.harness.edge_recovery import (
     EdgeRecoveryConfig,
     run_edge_recovery,
@@ -814,6 +819,47 @@ def cmd_drone_gap_bc(args: argparse.Namespace) -> int:
     )
     report = run_drone_gap_bc(cfg, task)
     path = write_drone_gap_bc_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": {
+                    name: {
+                        "score": row["mean_score"],
+                        "success": row["success_rate"],
+                        "collision": row["collision_rate"],
+                        "steps": row["mean_steps"],
+                    }
+                    for name, row in report["results"].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_wind_search(args: argparse.Namespace) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    cfg = DroneWindSearchConfig(
+        seeds=seeds,
+        wind=(args.wind_x, args.wind_y),
+        train_episodes=args.train_episodes,
+        train_seed_start=args.train_seed_start,
+        dagger_rounds=args.dagger_rounds,
+        dagger_episodes=args.dagger_episodes,
+        window=args.window,
+        hidden=args.hidden,
+        epochs=args.epochs,
+        batch_size=args.batch_size,
+        learning_rate=args.learning_rate,
+        max_steps=args.max_steps,
+    )
+    report = run_drone_wind_search(cfg)
+    path = write_drone_wind_search_report(args.out, report)
     print(
         json.dumps(
             {
@@ -7204,6 +7250,52 @@ def build_parser() -> argparse.ArgumentParser:
     drone_random_search_gru_bc.set_defaults(
         func=cmd_drone_random_search_gru_bc
     )
+
+    drone_wind_search = subparsers.add_parser(
+        "drone-wind-search",
+        help="run the wind-shift robustness diagnostic",
+    )
+    drone_wind_search.add_argument(
+        "--out", type=str, default="results/drone-wind-search"
+    )
+    drone_wind_search.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(110150, 110170)),
+    )
+    drone_wind_search.add_argument("--wind-x", type=float, default=0.4)
+    drone_wind_search.add_argument("--wind-y", type=float, default=0.0)
+    drone_wind_search.add_argument(
+        "--train-episodes", type=int, default=20
+    )
+    drone_wind_search.add_argument(
+        "--train-seed-start", type=int, default=31000
+    )
+    drone_wind_search.add_argument(
+        "--dagger-rounds", type=int, default=2
+    )
+    drone_wind_search.add_argument(
+        "--dagger-episodes", type=int, default=20
+    )
+    drone_wind_search.add_argument(
+        "--window", type=int, default=12
+    )
+    drone_wind_search.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_wind_search.add_argument(
+        "--epochs", type=int, default=10
+    )
+    drone_wind_search.add_argument(
+        "--batch-size", type=int, default=32
+    )
+    drone_wind_search.add_argument(
+        "--learning-rate", type=float, default=1e-3
+    )
+    drone_wind_search.add_argument(
+        "--max-steps", type=int, default=2500
+    )
+    drone_wind_search.set_defaults(func=cmd_drone_wind_search)
 
     drone_local = subparsers.add_parser(
         "drone-local",
