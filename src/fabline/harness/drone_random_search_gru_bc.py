@@ -97,7 +97,7 @@ class GRUActionModel:
 
     def _build(self, input_dim: int) -> Any:
         require_torch()
-        from torch import nn
+        from torch import nn  # type: ignore[import-not-found,unused-ignore]
 
         hidden = self.hidden
 
