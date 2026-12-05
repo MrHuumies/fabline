@@ -76,8 +76,8 @@ Target hidden at reset: **20/20** seeds.
 
 ## Next
 
-1. Sensor-bias or dropout robustness under a new pre-registration.
-2. Multi-wind or randomized-wind conditions.
+1. Multi-wind generalization — 0178: held-out x-axis 0.925, diagonal challenge.
+2. Multi-direction wind training or sensor-bias/dropout next.
 3. True online recurrent policy or multi-agent search.
 
 ## Artifacts

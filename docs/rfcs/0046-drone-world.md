@@ -124,6 +124,9 @@ factory content.
 - Phase 4 (robustness): a wind-shift diagnostic (0177, ADR 0072) drops nominal
   GRU BC to 0.15; wind-aware BC reaches 0.85 and wind DAgger 1.00. This is one
   wind vector on one layout, not general robustness.
+- Phase 4 (multi-wind): training on ±0.2/±0.4/±0.6 x-axis winds (0178,
+  ADR 0073) reaches 0.925 on held-out x-axis magnitudes, but the diagonal
+  `(0.3, 0.3)` direction is a challenge (0.15/0.50).
 - No benchmark freeze.
 
 Kill or rescope if:

@@ -7,7 +7,8 @@
   (0168) + blocked-waypoint BC/DAgger (0169) + offset-gap task (0170) +
   limited-data gap BC/DAgger (0171) + target-search task (0172) +
   randomized-target search/BC (0173/0174) + frame-stack search BC (0175) + GRU
-  search BC (0176) + wind robustness (0177); no benchmark; renderer pending
+  search BC (0176) + wind robustness (0177) + multi-wind generalization (0178);
+  no benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -119,7 +120,9 @@ recover 1.00 / 10.3918 / 480.5. A 4-frame stack raises BC to 0.50 but still
 needs DAgger to reach 1.00 (0175). A 12-step GRU reaches 0.70 BC with 20 teacher
 episodes and 1.00 with one DAgger round ×10 (0176). The GRU is fixed-window, not
 a full-episode hidden-state policy. A wind shift `(0.4, 0)` drops nominal GRU BC
-to 0.15; wind-aware BC reaches 0.85 and wind DAgger 1.00 (0177). See
+to 0.15; wind-aware BC reaches 0.85 and wind DAgger 1.00 (0177). Multi-wind
+training on ±0.2/±0.4/±0.6 reaches 0.925 on held-out x-axis magnitudes, but the
+diagonal `(0.3, 0.3)` direction remains a challenge (0.15/0.50; 0178). See
 [`tasks/drone-random-search.md`](../tasks/drone-random-search.md).
 
 ## CLI
@@ -140,6 +143,7 @@ to 0.15; wind-aware BC reaches 0.85 and wind DAgger 1.00 (0177). See
 .venv/bin/python -m fabline drone-random-search-frame-bc --out results/drone-random-search-frame-bc
 .venv/bin/python -m fabline drone-random-search-gru-bc --out results/drone-random-search-gru-bc
 .venv/bin/python -m fabline drone-wind-search --out results/drone-wind-search
+.venv/bin/python -m fabline drone-multiwind-search --out results/drone-multiwind-search
 ```
 
 ## Planned tasks
@@ -154,11 +158,12 @@ to 0.15; wind-aware BC reaches 0.85 and wind DAgger 1.00 (0177). See
 8. frame-stack search BC — done; BC 0.50, DAgger 1.00 (0175);
 9. fixed-window GRU search BC — done; BC 0.70, DAgger 1.00 (0176);
 10. wind robustness — done; nominal BC 0.15, wind DAgger 1.00 (0177);
-11. true online recurrent policy, multi-target search;
-12. sensor-noise/dropout and multi-wind robustness;
-13. multi-drone coverage/formation with communication;
-14. offline flight-log control;
-15. next-state/world model.
+11. multi-wind generalization — done; held-out 0.925, diagonal challenge (0178);
+12. multi-direction wind training, sensor-noise/dropout;
+13. true online recurrent policy, multi-target search;
+14. multi-drone coverage/formation with communication;
+15. offline flight-log control;
+16. next-state/world model.
 
 ## Non-goals
 
@@ -187,6 +192,8 @@ to 0.15; wind-aware BC reaches 0.85 and wind DAgger 1.00 (0177). See
   teacher episodes (0176). The GRU is fixed-window; a full-episode hidden-state
   policy is still open.
 - Wind robustness (0177) is one vector on one layout: nominal BC 0.15, wind BC
-  0.85, wind DAgger 1.00. It is not a general robustness claim.
+  0.85, wind DAgger 1.00. Multi-wind (0178) reaches 0.925 on held-out x-axis
+  magnitudes, but the diagonal direction is still weak. Not a general
+  robustness claim.
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

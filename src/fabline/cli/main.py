@@ -281,6 +281,11 @@ from fabline.harness.drone_local import (
     run_drone_local,
     write_drone_local_report,
 )
+from fabline.harness.drone_multiwind_search import (
+    DroneMultiWindConfig,
+    run_drone_multiwind_search,
+    write_drone_multiwind_search_report,
+)
 from fabline.harness.drone_random_search import (
     DroneRandomSearchConfig,
     run_drone_random_search,
@@ -819,6 +824,65 @@ def cmd_drone_gap_bc(args: argparse.Namespace) -> int:
     )
     report = run_drone_gap_bc(cfg, task)
     path = write_drone_gap_bc_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": {
+                    name: {
+                        "score": row["mean_score"],
+                        "success": row["success_rate"],
+                        "collision": row["collision_rate"],
+                        "steps": row["mean_steps"],
+                    }
+                    for name, row in report["results"].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_multiwind_search(
+    args: argparse.Namespace,
+) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    train_winds = tuple(
+        (float(pair.split(":")[0]), float(pair.split(":")[1]))
+        for pair in args.train_winds.split(",")
+    )
+    eval_winds = tuple(
+        (float(pair.split(":")[0]), float(pair.split(":")[1]))
+        for pair in args.eval_winds.split(",")
+    )
+    challenge = tuple(
+        (float(pair.split(":")[0]), float(pair.split(":")[1]))
+        for pair in args.challenge_winds.split(",")
+    )
+    cfg = DroneMultiWindConfig(
+        seeds=seeds,
+        train_winds=train_winds,
+        eval_winds=eval_winds,
+        direction_challenge=challenge,
+        single_wind=(args.single_wind_x, args.single_wind_y),
+        episodes_per_wind=args.episodes_per_wind,
+        single_episodes=args.single_episodes,
+        train_seed_start=args.train_seed_start,
+        dagger_rounds=args.dagger_rounds,
+        dagger_episodes_per_wind=args.dagger_episodes_per_wind,
+        window=args.window,
+        hidden=args.hidden,
+        epochs=args.epochs,
+        batch_size=args.batch_size,
+        learning_rate=args.learning_rate,
+        max_steps=args.max_steps,
+    )
+    report = run_drone_multiwind_search(cfg)
+    path = write_drone_multiwind_search_report(args.out, report)
     print(
         json.dumps(
             {
@@ -7296,6 +7360,76 @@ def build_parser() -> argparse.ArgumentParser:
         "--max-steps", type=int, default=2500
     )
     drone_wind_search.set_defaults(func=cmd_drone_wind_search)
+
+    drone_multiwind_search = subparsers.add_parser(
+        "drone-multiwind-search",
+        help="run the multi-wind generalization diagnostic",
+    )
+    drone_multiwind_search.add_argument(
+        "--out", type=str, default="results/drone-multiwind-search"
+    )
+    drone_multiwind_search.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(110150, 110170)),
+    )
+    drone_multiwind_search.add_argument(
+        "--train-winds",
+        type=str,
+        default="0.2:0.0,0.4:0.0,0.6:0.0,-0.2:0.0,-0.4:0.0,-0.6:0.0",
+    )
+    drone_multiwind_search.add_argument(
+        "--eval-winds",
+        type=str,
+        default="0.5:0.0,-0.5:0.0",
+    )
+    drone_multiwind_search.add_argument(
+        "--challenge-winds",
+        type=str,
+        default="0.3:0.3",
+    )
+    drone_multiwind_search.add_argument(
+        "--single-wind-x", type=float, default=0.4
+    )
+    drone_multiwind_search.add_argument(
+        "--single-wind-y", type=float, default=0.0
+    )
+    drone_multiwind_search.add_argument(
+        "--episodes-per-wind", type=int, default=5
+    )
+    drone_multiwind_search.add_argument(
+        "--single-episodes", type=int, default=20
+    )
+    drone_multiwind_search.add_argument(
+        "--train-seed-start", type=int, default=31000
+    )
+    drone_multiwind_search.add_argument(
+        "--dagger-rounds", type=int, default=2
+    )
+    drone_multiwind_search.add_argument(
+        "--dagger-episodes-per-wind", type=int, default=5
+    )
+    drone_multiwind_search.add_argument(
+        "--window", type=int, default=12
+    )
+    drone_multiwind_search.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_multiwind_search.add_argument(
+        "--epochs", type=int, default=10
+    )
+    drone_multiwind_search.add_argument(
+        "--batch-size", type=int, default=32
+    )
+    drone_multiwind_search.add_argument(
+        "--learning-rate", type=float, default=1e-3
+    )
+    drone_multiwind_search.add_argument(
+        "--max-steps", type=int, default=2500
+    )
+    drone_multiwind_search.set_defaults(
+        func=cmd_drone_multiwind_search
+    )
 
     drone_local = subparsers.add_parser(
         "drone-local",

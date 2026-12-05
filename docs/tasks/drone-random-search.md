@@ -5,7 +5,7 @@
 - **Status:** partial-observation search task positive (0173); BC 0.05 → DAgger
   1.00 (0174); 4-frame BC 0.50, frame-stack DAgger 1.00 (0175); GRU BC 0.70,
   GRU DAgger 1.00 (0176); wind shift nominal BC 0.15 → wind DAgger 1.00 (0177);
-  no benchmark freeze
+  multi-wind held-out x-axis BC 0.925, DAgger 1.00 (0178); no benchmark freeze
 - **World:** `drone` world #2 (2D point-mass)
 - **Owner:** FABLINE
 - **Date:** 2026-12-05
@@ -99,6 +99,14 @@ reaches only 0.15. Wind-trained GRU BC reaches 0.85, and two wind DAgger rounds
 general robustness claim. See
 [`experiments/0177-drone-wind-search`](../experiments/0177-drone-wind-search/summary.md).
 
+## Multi-wind generalization (0178)
+
+Training on ±0.2/±0.4/±0.6 x-axis winds gives **0.925** held-out x-axis success
+(0.5 and -0.5) vs **0.00** for a single-wind GRU BC; multi-wind DAgger reaches
+1.00. The diagonal `(0.3, 0.3)` direction is a reported challenge: multi BC 0.15,
+multi DAgger 0.50. It is not gated or promoted. See
+[`experiments/0178-drone-multiwind-search`](../experiments/0178-drone-multiwind-search/summary.md).
+
 ## Known pitfalls
 
 - **One fixed layout and target distribution.** Not a general search benchmark.
@@ -108,16 +116,17 @@ general robustness claim. See
   DAgger is 1.00.
 - **The GRU is fixed-window.** 0176 uses a 12-step GRU, not a persistent
   full-episode hidden state. Do not claim a general recurrent advantage.
-- **Wind is one OOD vector.** 0177 does not establish general robustness.
+- **Wind is one OOD vector in 0177.** 0178 adds held-out magnitudes on one
+  axis, but not general wind robustness; diagonal direction is still weak.
 - No sensor noise, delay, occlusion, or range dropouts.
 - Not a benchmark; do not mix with factory scores.
 - Do not tune target range, beacon, sweep path, rays, gains, or seeds on test.
 
 ## Next
 
-1. A true online recurrent policy with persistent hidden state.
-2. Multi-wind or sensor-noise/dropout robustness.
-3. Multi-target or multi-drone search later.
+1. Multi-direction wind training to address the diagonal challenge.
+2. Or sensor-noise/dropout robustness.
+3. True online recurrent policy, multi-target, or multi-drone search later.
 
 ## Version
 

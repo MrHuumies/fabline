@@ -265,6 +265,11 @@
                 <td>Does a nominal policy transfer to constant wind?</td>
                 <td><span class="warn">Nominal BC 0.15</span>; wind BC 0.85; wind DAgger 1.00.</td>
               </tr>
+              <tr>
+                <td><strong>Multi-wind</strong></td>
+                <td>Does wind training generalize across held-out magnitudes?</td>
+                <td><span class="good">Held-out x-axis 0.925</span>; diagonal 0.15/0.50 challenge.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -390,8 +395,9 @@
             <h3>Robustness and OOD</h3>
             <p>
               A wind shift drops nominal GRU BC to 0.15; wind-aware BC/DAgger
-              recover to 1.00. Sensor bias, dropout, and multi-wind conditions
-              are still open.
+              recover to 1.00. Multi-wind training reaches 0.925 on held-out
+              x-axis magnitudes, but the diagonal direction is still a
+              challenge. Sensor bias/dropout remains open.
             </p>
           </div>
           <div class="card">
