@@ -74,8 +74,8 @@ randomized layout with no benchmark freeze.
 
 ## Next
 
-1. A recurrent policy comparison (GRU/actor-critic) under a new pre-registration.
-2. Or a robustness/OOD variant (wind, mass, sensor bias).
+1. A fixed-window GRU comparison — 0176 reaches 0.70 BC with 20 teacher episodes.
+2. A true online recurrent policy or robustness/OOD variant next.
 3. Do not tune window size, MLP size, DAgger rounds, seeds, or layout on test.
 4. Do not freeze without a separate review.
 

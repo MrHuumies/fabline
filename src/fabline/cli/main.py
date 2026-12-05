@@ -296,6 +296,11 @@ from fabline.harness.drone_random_search_frame_bc import (
     run_drone_random_search_frame_bc,
     write_drone_random_search_frame_bc_report,
 )
+from fabline.harness.drone_random_search_gru_bc import (
+    DroneRandomSearchGRUConfig,
+    run_drone_random_search_gru_bc,
+    write_drone_random_search_gru_bc_report,
+)
 from fabline.harness.drone_search import (
     DroneSearchConfig,
     run_drone_search,
@@ -897,6 +902,51 @@ def cmd_drone_random_search_frame_bc(
     )
     report = run_drone_random_search_frame_bc(cfg, task)
     path = write_drone_random_search_frame_bc_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": {
+                    name: {
+                        "score": row["mean_score"],
+                        "success": row["success_rate"],
+                        "collision": row["collision_rate"],
+                        "steps": row["mean_steps"],
+                    }
+                    for name, row in report["results"].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_random_search_gru_bc(
+    args: argparse.Namespace,
+) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    cfg = DroneRandomSearchGRUConfig(
+        train_episodes=args.train_episodes,
+        train_seed_start=args.train_seed_start,
+        dagger_rounds=args.dagger_rounds,
+        dagger_episodes=args.dagger_episodes,
+        window=args.window,
+        hidden=args.hidden,
+        epochs=args.epochs,
+        batch_size=args.batch_size,
+        learning_rate=args.learning_rate,
+        eval_seeds=seeds,
+    )
+    task = DroneRandomSearchConfig(
+        seeds=seeds,
+        max_steps=args.max_steps,
+    )
+    report = run_drone_random_search_gru_bc(cfg, task)
+    path = write_drone_random_search_gru_bc_report(args.out, report)
     print(
         json.dumps(
             {
@@ -7105,6 +7155,54 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_random_search_frame_bc.set_defaults(
         func=cmd_drone_random_search_frame_bc
+    )
+
+    drone_random_search_gru_bc = subparsers.add_parser(
+        "drone-random-search-gru-bc",
+        help="run GRU BC/DAgger on randomized-target search",
+    )
+    drone_random_search_gru_bc.add_argument(
+        "--out",
+        type=str,
+        default="results/drone-random-search-gru-bc",
+    )
+    drone_random_search_gru_bc.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(110150, 110170)),
+    )
+    drone_random_search_gru_bc.add_argument(
+        "--train-episodes", type=int, default=20
+    )
+    drone_random_search_gru_bc.add_argument(
+        "--train-seed-start", type=int, default=31000
+    )
+    drone_random_search_gru_bc.add_argument(
+        "--dagger-rounds", type=int, default=1
+    )
+    drone_random_search_gru_bc.add_argument(
+        "--dagger-episodes", type=int, default=10
+    )
+    drone_random_search_gru_bc.add_argument(
+        "--window", type=int, default=12
+    )
+    drone_random_search_gru_bc.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_random_search_gru_bc.add_argument(
+        "--epochs", type=int, default=10
+    )
+    drone_random_search_gru_bc.add_argument(
+        "--batch-size", type=int, default=32
+    )
+    drone_random_search_gru_bc.add_argument(
+        "--learning-rate", type=float, default=1e-3
+    )
+    drone_random_search_gru_bc.add_argument(
+        "--max-steps", type=int, default=2500
+    )
+    drone_random_search_gru_bc.set_defaults(
+        func=cmd_drone_random_search_gru_bc
     )
 
     drone_local = subparsers.add_parser(

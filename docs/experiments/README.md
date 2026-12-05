@@ -313,5 +313,7 @@ The current frozen benchmark is documented separately in
 
 - [0175 — Frame-stack BC/DAgger on randomized-target search](0175-drone-random-search-frame-bc/summary.md) — 4-frame BC 0.50 (vs feedforward 0.05), frame-stack DAgger 1.00; no freeze.
 
+- [0176 — Fixed-window GRU BC/DAgger on randomized-target search](0176-drone-random-search-gru-bc/summary.md) — 20-episode GRU BC 0.70 (matched frame-stack 0.15), GRU DAgger 1.00; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

@@ -75,8 +75,8 @@ strong BC-vs-DAgger separation in world #2. No benchmark freeze.
 
 1. A frame-stack comparison — 0175 lifts BC to 0.50 but still needs DAgger for
    1.00.
-2. A recurrent comparison to test recurrence beyond a 4-frame stack.
-3. A robustness/OOD variant (wind, mass, sensor bias) on the randomized task.
+2. A GRU comparison — 0176 reaches 0.70 BC with 20 teacher episodes.
+3. A true online recurrent or robustness/OOD variant next.
 
 ## Artifacts
 

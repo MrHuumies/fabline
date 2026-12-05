@@ -36,11 +36,12 @@ and has no expected-summary/runner surface.
   target hidden at reset 20/20.
 - 0174 gives the strongest BC/DAgger separation in world #2: BC 0.05 vs DAgger
   1.00 with 100 teacher episodes.
-- A 4-frame stack (0175) lifts BC to 0.50 but still needs DAgger to reach 1.00;
-  explicit history helps but is not sufficient.
-- The observation has no explicit sweep-direction flag, but DAgger's feedforward
-  policy recovers using position and velocity. This is distribution shift, not
-  proof that recurrence is required.
+- A 4-frame stack (0175) lifts BC to 0.50; a 12-step GRU (0176) reaches 0.70
+  BC with 20 teacher episodes and 1.00 with one DAgger round ×10. The GRU is
+  fixed-window, not a full-episode hidden-state policy.
+- The observation has no explicit sweep-direction flag. DAgger's feedforward
+  policy recovers using position and velocity; frame-stack and GRU results show
+  history helps, but do not prove full recurrence is required.
 - The task is one fixed layout and target distribution, not a general search
   benchmark.
 - A benchmark freeze, renderer, multi-target suite, or recurrent comparison

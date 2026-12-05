@@ -118,7 +118,9 @@ factory content.
 - Phase 3 (randomized search): target y is random and the policy must sweep
   (0173, ADR 0071). Sweep is 1.00 / 10.3918; BC is 0.05 and DAgger recovers to
   1.00 (0174). A 4-frame stack lifts BC to 0.50 but still needs DAgger for 1.00
-  (0175). The learned policy is feedforward; recurrence is not proven necessary.
+  (0175). A 12-step GRU reaches 0.70 BC with 20 teacher episodes and 1.00 with
+  one DAgger round ×10 (0176). The GRU is fixed-window; full-episode recurrence
+  is not proven necessary.
 - No benchmark freeze.
 
 Kill or rescope if:

@@ -6,8 +6,8 @@
   baseline (0166) + local range/obstacle audit (0167) + blocked-waypoint task
   (0168) + blocked-waypoint BC/DAgger (0169) + offset-gap task (0170) +
   limited-data gap BC/DAgger (0171) + target-search task (0172) +
-  randomized-target search/BC (0173/0174) + frame-stack search BC (0175); no
-  benchmark; renderer pending
+  randomized-target search/BC (0173/0174) + frame-stack search BC (0175) + GRU
+  search BC (0176); no benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -116,8 +116,9 @@ The target y is random in [20,80] and hidden beyond 30 units. The observation-
 limited sweep policy reaches 1.00 / 10.3918 / 483.8; the target is hidden at
 reset on all seeds. Feedforward BC fails at 0.05, while two DAgger rounds ×50
 recover 1.00 / 10.3918 / 480.5. A 4-frame stack raises BC to 0.50 but still
-needs DAgger to reach 1.00 (0175). The learned policies are still feedforward;
-do not claim recurrence is required. See
+needs DAgger to reach 1.00 (0175). A 12-step GRU reaches 0.70 BC with 20 teacher
+episodes and 1.00 with one DAgger round ×10 (0176). The GRU is fixed-window, not
+a full-episode hidden-state policy. See
 [`tasks/drone-random-search.md`](../tasks/drone-random-search.md).
 
 ## CLI
@@ -136,6 +137,7 @@ do not claim recurrence is required. See
 .venv/bin/python -m fabline drone-random-search --out results/drone-random-search
 .venv/bin/python -m fabline drone-random-search-bc --out results/drone-random-search-bc
 .venv/bin/python -m fabline drone-random-search-frame-bc --out results/drone-random-search-frame-bc
+.venv/bin/python -m fabline drone-random-search-gru-bc --out results/drone-random-search-gru-bc
 ```
 
 ## Planned tasks
@@ -148,11 +150,12 @@ do not claim recurrence is required. See
 6. target search — partial observation, hidden target (0172);
 7. randomized-target search — done; BC 0.05 → DAgger 1.00 (0173/0174);
 8. frame-stack search BC — done; BC 0.50, DAgger 1.00 (0175);
-9. recurrent comparison, multi-target search;
-10. multi-drone coverage/formation with communication;
-11. wind/mass/sensor robustness;
-12. offline flight-log control;
-13. next-state/world model.
+9. fixed-window GRU search BC — done; BC 0.70, DAgger 1.00 (0176);
+10. true online recurrent policy, multi-target search;
+11. multi-drone coverage/formation with communication;
+12. wind/mass/sensor robustness;
+13. offline flight-log control;
+14. next-state/world model.
 
 ## Non-goals
 
@@ -177,7 +180,8 @@ do not claim recurrence is required. See
 - The target-search task hides the target beyond 30 units (0172); full-data BC
   still saturates. It is one fixed layout, not a general search benchmark.
 - Randomized-target search (0173/0174) produces a strong BC/DAgger separation.
-  A 4-frame stack lifts BC to 0.50 but still needs DAgger to reach 1.00 (0175).
-  The learned policy is feedforward; a recurrent comparison is open.
+  A 4-frame stack lifts BC to 0.50 (0175); a 12-step GRU reaches 0.70 with 20
+  teacher episodes (0176). The GRU is fixed-window; a full-episode hidden-state
+  policy is still open.
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

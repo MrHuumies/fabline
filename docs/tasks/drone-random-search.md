@@ -3,8 +3,8 @@
 - **Task ID:** `world.drone.random-search.v1`
 - **Version:** 0.1.0
 - **Status:** partial-observation search task positive (0173); BC 0.05 → DAgger
-  1.00 (0174); 4-frame BC 0.50, frame-stack DAgger 1.00 (0175); no benchmark
-  freeze
+  1.00 (0174); 4-frame BC 0.50, frame-stack DAgger 1.00 (0175); GRU BC 0.70,
+  GRU DAgger 1.00 (0176); no benchmark freeze
 - **World:** `drone` world #2 (2D point-mass)
 - **Owner:** FABLINE
 - **Date:** 2026-12-05
@@ -83,22 +83,28 @@ of seeds; frame-stack DAgger reaches **1.00 / 10.3918 / 495.8**. History helps,
 but does not replace on-policy correction. See
 [`experiments/0175-drone-random-search-frame-bc`](../experiments/0175-drone-random-search-frame-bc/summary.md).
 
+A fixed-window GRU (0176) reaches **0.70** BC with only 20 teacher episodes and
+**1.00** DAgger with one round ×10; a matched-budget frame-stack gives BC 0.15,
+DAgger 0.95. The GRU is a 12-step fixed-window model, not a full-episode
+hidden-state policy. See
+[`experiments/0176-drone-random-search-gru-bc`](../experiments/0176-drone-random-search-gru-bc/summary.md).
+
 ## Known pitfalls
 
 - **One fixed layout and target distribution.** Not a general search benchmark.
 - **Privileged PD is not observation-limited.**
 - **BC failure is distribution shift.** DAgger's policy is still feedforward.
 - **Frame stacking helps but is not enough.** 4-frame BC is 0.50; frame-stack
-  DAgger is 1.00. Do not claim recurrence is required without a recurrent
-  comparison.
+  DAgger is 1.00.
+- **The GRU is fixed-window.** 0176 uses a 12-step GRU, not a persistent
+  full-episode hidden state. Do not claim a general recurrent advantage.
 - No sensor noise, delay, occlusion, or range dropouts.
 - Not a benchmark; do not mix with factory scores.
 - Do not tune target range, beacon, sweep path, rays, gains, or seeds on test.
 
 ## Next
 
-1. A recurrent policy comparison (GRU/actor-critic) to test recurrence beyond a
-   4-frame stack.
+1. A true online recurrent policy with persistent hidden state.
 2. A robustness/OOD variant (wind, mass, sensor bias).
 3. Multi-target or multi-drone search later.
 

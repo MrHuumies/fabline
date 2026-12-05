@@ -255,6 +255,11 @@
                 <td>Does explicit history help behavior cloning?</td>
                 <td><span class="warn">4-frame BC 0.50</span>; frame-stack DAgger 1.00.</td>
               </tr>
+              <tr>
+                <td><strong>GRU search</strong></td>
+                <td>Does a recurrent window improve sample efficiency?</td>
+                <td><span class="good">20-episode GRU BC 0.70</span>; matched 4-frame BC 0.15; DAgger 1.00.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -371,8 +376,9 @@
           <div class="card">
             <h3>Does explicit memory help?</h3>
             <p>
-              A 4-frame stack lifts BC from 0.05 to 0.50, but still needs DAgger
-              to reach 1.00. A recurrent comparison is the next clean test.
+              A 4-frame stack lifts BC to 0.50. A 12-step GRU reaches 0.70 with
+              only 20 teacher episodes. Both still use DAgger for 1.00; a true
+              full-episode recurrent policy is the next test.
             </p>
           </div>
           <div class="card">
