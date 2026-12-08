@@ -281,6 +281,11 @@ from fabline.harness.drone_local import (
     run_drone_local,
     write_drone_local_report,
 )
+from fabline.harness.drone_multitarget import (
+    DroneMultiTargetConfig,
+    run_drone_multitarget,
+    write_drone_multitarget_report,
+)
 from fabline.harness.drone_multiwind_search import (
     DroneMultiWindConfig,
     run_drone_multiwind_search,
@@ -932,6 +937,39 @@ def cmd_drone_online_gru(args: argparse.Namespace) -> int:
     )
     report = run_drone_online_gru(cfg, task)
     path = write_drone_online_gru_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": {
+                    name: {
+                        "score": row["mean_score"],
+                        "success": row["success_rate"],
+                        "collision": row["collision_rate"],
+                        "steps": row["mean_steps"],
+                    }
+                    for name, row in report["results"].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_multitarget(args: argparse.Namespace) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    cfg = DroneMultiTargetConfig(
+        seeds=seeds,
+        max_steps=args.max_steps,
+        target_ys=(args.target_y1, args.target_y2),
+        target_sensor_range=args.target_sensor_range,
+    )
+    report = run_drone_multitarget(cfg)
+    path = write_drone_multitarget_report(args.out, report)
     print(
         json.dumps(
             {
@@ -7527,6 +7565,32 @@ def build_parser() -> argparse.ArgumentParser:
         "--max-steps", type=int, default=2500
     )
     drone_online_gru.set_defaults(func=cmd_drone_online_gru)
+
+    drone_multitarget = subparsers.add_parser(
+        "drone-multitarget",
+        help="run the two-drone, two-target search task",
+    )
+    drone_multitarget.add_argument(
+        "--out", type=str, default="results/drone-multitarget"
+    )
+    drone_multitarget.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(110150, 110170)),
+    )
+    drone_multitarget.add_argument(
+        "--max-steps", type=int, default=2500
+    )
+    drone_multitarget.add_argument(
+        "--target-y1", type=float, default=30.0
+    )
+    drone_multitarget.add_argument(
+        "--target-y2", type=float, default=70.0
+    )
+    drone_multitarget.add_argument(
+        "--target-sensor-range", type=float, default=30.0
+    )
+    drone_multitarget.set_defaults(func=cmd_drone_multitarget)
 
     drone_local = subparsers.add_parser(
         "drone-local",

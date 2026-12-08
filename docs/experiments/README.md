@@ -323,5 +323,7 @@ The current frozen benchmark is documented separately in
 
 - [0180 — True online GRU on randomized search](0180-drone-online-gru/summary.md) — negative at matched budget; BC 0.00, DAgger 0.45 vs fixed-window 0.70/1.00; no freeze.
 
+- [0181 — Two-drone, two-target search](0181-drone-multitarget/summary.md) — multi-agent task audit positive; sweep 1.00/10.3881, targets hidden 20/20; no learned joint policy; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

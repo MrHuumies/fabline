@@ -131,6 +131,9 @@ factory content.
 - Phase 4 (online recurrence): a true online hidden-state GRU (0180) is negative
   at the matched budget (BC 0.00, DAgger 0.45); the fixed-window GRU remains
   stronger. The line is closed at this representation/budget.
+- Phase 3 (multi-agent): the two-drone, two-target search task (0181, ADR 0074)
+  is a positive scripted task audit (sweep 1.00, targets hidden 20/20), but has
+  no learned joint policy, communication, or drone-drone collision.
 - No benchmark freeze.
 
 Kill or rescope if:

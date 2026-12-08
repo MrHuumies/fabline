@@ -72,7 +72,8 @@ Fixed-window GRU reference (0176): BC 0.70; DAgger 1.00.
 ## Next
 
 1. Do not tune this online GRU budget; close the line at this representation.
-2. A multi-target search task or actuator-delay task is a new content axis.
+2. Two-target search is 0181: scripted sweep 1.00, targets hidden 20/20; no
+   learned joint policy.
 3. Sensor bias/dropout pilots were not clean enough to promote; do not revive
    them without a new contract.
 

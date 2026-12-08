@@ -8,8 +8,8 @@
   limited-data gap BC/DAgger (0171) + target-search task (0172) +
   randomized-target search/BC (0173/0174) + frame-stack search BC (0175) + GRU
   search BC (0176) + wind robustness (0177) + multi-wind generalization (0178) +
-  multi-direction wind training (0179) + true online GRU (0180); no benchmark;
-  renderer pending
+  multi-direction wind training (0179) + true online GRU (0180) + two-target
+  search (0181); no benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -130,6 +130,15 @@ negative at the matched budget (BC 0.00, DAgger 0.45); fixed-window remains
 stronger (0180). See
 [`tasks/drone-random-search.md`](../tasks/drone-random-search.md).
 
+## Seventh task — two-target search (0181)
+
+Two drones must each find their own hidden target through the shared gap. A
+scripted multi-drone sweep reaches 1.00 / 10.3881 / 594.0 with zero collisions;
+hover/random/PD fail. This is a task audit only: the scripted policy is
+independent per drone, with no communication, assignment, or drone-drone
+collision. See
+[`tasks/drone-multitarget-search.md`](../tasks/drone-multitarget-search.md).
+
 ## CLI
 
 ```bash
@@ -150,6 +159,7 @@ stronger (0180). See
 .venv/bin/python -m fabline drone-wind-search --out results/drone-wind-search
 .venv/bin/python -m fabline drone-multiwind-search --out results/drone-multiwind-search
 .venv/bin/python -m fabline drone-online-gru --out results/drone-online-gru
+.venv/bin/python -m fabline drone-multitarget --out results/drone-multitarget
 ```
 
 ## Planned tasks
@@ -167,11 +177,12 @@ stronger (0180). See
 11. multi-wind generalization — done; held-out 0.925, diagonal (0178);
 12. multi-direction wind training — done; BC mixed, DAgger 1.00 both (0179);
 13. true online GRU — negative at matched budget (0180);
-14. multi-target search or actuator-delay task;
-15. sensor-noise/dropout with a cleaner contract;
-16. multi-drone coverage/formation with communication;
-17. offline flight-log control;
-18. next-state/world model.
+14. two-target search — task audit positive (0181);
+15. learned joint/centralized two-drone policy;
+16. shared report/communication or drone-drone collision with RFC;
+17. actuator-delay task, sensor-noise contract;
+18. offline flight-log control;
+19. next-state/world model.
 
 ## Non-goals
 
@@ -206,5 +217,7 @@ stronger (0180). See
 - True online GRU is negative at the matched budget (0180: BC 0.00, DAgger
   0.45); the fixed-window GRU remains the stronger recurrent baseline. Do not
   tune this line.
+- Two-target search (0181) is a multi-agent task audit only; the scripted policy
+  is independent per drone, and there is no communication/assignment/collision.
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

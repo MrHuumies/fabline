@@ -73,9 +73,11 @@
 > is mixed (0.60 x-axis, 0.475 diagonal), but multi-direction DAgger reaches 1.00
 > on both (0179). A true online hidden-state GRU is negative at the matched
 > budget (0180: BC 0.00, DAgger 0.45); the fixed-window GRU remains stronger.
-> Multi-target/actuator-delay or a cleaner sensor-noise contract is the next
-> step before a benchmark. A proper actor-critic at a much larger budget remains
-> a separate decision.
+> The two-drone, two-target search audit is positive (0181: scripted sweep 1.00,
+> targets hidden 20/20) but has no learned joint policy, communication, or
+> collision. A learned joint two-drone baseline or a cleaner sensor-noise/
+> actuator-delay contract is the next step before a benchmark. A proper
+> actor-critic at a much larger budget remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
 
