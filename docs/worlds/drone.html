@@ -283,7 +283,7 @@
               <tr>
                 <td><strong>Two-target search</strong></td>
                 <td>Can two drones find two hidden targets?</td>
-                <td><span class="good">Scripted sweep 1.00</span>; targets hidden 20/20; no learned joint policy.</td>
+                <td><span class="good">Scripted sweep 1.00</span>; joint BC 0.50 → DAgger 1.00.</td>
               </tr>
             </tbody>
           </table>
@@ -418,9 +418,9 @@
           <div class="card">
             <h3>Multi-agent</h3>
             <p>
-              A two-drone, two-target search audit is positive, but the scripted
-              policy is independent per drone. Learned joint control,
-              communication, and collision mechanics are still open.
+              A two-drone, two-target search audit and centralized joint
+              BC/DAgger are positive. Communication, assignment, and
+              drone-drone collision mechanics are still open.
             </p>
           </div>
         </div>

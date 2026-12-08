@@ -96,7 +96,7 @@ is **no benchmark** yet. See [`worlds/drone.md`](worlds/drone.md), the
 | Continuous control | waypoint task (0165); BC/DAgger positive (0166); blocked local BC saturates (0169) |
 | Temporal / world models | frame-stack search BC (0175): 4-frame BC 0.50, DAgger 1.00; 12-step GRU (0176): BC 0.70, DAgger 1.00; true online GRU negative at matched budget (0180) |
 | Partial observability | local scaffold (0167); blocked (0168): local 1.00 vs PD 0.05; offset gap (0170): local 1.00 vs PD 0.15; target hidden (0172): search 1.00, hidden 20/20; random target (0173): sweep 1.00, hidden 20/20 |
-| Multi-agent | two-drone two-target search task audit positive (0181: sweep 1.00); no learned joint policy, communication, or collision |
+| Multi-agent | two-drone two-target search task audit positive (0181: sweep 1.00); centralized joint BC/DAgger positive (0182: BC 0.50, DAgger 1.00); no communication, assignment, or collision |
 | Robustness / OOD | wind (0177): nominal BC 0.15 → 1.00; multi-wind held-out 0.925 (0178); multi-direction BC mixed 0.60/0.475, DAgger 1.00 both (0179) |
 | Uncertainty / calibration | noisy sensors, model error |
 | Offline / imitation | full-data BC saturates (0169); limited-data BC 0.60 → DAgger 1.00 (0171); randomized search BC 0.05 → DAgger 1.00 (0174); 4-frame BC 0.50 (0175); 20-episode GRU BC 0.70 (0176); true online GRU BC 0.00 (0180) |

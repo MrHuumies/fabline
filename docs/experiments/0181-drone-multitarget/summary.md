@@ -73,8 +73,8 @@ Targets hidden at reset: **20/20** episodes.
 
 ## Next
 
-1. Learned joint/centralized BC or actor-critic on the two-drone task.
-2. A shared report/communication channel after the joint baseline.
+1. Centralized joint BC/DAgger is 0182: BC 0.50 → DAgger 1.00.
+2. A shared report/communication channel next.
 3. Drone-drone collision or formation mechanics only with a new RFC/ADR.
 
 ## Artifacts

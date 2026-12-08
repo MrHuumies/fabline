@@ -325,5 +325,7 @@ The current frozen benchmark is documented separately in
 
 - [0181 — Two-drone, two-target search](0181-drone-multitarget/summary.md) — multi-agent task audit positive; sweep 1.00/10.3881, targets hidden 20/20; no learned joint policy; no freeze.
 
+- [0182 — Centralized joint BC/DAgger on two-target search](0182-drone-multitarget-bc/summary.md) — joint BC 0.50 → DAgger 1.00; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

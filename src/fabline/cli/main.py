@@ -286,6 +286,11 @@ from fabline.harness.drone_multitarget import (
     run_drone_multitarget,
     write_drone_multitarget_report,
 )
+from fabline.harness.drone_multitarget_bc import (
+    DroneMultiTargetBCConfig,
+    run_drone_multitarget_bc,
+    write_drone_multitarget_bc_report,
+)
 from fabline.harness.drone_multiwind_search import (
     DroneMultiWindConfig,
     run_drone_multiwind_search,
@@ -970,6 +975,46 @@ def cmd_drone_multitarget(args: argparse.Namespace) -> int:
     )
     report = run_drone_multitarget(cfg)
     path = write_drone_multitarget_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": {
+                    name: {
+                        "score": row["mean_score"],
+                        "success": row["success_rate"],
+                        "collision": row["collision_rate"],
+                        "steps": row["mean_steps"],
+                    }
+                    for name, row in report["results"].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_multitarget_bc(args: argparse.Namespace) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    cfg = DroneMultiTargetBCConfig(
+        train_episodes=args.train_episodes,
+        train_seed_start=args.train_seed_start,
+        dagger_rounds=args.dagger_rounds,
+        dagger_episodes=args.dagger_episodes,
+        hidden=args.hidden,
+        max_iter=args.max_iter,
+        eval_seeds=seeds,
+    )
+    task = DroneMultiTargetConfig(
+        seeds=seeds,
+        max_steps=args.max_steps,
+    )
+    report = run_drone_multitarget_bc(cfg, task)
+    path = write_drone_multitarget_bc_report(args.out, report)
     print(
         json.dumps(
             {
@@ -7591,6 +7636,43 @@ def build_parser() -> argparse.ArgumentParser:
         "--target-sensor-range", type=float, default=30.0
     )
     drone_multitarget.set_defaults(func=cmd_drone_multitarget)
+
+    drone_multitarget_bc = subparsers.add_parser(
+        "drone-multitarget-bc",
+        help="run centralized joint BC/DAgger on two-target search",
+    )
+    drone_multitarget_bc.add_argument(
+        "--out", type=str, default="results/drone-multitarget-bc"
+    )
+    drone_multitarget_bc.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(110150, 110170)),
+    )
+    drone_multitarget_bc.add_argument(
+        "--train-episodes", type=int, default=100
+    )
+    drone_multitarget_bc.add_argument(
+        "--train-seed-start", type=int, default=31000
+    )
+    drone_multitarget_bc.add_argument(
+        "--dagger-rounds", type=int, default=2
+    )
+    drone_multitarget_bc.add_argument(
+        "--dagger-episodes", type=int, default=50
+    )
+    drone_multitarget_bc.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_multitarget_bc.add_argument(
+        "--max-iter", type=int, default=300
+    )
+    drone_multitarget_bc.add_argument(
+        "--max-steps", type=int, default=2500
+    )
+    drone_multitarget_bc.set_defaults(
+        func=cmd_drone_multitarget_bc
+    )
 
     drone_local = subparsers.add_parser(
         "drone-local",

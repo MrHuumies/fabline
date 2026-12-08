@@ -9,7 +9,8 @@
   randomized-target search/BC (0173/0174) + frame-stack search BC (0175) + GRU
   search BC (0176) + wind robustness (0177) + multi-wind generalization (0178) +
   multi-direction wind training (0179) + true online GRU (0180) + two-target
-  search (0181); no benchmark; renderer pending
+  search (0181) + joint two-target BC/DAgger (0182); no benchmark; renderer
+  pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -136,7 +137,8 @@ Two drones must each find their own hidden target through the shared gap. A
 scripted multi-drone sweep reaches 1.00 / 10.3881 / 594.0 with zero collisions;
 hover/random/PD fail. This is a task audit only: the scripted policy is
 independent per drone, with no communication, assignment, or drone-drone
-collision. See
+collision. A centralized joint MLP reaches 0.50 BC and 1.00 with two DAgger
+rounds ×50 (0182). See
 [`tasks/drone-multitarget-search.md`](../tasks/drone-multitarget-search.md).
 
 ## CLI
@@ -160,6 +162,7 @@ collision. See
 .venv/bin/python -m fabline drone-multiwind-search --out results/drone-multiwind-search
 .venv/bin/python -m fabline drone-online-gru --out results/drone-online-gru
 .venv/bin/python -m fabline drone-multitarget --out results/drone-multitarget
+.venv/bin/python -m fabline drone-multitarget-bc --out results/drone-multitarget-bc
 ```
 
 ## Planned tasks
@@ -178,7 +181,7 @@ collision. See
 12. multi-direction wind training — done; BC mixed, DAgger 1.00 both (0179);
 13. true online GRU — negative at matched budget (0180);
 14. two-target search — task audit positive (0181);
-15. learned joint/centralized two-drone policy;
+15. centralized joint two-target BC/DAgger — done; 0.50 → 1.00 (0182);
 16. shared report/communication or drone-drone collision with RFC;
 17. actuator-delay task, sensor-noise contract;
 18. offline flight-log control;
@@ -217,7 +220,8 @@ collision. See
 - True online GRU is negative at the matched budget (0180: BC 0.00, DAgger
   0.45); the fixed-window GRU remains the stronger recurrent baseline. Do not
   tune this line.
-- Two-target search (0181) is a multi-agent task audit only; the scripted policy
-  is independent per drone, and there is no communication/assignment/collision.
+- Two-target search (0181) is a multi-agent task audit; the scripted policy is
+  independent per drone. The learned baseline (0182) is a centralized joint MLP,
+  not communication/assignment/decentralized control. No collision mechanic.
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

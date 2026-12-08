@@ -36,8 +36,9 @@ and has no expected-summary/runner surface.
   random 0.00; targets hidden at reset 20/20.
 - The scripted policy is independent per drone. It does not demonstrate
   communication, assignment, or collision coordination.
-- A learned joint policy, shared reports, or drone-drone collision require
-  separate tasks/mechanics.
+- Centralized joint BC/DAgger (0182) is positive (BC 0.50, DAgger 1.00); it is a
+  centralized policy, not communication or assignment.
+- Shared reports or drone-drone collision require separate tasks/mechanics.
 - A benchmark freeze requires a learned baseline and a broader task suite.
 
 ## Alternatives

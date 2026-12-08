@@ -2,8 +2,8 @@
 
 - **Task ID:** `world.drone.multitarget-search.v1`
 - **Version:** 0.1.0
-- **Status:** multi-agent task audit positive (0181); no learned joint policy;
-  no benchmark freeze
+- **Status:** multi-agent task audit positive (0181); joint BC 0.50 → DAgger
+  1.00 (0182); no benchmark freeze
 - **World:** `drone` world #2 (2D point-mass)
 - **Owner:** FABLINE
 - **Date:** 2026-12-08
@@ -62,6 +62,14 @@ Targets hidden at reset: **20/20** episodes.
 | H5 replay/hash | exact | pass |
 | H6 cost | seeds/steps/rays reported | pass |
 
+## Learned baseline (0182)
+
+A centralized joint MLP on the 52-feature observation reaches **0.50** BC
+success / 5.2925 / 1544.5; two DAgger rounds ×50 recover **1.00 / 10.3879 /
+594.1**, matching the teacher. This is a centralized joint policy, not
+communication or assignment. See
+[`experiments/0182-drone-multitarget-bc`](../experiments/0182-drone-multitarget-bc/summary.md).
+
 ## Known pitfalls
 
 - **Independent per-drone sweep is not coordination.** No communication,
@@ -69,16 +77,17 @@ Targets hidden at reset: **20/20** episodes.
 - **No drone-drone collision.** Drones can overlap.
 - **Two fixed targets and two drones.** This is not a general multi-agent
   benchmark.
-- **No learned joint baseline yet.**
+- **The learned baseline is centralized.** It sees both drones and outputs both
+  actions; it is not communication, assignment, or decentralized control.
 - Not a benchmark; do not mix with factory scores.
 - Do not tune target positions, starts, wall/gap, beacon, rays, gains, or seeds
   on test.
 
 ## Next
 
-1. Learned joint/centralized BC or actor-critic on the two-drone task.
-2. A shared report/communication channel after the joint baseline.
-3. Drone-drone collision or formation mechanics only with a new RFC/ADR.
+1. A shared report/communication task under a new RFC/ADR.
+2. Or drone-drone collision/formation mechanics.
+3. Do not tune the joint MLP, DAgger budget, or task on test.
 
 ## Version
 
