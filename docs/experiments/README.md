@@ -321,5 +321,7 @@ The current frozen benchmark is documented separately in
 
 - [0179 — Multi-direction wind training](0179-drone-multidirection-search/summary.md) — mixed BC: x-axis 0.60, diagonal 0.475; DAgger 1.00 on both; no freeze.
 
+- [0180 — True online GRU on randomized search](0180-drone-online-gru/summary.md) — negative at matched budget; BC 0.00, DAgger 0.45 vs fixed-window 0.70/1.00; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

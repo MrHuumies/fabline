@@ -128,6 +128,9 @@ factory content.
   ADR 0073) reaches 0.925 on held-out x-axis magnitudes; the diagonal
   `(0.3, 0.3)` direction is 0.15/0.50. Adding diagonal training (0179) gives
   mixed BC (0.60 x-axis, 0.475 diagonal) but DAgger reaches 1.00 on both.
+- Phase 4 (online recurrence): a true online hidden-state GRU (0180) is negative
+  at the matched budget (BC 0.00, DAgger 0.45); the fixed-window GRU remains
+  stronger. The line is closed at this representation/budget.
 - No benchmark freeze.
 
 Kill or rescope if:

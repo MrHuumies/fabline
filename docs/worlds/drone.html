@@ -275,6 +275,11 @@
                 <td>Does diagonal training fix the diagonal challenge?</td>
                 <td><span class="warn">BC 0.60 x / 0.475 diag</span>; DAgger 1.00 both.</td>
               </tr>
+              <tr>
+                <td><strong>True online GRU</strong></td>
+                <td>Does persistent hidden state beat a fixed window?</td>
+                <td><span class="bad">Negative</span>; BC 0.00, DAgger 0.45 vs fixed-window 0.70/1.00.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -392,8 +397,8 @@
             <h3>Does explicit memory help?</h3>
             <p>
               A 4-frame stack lifts BC to 0.50. A 12-step GRU reaches 0.70 with
-              only 20 teacher episodes. Both still use DAgger for 1.00; a true
-              full-episode recurrent policy is the next test.
+              20 teacher episodes. A true online hidden-state GRU is negative
+              at the matched budget; the fixed-window model remains stronger.
             </p>
           </div>
           <div class="card">

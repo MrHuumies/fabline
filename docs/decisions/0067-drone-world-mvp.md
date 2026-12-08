@@ -33,8 +33,8 @@ BC/DAgger baseline (0169), the offset-gap task (0170, ADR 0069), and its
 limited-data BC/DAgger baseline (0171), the target-search task (0172, ADR 0070),
 randomized-target search/BC (0173/0174, ADR 0071), frame-stack search BC
 (0175), GRU search BC (0176), wind robustness (0177, ADR 0072), and multi-wind
-generalization (0178, ADR 0073), and multi-direction wind training (0179). A
-renderer is not part of this ADR.
+generalization (0178, ADR 0073), multi-direction wind training (0179), and the
+true online GRU negative (0180). A renderer is not part of this ADR.
 
 ## Consequences
 

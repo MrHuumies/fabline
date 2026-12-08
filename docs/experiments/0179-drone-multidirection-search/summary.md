@@ -92,8 +92,9 @@ Target hidden at reset: **20/20** seeds per eval wind.
 
 ## Next
 
-1. Sensor-bias/dropout robustness under a new pre-registration.
-2. Or a true online recurrent policy with persistent hidden state.
+1. A true online recurrent policy is 0180; it is negative at the matched
+   budget (BC 0.00, DAgger 0.45).
+2. Multi-target search or actuator delay is the next content axis.
 3. Do not tune the wind set, diagonal family, or DAgger budget on test.
 
 ## Artifacts

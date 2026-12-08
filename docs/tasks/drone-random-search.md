@@ -6,7 +6,8 @@
   1.00 (0174); 4-frame BC 0.50, frame-stack DAgger 1.00 (0175); GRU BC 0.70,
   GRU DAgger 1.00 (0176); wind shift nominal BC 0.15 → wind DAgger 1.00 (0177);
   multi-wind held-out x-axis BC 0.925, DAgger 1.00 (0178); multi-direction BC
-  0.60 x-axis / 0.475 diagonal, DAgger 1.00 both (0179); no benchmark freeze
+  0.60 x-axis / 0.475 diagonal, DAgger 1.00 both (0179); true online GRU
+  negative at matched budget (0180); no benchmark freeze
 - **World:** `drone` world #2 (2D point-mass)
 - **Owner:** FABLINE
 - **Date:** 2026-12-05
@@ -116,6 +117,14 @@ held-out x-axis BC to 0.60 (from 0.925 in 0178). Multi-direction DAgger reaches
 win. See
 [`experiments/0179-drone-multidirection-search`](../experiments/0179-drone-multidirection-search/summary.md).
 
+## True online GRU (0180)
+
+A persistent hidden-state GRU trained on full episodes is **negative** at the
+matched budget: BC 0.00, DAgger 0.45, versus fixed-window GRU BC 0.70 and
+DAgger 1.00. The line is closed at this representation/budget; do not tune it.
+See
+[`experiments/0180-drone-online-gru`](../experiments/0180-drone-online-gru/summary.md).
+
 ## Known pitfalls
 
 - **One fixed layout and target distribution.** Not a general search benchmark.
@@ -123,8 +132,9 @@ win. See
 - **BC failure is distribution shift.** DAgger's policy is still feedforward.
 - **Frame stacking helps but is not enough.** 4-frame BC is 0.50; frame-stack
   DAgger is 1.00.
-- **The GRU is fixed-window.** 0176 uses a 12-step GRU, not a persistent
-  full-episode hidden state. Do not claim a general recurrent advantage.
+- **The fixed-window GRU is the strong recurrent baseline.** A true online
+  hidden-state GRU is negative at the matched budget (0180); do not claim
+  persistent recurrence is better.
 - **Wind is one OOD vector in 0177.** 0178 adds held-out magnitudes on one
   axis; 0179 adds one diagonal family. Multi-direction BC regresses x-axis
   while DAgger recovers both. Not general wind robustness.
@@ -134,9 +144,9 @@ win. See
 
 ## Next
 
-1. Sensor-noise/dropout robustness.
-2. True online recurrent policy with persistent hidden state.
-3. Multi-target or multi-drone search later.
+1. Multi-target search or actuator-delay task under a new pre-registration.
+2. Sensor-noise/dropout requires a cleaner contract before promotion.
+3. Multi-drone search later.
 
 ## Version
 

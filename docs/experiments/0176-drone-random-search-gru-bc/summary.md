@@ -81,8 +81,8 @@ generalization estimate.
 
 ## Next
 
-1. A true online recurrent policy (persistent hidden state) under a new
-   pre-registration.
+1. True online recurrent policy — 0180 is negative at the matched budget
+   (BC 0.00, DAgger 0.45); fixed-window remains stronger.
 2. A wind-shift robustness variant — 0177: nominal BC 0.15, wind BC 0.85,
    wind DAgger 1.00.
 3. Do not tune window, hidden size, epochs, DAgger rounds, seeds, or layout on
