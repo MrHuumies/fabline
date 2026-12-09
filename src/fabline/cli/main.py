@@ -301,6 +301,11 @@ from fabline.harness.drone_online_gru import (
     run_drone_online_gru,
     write_drone_online_gru_report,
 )
+from fabline.harness.drone_partial_report import (
+    DronePartialReportConfig,
+    run_drone_partial_report,
+    write_drone_partial_report_report,
+)
 from fabline.harness.drone_random_search import (
     DroneRandomSearchConfig,
     run_drone_random_search,
@@ -1099,6 +1104,39 @@ def cmd_drone_report_bc(args: argparse.Namespace) -> int:
     )
     report = run_drone_report_bc(cfg, task)
     path = write_drone_report_bc_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": {
+                    name: {
+                        "score": row["mean_score"],
+                        "success": row["success_rate"],
+                        "steps": row["mean_steps"],
+                    }
+                    for name, row in report["results"].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_partial_report(args: argparse.Namespace) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    cfg = DronePartialReportConfig(
+        seeds=seeds,
+        max_steps=args.max_steps,
+        report_range=args.report_range,
+        blind_index=args.blind_index,
+        search_gain=args.search_gain,
+    )
+    report = run_drone_partial_report(cfg)
+    path = write_drone_partial_report_report(args.out, report)
     print(
         json.dumps(
             {
@@ -7820,6 +7858,34 @@ def build_parser() -> argparse.ArgumentParser:
         "--blind-index", type=int, default=1
     )
     drone_report_bc.set_defaults(func=cmd_drone_report_bc)
+
+    drone_partial_report = subparsers.add_parser(
+        "drone-partial-report",
+        help="run the partial-coordinate report task",
+    )
+    drone_partial_report.add_argument(
+        "--out", type=str, default="results/drone-partial-report"
+    )
+    drone_partial_report.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(110150, 110170)),
+    )
+    drone_partial_report.add_argument(
+        "--max-steps", type=int, default=2500
+    )
+    drone_partial_report.add_argument(
+        "--report-range", type=float, default=30.0
+    )
+    drone_partial_report.add_argument(
+        "--blind-index", type=int, default=1
+    )
+    drone_partial_report.add_argument(
+        "--search-gain", type=float, default=0.4
+    )
+    drone_partial_report.set_defaults(
+        func=cmd_drone_partial_report
+    )
 
     drone_local = subparsers.add_parser(
         "drone-local",

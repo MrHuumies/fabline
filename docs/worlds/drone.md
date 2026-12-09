@@ -10,7 +10,8 @@
   search BC (0176) + wind robustness (0177) + multi-wind generalization (0178) +
   multi-direction wind training (0179) + true online GRU (0180) + two-target
   search (0181) + joint two-target BC/DAgger (0182) + scout/follower report
-  (0183) + report receiver BC/DAgger (0184); no benchmark; renderer pending
+  (0183) + report receiver BC/DAgger (0184) + partial-coordinate report (0185);
+  no benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -150,6 +151,14 @@ also reaches 1.00 (0184); it is saturated. This is a one-message communication
 contract, not a general protocol; there is no learned reporter. See
 [`tasks/drone-scout-report.md`](../tasks/drone-scout-report.md).
 
+## Ninth task — partial-coordinate report (0185)
+
+The scout reports only the target x; the blind follower sweeps the y line at
+that x. Partial report reaches 1.00 / 10.3730 / 1380.4 with one message; no
+report fails at 0.00. The blind has a real search problem, but the receiver is
+still scripted. See
+[`tasks/drone-partial-report.md`](../tasks/drone-partial-report.md).
+
 ## CLI
 
 ```bash
@@ -174,6 +183,7 @@ contract, not a general protocol; there is no learned reporter. See
 .venv/bin/python -m fabline drone-multitarget-bc --out results/drone-multitarget-bc
 .venv/bin/python -m fabline drone-report --out results/drone-report
 .venv/bin/python -m fabline drone-report-bc --out results/drone-report-bc
+.venv/bin/python -m fabline drone-partial-report --out results/drone-partial-report
 ```
 
 ## Planned tasks
@@ -195,11 +205,13 @@ contract, not a general protocol; there is no learned reporter. See
 15. centralized joint two-target BC/DAgger — done; 0.50 → 1.00 (0182);
 16. scout/follower report — task audit positive; report 1.00 vs 0.00 (0183);
 17. learned receiver — done; BC/DAgger 1.00, saturated (0184);
-18. learned reporter with cost or delayed/noisy channel;
-19. drone-drone collision or formation with RFC;
-20. actuator-delay task, sensor-noise contract;
-21. offline flight-log control;
-22. next-state/world model.
+18. partial-coordinate report — task audit positive; 1.00 vs 0.00 (0185);
+19. learned partial receiver, or delayed/noisy/two-axis report;
+20. learned reporter with cost;
+21. drone-drone collision or formation with RFC;
+22. actuator-delay task, sensor-noise contract;
+23. offline flight-log control;
+24. next-state/world model.
 
 ## Non-goals
 
@@ -240,5 +252,8 @@ contract, not a general protocol; there is no learned reporter. See
 - Scout/follower report (0183) is one message, one direction, one target, with no
   delay/noise/bandwidth. The learned receiver (0184) is saturated at 1.00; there
   is no learned reporter yet.
+- Partial-coordinate report (0185) sends only target x; the blind searches y.
+  It is one scalar on one axis, not a general bandwidth protocol, and the
+  receiver is still scripted.
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

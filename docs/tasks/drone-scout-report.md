@@ -86,8 +86,8 @@ the scout and report channel remain scripted. See
 
 ## Next
 
-1. A learned reporter with a report cost under a new pre-registration.
-2. Delayed/noisy channel.
+1. Partial-coordinate report is 0185: target x only; 1.00 vs 0.00.
+2. A learned partial receiver or a learned reporter with cost next.
 3. Multi-report or broadcast protocol only with a new RFC.
 
 ## Version

@@ -331,5 +331,7 @@ The current frozen benchmark is documented separately in
 
 - [0184 — Learned receiver for the one-shot report](0184-drone-report-bc/summary.md) — receiver BC 1.00, DAgger 1.00; saturated baseline; no freeze.
 
+- [0185 — Partial-coordinate report](0185-drone-partial-report/summary.md) — target-x only; partial report 1.00 vs no-report 0.00; no learned receiver; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

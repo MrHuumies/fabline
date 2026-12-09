@@ -68,9 +68,8 @@ remain scripted; this is not learned report generation. No benchmark freeze.
 
 ## Next
 
-1. A learned reporter (when/what to send) with a report cost, under a new
-   pre-registration.
-2. Or a delayed/noisy report channel.
+1. Partial-coordinate report is 0185: target x only; 1.00 vs no-report 0.00.
+2. A learned partial receiver or a learned reporter with cost next.
 3. Do not tune MLP size, DAgger rounds, seeds, report range, or task on test.
 
 ## Artifacts
