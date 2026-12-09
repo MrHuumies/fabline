@@ -34,6 +34,7 @@ stored actions; it is not canonical state.
 
 - 0183 gives a clean communication diagnostic: with report 1.00 / 10.37 / 448.6;
   without report 0.00; one report per episode.
+- A learned receiver (0184) saturates at 1.00; it is a baseline, not a challenge.
 - The report is necessary at this layout; the blind drone has no target sensor.
 - This is not a general communication model. It is one message, one direction,
   one target, one layout.

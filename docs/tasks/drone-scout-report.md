@@ -2,8 +2,8 @@
 
 - **Task ID:** `world.drone.scout-report.v1`
 - **Version:** 0.1.0
-- **Status:** task audit positive (0183); no learned reporter/receiver; no
-  benchmark freeze
+- **Status:** task audit positive (0183); learned receiver BC/DAgger 1.00 (0184);
+  no learned reporter; no benchmark freeze
 - **World:** `drone` world #2 (2D point-mass)
 - **Owner:** FABLINE
 - **Date:** 2026-12-09
@@ -63,11 +63,20 @@ it first sees the target. The follower uses the report to home.
 | H6 replay/hash | exact | pass |
 | H7 cost | seeds/steps/rays/reports reported | pass |
 
+## Learned receiver (0184)
+
+A 64×64 MLP on the blind 28-feature observation reaches **1.00** BC, matching the
+scripted teacher; two DAgger rounds also reach 1.00. The receiver is saturated;
+the scout and report channel remain scripted. See
+[`experiments/0184-drone-report-bc`](../experiments/0184-drone-report-bc/summary.md).
+
 ## Known pitfalls
 
 - **One message, one direction, one target.** Not general communication.
 - **No delay, noise, bandwidth, or packet loss.**
-- **No learned reporter or receiver yet.**
+- **The learned receiver is saturated.** BC is already 1.00; DAgger adds no
+  gain.
+- **No learned reporter.** The scout sends on first visibility.
 - **The scout and follower roles are fixed.** No role assignment.
 - **The report is not canonical state.** Replay reconstructs it from visibility
   and actions.
@@ -77,8 +86,8 @@ it first sees the target. The follower uses the report to home.
 
 ## Next
 
-1. Learned reporter/receiver under a new pre-registration.
-2. Delayed/noisy channel or report cost.
+1. A learned reporter with a report cost under a new pre-registration.
+2. Delayed/noisy channel.
 3. Multi-report or broadcast protocol only with a new RFC.
 
 ## Version

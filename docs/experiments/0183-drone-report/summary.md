@@ -74,8 +74,8 @@ Targets hidden at reset: **20/20** episodes.
 
 ## Next
 
-1. Learned reporter/receiver under a new pre-registration.
-2. Delayed/noisy channel or report cost.
+1. Learned receiver is 0184: BC/DAgger 1.00; saturated.
+2. Learned reporter with cost or delayed/noisy channel next.
 3. Multi-report or broadcast protocol only with a new RFC.
 
 ## Artifacts

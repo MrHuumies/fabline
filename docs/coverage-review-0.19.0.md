@@ -76,10 +76,11 @@
 > The two-drone, two-target search audit is positive (0181: scripted sweep 1.00,
 > targets hidden 20/20); centralized joint BC/DAgger is positive (0182: BC 0.50,
 > DAgger 1.00). The scout/follower one-report task is positive (0183: report 1.00
-> vs no-report 0.00, one message), but has no learned reporter/receiver,
-> delay/noise/bandwidth, assignment, or collision. A learned reporter or a
-> delayed/noisy channel is the next step before a benchmark. A proper
-> actor-critic at a much larger budget remains a separate decision.
+> vs no-report 0.00, one message); the learned receiver is saturated at 1.00
+> (0184). There is no learned reporter, delay/noise/bandwidth, assignment, or
+> collision. A learned reporter with cost or a delayed/noisy channel is the next
+> step before a benchmark. A proper actor-critic at a much larger budget remains
+> a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
 

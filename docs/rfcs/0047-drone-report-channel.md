@@ -54,6 +54,7 @@ state, and not a general communication model.
 
 - **Phase 1 (this RFC):** task audit, one-shot report, scripted scout/follower.
 - **Phase 2:** learned reporter/receiver or cost-aware reporting.
+  - The learned receiver (0184) saturates at 1.00; it is a baseline.
 - **Phase 3:** delayed/noisy channels or multi-report protocols.
 
 Kill or rescope if:

@@ -36,7 +36,8 @@ randomized-target search/BC (0173/0174, ADR 0071), frame-stack search BC
 generalization (0178, ADR 0073), multi-direction wind training (0179), and the
 true online GRU negative (0180), two-target search (0181, ADR 0074), and
 centralized joint two-target BC/DAgger (0182), and the scout/follower report
-task (0183, ADR 0075). A renderer is not part of this ADR.
+task (0183, ADR 0075), and the report receiver baseline (0184). A renderer is not
+part of this ADR.
 
 ## Consequences
 
