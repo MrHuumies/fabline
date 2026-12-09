@@ -285,6 +285,11 @@
                 <td>Can two drones find two hidden targets?</td>
                 <td><span class="good">Scripted sweep 1.00</span>; joint BC 0.50 → DAgger 1.00.</td>
               </tr>
+              <tr>
+                <td><strong>Scout report</strong></td>
+                <td>Does one target-position message help a blind follower?</td>
+                <td><span class="good">Report 1.00</span>; no report 0.00; one message.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -418,9 +423,9 @@
           <div class="card">
             <h3>Multi-agent</h3>
             <p>
-              A two-drone, two-target search audit and centralized joint
-              BC/DAgger are positive. Communication, assignment, and
-              drone-drone collision mechanics are still open.
+              Two-target search, centralized joint BC/DAgger, and a one-shot
+              scout/follower report are positive. Learned reporters, delayed or
+              noisy channels, assignment, and collision are still open.
             </p>
           </div>
         </div>

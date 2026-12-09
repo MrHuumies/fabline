@@ -85,7 +85,8 @@ communication or assignment. See
 
 ## Next
 
-1. A shared report/communication task under a new RFC/ADR.
+1. A shared report/communication task is 0183: report 1.00 vs no-report 0.00,
+   one message.
 2. Or drone-drone collision/formation mechanics.
 3. Do not tune the joint MLP, DAgger budget, or task on test.
 

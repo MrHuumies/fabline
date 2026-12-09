@@ -33,6 +33,7 @@ is complete and its splits are audited.
 | [Drone target search](drone-target-search.md) | world #2 diagnostic | target hidden beyond 30 units; search 1.00, hidden at reset 20/20 (0172); no freeze |
 | [Drone randomized-target search](drone-random-search.md) | world #2 diagnostic | random target y; sweep 1.00 (0173); BC 0.05 → DAgger 1.00 (0174); 4-frame BC 0.50 (0175); 20-episode GRU BC 0.70 (0176); wind 0.15 → 1.00 (0177); multi-wind held-out 0.925 (0178); multi-direction DAgger 1.00 both (0179); true online GRU negative (0180); no freeze |
 | [Drone two-target search](drone-multitarget-search.md) | world #2 diagnostic | two drones, two hidden targets; sweep 1.00 (0181); joint BC 0.50 → DAgger 1.00 (0182); no freeze |
+| [Drone scout/follower report](drone-scout-report.md) | world #2 diagnostic | one-shot report; report 1.00 vs no-report 0.00 (0183); no learned reporter; no freeze |
 | [Terrain-aware sequential crews](crew-terrain.md) | diagnostic | terrain end-to-end positive but partial (0143); no freeze |
 | [Path-shift throughput](path-shift.md) | `factory-v0.7` | frozen standard |
 | [Merge-topology throughput](merge-topology.md) | `factory-v0.7` | frozen challenge |

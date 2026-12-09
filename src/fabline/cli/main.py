@@ -321,6 +321,11 @@ from fabline.harness.drone_random_search_gru_bc import (
     run_drone_random_search_gru_bc,
     write_drone_random_search_gru_bc_report,
 )
+from fabline.harness.drone_report import (
+    DroneReportConfig,
+    run_drone_report,
+    write_drone_report_report,
+)
 from fabline.harness.drone_search import (
     DroneSearchConfig,
     run_drone_search,
@@ -1026,6 +1031,38 @@ def cmd_drone_multitarget_bc(args: argparse.Namespace) -> int:
                         "score": row["mean_score"],
                         "success": row["success_rate"],
                         "collision": row["collision_rate"],
+                        "steps": row["mean_steps"],
+                    }
+                    for name, row in report["results"].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_report(args: argparse.Namespace) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    cfg = DroneReportConfig(
+        seeds=seeds,
+        max_steps=args.max_steps,
+        report_range=args.report_range,
+        blind_index=args.blind_index,
+    )
+    report = run_drone_report(cfg)
+    path = write_drone_report_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": {
+                    name: {
+                        "score": row["mean_score"],
+                        "success": row["success_rate"],
                         "steps": row["mean_steps"],
                     }
                     for name, row in report["results"].items()
@@ -7673,6 +7710,29 @@ def build_parser() -> argparse.ArgumentParser:
     drone_multitarget_bc.set_defaults(
         func=cmd_drone_multitarget_bc
     )
+
+    drone_report = subparsers.add_parser(
+        "drone-report",
+        help="run the scout/follower one-report task",
+    )
+    drone_report.add_argument(
+        "--out", type=str, default="results/drone-report"
+    )
+    drone_report.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(110150, 110170)),
+    )
+    drone_report.add_argument(
+        "--max-steps", type=int, default=2500
+    )
+    drone_report.add_argument(
+        "--report-range", type=float, default=30.0
+    )
+    drone_report.add_argument(
+        "--blind-index", type=int, default=1
+    )
+    drone_report.set_defaults(func=cmd_drone_report)
 
     drone_local = subparsers.add_parser(
         "drone-local",

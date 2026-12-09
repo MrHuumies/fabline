@@ -133,8 +133,10 @@ factory content.
   stronger. The line is closed at this representation/budget.
 - Phase 3 (multi-agent): the two-drone, two-target search task (0181, ADR 0074)
   is a positive scripted task audit (sweep 1.00, targets hidden 20/20).
-  Centralized joint BC/DAgger (0182) is positive (BC 0.50, DAgger 1.00), but has
-  no communication, assignment, or drone-drone collision.
+  Centralized joint BC/DAgger (0182) is positive (BC 0.50, DAgger 1.00). A
+  one-shot scout/follower report channel (0183, RFC 0047/ADR 0075) is positive:
+  report 1.00 vs no-report 0.00 with one message. There is no learned reporter,
+  delay/noise, assignment, or drone-drone collision.
 - No benchmark freeze.
 
 Kill or rescope if:

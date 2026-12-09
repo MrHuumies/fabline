@@ -9,8 +9,8 @@
   randomized-target search/BC (0173/0174) + frame-stack search BC (0175) + GRU
   search BC (0176) + wind robustness (0177) + multi-wind generalization (0178) +
   multi-direction wind training (0179) + true online GRU (0180) + two-target
-  search (0181) + joint two-target BC/DAgger (0182); no benchmark; renderer
-  pending
+  search (0181) + joint two-target BC/DAgger (0182) + scout/follower report
+  (0183); no benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -141,6 +141,14 @@ collision. A centralized joint MLP reaches 0.50 BC and 1.00 with two DAgger
 rounds ×50 (0182). See
 [`tasks/drone-multitarget-search.md`](../tasks/drone-multitarget-search.md).
 
+## Eighth task — scout/follower report (0183)
+
+One scout sees the shared target; one blind follower receives a single target-
+position report. With the report, both reach the target (1.00 / 10.3700 /
+448.6, one report); without it, the follower fails (0.00). This is a one-message
+communication contract, not a general protocol; there is no learned reporter.
+See [`tasks/drone-scout-report.md`](../tasks/drone-scout-report.md).
+
 ## CLI
 
 ```bash
@@ -163,6 +171,7 @@ rounds ×50 (0182). See
 .venv/bin/python -m fabline drone-online-gru --out results/drone-online-gru
 .venv/bin/python -m fabline drone-multitarget --out results/drone-multitarget
 .venv/bin/python -m fabline drone-multitarget-bc --out results/drone-multitarget-bc
+.venv/bin/python -m fabline drone-report --out results/drone-report
 ```
 
 ## Planned tasks
@@ -182,10 +191,12 @@ rounds ×50 (0182). See
 13. true online GRU — negative at matched budget (0180);
 14. two-target search — task audit positive (0181);
 15. centralized joint two-target BC/DAgger — done; 0.50 → 1.00 (0182);
-16. shared report/communication or drone-drone collision with RFC;
-17. actuator-delay task, sensor-noise contract;
-18. offline flight-log control;
-19. next-state/world model.
+16. scout/follower report — task audit positive; report 1.00 vs 0.00 (0183);
+17. learned reporter/receiver or delayed/noisy channel;
+18. drone-drone collision or formation with RFC;
+19. actuator-delay task, sensor-noise contract;
+20. offline flight-log control;
+21. next-state/world model.
 
 ## Non-goals
 
@@ -223,5 +234,7 @@ rounds ×50 (0182). See
 - Two-target search (0181) is a multi-agent task audit; the scripted policy is
   independent per drone. The learned baseline (0182) is a centralized joint MLP,
   not communication/assignment/decentralized control. No collision mechanic.
+- Scout/follower report (0183) is one message, one direction, one target, with no
+  delay/noise/bandwidth. No learned reporter/receiver yet.
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

@@ -69,7 +69,8 @@ or assignment. No benchmark freeze.
 
 ## Next
 
-1. A shared report/communication task under a new RFC/ADR.
+1. A shared report/communication task is 0183: report 1.00 vs no-report 0.00,
+   one message.
 2. Or a drone-drone collision/formation mechanic.
 3. Do not tune MLP size, DAgger rounds, seeds, or the task on test.
 

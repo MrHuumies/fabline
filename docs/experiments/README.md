@@ -327,5 +327,7 @@ The current frozen benchmark is documented separately in
 
 - [0182 — Centralized joint BC/DAgger on two-target search](0182-drone-multitarget-bc/summary.md) — joint BC 0.50 → DAgger 1.00; no freeze.
 
+- [0183 — One-shot scout/follower report](0183-drone-report/summary.md) — report 1.00 vs no-report 0.00, one message; no learned reporter; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
