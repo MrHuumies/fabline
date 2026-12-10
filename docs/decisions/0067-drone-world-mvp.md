@@ -37,7 +37,8 @@ generalization (0178, ADR 0073), multi-direction wind training (0179), and the
 true online GRU negative (0180), two-target search (0181, ADR 0074), and
 centralized joint two-target BC/DAgger (0182), and the scout/follower report
 task (0183, ADR 0075), the report receiver baseline (0184), and the
-partial-coordinate report (0185, ADR 0076). A renderer is not part of this ADR.
+partial-coordinate report (0185, ADR 0076) and its learned receiver (0186). A
+renderer is not part of this ADR.
 
 ## Consequences
 

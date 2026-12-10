@@ -69,7 +69,7 @@ remain scripted; this is not learned report generation. No benchmark freeze.
 ## Next
 
 1. Partial-coordinate report is 0185: target x only; 1.00 vs no-report 0.00.
-2. A learned partial receiver or a learned reporter with cost next.
+2. Learned partial receiver is 0186: BC 0.00 → DAgger 1.00.
 3. Do not tune MLP size, DAgger rounds, seeds, report range, or task on test.
 
 ## Artifacts

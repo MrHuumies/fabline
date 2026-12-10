@@ -1,11 +1,11 @@
 # ADR 0076 — Add a partial-coordinate report task
 
-- **Status:** accepted; experimental task-layer bandwidth contract; no benchmark
-  freeze
-- **Date:** 2026-12-09
+- **Status:** accepted; experimental task-layer bandwidth contract; learned
+  receiver positive (0186); no benchmark freeze
+- **Date:** 2026-12-10
 - **Related:** RFC 0047, ADR 0075,
   [world card](../worlds/drone.md),
-  [task card](../tasks/drone-partial-report.md), experiment 0185
+  [task card](../tasks/drone-partial-report.md), experiments 0185–0186
 
 ## Context
 
@@ -24,7 +24,7 @@ Add `world.drone.partial-report.v1` as a task-layer variant:
 - one message, no delay/noise; report payload is a scalar x;
 - per-blind observation: 27 features (own 8 + 16 rays + role/report flags +
   reported x);
-- scripted partial-report teacher; no learned receiver/reporter.
+- scripted partial-report teacher; learned receiver (0186); no learned reporter.
 
 The world step function and canonical state do not change. The report remains
 task-layer content and is reconstructed deterministically from visibility and
@@ -34,10 +34,12 @@ action replay.
 
 - 0185 gives a clean bandwidth diagnostic: partial report 1.00 / 10.3730 /
   1380.4; no report 0.00.
+- 0186 learns the receiver: BC 0.00, two DAgger rounds 1.00 / 10.3730 / 1413.4,
+  matching the teacher; all eight gates pass.
 - The receiver must search y; it is not a one-step homing policy.
 - This is one scalar on one axis, one target, one layout. It is not a general
   bandwidth-limited communication model.
-- A learned receiver or a two-axis/coarse report requires a separate
+- A learned reporter or a two-axis/coarse/delayed report requires a separate
   pre-registration.
 - No benchmark freeze.
 
@@ -49,5 +51,6 @@ action replay.
 - **Send only y instead of x.** Symmetric; deferred.
 - **Add delay/noise first.** Deferred: bandwidth is the cleaner scalar
   limitation.
-- **Freeze a benchmark now.** Rejected: no learned partial-report receiver, no
-  expected-summary/runner surface.
+- **Freeze a benchmark now.** Rejected: the learned receiver is feed-forward on
+  one layout, there is no learned reporter, and no expected-summary/runner
+  surface.

@@ -56,6 +56,8 @@ state, and not a general communication model.
 - **Phase 2:** learned reporter/receiver or cost-aware reporting.
   - The learned receiver (0184) saturates at 1.00; it is a baseline.
   - A partial-coordinate report (0185) sends only target x; the blind searches y.
+  - The learned partial receiver (0186) fails with BC (0.00) but reaches 1.00
+    with two DAgger rounds, matching the teacher.
 - **Phase 3:** delayed/noisy channels or multi-report protocols.
 
 Kill or rescope if:

@@ -2,11 +2,11 @@
 
 - **Task ID:** `world.drone.partial-report.v1`
 - **Version:** 0.1.0
-- **Status:** task audit positive (0185); no learned receiver/reporter; no
-  benchmark freeze
+- **Status:** task audit positive (0185); learned receiver positive with DAgger
+  (0186: BC 0.00, DAgger 1.00); no learned reporter; no benchmark freeze
 - **World:** `drone` world #2 (2D point-mass)
 - **Owner:** FABLINE
-- **Date:** 2026-12-09
+- **Date:** 2026-12-10
 - **RFC:** [`0047-drone-report-channel.md`](../rfcs/0047-drone-report-channel.md)
 - **ADR:** [`0075-drone-scout-report.md`](../decisions/0075-drone-scout-report.md),
   [`0076-drone-partial-report.md`](../decisions/0076-drone-partial-report.md)
@@ -39,6 +39,8 @@ Without the partial report, the follower fails.
 | random | seeded uniform thrust, per drone |
 | no report | scripted blind without a report |
 | partial report | scripted blind searches y at reported x |
+| receiver BC | MLP cloned from the scripted teacher |
+| receiver DAgger | MLP trained on two DAgger rounds |
 
 ## Results — 0185
 
@@ -49,33 +51,46 @@ Without the partial report, the follower fails.
 | no report | 0.3264 | 0.00 | 0.00 | 2500.0 | 7.07 | 0 |
 | **partial report** | **10.3730** | **1.00** | **0.00** | **1380.4** | **0.49** | **1** |
 
+## Results — 0186 (learned receiver)
+
+| Policy | Score | Success | Collision | Steps | Final distance | Reports |
+|---|---:|---:|---:|---:|---:|---:|
+| teacher | 10.3730 | 1.00 | 0.00 | 1380.4 | 0.49 | 1 |
+| receiver BC | 0.2713 | 0.00 | 1.00 | 2500.0 | 14.86 | 1 |
+| **receiver DAgger** | **10.3730** | **1.00** | **0.00** | **1413.4** | **0.49** | **1** |
+
+Rows: 27,809 teacher / 108,437 after two DAgger rounds; 540.3 s.
+
 ## Gates
 
-| Gate | Threshold | 0185 |
-|---|---|---|
-| H1 report success | report ≥0.80 | pass, 1.00 |
-| H2 report gap | report ≥ no-report +0.50 | pass, +1.00 |
-| H3 no-report not trivial | no-report ≤0.20 | pass, 0.00 |
-| H4 one report | exactly 1 per episode | pass, 1.00 |
-| H5 targets hidden at reset | 100% | pass, 1.00 |
-| H6 replay/hash | exact | pass |
-| H7 cost | seeds/steps/rays/reports reported | pass |
+| Gate | Threshold | 0185 | 0186 |
+|---|---|---|---|
+| H1 report success | report ≥0.80 | pass, 1.00 | teacher 1.00 |
+| H2 report gap / BC | report ≥ no-report +0.50; BC ≤0.50 | pass, +1.00 | BC 0.00 |
+| H3 no-report / DAgger | no-report ≤0.20; DAgger ≥0.80 | pass, 0.00 | DAgger 1.00 |
+| H4 one report / DAgger gain | exactly 1; gain ≥0.30 | pass, 1.00 | +1.00 |
+| H5 targets hidden / near teacher | 100%; ≥0.90 × teacher | pass, 1.00 | 1.00× |
+| H6 replay/hash | exact | pass | pass |
+| H7 cost | seeds/steps/rays/reports/rows reported | pass | pass |
 
 ## Known pitfalls
 
 - **One scalar on one axis.** Not a general bandwidth-limited protocol.
 - **The blind receives only x.** It must search y; no exact target position.
-- **The scripted blind uses a fixed y sweep.** A learned receiver is open.
+- **The scripted blind uses a fixed y sweep.** The learned receiver (0186) needs
+  DAgger; BC fails because one frame cannot disambiguate the search phase.
+- **The learned receiver is feed-forward and local.** It sees the reported x and
+  16 rays, not the target.
 - **One message, no delay/noise.**
 - **The report is not canonical state.** Replay reconstructs it from visibility
   and actions.
 - Not a benchmark; do not mix with factory scores.
-- Do not tune report range/axis, search gain, target, starts, wall/gap, rays, or
-  seeds on test.
+- Do not tune report range/axis, search gain, target, starts, wall/gap, rays,
+  seeds, MLP size, or DAgger budget on test.
 
 ## Next
 
-1. Learned receiver for the partial-coordinate report.
+1. Learned reporter with a report cost.
 2. Delayed/noisy or two-axis coarse report.
 3. Multi-report or broadcast protocol only with a new RFC.
 
