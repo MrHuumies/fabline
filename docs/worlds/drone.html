@@ -305,6 +305,11 @@
                 <td>Can the blind learn the y-search from the scalar report?</td>
                 <td>BC 0.00; <span class="good">DAgger 1.00</span>; matches teacher.</td>
               </tr>
+              <tr>
+                <td><strong>Noisy partial report</strong></td>
+                <td>What if the reported x is off by up to 1.8?</td>
+                <td><span class="good">Band 1.00</span>; single line 0.65; no report 0.00.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -439,10 +444,10 @@
             <h3>Multi-agent</h3>
             <p>
               Two-target search, centralized joint BC/DAgger, a one-shot report,
-              a learned receiver, a partial-coordinate report, and a learned
-              partial receiver are positive. The full-position receiver is
-              saturated; learned reporters, delayed/noisy channels, assignment,
-              and collision are still open.
+              a learned receiver, a partial-coordinate report, a learned partial
+              receiver, and a noisy partial report are positive. The full-position
+              receiver is saturated; learned reporters, moving-target delay,
+              assignment, and collision are still open.
             </p>
           </div>
         </div>

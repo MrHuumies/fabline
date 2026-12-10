@@ -11,7 +11,8 @@
   multi-direction wind training (0179) + true online GRU (0180) + two-target
   search (0181) + joint two-target BC/DAgger (0182) + scout/follower report
   (0183) + report receiver BC/DAgger (0184) + partial-coordinate report (0185) +
-  learned partial receiver (0186); no benchmark; renderer pending
+  learned partial receiver (0186) + noisy partial-coordinate report (0187); no
+  benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -160,6 +161,15 @@ to 1.00 / 10.3730 / 1413.4 with two DAgger rounds (0186), matching the teacher.
 The receiver is learned; the reporter is still scripted. See
 [`tasks/drone-partial-report.md`](../tasks/drone-partial-report.md).
 
+## Tenth task — noisy partial-coordinate report (0187)
+
+The target-x report is corrupted by `uniform(-1.8, +1.8)`. A single-line search
+drops to 0.65 success / 6.8549 / 3001.9; a three-line band search at
+`report_x ± 1.8` recovers 1.00 / 10.3734 / 1067.6. No report fails at 0.00.
+The receiver is scripted, the noise is one bounded uniform model, and delay is
+deferred because the target is static. See
+[`tasks/drone-noisy-partial-report.md`](../tasks/drone-noisy-partial-report.md).
+
 ## CLI
 
 ```bash
@@ -186,6 +196,7 @@ The receiver is learned; the reporter is still scripted. See
 .venv/bin/python -m fabline drone-report-bc --out results/drone-report-bc
 .venv/bin/python -m fabline drone-partial-report --out results/drone-partial-report
 .venv/bin/python -m fabline drone-partial-report-bc --out results/drone-partial-report-bc
+.venv/bin/python -m fabline drone-noisy-partial-report --out results/drone-noisy-partial-report
 ```
 
 ## Planned tasks
@@ -209,11 +220,12 @@ The receiver is learned; the reporter is still scripted. See
 17. learned receiver — done; BC/DAgger 1.00, saturated (0184);
 18. partial-coordinate report — task audit positive; 1.00 vs 0.00 (0185);
 19. learned partial receiver — BC 0.00 → DAgger 1.00, matching teacher (0186);
-20. delayed/noisy/two-axis report, or learned reporter with cost;
-21. drone-drone collision or formation with RFC;
-22. actuator-delay task, sensor-noise contract;
-23. offline flight-log control;
-24. next-state/world model.
+20. noisy partial report — task audit positive; band 1.00 vs single 0.65 (0187);
+21. learned noisy receiver, moving-target delay, or learned reporter with cost;
+22. drone-drone collision or formation with RFC;
+23. actuator-delay task, sensor-noise contract;
+24. offline flight-log control;
+25. next-state/world model.
 
 ## Non-goals
 
@@ -258,5 +270,8 @@ The receiver is learned; the reporter is still scripted. See
   It is one scalar on one axis, not a general bandwidth protocol. The learned
   receiver (0186) fails with BC (0.00) but reaches 1.00 with DAgger, matching the
   teacher; the reporter is still scripted.
+- Noisy partial report (0187) corrupts target x with `uniform(-1.8, +1.8)`.
+  A single-line search drops to 0.65; a three-line band recovers 1.00. The
+  receiver is scripted; delay is not tested because the target is static.
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

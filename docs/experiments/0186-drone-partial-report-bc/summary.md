@@ -77,10 +77,9 @@ Rows: 27,809 teacher / 108,437 after two DAgger rounds. Training and evaluation:
 
 ## Next
 
-1. Learned reporter with report cost, or a delayed/noisy channel, under a new
-   pre-registration.
-2. A different partial payload (target y, coarse cell) or a two-report protocol
-   only with a new RFC.
+1. Noisy partial report is 0187: bounded x-noise; band 1.00 vs single 0.65.
+2. Learned noisy receiver, moving-target delay, or learned reporter with cost,
+   under a new pre-registration.
 3. Do not tune MLP size, DAgger rounds, seeds, report range, or task on test.
 
 ## Artifacts

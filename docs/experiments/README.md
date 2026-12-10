@@ -335,5 +335,7 @@ The current frozen benchmark is documented separately in
 
 - [0186 — Learned partial-coordinate receiver](0186-drone-partial-report-bc/summary.md) — BC 0.00; DAgger 1.00, matching the teacher; no freeze.
 
+- [0187 — Noisy partial-coordinate report](0187-drone-noisy-partial-report/summary.md) — noisy band 1.00 vs single line 0.65 vs no report 0.00; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

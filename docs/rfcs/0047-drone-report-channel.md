@@ -59,6 +59,9 @@ state, and not a general communication model.
   - The learned partial receiver (0186) fails with BC (0.00) but reaches 1.00
     with two DAgger rounds, matching the teacher.
 - **Phase 3:** delayed/noisy channels or multi-report protocols.
+  - The noisy partial report (0187) adds bounded x-noise; band search recovers
+    1.00, single-line search drops to 0.65.
+  - Delay is deferred because the target is static.
 
 Kill or rescope if:
 

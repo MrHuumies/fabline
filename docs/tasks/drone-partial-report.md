@@ -90,9 +90,10 @@ Rows: 27,809 teacher / 108,437 after two DAgger rounds; 540.3 s.
 
 ## Next
 
-1. Learned reporter with a report cost.
-2. Delayed/noisy or two-axis coarse report.
-3. Multi-report or broadcast protocol only with a new RFC.
+1. Learned receiver for the noisy report.
+2. Learned reporter with a report cost.
+3. Moving-target delay task or a different delayed payload.
+4. Multi-report or broadcast protocol only with a new RFC.
 
 ## Version
 

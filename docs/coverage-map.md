@@ -89,18 +89,18 @@ BC/DAgger (0175), GRU search BC/DAgger (0176), wind robustness (0177),
 multi-wind generalization (0178), multi-direction wind training (0179), a true
 online GRU negative (0180), two-target search (0181), joint two-target BC/DAgger
 (0182), scout/follower report (0183), report receiver BC/DAgger (0184),
-partial-coordinate report (0185), and its learned receiver (0186) are
-implemented; there is **no benchmark** yet. See
-[`worlds/drone.md`](worlds/drone.md), the
-[user-facing HTML overview](worlds/drone.html), RFC 0046/0047, ADR 0067–0076.
+partial-coordinate report (0185), its learned receiver (0186), and the noisy
+partial-coordinate report (0187) are implemented; there is **no benchmark** yet.
+See [`worlds/drone.md`](worlds/drone.md), the
+[user-facing HTML overview](worlds/drone.html), RFC 0046/0047, ADR 0067–0077.
 
 | Axis | Target |
 |---|---|
 | Continuous control | waypoint task (0165); BC/DAgger positive (0166); blocked local BC saturates (0169) |
 | Temporal / world models | frame-stack search BC (0175): 4-frame BC 0.50, DAgger 1.00; 12-step GRU (0176): BC 0.70, DAgger 1.00; true online GRU negative at matched budget (0180) |
 | Partial observability | local scaffold (0167); blocked (0168): local 1.00 vs PD 0.05; offset gap (0170): local 1.00 vs PD 0.15; target hidden (0172): search 1.00, hidden 20/20; random target (0173): sweep 1.00, hidden 20/20 |
-| Multi-agent | two-target task audit (0181: sweep 1.00); joint BC/DAgger (0182: 0.50 → 1.00); scout/follower one-report (0183: 1.00 vs 0.00); receiver BC/DAgger 1.00, saturated (0184); partial-coordinate report 1.00 vs 0.00 (0185); learned partial receiver BC 0.00 → DAgger 1.00 (0186); no learned reporter, delay/noise, assignment, or collision |
-| Robustness / OOD | wind (0177): nominal BC 0.15 → 1.00; multi-wind held-out 0.925 (0178); multi-direction BC mixed 0.60/0.475, DAgger 1.00 both (0179) |
+| Multi-agent | two-target task audit (0181: sweep 1.00); joint BC/DAgger (0182: 0.50 → 1.00); scout/follower one-report (0183: 1.00 vs 0.00); receiver BC/DAgger 1.00, saturated (0184); partial-coordinate report 1.00 vs 0.00 (0185); learned partial receiver BC 0.00 → DAgger 1.00 (0186); noisy partial report band 1.00 vs single 0.65 vs no-report 0.00 (0187); no learned reporter, delay, assignment, or collision |
+| Robustness / OOD | wind (0177): nominal BC 0.15 → 1.00; multi-wind held-out 0.925 (0178); multi-direction BC mixed 0.60/0.475, DAgger 1.00 both (0179); noisy report band 1.00 vs single 0.65 (0187) |
 | Uncertainty / calibration | noisy sensors, model error |
 | Offline / imitation | full-data BC saturates (0169); limited-data BC 0.60 → DAgger 1.00 (0171); randomized search BC 0.05 → DAgger 1.00 (0174); 4-frame BC 0.50 (0175); 20-episode GRU BC 0.70 (0176); true online GRU BC 0.00 (0180) |
 | Planning | blocked obstacle (0168), offset-gap wall (0170), target search (0172), randomized sweep (0173); receding horizon open |

@@ -35,6 +35,7 @@ is complete and its splits are audited.
 | [Drone two-target search](drone-multitarget-search.md) | world #2 diagnostic | two drones, two hidden targets; sweep 1.00 (0181); joint BC 0.50 → DAgger 1.00 (0182); no freeze |
 | [Drone scout/follower report](drone-scout-report.md) | world #2 diagnostic | one-shot report; report 1.00 vs no-report 0.00 (0183); receiver BC/DAgger 1.00 (0184); no learned reporter; no freeze |
 | [Drone partial-coordinate report](drone-partial-report.md) | world #2 diagnostic | target-x only; partial report 1.00 vs no-report 0.00 (0185); BC 0.00 → DAgger 1.00 (0186); no freeze |
+| [Drone noisy partial-coordinate report](drone-noisy-partial-report.md) | world #2 diagnostic | ±1.8 x-noise; band 1.00 vs single 0.65 vs no-report 0.00 (0187); scripted receiver; no freeze |
 | [Terrain-aware sequential crews](crew-terrain.md) | diagnostic | terrain end-to-end positive but partial (0143); no freeze |
 | [Path-shift throughput](path-shift.md) | `factory-v0.7` | frozen standard |
 | [Merge-topology throughput](merge-topology.md) | `factory-v0.7` | frozen challenge |

@@ -88,7 +88,8 @@ the scout and report channel remain scripted. See
 
 1. Partial-coordinate report is 0185: target x only; 1.00 vs 0.00.
 2. Learned partial receiver is 0186: BC 0.00 → DAgger 1.00.
-3. Multi-report or broadcast protocol only with a new RFC.
+3. Noisy partial report is 0187: band 1.00 vs single 0.65.
+4. Multi-report or broadcast protocol only with a new RFC.
 
 ## Version
 

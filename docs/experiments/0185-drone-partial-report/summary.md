@@ -74,7 +74,7 @@ Targets hidden at reset: **20/20** episodes.
 
 1. Learned receiver for the partial-coordinate report is 0186: BC 0.00 →
    DAgger 1.00.
-2. Delayed/noisy or two-axis coarse report.
+2. Noisy partial report is 0187: bounded x-noise; band 1.00 vs single 0.65.
 3. Multi-report or broadcast protocol only with a new RFC.
 
 ## Artifacts
