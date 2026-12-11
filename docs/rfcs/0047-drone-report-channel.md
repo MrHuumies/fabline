@@ -61,6 +61,8 @@ state, and not a general communication model.
 - **Phase 3:** delayed/noisy channels or multi-report protocols.
   - The noisy partial report (0187) adds bounded x-noise; band search recovers
     1.00, single-line search drops to 0.65.
+  - The feed-forward learned noisy receiver (0188) is mixed: BC 0.55, DAgger
+    0.70 vs teacher 1.00; the line is closed at that budget.
   - Delay is deferred because the target is static.
 
 Kill or rescope if:

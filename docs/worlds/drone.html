@@ -310,6 +310,11 @@
                 <td>What if the reported x is off by up to 1.8?</td>
                 <td><span class="good">Band 1.00</span>; single line 0.65; no report 0.00.</td>
               </tr>
+              <tr>
+                <td><strong>Learned noisy receiver</strong></td>
+                <td>Can the blind learn the band search?</td>
+                <td>BC 0.55; DAgger 0.70 vs teacher 1.00; <span class="bad">line closed</span>.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -446,8 +451,9 @@
               Two-target search, centralized joint BC/DAgger, a one-shot report,
               a learned receiver, a partial-coordinate report, a learned partial
               receiver, and a noisy partial report are positive. The full-position
-              receiver is saturated; learned reporters, moving-target delay,
-              assignment, and collision are still open.
+              receiver is saturated; the learned noisy receiver is mixed. Learned
+              reporters, moving-target delay, assignment, and collision are still
+              open.
             </p>
           </div>
         </div>

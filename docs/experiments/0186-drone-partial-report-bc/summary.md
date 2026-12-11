@@ -78,9 +78,11 @@ Rows: 27,809 teacher / 108,437 after two DAgger rounds. Training and evaluation:
 ## Next
 
 1. Noisy partial report is 0187: bounded x-noise; band 1.00 vs single 0.65.
-2. Learned noisy receiver, moving-target delay, or learned reporter with cost,
-   under a new pre-registration.
-3. Do not tune MLP size, DAgger rounds, seeds, report range, or task on test.
+2. Learned noisy receiver is 0188: BC 0.55, DAgger 0.70 vs teacher 1.00;
+   H3–H5 fail and the feed-forward line is closed at that budget.
+3. Recurrent/history-aware noisy receiver, moving-target delay, or learned
+   reporter with cost, under a new pre-registration.
+4. Do not tune MLP size, DAgger rounds, seeds, report range, or task on test.
 
 ## Artifacts
 

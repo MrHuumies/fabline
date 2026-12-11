@@ -1,11 +1,11 @@
 # ADR 0077 — Add a noisy partial-coordinate report task
 
-- **Status:** accepted; experimental task-layer communication-noise contract; no
-  benchmark freeze
+- **Status:** accepted; experimental task-layer communication-noise contract;
+  learned noisy receiver mixed/negative (0188); no benchmark freeze
 - **Date:** 2026-12-11
 - **Related:** RFC 0047, ADR 0076,
   [world card](../worlds/drone.md),
-  [task card](../tasks/drone-noisy-partial-report.md), experiment 0187
+  [task card](../tasks/drone-noisy-partial-report.md), experiments 0187–0188
 
 ## Context
 
@@ -38,6 +38,8 @@ visibility, seed, and action replay.
 
 - 0187 gives a clean noise diagnostic: noisy band 1.00 / 10.3734 / 1067.6;
   noisy single line 0.65 / 6.8549 / 3001.9; no report 0.00.
+- 0188 is mixed: BC 0.55, three DAgger rounds 0.70, teacher 1.00; H3–H5 fail.
+  The learned noisy-receiver line is closed at this budget.
 - The noise bound is covered by three lines because spacing 1.8 is less than
   2 × target radius. A larger bound needs more lines or a different search.
 - This is one bounded uniform model on one axis, one target, one layout. It is
@@ -45,6 +47,7 @@ visibility, seed, and action replay.
 - Delay is deferred: the target is static. A delayed payload needs a moving
   target or a different report semantics.
 - A learned noisy receiver or reporter requires a separate pre-registration.
+  The feed-forward receiver is closed at the 0188 budget.
 - No benchmark freeze.
 
 ## Alternatives
@@ -57,5 +60,5 @@ visibility, seed, and action replay.
 - **Add a learned robust receiver now.** Deferred: the task audit should be
   valid first.
 - **Freeze a benchmark now.** Rejected: one scripted receiver on one noise
-  bound, no learned noisy receiver or reporter, no expected-summary/runner
-  surface.
+  bound, the learned noisy receiver is mixed, there is no learned reporter, and
+  no expected-summary/runner surface.

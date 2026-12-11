@@ -88,10 +88,11 @@ actions, hash
 
 ## Next
 
-1. Learned receiver for the noisy report (28-feature observation).
-2. A moving-target delay task or a different delayed payload, under a new
+1. Learned noisy receiver is 0188: BC 0.55, DAgger 0.70 vs teacher 1.00;
+   H3–H5 fail and the feed-forward line is closed at that budget.
+2. A recurrent/history-aware noisy receiver, under a new pre-registration.
+3. A moving-target delay task or a different delayed payload, under a new
    pre-registration.
-3. Learned reporter with report cost.
 4. Do not tune noise bound, line spacing, search gain, seeds, or task on test.
 
 ## Artifacts

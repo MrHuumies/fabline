@@ -2,8 +2,8 @@
 
 - **Task ID:** `world.drone.noisy-partial-report.v1`
 - **Version:** 0.1.0
-- **Status:** task audit positive (0187); scripted band receiver; no learned
-  receiver/reporter; no benchmark freeze
+- **Status:** task audit positive (0187); learned noisy receiver mixed/negative
+  (0188: BC 0.55 → DAgger 0.70 vs teacher 1.00; line closed); no benchmark freeze
 - **World:** `drone` world #2 (2D point-mass)
 - **Owner:** FABLINE
 - **Date:** 2026-12-11
@@ -43,6 +43,8 @@ the report, the follower fails.
 | exact + band | exact report, band search |
 | **noisy + band** | noisy report, band search at `report_x ± 1.8` |
 | noisy + single | noisy report, single line at `report_x` |
+| receiver BC | MLP cloned from the band teacher |
+| receiver DAgger | MLP trained on three DAgger rounds |
 
 ## Results — 0187
 
@@ -69,6 +71,31 @@ the report, the follower fails.
 | H8 replay/hash | exact | pass |
 | H9 cost | seeds/steps/rays/reports reported | pass |
 
+## Results — 0188 (learned receiver)
+
+| Policy | Score | Success | Collision | Steps | Final distance | Reports |
+|---|---:|---:|---:|---:|---:|---:|
+| teacher | 10.3734 | 1.00 | 0.00 | 1067.6 | 0.43 | 1 |
+| receiver BC | 5.8225 | 0.55 | 0.45 | 3306.5 | 7.63 | 1 |
+| receiver DAgger | 7.3479 | 0.70 | 0.00 | 3980.8 | 4.03 | 1 |
+
+Rows: 21,870 teacher / 282,460 after three DAgger rounds; 1,685.3 s.
+
+## Gates — 0188
+
+| Gate | Threshold | Result |
+|---|---|---|
+| H1 teacher success | teacher ≥0.80 | pass, 1.00 |
+| H2 BC not saturated | BC ≤0.60 | pass, 0.55 |
+| H3 DAgger success | DAgger ≥0.80 | **fail**, 0.70 |
+| H4 DAgger gain | DAgger ≥ BC +0.20 | **fail**, +0.15 |
+| H5 near teacher score | DAgger ≥0.90 × teacher | **fail**, 0.71× |
+| H6 one report | exactly 1 per episode | pass, 1.0 |
+| H7 replay/hash | exact | pass |
+| H8 cost | rows and seconds reported | pass |
+
+The learned noisy-receiver line is closed at this budget.
+
 ## Known pitfalls
 
 - **One noise model on one axis.** Uniform ±1.8 is not a general channel.
@@ -78,16 +105,18 @@ the report, the follower fails.
   coverage; a larger bound needs more lines or a different search.
 - **Delay is not tested.** The target is static; a delayed exact x is still
   exact.
-- **The receiver is scripted.** A learned noisy receiver is open.
+- **The receiver is scripted in 0187.** The learned noisy receiver (0188) is
+  mixed: BC 0.55, DAgger 0.70, far from the band teacher. The line is closed at
+  this budget.
 - **The report is not canonical state.** Replay reconstructs it from visibility,
   seed, and actions.
 - Not a benchmark; do not mix with factory scores.
 - Do not tune noise bound, line spacing, search gain, target, starts, wall/gap,
-  rays, or seeds on test.
+  rays, MLP size, DAgger budget, or seeds on test.
 
 ## Next
 
-1. Learned receiver for the noisy report.
+1. A recurrent or history-aware noisy receiver, under a new pre-registration.
 2. Moving-target delay task or a different delayed payload, under a new
    pre-registration.
 3. Learned reporter with a report cost.

@@ -81,11 +81,13 @@
 > is positive; its learned receiver fails with BC (0.00) but reaches 1.00 with
 > two DAgger rounds, matching the teacher (0186). The noisy partial report
 > (0187) adds bounded x-noise: band 1.00 vs single line 0.65 vs no report 0.00.
-> The reporter remains scripted; delay is not tested because the target is
-> static. There is no learned reporter, delay, assignment, or collision. A
-> learned noisy receiver, a moving-target delay task, or a learned reporter with
-> cost is the next step before a benchmark. A proper actor-critic at a much
-> larger budget remains a separate decision.
+> The learned noisy receiver (0188) is mixed: BC 0.55, DAgger 0.70 vs teacher
+> 1.00; H3–H5 fail and the line is closed at this budget. The reporter remains
+> scripted; delay is not tested because the target is static. There is no
+> learned reporter, delay, assignment, or collision. A recurrent/history-aware
+> noisy receiver, a moving-target delay task, or a learned reporter with cost is
+> the next step before a benchmark. A proper actor-critic at a much larger
+> budget remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
 

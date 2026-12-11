@@ -67,7 +67,7 @@ Architecture decision records. New behavior or scope changes need an ADR.
 - [0064 — Local-view shared repair bay Phase 2a](0064-shared-local-views.md) — accepted; 0159 audit positive; no freeze.
 - [0065 — Per-crew report channel Phase 2c](0065-shared-report-channel.md) — accepted; 0163 audit positive; no freeze.
 - [0066 — Close the shared-bay method line](0066-close-shared-bay-line.md) — accepted; diagnostic; no freeze; no further head variants.
-- [0067 — Accept the 2D drone world MVP](0067-drone-world-mvp.md) — accepted; deterministic core + first tasks (0165–0187); no benchmark freeze.
+- [0067 — Accept the 2D drone world MVP](0067-drone-world-mvp.md) — accepted; deterministic core + first tasks (0165–0188); no benchmark freeze.
 - [0068 — Add the blocked-waypoint drone task](0068-drone-blocked-waypoint.md) — accepted; sensing-dependent layout (0168); BC/DAgger saturated (0169); no benchmark freeze.
 - [0069 — Add the offset-gap drone task](0069-drone-gap-waypoint.md) — accepted; spatial task (0170); limited-data BC 0.60 → DAgger 1.00 (0171); no benchmark freeze.
 - [0070 — Add the target-search drone task](0070-drone-target-search.md) — accepted; target hidden beyond 30 units (0172); no benchmark freeze.
@@ -77,4 +77,4 @@ Architecture decision records. New behavior or scope changes need an ADR.
 - [0074 — Add a two-drone, two-target search task](0074-drone-multitarget-search.md) — accepted; scripted task audit 1.00 (0181); joint BC 0.50 → DAgger 1.00 (0182); no benchmark freeze.
 - [0075 — Add a one-shot scout/follower report task](0075-drone-scout-report.md) — accepted; report 1.00 vs no-report 0.00 (0183); receiver 1.00, saturated (0184); no benchmark freeze.
 - [0076 — Add a partial-coordinate report task](0076-drone-partial-report.md) — accepted; target x only; 1.00 vs no-report 0.00 (0185); learned receiver BC 0.00 → DAgger 1.00 (0186); no benchmark freeze.
-- [0077 — Add a noisy partial-coordinate report task](0077-drone-noisy-partial-report.md) — accepted; ±1.8 x-noise; band 1.00 vs single 0.65 vs no-report 0.00 (0187); no benchmark freeze.
+- [0077 — Add a noisy partial-coordinate report task](0077-drone-noisy-partial-report.md) — accepted; ±1.8 x-noise; band 1.00 vs single 0.65 vs no-report 0.00 (0187); learned noisy receiver BC 0.55 → DAgger 0.70, line closed (0188); no benchmark freeze.
