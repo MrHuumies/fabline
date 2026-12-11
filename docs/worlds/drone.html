@@ -313,7 +313,12 @@
               <tr>
                 <td><strong>Learned noisy receiver</strong></td>
                 <td>Can the blind learn the band search?</td>
-                <td>BC 0.55; DAgger 0.70 vs teacher 1.00; <span class="bad">line closed</span>.</td>
+                <td>BC 0.55; DAgger 0.70 vs teacher 1.00; feed-forward closed.</td>
+              </tr>
+              <tr>
+                <td><strong>GRU noisy receiver</strong></td>
+                <td>Does history resolve the band phases?</td>
+                <td>BC 0.20; <span class="good">DAgger 1.00</span>; matches teacher.</td>
               </tr>
             </tbody>
           </table>
@@ -450,10 +455,10 @@
             <p>
               Two-target search, centralized joint BC/DAgger, a one-shot report,
               a learned receiver, a partial-coordinate report, a learned partial
-              receiver, and a noisy partial report are positive. The full-position
-              receiver is saturated; the learned noisy receiver is mixed. Learned
-              reporters, moving-target delay, assignment, and collision are still
-              open.
+              receiver, a noisy partial report, and a GRU noisy receiver are
+              positive. The full-position receiver is saturated; the feed-forward
+              noisy receiver is mixed. Learned reporters, moving-target delay,
+              assignment, and collision are still open.
             </p>
           </div>
         </div>

@@ -1,11 +1,12 @@
 # ADR 0077 — Add a noisy partial-coordinate report task
 
 - **Status:** accepted; experimental task-layer communication-noise contract;
-  learned noisy receiver mixed/negative (0188); no benchmark freeze
+  feed-forward receiver mixed/negative (0188), fixed-window GRU positive (0189);
+  no benchmark freeze
 - **Date:** 2026-12-11
 - **Related:** RFC 0047, ADR 0076,
   [world card](../worlds/drone.md),
-  [task card](../tasks/drone-noisy-partial-report.md), experiments 0187–0188
+  [task card](../tasks/drone-noisy-partial-report.md), experiments 0187–0189
 
 ## Context
 
@@ -39,7 +40,9 @@ visibility, seed, and action replay.
 - 0187 gives a clean noise diagnostic: noisy band 1.00 / 10.3734 / 1067.6;
   noisy single line 0.65 / 6.8549 / 3001.9; no report 0.00.
 - 0188 is mixed: BC 0.55, three DAgger rounds 0.70, teacher 1.00; H3–H5 fail.
-  The learned noisy-receiver line is closed at this budget.
+- 0189 is positive: a 12-step fixed-window GRU reaches BC 0.20 and DAgger 1.00 /
+  10.3735 / 1518.7, matching the teacher; all eight gates pass. History resolves
+  the phase ambiguity.
 - The noise bound is covered by three lines because spacing 1.8 is less than
   2 × target radius. A larger bound needs more lines or a different search.
 - This is one bounded uniform model on one axis, one target, one layout. It is
@@ -47,7 +50,8 @@ visibility, seed, and action replay.
 - Delay is deferred: the target is static. A delayed payload needs a moving
   target or a different report semantics.
 - A learned noisy receiver or reporter requires a separate pre-registration.
-  The feed-forward receiver is closed at the 0188 budget.
+  The feed-forward receiver is closed at the 0188 budget; the fixed-window GRU
+  (0189) is the positive recurrent baseline.
 - No benchmark freeze.
 
 ## Alternatives
@@ -60,5 +64,5 @@ visibility, seed, and action replay.
 - **Add a learned robust receiver now.** Deferred: the task audit should be
   valid first.
 - **Freeze a benchmark now.** Rejected: one scripted receiver on one noise
-  bound, the learned noisy receiver is mixed, there is no learned reporter, and
-  no expected-summary/runner surface.
+  bound, the feed-forward receiver is mixed, the GRU is one window/layout, there
+  is no learned reporter, and no expected-summary/runner surface.

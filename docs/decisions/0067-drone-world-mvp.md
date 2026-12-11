@@ -38,8 +38,9 @@ true online GRU negative (0180), two-target search (0181, ADR 0074), and
 centralized joint two-target BC/DAgger (0182), and the scout/follower report
 task (0183, ADR 0075), the report receiver baseline (0184), and the
 partial-coordinate report (0185, ADR 0076), its learned receiver (0186), the
-noisy partial-coordinate report (0187, ADR 0077), and the negative learned noisy
-receiver (0188). A renderer is not part of this ADR.
+noisy partial-coordinate report (0187, ADR 0077), the negative feed-forward
+noisy receiver (0188), and the positive fixed-window GRU noisy receiver (0189).
+A renderer is not part of this ADR.
 
 ## Consequences
 

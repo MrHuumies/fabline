@@ -19,8 +19,8 @@ rounds improve it to **0.70 / 7.3479 / 3980.8 steps** with no collisions. The
 scripted band teacher remains at **1.00 / 10.3734 / 1067.6**. DAgger gains +0.15
 success and +1.53 score, but misses H3 (≥0.80), H4 (+0.20 gain), and H5 (≥0.90
 teacher score). The pilot's 0.80 DAgger success was optimistic; the formal block
-is 0.70. The learned noisy-receiver line is closed at this budget. No benchmark
-freeze.
+is 0.70. The feed-forward line is closed at this budget; the GRU follow-up is
+0189. No benchmark freeze.
 
 ## Method
 
@@ -75,13 +75,15 @@ evaluation: 1,685.3 s. Replay: seed 110150, 4,727 actions, hash
   policy cannot reliably track which line and sweep direction it is on.
 - **The pilot was optimistic.** Pilot DAgger was 0.80; the formal block is 0.70.
   Do not tune this budget on test.
-- **The line is closed at this budget.** A recurrent/graph policy, a different
+- **The feed-forward line is closed at this budget.** A recurrent/graph policy,
+  a different
   observation history, or a larger budget is a new pre-registration.
 - **No benchmark freeze.**
 
 ## Next
 
-1. A recurrent or history-aware noisy receiver, under a new pre-registration.
+1. A recurrent/history-aware noisy receiver is 0189: 12-step GRU BC 0.20 →
+   DAgger 1.00, matching the teacher; all eight gates pass.
 2. Moving-target delay task, under a new pre-registration and world change.
 3. Learned reporter with cost.
 4. Do not tune MLP size, DAgger rounds, noise bound, line spacing, seeds, or task

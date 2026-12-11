@@ -2,8 +2,9 @@
 
 - **Task ID:** `world.drone.noisy-partial-report.v1`
 - **Version:** 0.1.0
-- **Status:** task audit positive (0187); learned noisy receiver mixed/negative
-  (0188: BC 0.55 → DAgger 0.70 vs teacher 1.00; line closed); no benchmark freeze
+- **Status:** task audit positive (0187); feed-forward learned receiver mixed
+  (0188); fixed-window GRU receiver positive (0189: BC 0.20 → DAgger 1.00); no
+  benchmark freeze
 - **World:** `drone` world #2 (2D point-mass)
 - **Owner:** FABLINE
 - **Date:** 2026-12-11
@@ -45,6 +46,8 @@ the report, the follower fails.
 | noisy + single | noisy report, single line at `report_x` |
 | receiver BC | MLP cloned from the band teacher |
 | receiver DAgger | MLP trained on three DAgger rounds |
+| GRU BC | 12-step GRU cloned from the band teacher |
+| GRU DAgger | 12-step GRU trained on two DAgger rounds |
 
 ## Results — 0187
 
@@ -94,7 +97,34 @@ Rows: 21,870 teacher / 282,460 after three DAgger rounds; 1,685.3 s.
 | H7 replay/hash | exact | pass |
 | H8 cost | rows and seconds reported | pass |
 
-The learned noisy-receiver line is closed at this budget.
+The feed-forward line is closed at this budget; the GRU receiver (0189) is
+positive.
+
+## Results — 0189 (GRU receiver)
+
+| Policy | Score | Success | Collision | Steps | Final distance | Reports |
+|---|---:|---:|---:|---:|---:|---:|
+| teacher | 10.3734 | 1.00 | 0.00 | 1067.6 | 0.43 | 1 |
+| GRU BC | 2.2526 | 0.20 | 0.70 | 5024.1 | 17.51 | 1 |
+| **GRU DAgger** | **10.3735** | **1.00** | **0.00** | **1518.7** | **0.42** | **1** |
+
+Rows: 21,870 teacher / 155,982 after two DAgger rounds; 1,118.5 s.
+
+## Gates — 0189
+
+| Gate | Threshold | Result |
+|---|---|---|
+| H1 teacher success | teacher ≥0.80 | pass, 1.00 |
+| H2 BC not saturated | GRU BC ≤0.60 | pass, 0.20 |
+| H3 DAgger success | DAgger ≥0.80 | pass, 1.00 |
+| H4 DAgger gain | DAgger ≥ BC +0.20 | pass, +0.80 |
+| H5 near teacher score | DAgger ≥0.90 × teacher | pass, 1.00× |
+| H6 one report | exactly 1 per episode | pass, 1.0 |
+| H7 replay/hash | exact | pass |
+| H8 cost | rows/params/seconds reported | pass |
+
+The fixed-window GRU resolves the phase ambiguity that defeated the
+feed-forward receiver.
 
 ## Known pitfalls
 
@@ -105,21 +135,23 @@ The learned noisy-receiver line is closed at this budget.
   coverage; a larger bound needs more lines or a different search.
 - **Delay is not tested.** The target is static; a delayed exact x is still
   exact.
-- **The receiver is scripted in 0187.** The learned noisy receiver (0188) is
-  mixed: BC 0.55, DAgger 0.70, far from the band teacher. The line is closed at
-  this budget.
+- **The receiver is scripted in 0187.** The feed-forward learned receiver (0188)
+  is mixed: BC 0.55, DAgger 0.70, far from the band teacher. The fixed-window
+  GRU (0189) recovers 1.00 with two DAgger rounds; history is necessary at this
+  budget.
 - **The report is not canonical state.** Replay reconstructs it from visibility,
   seed, and actions.
 - Not a benchmark; do not mix with factory scores.
 - Do not tune noise bound, line spacing, search gain, target, starts, wall/gap,
-  rays, MLP size, DAgger budget, or seeds on test.
+  rays, MLP/GRU size, window, DAgger budget, or seeds on test.
 
 ## Next
 
-1. A recurrent or history-aware noisy receiver, under a new pre-registration.
-2. Moving-target delay task or a different delayed payload, under a new
+1. Moving-target delay task or a different delayed payload, under a new
    pre-registration.
-3. Learned reporter with a report cost.
+2. Learned reporter with a report cost.
+3. A different recurrent policy or larger budget only with a new
+   pre-registration.
 
 ## Version
 

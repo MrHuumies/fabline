@@ -12,7 +12,8 @@
   search (0181) + joint two-target BC/DAgger (0182) + scout/follower report
   (0183) + report receiver BC/DAgger (0184) + partial-coordinate report (0185) +
   learned partial receiver (0186) + noisy partial-coordinate report (0187) +
-  learned noisy receiver negative (0188); no benchmark; renderer pending
+  learned noisy receiver negative (0188) + fixed-window GRU noisy receiver
+  positive (0189); no benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -167,9 +168,10 @@ The target-x report is corrupted by `uniform(-1.8, +1.8)`. A single-line search
 drops to 0.65 success / 6.8549 / 3001.9; a three-line band search at
 `report_x ± 1.8` recovers 1.00 / 10.3734 / 1067.6. No report fails at 0.00.
 A feed-forward learned receiver is mixed: BC 0.55, three DAgger rounds 0.70,
-far from the band teacher (0188); the line is closed at this budget. The
-receiver is scripted in 0187, the noise is one bounded uniform model, and delay
-is deferred because the target is static. See
+far from the band teacher (0188). A 12-step fixed-window GRU receiver reaches
+BC 0.20 and DAgger 1.00 / 10.3735 / 1518.7, matching the teacher (0189); history
+resolves the phase ambiguity. The receiver is scripted in 0187, the noise is one
+bounded uniform model, and delay is deferred because the target is static. See
 [`tasks/drone-noisy-partial-report.md`](../tasks/drone-noisy-partial-report.md).
 
 ## CLI
@@ -200,6 +202,7 @@ is deferred because the target is static. See
 .venv/bin/python -m fabline drone-partial-report-bc --out results/drone-partial-report-bc
 .venv/bin/python -m fabline drone-noisy-partial-report --out results/drone-noisy-partial-report
 .venv/bin/python -m fabline drone-noisy-partial-report-bc --out results/drone-noisy-partial-report-bc
+.venv/bin/python -m fabline drone-noisy-partial-report-gru-bc --out results/drone-noisy-partial-report-gru-bc
 ```
 
 ## Planned tasks
@@ -225,11 +228,12 @@ is deferred because the target is static. See
 19. learned partial receiver — BC 0.00 → DAgger 1.00, matching teacher (0186);
 20. noisy partial report — task audit positive; band 1.00 vs single 0.65 (0187);
 21. learned noisy receiver — mixed; BC 0.55 → DAgger 0.70 vs teacher 1.00 (0188);
-22. recurrent/history-aware noisy receiver, moving-target delay, or learned reporter;
-23. drone-drone collision or formation with RFC;
-24. actuator-delay task, sensor-noise contract;
-25. offline flight-log control;
-26. next-state/world model.
+22. fixed-window GRU noisy receiver — BC 0.20 → DAgger 1.00, matching teacher (0189);
+23. moving-target delay, learned reporter with cost, or a different recurrent policy;
+24. drone-drone collision or formation with RFC;
+25. actuator-delay task, sensor-noise contract;
+26. offline flight-log control;
+27. next-state/world model.
 
 ## Non-goals
 
@@ -278,7 +282,7 @@ is deferred because the target is static. See
   A single-line search drops to 0.65; a three-line band recovers 1.00. The
   receiver is scripted; delay is not tested because the target is static.
 - Learned noisy receiver (0188) is mixed: BC 0.55, DAgger 0.70 vs teacher 1.00;
-  H3–H5 fail. The line is closed at this budget; a recurrent/history-aware
-  policy is a new pre-registration.
+  H3–H5 fail. A fixed-window GRU (0189) resolves it: BC 0.20, DAgger 1.00,
+  matching the teacher; history is necessary at this budget.
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

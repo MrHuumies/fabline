@@ -89,8 +89,9 @@ actions, hash
 ## Next
 
 1. Learned noisy receiver is 0188: BC 0.55, DAgger 0.70 vs teacher 1.00;
-   H3–H5 fail and the feed-forward line is closed at that budget.
-2. A recurrent/history-aware noisy receiver, under a new pre-registration.
+   H3–H5 fail for the feed-forward model.
+2. A fixed-window GRU receiver is 0189: BC 0.20 → DAgger 1.00, matching the
+   teacher; all gates pass.
 3. A moving-target delay task or a different delayed payload, under a new
    pre-registration.
 4. Do not tune noise bound, line spacing, search gain, seeds, or task on test.
