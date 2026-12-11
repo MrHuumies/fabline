@@ -325,6 +325,11 @@
                 <td>Can the blind use a 30-step-old report?</td>
                 <td><span class="good">Lead 1.00</span>; naive 0.00; no report 0.00.</td>
               </tr>
+              <tr>
+                <td><strong>Learned moving receiver</strong></td>
+                <td>Can a policy learn the delayed interception?</td>
+                <td>BC 1.00; DAgger 1.00; <span class="good">saturated baseline</span>.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -460,11 +465,12 @@
             <p>
               Two-target search, centralized joint BC/DAgger, a one-shot report,
               a learned receiver, a partial-coordinate report, a learned partial
-              receiver, a noisy partial report, a GRU noisy receiver, and a
-              moving-target delayed report are positive. The full-position
-              receiver is saturated; the feed-forward noisy receiver is mixed.
-              Learned reporters, a learned moving-target receiver, assignment,
-              and collision are still open.
+              receiver, a noisy partial report, a GRU noisy receiver, a
+              moving-target delayed report, and a learned moving-target receiver
+              are positive. The full-position receiver and the moving-target
+              receiver are saturated; the feed-forward noisy receiver is mixed.
+              Learned reporters, a harder moving-target variant, assignment, and
+              collision are still open.
             </p>
           </div>
         </div>

@@ -46,3 +46,5 @@ motion-model receiver intercepts.
   omit the field and keep the existing hashes.
 - Task audit 0190: lead 1.00, naive 0.00, immediate 1.00, no report 0.00; all
   gates pass.
+- Learned receiver 0191: BC 1.00, DAgger 1.00 on the 31-feature observation;
+  saturated baseline.

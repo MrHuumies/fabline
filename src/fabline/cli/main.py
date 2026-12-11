@@ -286,6 +286,11 @@ from fabline.harness.drone_moving_report import (
     run_drone_moving_report,
     write_drone_moving_report_report,
 )
+from fabline.harness.drone_moving_report_bc import (
+    DroneMovingReportBCConfig,
+    run_drone_moving_report_bc,
+    write_drone_moving_report_bc_report,
+)
 from fabline.harness.drone_multitarget import (
     DroneMultiTargetConfig,
     run_drone_multitarget,
@@ -1364,6 +1369,50 @@ def cmd_drone_moving_report(args: argparse.Namespace) -> int:
     )
     report = run_drone_moving_report(cfg)
     path = write_drone_moving_report_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": {
+                    name: {
+                        "score": row["mean_score"],
+                        "success": row["success_rate"],
+                        "steps": row["mean_steps"],
+                    }
+                    for name, row in report["results"].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_moving_report_bc(args: argparse.Namespace) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    cfg = DroneMovingReportBCConfig(
+        train_episodes=args.train_episodes,
+        train_seed_start=args.train_seed_start,
+        dagger_rounds=args.dagger_rounds,
+        dagger_episodes=args.dagger_episodes,
+        hidden=args.hidden,
+        max_iter=args.max_iter,
+        eval_seeds=seeds,
+    )
+    task = DroneMovingReportConfig(
+        seeds=seeds,
+        max_steps=args.max_steps,
+        report_range=args.report_range,
+        blind_index=args.blind_index,
+        target=(args.target_x, args.target_y),
+        target_velocity=(args.target_vx, args.target_vy),
+        report_delay=args.report_delay,
+    )
+    report = run_drone_moving_report_bc(cfg, task)
+    path = write_drone_moving_report_bc_report(args.out, report)
     print(
         json.dumps(
             {
@@ -8198,6 +8247,64 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_moving_report.set_defaults(
         func=cmd_drone_moving_report
+    )
+
+    drone_moving_report_bc = subparsers.add_parser(
+        "drone-moving-report-bc",
+        help="train the learned moving-target report receiver",
+    )
+    drone_moving_report_bc.add_argument(
+        "--out", type=str, default="results/drone-moving-report-bc"
+    )
+    drone_moving_report_bc.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(110150, 110170)),
+    )
+    drone_moving_report_bc.add_argument(
+        "--train-episodes", type=int, default=20
+    )
+    drone_moving_report_bc.add_argument(
+        "--train-seed-start", type=int, default=31_000
+    )
+    drone_moving_report_bc.add_argument(
+        "--dagger-rounds", type=int, default=2
+    )
+    drone_moving_report_bc.add_argument(
+        "--dagger-episodes", type=int, default=20
+    )
+    drone_moving_report_bc.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_moving_report_bc.add_argument(
+        "--max-iter", type=int, default=300
+    )
+    drone_moving_report_bc.add_argument(
+        "--max-steps", type=int, default=1200
+    )
+    drone_moving_report_bc.add_argument(
+        "--report-range", type=float, default=30.0
+    )
+    drone_moving_report_bc.add_argument(
+        "--blind-index", type=int, default=1
+    )
+    drone_moving_report_bc.add_argument(
+        "--report-delay", type=int, default=30
+    )
+    drone_moving_report_bc.add_argument(
+        "--target-x", type=float, default=62.0
+    )
+    drone_moving_report_bc.add_argument(
+        "--target-y", type=float, default=50.0
+    )
+    drone_moving_report_bc.add_argument(
+        "--target-vx", type=float, default=0.8
+    )
+    drone_moving_report_bc.add_argument(
+        "--target-vy", type=float, default=0.0
+    )
+    drone_moving_report_bc.set_defaults(
+        func=cmd_drone_moving_report_bc
     )
 
     drone_noisy_partial_report = subparsers.add_parser(

@@ -85,11 +85,12 @@
 > 1.00; H3–H5 fail. A fixed-window GRU (0189) resolves it: BC 0.20, DAgger 1.00,
 > matching the teacher; history is necessary at this budget. The moving-target
 > delayed report (0190) adds a constant-velocity target and a 30-step delay:
-> lead 1.00 vs naive 0.00, with a tight 0.96 final distance. The reporter
-> remains scripted; delay is now tested. There is no learned moving-target
-> receiver, learned reporter, assignment, or collision. A learned moving-target
-> receiver or a learned reporter with cost is the next step before a benchmark.
-> A proper actor-critic at a much larger budget remains a separate decision.
+> lead 1.00 vs naive 0.00, with a tight 0.96 final distance. The learned
+> moving-target receiver (0191) saturates at BC 1.00. The reporter remains
+> scripted. There is no learned reporter, assignment, or collision. A delay
+> sweep, a less predictable target path, or a learned reporter with cost is the
+> next step before a benchmark. A proper actor-critic at a much larger budget
+> remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
 

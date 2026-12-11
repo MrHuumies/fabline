@@ -1,11 +1,11 @@
 # ADR 0078 — Add moving targets and a delayed-report task
 
-- **Status:** accepted; experimental world/task-layer extension; no benchmark
-  freeze
+- **Status:** accepted; experimental world/task-layer extension; learned
+  moving-target receiver saturated (0191); no benchmark freeze
 - **Date:** 2026-12-11
 - **Related:** RFC 0048, RFC 0047, ADR 0077,
   [world card](../worlds/drone.md),
-  [task card](../tasks/drone-moving-report.md), experiment 0190
+  [task card](../tasks/drone-moving-report.md), experiments 0190–0191
 
 ## Context
 
@@ -40,9 +40,12 @@ The static target, report, and reward contracts are unchanged.
   tight.
 - Lead and immediate tie because the motion model compensates the delay exactly;
   the audit is about motion prediction more than delay sensitivity.
+- A 31-feature feed-forward receiver (0191) reaches BC 1.00 and DAgger 1.00,
+  matching the lead; the task is easy once report, elapsed time, and velocity
+  are observable.
 - The canonical field is conditional, so existing static task hashes and replay
   results are unchanged.
-- No learned receiver or reporter; no benchmark freeze.
+- No learned reporter; no benchmark freeze.
 
 ## Alternatives
 
@@ -51,5 +54,6 @@ The static target, report, and reward contracts are unchanged.
 - **Delay with a static target.** Rejected: the payload would not age.
 - **Circular or bouncing patrol.** Deferred: constant velocity with a single
   bound check is the smallest useful mechanic.
-- **Freeze a benchmark now.** Rejected: one scripted lead policy, one target
-  path, one delay, no learned receiver, and no expected-summary/runner surface.
+- **Freeze a benchmark now.** Rejected: one scripted lead policy, one saturated
+  learned receiver, one target path, one delay, and no expected-summary/runner
+  surface.

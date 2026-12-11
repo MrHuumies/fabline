@@ -91,7 +91,7 @@ Replay: seed 110150, 926 actions, hash
 
 ## Next
 
-1. Learned receiver for the moving-target report, under a new pre-registration.
+1. Learned receiver for the moving-target report is 0191: BC 1.00, saturated.
 2. A delay sweep or a less predictable target path to make delay sensitivity
    non-trivial.
 3. Learned reporter with cost.

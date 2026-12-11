@@ -2,8 +2,8 @@
 
 - **Task ID:** `world.drone.moving-report.v1`
 - **Version:** 0.1.0
-- **Status:** task audit positive (0190); scripted lead/naive receivers; no
-  learned receiver; no benchmark freeze
+- **Status:** task audit positive (0190); learned receiver positive and saturated
+  (0191: BC 1.00, DAgger 1.00); no benchmark freeze
 - **World:** `drone` world #2 (2D point-mass, optional moving targets)
 - **Owner:** FABLINE
 - **Date:** 2026-12-11
@@ -44,6 +44,8 @@ intercepts it.
 | naive | reported point, no motion model |
 | immediate lead | lead with delay 0 |
 | no report | static sweep policy |
+| receiver BC | MLP cloned from the lead teacher |
+| receiver DAgger | MLP trained on two DAgger rounds |
 
 ## Results — 0190
 
@@ -68,6 +70,30 @@ intercepts it.
 | H8 replay/hash | exact | pass |
 | H9 cost | seeds/steps/rays/reports reported | pass |
 
+## Results — 0191 (learned receiver)
+
+| Policy | Score | Success | Collision | Steps | Final distance | Reports |
+|---|---:|---:|---:|---:|---:|---:|
+| teacher | 10.2704 | 1.00 | 0.00 | 926.0 | 0.96 | 1 |
+| receiver BC | 10.2704 | 1.00 | 0.00 | 926.0 | 0.96 | 1 |
+| receiver DAgger | 10.2704 | 1.00 | 0.00 | 926.0 | 0.96 | 1 |
+
+Rows: 18,520 teacher / 55,560 after two DAgger rounds; 186.1 s.
+
+## Gates — 0191
+
+| Gate | Threshold | Result |
+|---|---|---|
+| H1 teacher success | teacher ≥0.80 | pass, 1.00 |
+| H2 BC success | BC ≥0.80 | pass, 1.00 |
+| H3 DAgger success | DAgger ≥0.80 | pass, 1.00 |
+| H4 near teacher score | DAgger ≥0.90 × teacher | pass, 1.00× |
+| H5 one report | exactly 1 per episode | pass, 1.0 |
+| H6 replay/hash | exact | pass |
+| H7 cost | rows/seconds reported | pass |
+
+BC saturates; this is a positive baseline, not a challenge.
+
 ## Known pitfalls
 
 - **Tight success margin.** Final distance 0.96 against radius 1.0; a different
@@ -76,18 +102,19 @@ intercepts it.
   cost nothing at this speed; the task tests motion prediction more than delay
   sensitivity.
 - **Constant velocity only.** No acceleration, turning, patrol, or occlusion.
-- **The lead receiver is scripted.** A learned moving-target receiver is open.
+- **The lead receiver is scripted; the learned receiver saturates.** BC 1.00 on
+  the 31-feature observation; DAgger adds nothing.
 - **The target moves through the plane bounds and reflects.** Prediction must
   reflect too.
 - Not a benchmark; do not mix with factory scores.
-- Do not tune target start/velocity, delay, controller gains, radius, seeds, or
-  task on test.
+- Do not tune target start/velocity, delay, controller gains, radius, seeds,
+  MLP size, DAgger budget, or task on test.
 
 ## Next
 
-1. Learned receiver for the moving-target report.
-2. Delay sweep or a less predictable target path, under a new pre-registration.
-3. Learned reporter with a report cost.
+1. Delay sweep or a less predictable target path, under a new pre-registration.
+2. Learned reporter with a report cost.
+3. A learned receiver without the target-velocity feature, using history.
 
 ## Version
 

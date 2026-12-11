@@ -13,8 +13,8 @@
   (0183) + report receiver BC/DAgger (0184) + partial-coordinate report (0185) +
   learned partial receiver (0186) + noisy partial-coordinate report (0187) +
   learned noisy receiver negative (0188) + fixed-window GRU noisy receiver
-  positive (0189) + moving-target delayed report (0190); no benchmark; renderer
-  pending
+  positive (0189) + moving-target delayed report (0190) + learned moving-target
+  receiver saturated (0191); no benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -183,7 +183,9 @@ A constant-velocity target starts at `(62, 50)` and moves with `(0.8, 0)`; the
 scout sends one position report, delivered 30 steps late. A lead receiver
 predicts the current target and reaches 1.00 / 10.2704 / 926.0; a naive
 stale-point receiver scores 0.00; no report fails. Target velocity is an optional
-canonical field; static tasks keep their hashes. See
+canonical field; static tasks keep their hashes. A feed-forward receiver with the
+report, elapsed time, and target velocity reaches BC 1.00, matching the lead
+(0191); BC saturates. See
 [`tasks/drone-moving-report.md`](../tasks/drone-moving-report.md).
 
 ## CLI
@@ -216,6 +218,7 @@ canonical field; static tasks keep their hashes. See
 .venv/bin/python -m fabline drone-noisy-partial-report-bc --out results/drone-noisy-partial-report-bc
 .venv/bin/python -m fabline drone-noisy-partial-report-gru-bc --out results/drone-noisy-partial-report-gru-bc
 .venv/bin/python -m fabline drone-moving-report --out results/drone-moving-report
+.venv/bin/python -m fabline drone-moving-report-bc --out results/drone-moving-report-bc
 ```
 
 ## Planned tasks
@@ -243,11 +246,12 @@ canonical field; static tasks keep their hashes. See
 21. learned noisy receiver — mixed; BC 0.55 → DAgger 0.70 vs teacher 1.00 (0188);
 22. fixed-window GRU noisy receiver — BC 0.20 → DAgger 1.00, matching teacher (0189);
 23. moving-target delayed report — lead 1.00 vs naive 0.00 (0190);
-24. learned moving-target receiver, delay sweep, or learned reporter;
-25. drone-drone collision or formation with RFC;
-26. actuator-delay task, sensor-noise contract;
-27. offline flight-log control;
-28. next-state/world model.
+24. learned moving-target receiver — BC 1.00, saturated (0191);
+25. delay sweep, less predictable path, or learned reporter with cost;
+26. drone-drone collision or formation with RFC;
+27. actuator-delay task, sensor-noise contract;
+28. offline flight-log control;
+29. next-state/world model.
 
 ## Non-goals
 
@@ -303,5 +307,8 @@ canonical field; static tasks keep their hashes. See
   30-step delay. Lead 1.00 vs naive 0.00; final distance 0.96 against a 1.0
   radius, so the margin is tight. Lead and immediate tie because the motion
   model compensates the delay exactly.
+- The learned moving-target receiver (0191) saturates at 1.00 BC; the report,
+  elapsed time, and velocity features make the task easy. This is a baseline,
+  not a challenge.
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.
