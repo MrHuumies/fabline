@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import pytest
 
+pytest.importorskip("torch")
+
 from fabline.harness.drone_noisy_partial_report import (
     DroneNoisyPartialReportConfig,
 )
