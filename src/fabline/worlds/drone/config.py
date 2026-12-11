@@ -23,6 +23,7 @@ class DroneConfig:
     obstacle_clearance: float = 0.0
     drone_radius: float = 0.5
     success_bonus: float = 10.0
+    target_velocities: tuple[tuple[float, float], ...] = ()
 
     def __post_init__(self) -> None:
         if self.width <= 0 or self.height <= 0:
@@ -41,3 +42,9 @@ class DroneConfig:
             raise ValueError("obstacle_count must be non-negative")
         if self.obstacle_clearance < 0:
             raise ValueError("obstacle_clearance must be non-negative")
+        if self.target_velocities and (
+            len(self.target_velocities) != self.n_drones
+        ):
+            raise ValueError(
+                "target_velocities must be empty or match n_drones"
+            )

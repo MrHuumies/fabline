@@ -2,11 +2,12 @@
 
 - **Status:** accepted; experimental task-layer communication-noise contract;
   feed-forward receiver mixed/negative (0188), fixed-window GRU positive (0189);
-  no benchmark freeze
+  delay is handled by the separate moving-target task (0190); no benchmark
+  freeze
 - **Date:** 2026-12-11
-- **Related:** RFC 0047, ADR 0076,
+- **Related:** RFC 0047, ADR 0076, ADR 0078,
   [world card](../worlds/drone.md),
-  [task card](../tasks/drone-noisy-partial-report.md), experiments 0187–0189
+  [task card](../tasks/drone-noisy-partial-report.md), experiments 0187–0190
 
 ## Context
 
@@ -47,8 +48,8 @@ visibility, seed, and action replay.
   2 × target radius. A larger bound needs more lines or a different search.
 - This is one bounded uniform model on one axis, one target, one layout. It is
   not a general communication-noise or delay model.
-- Delay is deferred: the target is static. A delayed payload needs a moving
-  target or a different report semantics.
+- Delay is deferred in this task: the target is static. A delayed payload needs a
+  moving target or different report semantics; 0190/ADR 0078 adds that task.
 - A learned noisy receiver or reporter requires a separate pre-registration.
   The feed-forward receiver is closed at the 0188 budget; the fixed-window GRU
   (0189) is the positive recurrent baseline.

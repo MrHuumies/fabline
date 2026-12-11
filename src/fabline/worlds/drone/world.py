@@ -16,6 +16,42 @@ from fabline.worlds.drone.config import DroneConfig
 from fabline.worlds.drone.state import DroneBody, DroneState
 
 
+def _advance_targets(
+    state: DroneState, cfg: DroneConfig
+) -> tuple[
+    tuple[tuple[float, float], ...],
+    tuple[tuple[float, float], ...],
+]:
+    """Move targets one fixed step, reflecting at the plane bounds."""
+
+    if not state.target_velocities:
+        return state.targets, state.target_velocities
+    targets: list[tuple[float, float]] = []
+    velocities: list[tuple[float, float]] = []
+    for (x, y), (vx, vy) in zip(
+        state.targets, state.target_velocities, strict=False
+    ):
+        nx = x + vx * cfg.dt
+        ny = y + vy * cfg.dt
+        nvx = vx
+        nvy = vy
+        if nx < 0.0:
+            nx = 0.0
+            nvx = -nvx
+        elif nx > cfg.width:
+            nx = cfg.width
+            nvx = -nvx
+        if ny < 0.0:
+            ny = 0.0
+            nvy = -nvy
+        elif ny > cfg.height:
+            ny = cfg.height
+            nvy = -nvy
+        targets.append((nx, ny))
+        velocities.append((nvx, nvy))
+    return tuple(targets), tuple(velocities)
+
+
 class DroneWorld:
     def __init__(self, config: DroneConfig | None = None) -> None:
         self.config = config or DroneConfig()
@@ -99,6 +135,7 @@ class DroneWorld:
             targets=tuple(targets),
             obstacles=tuple(obstacles),
             wind=cfg.wind,
+            target_velocities=cfg.target_velocities,
         )
         return self.observe(), self.info()
 
@@ -120,6 +157,9 @@ class DroneWorld:
             )
         clipped = np.clip(array, -1.0, 1.0)
         cfg = self.config
+        next_targets, next_target_velocities = _advance_targets(
+            state, cfg
+        )
         next_drones: list[DroneBody] = []
         before_distance = 0.0
         after_distance = 0.0
@@ -130,7 +170,10 @@ class DroneWorld:
             if not drone.alive:
                 next_drones.append(drone)
                 after_distance += float(
-                    np.hypot(drone.x - state.targets[index][0], drone.y - state.targets[index][1])
+                    np.hypot(
+                        drone.x - next_targets[index][0],
+                        drone.y - next_targets[index][1],
+                    )
                 )
                 continue
             thrust = clipped[index] * cfg.thrust_max
@@ -169,14 +212,14 @@ class DroneWorld:
                 alive=alive,
             )
             next_drones.append(body)
-            tx, ty = state.targets[index]
+            tx, ty = next_targets[index]
             after_distance += float(np.hypot(x - tx, y - ty))
         tick = state.tick + 1
         success = all(
             drone.alive
             and np.hypot(
-                drone.x - state.targets[index][0],
-                drone.y - state.targets[index][1],
+                drone.x - next_targets[index][0],
+                drone.y - next_targets[index][1],
             )
             <= cfg.target_radius
             for index, drone in enumerate(next_drones)
@@ -198,12 +241,13 @@ class DroneWorld:
             width=state.width,
             height=state.height,
             drones=tuple(next_drones),
-            targets=state.targets,
+            targets=next_targets,
             obstacles=state.obstacles,
             wind=state.wind,
             done=done,
             success=success,
             score=state.score + reward,
+            target_velocities=next_target_velocities,
         )
         self.state = state
         return self.observe(), float(reward), done, False, self.info()
@@ -237,7 +281,7 @@ class DroneWorld:
 
     def info(self) -> dict[str, Any]:
         state = self._require_state()
-        return {
+        info: dict[str, Any] = {
             "tick": state.tick,
             "success": state.success,
             "done": state.done,
@@ -255,6 +299,12 @@ class DroneWorld:
             "targets": [list(target) for target in state.targets],
             "state_hash": state.state_hash(),
         }
+        if state.target_velocities:
+            info["target_velocities"] = [
+                list(velocity)
+                for velocity in state.target_velocities
+            ]
+        return info
 
     def render_state(self) -> dict[str, Any]:
         state = self._require_state()

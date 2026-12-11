@@ -67,7 +67,7 @@ Architecture decision records. New behavior or scope changes need an ADR.
 - [0064 — Local-view shared repair bay Phase 2a](0064-shared-local-views.md) — accepted; 0159 audit positive; no freeze.
 - [0065 — Per-crew report channel Phase 2c](0065-shared-report-channel.md) — accepted; 0163 audit positive; no freeze.
 - [0066 — Close the shared-bay method line](0066-close-shared-bay-line.md) — accepted; diagnostic; no freeze; no further head variants.
-- [0067 — Accept the 2D drone world MVP](0067-drone-world-mvp.md) — accepted; deterministic core + first tasks (0165–0189); no benchmark freeze.
+- [0067 — Accept the 2D drone world MVP](0067-drone-world-mvp.md) — accepted; deterministic core + first tasks (0165–0190); no benchmark freeze.
 - [0068 — Add the blocked-waypoint drone task](0068-drone-blocked-waypoint.md) — accepted; sensing-dependent layout (0168); BC/DAgger saturated (0169); no benchmark freeze.
 - [0069 — Add the offset-gap drone task](0069-drone-gap-waypoint.md) — accepted; spatial task (0170); limited-data BC 0.60 → DAgger 1.00 (0171); no benchmark freeze.
 - [0070 — Add the target-search drone task](0070-drone-target-search.md) — accepted; target hidden beyond 30 units (0172); no benchmark freeze.
@@ -78,3 +78,4 @@ Architecture decision records. New behavior or scope changes need an ADR.
 - [0075 — Add a one-shot scout/follower report task](0075-drone-scout-report.md) — accepted; report 1.00 vs no-report 0.00 (0183); receiver 1.00, saturated (0184); no benchmark freeze.
 - [0076 — Add a partial-coordinate report task](0076-drone-partial-report.md) — accepted; target x only; 1.00 vs no-report 0.00 (0185); learned receiver BC 0.00 → DAgger 1.00 (0186); no benchmark freeze.
 - [0077 — Add a noisy partial-coordinate report task](0077-drone-noisy-partial-report.md) — accepted; ±1.8 x-noise; band 1.00 vs single 0.65 vs no-report 0.00 (0187); feed-forward receiver BC 0.55 → DAgger 0.70 (0188); GRU BC 0.20 → DAgger 1.00 (0189); no benchmark freeze.
+- [0078 — Add moving targets and a delayed-report task](0078-drone-moving-targets.md) — accepted; constant-velocity target; 30-step delay; lead 1.00 vs naive 0.00 (0190); no benchmark freeze.

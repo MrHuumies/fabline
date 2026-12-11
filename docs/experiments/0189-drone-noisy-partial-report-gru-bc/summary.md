@@ -80,8 +80,10 @@ seed 110150, 1,978 actions, hash
 
 ## Next
 
-1. Moving-target delay task, under a new pre-registration and world change.
-2. Learned reporter with cost.
+1. Moving-target delay task is 0190: lead 1.00 vs naive 0.00 with a 30-step
+   delay; target velocity is now canonical state.
+2. Learned moving-target receiver or learned reporter with cost, under a new
+   pre-registration.
 3. A larger or different recurrent policy only with a new pre-registration.
 4. Do not tune window, hidden, epochs, DAgger budget, noise bound, line spacing,
    seeds, or task on test.

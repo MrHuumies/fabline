@@ -13,7 +13,8 @@
   (0183) + report receiver BC/DAgger (0184) + partial-coordinate report (0185) +
   learned partial receiver (0186) + noisy partial-coordinate report (0187) +
   learned noisy receiver negative (0188) + fixed-window GRU noisy receiver
-  positive (0189); no benchmark; renderer pending
+  positive (0189) + moving-target delayed report (0190); no benchmark; renderer
+  pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -32,6 +33,8 @@ offline data. It is a parallel world, not a factory benchmark.
 - seed, tick, width, height;
 - ordered drones: id, position, velocity, battery, alive;
 - targets: one waypoint per drone;
+- target velocities: optional constant-velocity field; empty for static tasks,
+  included in the canonical hash only when non-empty;
 - circular obstacles;
 - wind;
 - done, success, score.
@@ -174,6 +177,15 @@ resolves the phase ambiguity. The receiver is scripted in 0187, the noise is one
 bounded uniform model, and delay is deferred because the target is static. See
 [`tasks/drone-noisy-partial-report.md`](../tasks/drone-noisy-partial-report.md).
 
+## Eleventh task — moving-target delayed report (0190)
+
+A constant-velocity target starts at `(62, 50)` and moves with `(0.8, 0)`; the
+scout sends one position report, delivered 30 steps late. A lead receiver
+predicts the current target and reaches 1.00 / 10.2704 / 926.0; a naive
+stale-point receiver scores 0.00; no report fails. Target velocity is an optional
+canonical field; static tasks keep their hashes. See
+[`tasks/drone-moving-report.md`](../tasks/drone-moving-report.md).
+
 ## CLI
 
 ```bash
@@ -203,6 +215,7 @@ bounded uniform model, and delay is deferred because the target is static. See
 .venv/bin/python -m fabline drone-noisy-partial-report --out results/drone-noisy-partial-report
 .venv/bin/python -m fabline drone-noisy-partial-report-bc --out results/drone-noisy-partial-report-bc
 .venv/bin/python -m fabline drone-noisy-partial-report-gru-bc --out results/drone-noisy-partial-report-gru-bc
+.venv/bin/python -m fabline drone-moving-report --out results/drone-moving-report
 ```
 
 ## Planned tasks
@@ -229,11 +242,12 @@ bounded uniform model, and delay is deferred because the target is static. See
 20. noisy partial report — task audit positive; band 1.00 vs single 0.65 (0187);
 21. learned noisy receiver — mixed; BC 0.55 → DAgger 0.70 vs teacher 1.00 (0188);
 22. fixed-window GRU noisy receiver — BC 0.20 → DAgger 1.00, matching teacher (0189);
-23. moving-target delay, learned reporter with cost, or a different recurrent policy;
-24. drone-drone collision or formation with RFC;
-25. actuator-delay task, sensor-noise contract;
-26. offline flight-log control;
-27. next-state/world model.
+23. moving-target delayed report — lead 1.00 vs naive 0.00 (0190);
+24. learned moving-target receiver, delay sweep, or learned reporter;
+25. drone-drone collision or formation with RFC;
+26. actuator-delay task, sensor-noise contract;
+27. offline flight-log control;
+28. next-state/world model.
 
 ## Non-goals
 
@@ -246,7 +260,8 @@ bounded uniform model, and delay is deferred because the target is static. See
 
 - Point-mass/holonomic; no attitude or contact.
 - Circular obstacles; no occlusion model yet.
-- No sensor noise/delay in the MVP.
+- No sensor noise in the core; report noise and delay are task-layer variants
+  (0187/0190).
 - The 0167 local task is not yet a sensing discriminator: sparse obstacles let
   target-only PD outperform local potential.
 - The 0168 blocked task is one fixed layout; it is not a general obstacle-course
@@ -284,5 +299,9 @@ bounded uniform model, and delay is deferred because the target is static. See
 - Learned noisy receiver (0188) is mixed: BC 0.55, DAgger 0.70 vs teacher 1.00;
   H3–H5 fail. A fixed-window GRU (0189) resolves it: BC 0.20, DAgger 1.00,
   matching the teacher; history is necessary at this budget.
+- Moving-target delayed report (0190) uses a constant-velocity target and a
+  30-step delay. Lead 1.00 vs naive 0.00; final distance 0.96 against a 1.0
+  radius, so the margin is tight. Lead and immediate tie because the motion
+  model compensates the delay exactly.
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

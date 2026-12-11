@@ -49,3 +49,4 @@ One RFC per new mechanic or major world change. Use
 - [0045 — Per-crew observations with a one-report channel](0045-shared-report-channel.md) — accepted; Phase 2c implemented; 0163 audit positive.
 - [0046 — Minimal 2D drone world (world #2)](0046-drone-world.md) — accepted; deterministic core + waypoint (0165/0166) + local/blocked/gap/search/frame-stack/GRU/wind/multi-target tasks (0167–0183); no benchmark.
 - [0047 — One-shot scout/follower report channel](0047-drone-report-channel.md) — accepted; task audit (0183), learned receiver (0184), partial-coordinate report (0185), learned partial receiver (0186), noisy partial report (0187), feed-forward noisy receiver negative (0188), GRU noisy receiver positive (0189); no benchmark.
+- [0048 — Moving targets and delayed reports](0048-drone-moving-targets.md) — accepted; constant-velocity targets + 30-step delayed report (0190); no benchmark.

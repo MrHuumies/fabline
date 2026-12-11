@@ -281,6 +281,11 @@ from fabline.harness.drone_local import (
     run_drone_local,
     write_drone_local_report,
 )
+from fabline.harness.drone_moving_report import (
+    DroneMovingReportConfig,
+    run_drone_moving_report,
+    write_drone_moving_report_report,
+)
 from fabline.harness.drone_multitarget import (
     DroneMultiTargetConfig,
     run_drone_multitarget,
@@ -1324,6 +1329,41 @@ def cmd_drone_noisy_partial_report_gru_bc(args: argparse.Namespace) -> int:
     path = write_drone_noisy_partial_report_gru_bc_report(
         args.out, report
     )
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": {
+                    name: {
+                        "score": row["mean_score"],
+                        "success": row["success_rate"],
+                        "steps": row["mean_steps"],
+                    }
+                    for name, row in report["results"].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_moving_report(args: argparse.Namespace) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    cfg = DroneMovingReportConfig(
+        seeds=seeds,
+        max_steps=args.max_steps,
+        report_range=args.report_range,
+        blind_index=args.blind_index,
+        target=(args.target_x, args.target_y),
+        target_velocity=(args.target_vx, args.target_vy),
+        report_delay=args.report_delay,
+    )
+    report = run_drone_moving_report(cfg)
+    path = write_drone_moving_report_report(args.out, report)
     print(
         json.dumps(
             {
@@ -8118,6 +8158,46 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_partial_report_bc.set_defaults(
         func=cmd_drone_partial_report_bc
+    )
+
+    drone_moving_report = subparsers.add_parser(
+        "drone-moving-report",
+        help="run the moving-target delayed report task",
+    )
+    drone_moving_report.add_argument(
+        "--out", type=str, default="results/drone-moving-report"
+    )
+    drone_moving_report.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(110150, 110170)),
+    )
+    drone_moving_report.add_argument(
+        "--max-steps", type=int, default=1200
+    )
+    drone_moving_report.add_argument(
+        "--report-range", type=float, default=30.0
+    )
+    drone_moving_report.add_argument(
+        "--blind-index", type=int, default=1
+    )
+    drone_moving_report.add_argument(
+        "--report-delay", type=int, default=30
+    )
+    drone_moving_report.add_argument(
+        "--target-x", type=float, default=62.0
+    )
+    drone_moving_report.add_argument(
+        "--target-y", type=float, default=50.0
+    )
+    drone_moving_report.add_argument(
+        "--target-vx", type=float, default=0.8
+    )
+    drone_moving_report.add_argument(
+        "--target-vy", type=float, default=0.0
+    )
+    drone_moving_report.set_defaults(
+        func=cmd_drone_moving_report
     )
 
     drone_noisy_partial_report = subparsers.add_parser(

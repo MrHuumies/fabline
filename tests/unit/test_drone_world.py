@@ -25,6 +25,63 @@ def test_drone_config_validation() -> None:
         DroneConfig(obstacle_count=-1)
     with pytest.raises(ValueError, match="obstacle_clearance"):
         DroneConfig(obstacle_clearance=-1)
+    with pytest.raises(ValueError, match="target_velocities"):
+        DroneConfig(n_drones=2, target_velocities=((1.0, 0.0),))
+
+
+def test_moving_target_advances_and_hashes() -> None:
+    config = DroneConfig(
+        n_drones=1,
+        target_velocities=((0.5, 0.0),),
+    )
+    world = DroneWorld(config)
+    world.reset(11)
+    state = world.state
+    assert state is not None
+    before = state.targets[0]
+    before_hash = state.state_hash()
+    assert state.target_velocities == ((0.5, 0.0),)
+    world.step([[0.0, 0.0]])
+    after_state = world.state
+    assert after_state is not None
+    assert after_state.targets[0][0] == pytest.approx(
+        before[0] + 0.5 * config.dt
+    )
+    assert after_state.targets[0][1] == pytest.approx(before[1])
+    assert after_state.state_hash() != before_hash
+    assert "target_velocities" in after_state.canonical()
+
+
+def test_moving_target_reflects_at_boundary() -> None:
+    config = DroneConfig(
+        n_drones=1,
+        target_velocities=((1.0, 0.0),),
+    )
+    world = DroneWorld(config)
+    world.reset(12)
+    state = world.state
+    assert state is not None
+    state.targets = ((99.99, 50.0),)
+    state.target_velocities = ((1.0, 0.0),)
+    world.step([[0.0, 0.0]])
+    reflected = world.state
+    assert reflected is not None
+    assert reflected.targets[0][0] == pytest.approx(config.width)
+    assert reflected.target_velocities[0][0] == -1.0
+    world.step([[0.0, 0.0]])
+    after = world.state
+    assert after is not None
+    assert after.targets[0][0] < config.width
+    assert after.target_velocities[0][0] == -1.0
+
+
+def test_static_targets_keep_canonical_shape() -> None:
+    world = make_world(n_drones=2)
+    world.reset(3)
+    state = world.state
+    assert state is not None
+    assert state.target_velocities == ()
+    assert "target_velocities" not in state.canonical()
 
 
 def test_obstacle_clearance_keeps_spawns_clear() -> None:

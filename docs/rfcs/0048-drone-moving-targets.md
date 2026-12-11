@@ -1,0 +1,48 @@
+# RFC 0048 — Moving targets and delayed reports
+
+- **Status:** accepted
+- **Date:** 2026-12-11
+- **Related:** RFC 0046, RFC 0047, ADR 0078, experiment 0190
+
+## Summary
+
+Add optional constant-velocity targets to the 2D drone world and a task-layer
+moving-target delayed report. Static tasks keep zero target velocity and their
+existing canonical hashes. Moving targets use an explicit per-target velocity in
+canonical state; the world reflects them at the plane bounds on the fixed tick.
+
+## Motivation
+
+The existing report tasks use a static target. A delayed exact position is still
+exact when the target does not move, so delay cannot be tested. A linearly
+moving target makes the report age: a stale-position receiver fails while a
+motion-model receiver intercepts.
+
+## Contract
+
+- `DroneConfig.target_velocities: tuple[tuple[float,float], ...] = ()`.
+  Empty means static; otherwise the length must equal `n_drones`.
+- `DroneState.target_velocities` mirrors the config and is updated on each step.
+- `DroneState.canonical()` includes `target_velocities` only when non-empty.
+  This preserves static task hashes.
+- `DroneWorld.step` advances targets by `velocity * dt` and reflects velocity at
+  `[0, width]`/`[0, height]` before computing distances, success, and reward.
+- `info()` exposes `target_velocities` only when non-empty.
+- The moving-report task sends one full `(x, y)` report after the scout sees the
+  target; delivery is delayed by a task-configured number of steps.
+- Replay still stores actions only; the seed + config + target velocities
+  reconstruct the episode.
+
+## Non-goals
+
+- acceleration, turning, patrols, occlusion, or target collision;
+- target-aware blind policies;
+- changing static task hashes or expected results;
+- freezing a benchmark.
+
+## Validation
+
+- Core tests: moving target advances, reflects, changes the hash; static states
+  omit the field and keep the existing hashes.
+- Task audit 0190: lead 1.00, naive 0.00, immediate 1.00, no report 0.00; all
+  gates pass.

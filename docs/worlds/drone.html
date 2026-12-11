@@ -320,6 +320,11 @@
                 <td>Does history resolve the band phases?</td>
                 <td>BC 0.20; <span class="good">DAgger 1.00</span>; matches teacher.</td>
               </tr>
+              <tr>
+                <td><strong>Moving-target delay</strong></td>
+                <td>Can the blind use a 30-step-old report?</td>
+                <td><span class="good">Lead 1.00</span>; naive 0.00; no report 0.00.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -455,10 +460,11 @@
             <p>
               Two-target search, centralized joint BC/DAgger, a one-shot report,
               a learned receiver, a partial-coordinate report, a learned partial
-              receiver, a noisy partial report, and a GRU noisy receiver are
-              positive. The full-position receiver is saturated; the feed-forward
-              noisy receiver is mixed. Learned reporters, moving-target delay,
-              assignment, and collision are still open.
+              receiver, a noisy partial report, a GRU noisy receiver, and a
+              moving-target delayed report are positive. The full-position
+              receiver is saturated; the feed-forward noisy receiver is mixed.
+              Learned reporters, a learned moving-target receiver, assignment,
+              and collision are still open.
             </p>
           </div>
         </div>

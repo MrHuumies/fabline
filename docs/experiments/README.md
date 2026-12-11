@@ -341,5 +341,7 @@ The current frozen benchmark is documented separately in
 
 - [0189 — Fixed-window GRU noisy receiver](0189-drone-noisy-partial-report-gru-bc/summary.md) — GRU BC 0.20 → DAgger 1.00, matching teacher; all gates pass; no freeze.
 
+- [0190 — Moving-target delayed report](0190-drone-moving-report/summary.md) — lead 1.00 vs naive 0.00 with a 30-step delay; no learned receiver; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

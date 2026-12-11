@@ -39,8 +39,9 @@ centralized joint two-target BC/DAgger (0182), and the scout/follower report
 task (0183, ADR 0075), the report receiver baseline (0184), and the
 partial-coordinate report (0185, ADR 0076), its learned receiver (0186), the
 noisy partial-coordinate report (0187, ADR 0077), the negative feed-forward
-noisy receiver (0188), and the positive fixed-window GRU noisy receiver (0189).
-A renderer is not part of this ADR.
+noisy receiver (0188), the positive fixed-window GRU noisy receiver (0189), and
+the moving-target delayed report (0190, RFC 0048/ADR 0078). A renderer is not
+part of this ADR.
 
 ## Consequences
 

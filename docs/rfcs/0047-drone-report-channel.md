@@ -65,7 +65,9 @@ state, and not a general communication model.
     0.70 vs teacher 1.00; the line is closed at that budget.
   - A fixed-window GRU receiver (0189) reaches BC 0.20 and DAgger 1.00,
     matching the teacher; history resolves the band phase.
-  - Delay is deferred because the target is static.
+  - The moving-target delayed report (0190) adds constant-velocity target motion
+    and a 30-step delay; lead 1.00 vs naive 0.00.
+  - Delay is now tested with motion; a static delayed exact x is still exact.
 
 Kill or rescope if:
 

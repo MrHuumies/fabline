@@ -48,9 +48,10 @@ class DroneState:
     done: bool = False
     success: bool = False
     score: float = 0.0
+    target_velocities: tuple[tuple[float, float], ...] = ()
 
     def canonical(self) -> dict[str, Any]:
-        return {
+        data: dict[str, Any] = {
             "seed": self.seed,
             "tick": self.tick,
             "width": _number(self.width),
@@ -68,6 +69,12 @@ class DroneState:
             "success": self.success,
             "score": _number(self.score),
         }
+        if self.target_velocities:
+            data["target_velocities"] = [
+                [_number(vx), _number(vy)]
+                for vx, vy in self.target_velocities
+            ]
+        return data
 
     def state_hash(self) -> str:
         return canonical_hash(self.canonical())
