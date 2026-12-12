@@ -50,3 +50,6 @@ motion-model receiver intercepts.
   saturated baseline.
 - Delay sweep 0192: lead 1.00 and naive 0.00 at delays 0–90; the sweep is flat,
   so delay is fully compensable at this speed.
+- Fast regime 0193: velocity 1.8, 600 steps; lead falls 1.00 → 0.95 → 0.60 →
+  0.45 at delays 0/30/60/90, naive stays 0.00; delay matters when the
+  interception budget is tight.

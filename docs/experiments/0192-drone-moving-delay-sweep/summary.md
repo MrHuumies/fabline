@@ -72,9 +72,10 @@ Replay: seed 110150, delay 90, 926 actions, hash
 
 ## Next
 
-1. A bouncing or turning target path, under a new pre-registration.
-2. A learned reporter with a cost.
-3. A learned receiver without the target-velocity feature, using history.
+1. A fast-target regime is 0193: lead 1.00→0.45 across delays 0→90, so delay
+   matters with a shorter interception budget.
+2. A learned receiver at the 60/90-step delays, under a new pre-registration.
+3. A bouncing or turning target path, or a learned reporter with a cost.
 4. Do not tune velocity, delays, controller gains, radius, seeds, or task on
    test.
 

@@ -335,6 +335,11 @@
                 <td>Does 0–90 steps of delay change success?</td>
                 <td>Lead 1.00 at all delays; naive 0.00; <span class="bad">flat</span>.</td>
               </tr>
+              <tr>
+                <td><strong>Fast delay regime</strong></td>
+                <td>Does delay matter with a shorter horizon?</td>
+                <td><span class="good">Lead 1.00 → 0.45</span>; naive 0.00; delay matters.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -475,8 +480,9 @@
               are positive. The full-position and moving-target receivers are
               saturated; the feed-forward noisy receiver is mixed. The delay
               sweep is flat, so the current moving task tests prediction, not
-              delay sensitivity. Learned reporters, a harder moving-target
-              variant, assignment, and collision are still open.
+              delay sensitivity. The fast regime makes delay matter: lead falls
+              from 1.00 to 0.45 across delays 0–90. Learned reporters, a harder
+              moving-target variant, assignment, and collision are still open.
             </p>
           </div>
         </div>

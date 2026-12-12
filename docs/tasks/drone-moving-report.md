@@ -101,6 +101,13 @@ Lead success is 1.00 and naive success is 0.00 at delays 0, 15, 30, 45, 60, and
 the delay irrelevant, so this task tests motion prediction, not delay
 sensitivity.
 
+## Fast regime — 0193
+
+At target velocity `(1.8, 0)` and `max_steps=600`, delay matters: lead success
+falls 1.00 → 0.95 → 0.60 → 0.45 at delays 0/30/60/90, while naive stays 0.00.
+The 30-step point is operational; 60/90 steps lose half or more of the seeds.
+This is a scope condition, not a new mechanic.
+
 ## Known pitfalls
 
 - **Tight success margin.** Final distance 0.96 against radius 1.0; a different
@@ -113,18 +120,19 @@ sensitivity.
   the 31-feature observation; DAgger adds nothing.
 - **The target moves through the plane bounds and reflects.** Prediction must
   reflect too.
-- **The delay sweep is flat.** Lead 1.00 and naive 0.00 at delays 0–90; exact
-  compensation makes the delay irrelevant. A less predictable path is needed for
-  a delay-sensitivity task.
+- **The delay sweep is flat in the standard regime.** Lead 1.00 and naive 0.00
+  at delays 0–90; exact compensation makes the delay irrelevant. Use the fast
+  regime (velocity 1.8, 600 steps) for delay sensitivity; lead falls to 0.45 at
+  delay 90.
 - Not a benchmark; do not mix with factory scores.
 - Do not tune target start/velocity, delay, controller gains, radius, seeds,
   MLP size, DAgger budget, or task on test.
 
 ## Next
 
-1. A bouncing or turning target path, under a new pre-registration.
-2. Learned reporter with a report cost.
-3. A learned receiver without the target-velocity feature, using history.
+1. A learned receiver at the 60/90-step delays, under a new pre-registration.
+2. A bouncing or turning target path.
+3. Learned reporter with a report cost.
 
 ## Version
 

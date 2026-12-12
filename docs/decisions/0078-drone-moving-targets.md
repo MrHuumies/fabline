@@ -46,6 +46,9 @@ The static target, report, and reward contracts are unchanged.
 - The delay sweep (0192) is flat: lead 1.00 and naive 0.00 at delays 0–90. Exact
   compensation makes delay irrelevant; a less predictable path is needed for a
   delay-sensitivity task.
+- The fast regime (0193) makes delay matter: velocity 1.8, 600 steps; lead falls
+  1.00 → 0.95 → 0.60 → 0.45 at delays 0/30/60/90, naive stays 0.00. This is a
+  scope condition, not a new mechanic.
 - The canonical field is conditional, so existing static task hashes and replay
   results are unchanged.
 - No learned reporter; no benchmark freeze.

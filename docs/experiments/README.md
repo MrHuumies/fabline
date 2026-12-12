@@ -347,5 +347,7 @@ The current frozen benchmark is documented separately in
 
 - [0192 — Moving-target delay sweep](0192-drone-moving-delay-sweep/summary.md) — lead 1.00 and naive 0.00 at delays 0–90; null delay-sensitivity result; no freeze.
 
+- [0193 — Fast moving-target delay regime](0193-drone-moving-delay-regime/summary.md) — lead 1.00→0.45 across delays 0→90; delay now matters; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

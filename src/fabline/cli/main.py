@@ -281,6 +281,11 @@ from fabline.harness.drone_local import (
     run_drone_local,
     write_drone_local_report,
 )
+from fabline.harness.drone_moving_delay_regime import (
+    DroneMovingDelayRegimeConfig,
+    run_drone_moving_delay_regime,
+    write_drone_moving_delay_regime_report,
+)
 from fabline.harness.drone_moving_delay_sweep import (
     DroneMovingDelaySweepConfig,
     run_drone_moving_delay_sweep,
@@ -1446,6 +1451,40 @@ def cmd_drone_moving_delay_sweep(args: argparse.Namespace) -> int:
     cfg = DroneMovingDelaySweepConfig(delays=delays, seeds=seeds)
     report = run_drone_moving_delay_sweep(cfg)
     path = write_drone_moving_delay_sweep_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": [
+                    {
+                        "delay": row["delay"],
+                        "lead_success": row["lead"]["success_rate"],
+                        "naive_success": row["naive"]["success_rate"],
+                    }
+                    for row in report["results"]
+                ],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_moving_delay_regime(args: argparse.Namespace) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    delays = tuple(int(value) for value in args.delays.split(","))
+    cfg = DroneMovingDelayRegimeConfig(
+        delays=delays,
+        seeds=seeds,
+        target=(args.target_x, args.target_y),
+        target_velocity=(args.target_vx, args.target_vy),
+        max_steps=args.max_steps,
+    )
+    report = run_drone_moving_delay_regime(cfg)
+    path = write_drone_moving_delay_regime_report(args.out, report)
     print(
         json.dumps(
             {
@@ -8357,6 +8396,40 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_moving_delay_sweep.set_defaults(
         func=cmd_drone_moving_delay_sweep
+    )
+
+    drone_moving_delay_regime = subparsers.add_parser(
+        "drone-moving-delay-regime",
+        help="run the fast moving-target delay regime",
+    )
+    drone_moving_delay_regime.add_argument(
+        "--out", type=str, default="results/drone-moving-delay-regime"
+    )
+    drone_moving_delay_regime.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(110150, 110170)),
+    )
+    drone_moving_delay_regime.add_argument(
+        "--delays", type=str, default="0,30,60,90"
+    )
+    drone_moving_delay_regime.add_argument(
+        "--max-steps", type=int, default=600
+    )
+    drone_moving_delay_regime.add_argument(
+        "--target-x", type=float, default=62.0
+    )
+    drone_moving_delay_regime.add_argument(
+        "--target-y", type=float, default=50.0
+    )
+    drone_moving_delay_regime.add_argument(
+        "--target-vx", type=float, default=1.8
+    )
+    drone_moving_delay_regime.add_argument(
+        "--target-vy", type=float, default=0.0
+    )
+    drone_moving_delay_regime.set_defaults(
+        func=cmd_drone_moving_delay_regime
     )
 
     drone_noisy_partial_report = subparsers.add_parser(
