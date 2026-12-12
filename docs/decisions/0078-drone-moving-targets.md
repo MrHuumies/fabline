@@ -43,6 +43,9 @@ The static target, report, and reward contracts are unchanged.
 - A 31-feature feed-forward receiver (0191) reaches BC 1.00 and DAgger 1.00,
   matching the lead; the task is easy once report, elapsed time, and velocity
   are observable.
+- The delay sweep (0192) is flat: lead 1.00 and naive 0.00 at delays 0–90. Exact
+  compensation makes delay irrelevant; a less predictable path is needed for a
+  delay-sensitivity task.
 - The canonical field is conditional, so existing static task hashes and replay
   results are unchanged.
 - No learned reporter; no benchmark freeze.

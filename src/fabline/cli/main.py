@@ -281,6 +281,11 @@ from fabline.harness.drone_local import (
     run_drone_local,
     write_drone_local_report,
 )
+from fabline.harness.drone_moving_delay_sweep import (
+    DroneMovingDelaySweepConfig,
+    run_drone_moving_delay_sweep,
+    write_drone_moving_delay_sweep_report,
+)
 from fabline.harness.drone_moving_report import (
     DroneMovingReportConfig,
     run_drone_moving_report,
@@ -1427,6 +1432,34 @@ def cmd_drone_moving_report_bc(args: argparse.Namespace) -> int:
                     }
                     for name, row in report["results"].items()
                 },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_moving_delay_sweep(args: argparse.Namespace) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    delays = tuple(int(value) for value in args.delays.split(","))
+    cfg = DroneMovingDelaySweepConfig(delays=delays, seeds=seeds)
+    report = run_drone_moving_delay_sweep(cfg)
+    path = write_drone_moving_delay_sweep_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": [
+                    {
+                        "delay": row["delay"],
+                        "lead_success": row["lead"]["success_rate"],
+                        "naive_success": row["naive"]["success_rate"],
+                    }
+                    for row in report["results"]
+                ],
             },
             indent=2,
             sort_keys=True,
@@ -8305,6 +8338,25 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_moving_report_bc.set_defaults(
         func=cmd_drone_moving_report_bc
+    )
+
+    drone_moving_delay_sweep = subparsers.add_parser(
+        "drone-moving-delay-sweep",
+        help="run the moving-target delay sweep",
+    )
+    drone_moving_delay_sweep.add_argument(
+        "--out", type=str, default="results/drone-moving-delay-sweep"
+    )
+    drone_moving_delay_sweep.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(110150, 110170)),
+    )
+    drone_moving_delay_sweep.add_argument(
+        "--delays", type=str, default="0,15,30,45,60,90"
+    )
+    drone_moving_delay_sweep.set_defaults(
+        func=cmd_drone_moving_delay_sweep
     )
 
     drone_noisy_partial_report = subparsers.add_parser(

@@ -77,9 +77,11 @@ Rows: 18,520 teacher / 55,560 after two DAgger rounds. Training and evaluation:
 
 ## Next
 
-1. Delay sweep or a less predictable target path, under a new pre-registration.
-2. Learned reporter with a cost.
-3. A learned receiver without the target-velocity feature, only with history.
+1. Delay sweep is 0192: lead 1.00 and naive 0.00 at delays 0–90; flat, so the
+   task tests motion prediction, not delay sensitivity.
+2. A bouncing/turning target path, under a new pre-registration.
+3. Learned reporter with a cost.
+4. A learned receiver without the target-velocity feature, only with history.
 4. Do not tune MLP size, DAgger budget, observation features, target path,
    velocity, delay, seeds, or task on test.
 

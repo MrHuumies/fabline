@@ -48,3 +48,5 @@ motion-model receiver intercepts.
   gates pass.
 - Learned receiver 0191: BC 1.00, DAgger 1.00 on the 31-feature observation;
   saturated baseline.
+- Delay sweep 0192: lead 1.00 and naive 0.00 at delays 0–90; the sweep is flat,
+  so delay is fully compensable at this speed.

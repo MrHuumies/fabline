@@ -86,11 +86,12 @@
 > matching the teacher; history is necessary at this budget. The moving-target
 > delayed report (0190) adds a constant-velocity target and a 30-step delay:
 > lead 1.00 vs naive 0.00, with a tight 0.96 final distance. The learned
-> moving-target receiver (0191) saturates at BC 1.00. The reporter remains
-> scripted. There is no learned reporter, assignment, or collision. A delay
-> sweep, a less predictable target path, or a learned reporter with cost is the
-> next step before a benchmark. A proper actor-critic at a much larger budget
-> remains a separate decision.
+> moving-target receiver (0191) saturates at BC 1.00. The delay sweep (0192) is
+> flat: lead 1.00 and naive 0.00 at delays 0–90, so the current task tests motion
+> prediction, not delay sensitivity. The reporter remains scripted. There is no
+> learned reporter, assignment, or collision. A less predictable target path or
+> a learned reporter with cost is the next step before a benchmark. A proper
+> actor-critic at a much larger budget remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
 

@@ -14,7 +14,8 @@
   learned partial receiver (0186) + noisy partial-coordinate report (0187) +
   learned noisy receiver negative (0188) + fixed-window GRU noisy receiver
   positive (0189) + moving-target delayed report (0190) + learned moving-target
-  receiver saturated (0191); no benchmark; renderer pending
+  receiver saturated (0191) + flat delay sweep (0192); no benchmark; renderer
+  pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -185,7 +186,9 @@ predicts the current target and reaches 1.00 / 10.2704 / 926.0; a naive
 stale-point receiver scores 0.00; no report fails. Target velocity is an optional
 canonical field; static tasks keep their hashes. A feed-forward receiver with the
 report, elapsed time, and target velocity reaches BC 1.00, matching the lead
-(0191); BC saturates. See
+(0191); BC saturates. A delay sweep over 0–90 steps is flat: lead 1.00 and naive
+0.00 at every delay (0192). The task tests motion prediction, not delay
+sensitivity. See
 [`tasks/drone-moving-report.md`](../tasks/drone-moving-report.md).
 
 ## CLI
@@ -219,6 +222,7 @@ report, elapsed time, and target velocity reaches BC 1.00, matching the lead
 .venv/bin/python -m fabline drone-noisy-partial-report-gru-bc --out results/drone-noisy-partial-report-gru-bc
 .venv/bin/python -m fabline drone-moving-report --out results/drone-moving-report
 .venv/bin/python -m fabline drone-moving-report-bc --out results/drone-moving-report-bc
+.venv/bin/python -m fabline drone-moving-delay-sweep --out results/drone-moving-delay-sweep
 ```
 
 ## Planned tasks
@@ -247,11 +251,12 @@ report, elapsed time, and target velocity reaches BC 1.00, matching the lead
 22. fixed-window GRU noisy receiver — BC 0.20 → DAgger 1.00, matching teacher (0189);
 23. moving-target delayed report — lead 1.00 vs naive 0.00 (0190);
 24. learned moving-target receiver — BC 1.00, saturated (0191);
-25. delay sweep, less predictable path, or learned reporter with cost;
-26. drone-drone collision or formation with RFC;
-27. actuator-delay task, sensor-noise contract;
-28. offline flight-log control;
-29. next-state/world model.
+25. delay sweep — flat 0–90; task tests motion prediction, not delay (0192);
+26. bouncing/turning path, or learned reporter with cost;
+27. drone-drone collision or formation with RFC;
+28. actuator-delay task, sensor-noise contract;
+29. offline flight-log control;
+30. next-state/world model.
 
 ## Non-goals
 
@@ -310,5 +315,8 @@ report, elapsed time, and target velocity reaches BC 1.00, matching the lead
 - The learned moving-target receiver (0191) saturates at 1.00 BC; the report,
   elapsed time, and velocity features make the task easy. This is a baseline,
   not a challenge.
+- The delay sweep (0192) is flat: lead 1.00 and naive 0.00 at delays 0–90.
+  Exact motion compensation makes the delay irrelevant; a less predictable
+  target path is needed to test delay sensitivity.
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

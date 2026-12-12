@@ -345,5 +345,7 @@ The current frozen benchmark is documented separately in
 
 - [0191 — Learned moving-target receiver](0191-drone-moving-report-bc/summary.md) — BC 1.00, matching the teacher; saturated baseline; no freeze.
 
+- [0192 — Moving-target delay sweep](0192-drone-moving-delay-sweep/summary.md) — lead 1.00 and naive 0.00 at delays 0–90; null delay-sensitivity result; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

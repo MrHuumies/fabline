@@ -94,6 +94,13 @@ Rows: 18,520 teacher / 55,560 after two DAgger rounds; 186.1 s.
 
 BC saturates; this is a positive baseline, not a challenge.
 
+## Delay sweep — 0192
+
+Lead success is 1.00 and naive success is 0.00 at delays 0, 15, 30, 45, 60, and
+90; lead steps/score are identical throughout. Exact motion compensation makes
+the delay irrelevant, so this task tests motion prediction, not delay
+sensitivity.
+
 ## Known pitfalls
 
 - **Tight success margin.** Final distance 0.96 against radius 1.0; a different
@@ -106,13 +113,16 @@ BC saturates; this is a positive baseline, not a challenge.
   the 31-feature observation; DAgger adds nothing.
 - **The target moves through the plane bounds and reflects.** Prediction must
   reflect too.
+- **The delay sweep is flat.** Lead 1.00 and naive 0.00 at delays 0–90; exact
+  compensation makes the delay irrelevant. A less predictable path is needed for
+  a delay-sensitivity task.
 - Not a benchmark; do not mix with factory scores.
 - Do not tune target start/velocity, delay, controller gains, radius, seeds,
   MLP size, DAgger budget, or task on test.
 
 ## Next
 
-1. Delay sweep or a less predictable target path, under a new pre-registration.
+1. A bouncing or turning target path, under a new pre-registration.
 2. Learned reporter with a report cost.
 3. A learned receiver without the target-velocity feature, using history.
 

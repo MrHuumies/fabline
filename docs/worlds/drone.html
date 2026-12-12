@@ -330,6 +330,11 @@
                 <td>Can a policy learn the delayed interception?</td>
                 <td>BC 1.00; DAgger 1.00; <span class="good">saturated baseline</span>.</td>
               </tr>
+              <tr>
+                <td><strong>Delay sweep</strong></td>
+                <td>Does 0–90 steps of delay change success?</td>
+                <td>Lead 1.00 at all delays; naive 0.00; <span class="bad">flat</span>.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -467,10 +472,11 @@
               a learned receiver, a partial-coordinate report, a learned partial
               receiver, a noisy partial report, a GRU noisy receiver, a
               moving-target delayed report, and a learned moving-target receiver
-              are positive. The full-position receiver and the moving-target
-              receiver are saturated; the feed-forward noisy receiver is mixed.
-              Learned reporters, a harder moving-target variant, assignment, and
-              collision are still open.
+              are positive. The full-position and moving-target receivers are
+              saturated; the feed-forward noisy receiver is mixed. The delay
+              sweep is flat, so the current moving task tests prediction, not
+              delay sensitivity. Learned reporters, a harder moving-target
+              variant, assignment, and collision are still open.
             </p>
           </div>
         </div>
