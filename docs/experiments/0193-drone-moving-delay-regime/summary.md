@@ -74,7 +74,8 @@ Replay: seed 110150, delay 90, 419 actions, hash
 
 ## Next
 
-1. A learned receiver at the 60/90-step delays, under a new pre-registration.
+1. Learned receiver at 60/90-step delays is 0194: DAgger 0.80/0.50 vs lead
+   0.60/0.45; H1 mis-specified, so mixed formally.
 2. A bouncing/turning path to test prediction at a turning point.
 3. Learned reporter with cost.
 4. Do not tune speed, horizon, delays, controller gains, radius, seeds, or task

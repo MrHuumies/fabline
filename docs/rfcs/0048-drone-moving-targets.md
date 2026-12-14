@@ -53,3 +53,5 @@ motion-model receiver intercepts.
 - Fast regime 0193: velocity 1.8, 600 steps; lead falls 1.00 → 0.95 → 0.60 →
   0.45 at delays 0/30/60/90, naive stays 0.00; delay matters when the
   interception budget is tight.
+- Learned long-delay receiver 0194: DAgger 0.80/0.50 vs lead 0.60/0.45 at
+  delays 60/90; H1 was mis-specified, so the run is formally mixed.

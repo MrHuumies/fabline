@@ -340,6 +340,11 @@
                 <td>Does delay matter with a shorter horizon?</td>
                 <td><span class="good">Lead 1.00 → 0.45</span>; naive 0.00; delay matters.</td>
               </tr>
+              <tr>
+                <td><strong>Learned long-delay receiver</strong></td>
+                <td>Can a learned receiver match the lead at 60/90?</td>
+                <td><span class="good">DAgger 0.80 / 0.50</span> vs lead 0.60 / 0.45; H1 mis-specified.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -481,8 +486,11 @@
               saturated; the feed-forward noisy receiver is mixed. The delay
               sweep is flat, so the current moving task tests prediction, not
               delay sensitivity. The fast regime makes delay matter: lead falls
-              from 1.00 to 0.45 across delays 0–90. Learned reporters, a harder
-              moving-target variant, assignment, and collision are still open.
+              from 1.00 to 0.45 across delays 0–90. A learned receiver trained at
+              delay 90 reaches DAgger 0.80/0.50 at delays 60/90, beating the lead;
+              its pre-registered H1 was mis-specified. Learned reporters, a
+              harder moving-target variant, assignment, and collision are still
+              open.
             </p>
           </div>
         </div>

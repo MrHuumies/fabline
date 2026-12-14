@@ -281,6 +281,11 @@ from fabline.harness.drone_local import (
     run_drone_local,
     write_drone_local_report,
 )
+from fabline.harness.drone_moving_delay_bc import (
+    DroneMovingDelayBCConfig,
+    run_drone_moving_delay_bc,
+    write_drone_moving_delay_bc_report,
+)
 from fabline.harness.drone_moving_delay_regime import (
     DroneMovingDelayRegimeConfig,
     run_drone_moving_delay_regime,
@@ -1499,6 +1504,47 @@ def cmd_drone_moving_delay_regime(args: argparse.Namespace) -> int:
                     }
                     for row in report["results"]
                 ],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_moving_delay_bc(args: argparse.Namespace) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    eval_delays = tuple(
+        int(value) for value in args.eval_delays.split(",")
+    )
+    cfg = DroneMovingDelayBCConfig(
+        train_delay=args.train_delay,
+        eval_delays=eval_delays,
+        train_episodes=args.train_episodes,
+        train_seed_start=args.train_seed_start,
+        dagger_rounds=args.dagger_rounds,
+        dagger_episodes=args.dagger_episodes,
+        hidden=args.hidden,
+        max_iter=args.max_iter,
+        target_velocity=(args.target_vx, args.target_vy),
+        max_steps=args.max_steps,
+        eval_seeds=seeds,
+    )
+    report = run_drone_moving_delay_bc(cfg)
+    path = write_drone_moving_delay_bc_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": {
+                    delay: {
+                        name: row["success_rate"]
+                        for name, row in rows.items()
+                    }
+                    for delay, rows in report["results"].items()
+                },
             },
             indent=2,
             sort_keys=True,
@@ -8430,6 +8476,55 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_moving_delay_regime.set_defaults(
         func=cmd_drone_moving_delay_regime
+    )
+
+    drone_moving_delay_bc = subparsers.add_parser(
+        "drone-moving-delay-bc",
+        help="train the learned receiver at long moving-target delays",
+    )
+    drone_moving_delay_bc.add_argument(
+        "--out", type=str, default="results/drone-moving-delay-bc"
+    )
+    drone_moving_delay_bc.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(110150, 110170)),
+    )
+    drone_moving_delay_bc.add_argument(
+        "--eval-delays", type=str, default="60,90"
+    )
+    drone_moving_delay_bc.add_argument(
+        "--train-delay", type=int, default=90
+    )
+    drone_moving_delay_bc.add_argument(
+        "--train-episodes", type=int, default=20
+    )
+    drone_moving_delay_bc.add_argument(
+        "--train-seed-start", type=int, default=31_000
+    )
+    drone_moving_delay_bc.add_argument(
+        "--dagger-rounds", type=int, default=2
+    )
+    drone_moving_delay_bc.add_argument(
+        "--dagger-episodes", type=int, default=20
+    )
+    drone_moving_delay_bc.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_moving_delay_bc.add_argument(
+        "--max-iter", type=int, default=300
+    )
+    drone_moving_delay_bc.add_argument(
+        "--max-steps", type=int, default=600
+    )
+    drone_moving_delay_bc.add_argument(
+        "--target-vx", type=float, default=1.8
+    )
+    drone_moving_delay_bc.add_argument(
+        "--target-vy", type=float, default=0.0
+    )
+    drone_moving_delay_bc.set_defaults(
+        func=cmd_drone_moving_delay_bc
     )
 
     drone_noisy_partial_report = subparsers.add_parser(

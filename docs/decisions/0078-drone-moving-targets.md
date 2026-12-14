@@ -49,6 +49,9 @@ The static target, report, and reward contracts are unchanged.
 - The fast regime (0193) makes delay matter: velocity 1.8, 600 steps; lead falls
   1.00 → 0.95 → 0.60 → 0.45 at delays 0/30/60/90, naive stays 0.00. This is a
   scope condition, not a new mechanic.
+- The learned long-delay receiver (0194) trained at delay 90 reaches DAgger
+  0.80/0.50 at delays 60/90, beating the lead's 0.60/0.45. H1 was mis-specified,
+  so the run is formally mixed; no gate was changed after the block.
 - The canonical field is conditional, so existing static task hashes and replay
   results are unchanged.
 - No learned reporter; no benchmark freeze.

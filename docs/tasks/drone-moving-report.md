@@ -108,6 +108,20 @@ falls 1.00 → 0.95 → 0.60 → 0.45 at delays 0/30/60/90, while naive stays 0.
 The 30-step point is operational; 60/90 steps lose half or more of the seeds.
 This is a scope condition, not a new mechanic.
 
+## Learned long-delay receiver — 0194
+
+A receiver trained at delay 90 and evaluated at delays 60/90:
+
+| Delay | Teacher | BC | DAgger | Naive |
+|---:|---:|---:|---:|---:|
+| 60 | 0.60 | 0.45 | **0.80** | 0.00 |
+| 90 | 0.45 | 0.30 | **0.50** | 0.00 |
+
+DAgger beats the scripted lead at both delays; BC is below the lead. H1 in the
+pre-registration was mis-specified (it required teacher delay-60 ≥0.80; the
+actual reference is 0.60), so the experiment is mixed, not a formal pass. No
+gate was changed after the fact.
+
 ## Known pitfalls
 
 - **Tight success margin.** Final distance 0.96 against radius 1.0; a different
@@ -130,7 +144,7 @@ This is a scope condition, not a new mechanic.
 
 ## Next
 
-1. A learned receiver at the 60/90-step delays, under a new pre-registration.
+1. A corrected-gate long-delay pre-registration if a formal pass is needed.
 2. A bouncing or turning target path.
 3. Learned reporter with a report cost.
 

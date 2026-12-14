@@ -90,11 +90,13 @@
 > flat: lead 1.00 and naive 0.00 at delays 0–90, so the standard task tests
 > motion prediction, not delay sensitivity. The fast regime (0193) makes delay
 > matter: at velocity 1.8 and 600 steps, lead falls 1.00 → 0.95 → 0.60 → 0.45
-> across delays 0/30/60/90, while naive stays 0.00. The reporter remains
-> scripted. There is no learned reporter, assignment, or collision. A learned
-> receiver at 60/90-step delay, a less predictable path, or a learned reporter
-> with cost is the next step before a benchmark. A proper actor-critic at a much
-> larger budget remains a separate decision.
+> across delays 0/30/60/90, while naive stays 0.00. A learned receiver trained at
+> delay 90 reaches DAgger 0.80/0.50 at delays 60/90, beating the lead's
+> 0.60/0.45; H1 in 0194 was mis-specified, so that run is formally mixed. The
+> reporter remains scripted. There is no learned reporter, assignment, or
+> collision. A corrected-gate long-delay rerun, a less predictable path, or a
+> learned reporter with cost is the next step before a benchmark. A proper
+> actor-critic at a much larger budget remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
 
