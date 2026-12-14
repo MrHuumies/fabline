@@ -15,7 +15,9 @@ from pathlib import Path
 WEIGHTS: dict[str, float] = {
     "tests/unit/test_coverage_suite.py": 86.0,
     "tests/integration/test_crew_decentralized_ctde.py": 53.0,
-    "tests/integration/test_crew_decentralized_compact.py": 50.0,
+    # The two decentralized smokes are CI-heavy pure-Python simulations; keep
+    # them on different shards instead of stacking both in one bin.
+    "tests/integration/test_crew_decentralized_compact.py": 90.0,
     "tests/unit/test_junction_search.py": 31.5,
     "tests/integration/test_power_benchmark.py": 24.6,
     "tests/unit/test_factory_v03.py": 20.2,
@@ -114,6 +116,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "-q",
         "-n",
         args.workers,
+        "--durations=10",
         *selected,
     ]
     return subprocess.run(command, cwd=args.root, check=False).returncode
