@@ -351,5 +351,7 @@ The current frozen benchmark is documented separately in
 
 - [0194 — Learned receiver at long delays](0194-drone-moving-delay-bc/summary.md) — DAgger 0.80/0.50 vs lead 0.60/0.45; H1 mis-specified; no freeze.
 
+- [0195 — Bouncing-target delayed report](0195-drone-bouncing-report/summary.md) — reported velocity needed after bounce; lead 1.00 vs stale 0.00; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

@@ -15,8 +15,8 @@
   learned noisy receiver negative (0188) + fixed-window GRU noisy receiver
   positive (0189) + moving-target delayed report (0190) + learned moving-target
   receiver saturated (0191) + flat delay sweep (0192) + fast delay-sensitive
-  regime (0193) + learned long-delay receiver mixed (0194); no benchmark;
-  renderer pending
+  regime (0193) + learned long-delay receiver mixed (0194) + bouncing-target
+  delayed report (0195); no benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -196,6 +196,15 @@ beating the scripted lead (0.60/0.45); H1 in 0194 was mis-specified, so the
 experiment is formally mixed (0194). See
 [`tasks/drone-moving-report.md`](../tasks/drone-moving-report.md).
 
+## Twelfth task — bouncing-target delayed report (0195)
+
+A target starts at `(98, 50)`, moves at `(0.6, 0)`, bounces at the right
+boundary, and is moving left when the scout reports its position **and
+velocity**. Lead 1.00 / 10.4666 / 351.6; a stale receiver that assumes the
+initial velocity fails (0.00 / 1.57 final distance), as do naive and no report.
+No obstacles; controller normalized with `kp=1.0`. See
+[`tasks/drone-bouncing-report.md`](../tasks/drone-bouncing-report.md).
+
 ## CLI
 
 ```bash
@@ -230,6 +239,7 @@ experiment is formally mixed (0194). See
 .venv/bin/python -m fabline drone-moving-delay-sweep --out results/drone-moving-delay-sweep
 .venv/bin/python -m fabline drone-moving-delay-regime --out results/drone-moving-delay-regime
 .venv/bin/python -m fabline drone-moving-delay-bc --out results/drone-moving-delay-bc
+.venv/bin/python -m fabline drone-bouncing-report --out results/drone-bouncing-report
 ```
 
 ## Planned tasks
@@ -261,11 +271,12 @@ experiment is formally mixed (0194). See
 25. delay sweep — flat 0–90; task tests motion prediction, not delay (0192);
 26. fast delay regime — lead 1.00→0.45 across 0–90; delay matters (0193);
 27. learned long-delay receiver — DAgger 0.80/0.50 vs lead 0.60/0.45; H1 mis-specified (0194);
-28. corrected-gate long-delay rerun, bouncing/turning path, or learned reporter;
-29. drone-drone collision or formation with RFC;
-30. actuator-delay task, sensor-noise contract;
-31. offline flight-log control;
-32. next-state/world model.
+28. bouncing-target delayed report — lead 1.00 vs stale 0.00/naive 0.00 (0195);
+29. learned bouncing receiver, turning-point sweep, corrected-gate rerun, or learned reporter;
+30. drone-drone collision or formation with RFC;
+31. actuator-delay task, sensor-noise contract;
+32. offline flight-log control;
+33. next-state/world model.
 
 ## Non-goals
 
@@ -331,5 +342,8 @@ experiment is formally mixed (0194). See
 - The learned long-delay receiver (0194) trained at delay 90 reaches DAgger
   0.80/0.50 at delays 60/90, beating the scripted lead (0.60/0.45). Pre-registered
   H1 was mis-specified, so the run is formally mixed; no gate was changed.
+- Bouncing-target delayed report (0195) uses a no-obstacle target that bounces
+  at the boundary; the report includes velocity. Lead 1.00 vs stale 0.00/naive
+  0.00; reported velocity is necessary after the turn.
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

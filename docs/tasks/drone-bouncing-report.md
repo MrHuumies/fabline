@@ -1,0 +1,90 @@
+# Task card — drone bouncing-target delayed report
+
+- **Task ID:** `world.drone.bouncing-report.v1`
+- **Version:** 0.1.0
+- **Status:** task audit positive (0195); scripted lead/stale/naive receivers;
+  no learned receiver; no benchmark freeze
+- **World:** `drone` world #2 (2D point-mass, optional moving targets)
+- **Owner:** FABLINE
+- **Date:** 2026-12-14
+- **RFC:** [`0048-drone-moving-targets.md`](../rfcs/0048-drone-moving-targets.md)
+- **ADR:** [`0079-drone-bouncing-report.md`](../decisions/0079-drone-bouncing-report.md)
+- **World card:** [`drone.md`](../worlds/drone.md)
+
+## Phenomenon
+
+A target starts near the right boundary and moves outward, then bounces and
+moves back. By the time the scout sees it, the target is moving left. The scout
+includes the target's velocity in its one report. A receiver that uses the
+reported velocity predicts the turn and intercepts; a receiver that assumes the
+initial velocity predicts the wrong direction and fails.
+
+## Contract
+
+- 2 drones; 100×100 plane; **no obstacles**; dt 0.05; max 800 steps.
+- Shared target starts `(98, 50)`, velocity `(0.6, 0)`, reflecting at bounds.
+- Scout index 0 sees the target within 30 and sends one report
+  `(x, y, vx, vy, send_tick)`.
+- Report delivery delay: 30 steps; stale offset 0.9 units.
+- Receiver observation: local rays + report payload; the blind has no target
+  sensor.
+- Controller: thrust-normalized velocity feedforward + drag compensation,
+  `kp=1.0`.
+- Success: both live drones within the shared target radius.
+- Seeds: 110150–110169; one episode per seed.
+- Report is task-layer content; target velocity is canonical state.
+
+## Baselines
+
+| Baseline | Rule |
+|---|---|
+| lead | uses reported velocity and reflected prediction |
+| stale | uses initial velocity, wrong after bounce |
+| naive | reported point only |
+| no report | scripted search without a report |
+
+## Results — 0195
+
+| Policy | Score | Success | Collision | Steps | Final distance | Reports |
+|---|---:|---:|---:|---:|---:|---:|
+| **lead** | **10.4666** | **1.00** | **0.00** | **351.6** | **0.69** | **1** |
+| stale | 0.4604 | 0.00 | 0.00 | 800.0 | 1.57 | 1 |
+| naive | 0.3972 | 0.00 | 0.00 | 800.0 | 10.51 | 1 |
+| no report | 0.3121 | 0.00 | 0.00 | 800.0 | 22.54 | 0 |
+
+## Gates
+
+| Gate | Threshold | 0195 |
+|---|---|---|
+| H1 lead success | lead ≥0.80 | pass, 1.00 |
+| H2 stale fails | stale ≤0.20 | pass, 0.00 |
+| H3 velocity gap | lead ≥ stale +0.50 | pass, +1.00 |
+| H4 naive fails | naive ≤0.20 | pass, 0.00 |
+| H5 one report | exactly 1 per reported episode | pass, 1.0 |
+| H6 targets hidden at reset | 100% | pass, 1.00 |
+| H7 target bounces | moving left at end | pass, 1.00 |
+| H8 replay/hash | exact | pass |
+| H9 cost | seeds/steps/reports reported | pass |
+
+## Known pitfalls
+
+- **No obstacles.** This isolates the turn; it is not a wall-navigation task.
+- **Controller normalization matters.** The task uses a thrust-normalized
+  controller with `kp=1.0`; the static potential controller lags.
+- **Stale still gets close** (final distance 1.57), but outside the 1.0 radius.
+- **One speed, one bounce, one delay.** Not a general turning-point benchmark.
+- **The receiver is scripted.** A learned bouncing receiver is open.
+- **Report velocity is task-layer.** Replay reconstructs it from state/actions.
+- Not a benchmark; do not mix with factory scores.
+- Do not tune target start/velocity, delay, bounds, controller gains, radius,
+  seeds, or task on test.
+
+## Next
+
+1. Learned receiver for the bouncing-target report.
+2. Turning-point/target-speed sweep.
+3. Learned reporter with a report cost.
+
+## Version
+
+`world.drone.bouncing-report.v1` / 0.1.0. Not a frozen benchmark.

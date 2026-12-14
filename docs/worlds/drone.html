@@ -345,6 +345,11 @@
                 <td>Can a learned receiver match the lead at 60/90?</td>
                 <td><span class="good">DAgger 0.80 / 0.50</span> vs lead 0.60 / 0.45; H1 mis-specified.</td>
               </tr>
+              <tr>
+                <td><strong>Bouncing-target report</strong></td>
+                <td>Does reported velocity matter after a boundary bounce?</td>
+                <td><span class="good">Lead 1.00</span>; stale 0.00; naive 0.00.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -488,9 +493,10 @@
               delay sensitivity. The fast regime makes delay matter: lead falls
               from 1.00 to 0.45 across delays 0–90. A learned receiver trained at
               delay 90 reaches DAgger 0.80/0.50 at delays 60/90, beating the lead;
-              its pre-registered H1 was mis-specified. Learned reporters, a
-              harder moving-target variant, assignment, and collision are still
-              open.
+              its pre-registered H1 was mis-specified. A bouncing-target report
+              includes velocity, and the lead succeeds 1.00 while a stale-velocity
+              receiver fails 0.00. Learned reporters, a learned bouncing receiver,
+              assignment, and collision are still open.
             </p>
           </div>
         </div>

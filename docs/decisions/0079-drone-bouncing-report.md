@@ -1,0 +1,54 @@
+# ADR 0079 — Add a bouncing-target delayed report task
+
+- **Status:** accepted; experimental task-layer turning-point contract; no
+  benchmark freeze
+- **Date:** 2026-12-14
+- **Related:** RFC 0048, ADR 0078,
+  [world card](../worlds/drone.md),
+  [task card](../tasks/drone-bouncing-report.md), experiment 0195
+
+## Context
+
+The moving-target delayed report (0190) uses a straight-line target; a receiver
+that knows the constant velocity can extrapolate. The delay sweep (0192) is flat
+and the fast regime (0193) tests delay budget but still uses a straight line. A
+turning point tests whether the receiver uses the reported velocity rather than
+assuming the initial direction.
+
+## Decision
+
+Add `world.drone.bouncing-report.v1` as a task-layer turning-point variant:
+
+- two drones, no obstacles, target starts `(98, 50)` with velocity `(0.6, 0)`;
+- the target reflects at the plane bounds and is moving left when reported;
+- the scout sends one report `(x, y, vx, vy, send_tick)`, delivered 30 steps
+  later;
+- the lead receiver uses the reported velocity and reflected prediction with a
+  thrust-normalized velocity-feedforward controller (`kp=1.0`);
+- stale uses the initial velocity; naive uses the reported point only;
+- no learned receiver/reporter in this decision.
+
+The world step function does not change; target velocities remain canonical
+state. The report and its velocity payload are task-layer content.
+
+## Consequences
+
+- 0195 gives a clean turning-point diagnostic: lead 1.00 / 10.4666 / 351.6;
+  stale 0.00 / 0.4604 / 1.57; naive 0.00; no report 0.00; all nine gates pass.
+- The reported velocity is necessary once the target has bounced.
+- Removing obstacles isolates the turn; controller normalization is required.
+- This is one speed, one bounce, one delay. It is not a general turning-point or
+  delay result.
+- A learned bouncing receiver requires a separate pre-registration.
+- No benchmark freeze.
+
+## Alternatives
+
+- **Keep the straight-line task (0190/0193).** Rejected for this variant: a
+  correct constant-velocity model makes the turn absent.
+- **Use the plane boundary with obstacles.** Rejected for this task: the wall
+  blocks the target/drone paths and confounds the turn.
+- **Use the initial velocity in the report.** Rejected: the stale baseline
+  already covers that failure mode.
+- **Freeze a benchmark now.** Rejected: one scripted lead, one bounce, no
+  learned receiver, no expected-summary/runner surface.

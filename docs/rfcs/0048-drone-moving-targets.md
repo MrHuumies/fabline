@@ -55,3 +55,6 @@ motion-model receiver intercepts.
   interception budget is tight.
 - Learned long-delay receiver 0194: DAgger 0.80/0.50 vs lead 0.60/0.45 at
   delays 60/90; H1 was mis-specified, so the run is formally mixed.
+- Bouncing-target delayed report 0195: boundary bounce; report includes target
+  velocity; lead 1.00 vs stale 0.00/naive 0.00; velocity is needed after the
+  turn.

@@ -132,6 +132,11 @@ class MovingScoutPolicy:
             raise RuntimeError("reset() must be called before act()")
         target = state.targets[0]
         scout = state.drones[0]
+        velocity = (
+            state.target_velocities[0]
+            if state.target_velocities
+            else self.cfg.target_velocity
+        )
         if (
             np.hypot(target[0] - scout.x, target[1] - scout.y)
             <= self.cfg.target_sensor_range
@@ -142,8 +147,8 @@ class MovingScoutPolicy:
                 0,
                 target[0],
                 target[1],
-                self.cfg.target_velocity[0],
-                self.cfg.target_velocity[1],
+                velocity[0],
+                velocity[1],
             )[None, :]
         return self.fallback.act(world)
 

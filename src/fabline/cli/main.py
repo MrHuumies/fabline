@@ -266,6 +266,11 @@ from fabline.harness.drone_block_bc import (
     run_drone_block_bc,
     write_drone_block_bc_report,
 )
+from fabline.harness.drone_bouncing_report import (
+    DroneBouncingReportConfig,
+    run_drone_bouncing_report,
+    write_drone_bouncing_report_report,
+)
 from fabline.harness.drone_gap import (
     DroneGapConfig,
     run_drone_gap,
@@ -1544,6 +1549,42 @@ def cmd_drone_moving_delay_bc(args: argparse.Namespace) -> int:
                         for name, row in rows.items()
                     }
                     for delay, rows in report["results"].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_bouncing_report(args: argparse.Namespace) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    cfg = DroneBouncingReportConfig(
+        seeds=seeds,
+        max_steps=args.max_steps,
+        report_range=args.report_range,
+        blind_index=args.blind_index,
+        target=(args.target_x, args.target_y),
+        target_velocity=(args.target_vx, args.target_vy),
+        report_delay=args.report_delay,
+        kp=args.kp,
+    )
+    report = run_drone_bouncing_report(cfg)
+    path = write_drone_bouncing_report_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": {
+                    name: {
+                        "score": row["mean_score"],
+                        "success": row["success_rate"],
+                        "steps": row["mean_steps"],
+                    }
+                    for name, row in report["results"].items()
                 },
             },
             indent=2,
@@ -8525,6 +8566,49 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_moving_delay_bc.set_defaults(
         func=cmd_drone_moving_delay_bc
+    )
+
+    drone_bouncing_report = subparsers.add_parser(
+        "drone-bouncing-report",
+        help="run the bouncing-target delayed report task",
+    )
+    drone_bouncing_report.add_argument(
+        "--out", type=str, default="results/drone-bouncing-report"
+    )
+    drone_bouncing_report.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(110150, 110170)),
+    )
+    drone_bouncing_report.add_argument(
+        "--max-steps", type=int, default=800
+    )
+    drone_bouncing_report.add_argument(
+        "--report-range", type=float, default=30.0
+    )
+    drone_bouncing_report.add_argument(
+        "--blind-index", type=int, default=1
+    )
+    drone_bouncing_report.add_argument(
+        "--report-delay", type=int, default=30
+    )
+    drone_bouncing_report.add_argument(
+        "--target-x", type=float, default=98.0
+    )
+    drone_bouncing_report.add_argument(
+        "--target-y", type=float, default=50.0
+    )
+    drone_bouncing_report.add_argument(
+        "--target-vx", type=float, default=0.6
+    )
+    drone_bouncing_report.add_argument(
+        "--target-vy", type=float, default=0.0
+    )
+    drone_bouncing_report.add_argument(
+        "--kp", type=float, default=1.0
+    )
+    drone_bouncing_report.set_defaults(
+        func=cmd_drone_bouncing_report
     )
 
     drone_noisy_partial_report = subparsers.add_parser(

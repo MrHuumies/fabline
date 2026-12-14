@@ -87,8 +87,10 @@ Rows: 10,731 teacher / 32,560 after two DAgger rounds. Training and evaluation:
 ## Next
 
 1. A corrected-gate pre-registration is required if a formal positive is needed.
-2. A bouncing/turning path, or a learned reporter with cost.
-3. Do not tune MLP size, DAgger budget, training delay, speed, horizon, seeds, or
+2. A bouncing-target delayed report is 0195: reported velocity matters after
+   the turn; lead 1.00 vs stale 0.00/naive 0.00.
+3. A learned bouncing receiver, or a learned reporter with cost.
+4. Do not tune MLP size, DAgger budget, training delay, speed, horizon, seeds, or
    task on test.
 
 ## Artifacts
