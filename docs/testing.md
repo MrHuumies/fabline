@@ -109,7 +109,8 @@ GitHub CI is split into parallel jobs so the wall time is bounded by the
 slowest job rather than the sum:
 
 - **lint:** `ruff check src tests scripts`, `mypy src`, and wheel build;
-- **test:** full `pytest -q -n auto` with `SDL_VIDEODRIVER=dummy`;
+- **test:** two matrix shards using `scripts/ci_test_shard.py` with
+  `pytest -q -n auto` and `SDL_VIDEODRIVER=dummy`;
 - **benchmark-v03:** the frozen `factory-v0.3` regression check with planning,
   diagnostics, and production skipped.
 
