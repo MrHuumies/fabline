@@ -52,7 +52,7 @@ jobs:
         run: pip install -e ".[dev,render]"
 
       - name: Test
-        run: pytest -q -n 4
+        run: pytest -q -n auto
 
   benchmark-v03:
     runs-on: ubuntu-latest
