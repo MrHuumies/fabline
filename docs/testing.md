@@ -105,15 +105,22 @@ on unknown hardware. A same-machine regression is a test failure.
 
 ## CI
 
-- lint and type check;
-- unit, property, and golden tests;
-- a short headless integration run;
-- replay validation;
-- docs link check and card presence;
-- a cheap `factory-v0.2` regression check (`--skip-planning
-  --skip-diagnostics`) on every push;
-- a scheduled full `factory-v0.2` check;
-- nightly perf and benchmark smoke.
+GitHub CI is split into parallel jobs so the wall time is bounded by the
+slowest job rather than the sum:
+
+- **lint:** `ruff check src tests scripts`, `mypy src`, and wheel build;
+- **test:** full `pytest -q -n 4` with `SDL_VIDEODRIVER=dummy`;
+- **benchmark-v03:** the frozen `factory-v0.3` regression check with planning,
+  diagnostics, and production skipped.
+
+Each job caches pip downloads via `actions/setup-python` and uses a
+`pyproject.toml` dependency hash. In-progress runs on the same ref are cancelled
+by the workflow concurrency group. Full `factory-v0.x` checks run in separate
+scheduled/tagged workflows.
+
+`pytest-xdist` is a dev-only dependency used to parallelize the test suite;
+tests must remain independent and deterministic under `-n`. The perf test stays
+opt-in (`FABLINE_PERF=1`) and is not part of the default CI block.
 
 No GPU is required for the core test suite.
 
