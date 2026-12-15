@@ -64,3 +64,5 @@ motion-model receiver intercepts.
   stale 0.00; lead 1.00 throughout.
 - Cross-speed learned bouncing receiver 0198: trained at 0.6, in-distribution
   1.00, cross-speed mean 0.01; generalization fails.
+- Multi-speed learned bouncing receiver 0199: train speeds 1.00, held-out 0.7/0.9
+  1.00, held-out 0.3 0.00; cross mean 0.889.

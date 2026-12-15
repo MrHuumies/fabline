@@ -4,7 +4,7 @@
 - **Version:** 0.1.0
 - **Status:** task audit positive (0195); learned receiver positive and saturated
   (0196); speed sweep positive (0197); cross-speed learned receiver negative
-  (0198); no benchmark freeze
+  (0198); multi-speed training mixed (0199); no benchmark freeze
 - **World:** `drone` world #2 (2D point-mass, optional moving targets)
 - **Owner:** FABLINE
 - **Date:** 2026-12-14
@@ -119,6 +119,13 @@ across speeds: DAgger is 0.00–0.05 at 0.2–0.5 and 0.8–1.0 (cross-speed mea
 0.01), while the teacher stays 1.00 at every speed. The velocity feature alone
 does not make the learned policy speed-robust.
 
+## Multi-speed learned receiver — 0199
+
+Training on six speeds (0.2/0.4/0.5/0.6/0.8/1.0) gives DAgger 1.00 at all
+training speeds and at held-out 0.7/0.9, but **0.00 at held-out 0.3**; cross
+mean 0.889, so H4 passes and H3 fails. The 0.3 pocket is a phase/report-timing
+failure, not simple interpolation.
+
 ## Known pitfalls
 
 - **No obstacles.** This isolates the turn; it is not a wall-navigation task.
@@ -129,7 +136,8 @@ does not make the learned policy speed-robust.
   at 0.5, and fails at 0.6+. No-report succeeds 0.35 at 0.8 by accidental
   crossing.
 - **The learned receiver is speed-specific.** Training at 0.6 gives 1.00 at 0.6
-  but 0.00–0.20 elsewhere; multi-speed training is a new pre-registration.
+  but 0.00–0.20 elsewhere; multi-speed training reaches 1.00 at all train speeds
+  and 0.7/0.9 but fails at held-out 0.3.
 - **One bounce, one delay.** Not a general turning-point benchmark.
 - **The receiver is scripted in 0195; the learned receiver saturates.** BC 1.00
   and slightly faster than the teacher; DAgger adds nothing.
@@ -140,7 +148,7 @@ does not make the learned policy speed-robust.
 
 ## Next
 
-1. Multi-speed training (mixed speeds in teacher/DAgger data).
+1. Dense speed training or phase-aware observation.
 2. A delay × speed grid.
 3. Learned reporter with a report cost.
 

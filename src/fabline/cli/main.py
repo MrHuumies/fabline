@@ -266,6 +266,11 @@ from fabline.harness.drone_block_bc import (
     run_drone_block_bc,
     write_drone_block_bc_report,
 )
+from fabline.harness.drone_bouncing_multispeed_bc import (
+    DroneBouncingMultiSpeedBCConfig,
+    run_drone_bouncing_multispeed_bc,
+    write_drone_bouncing_multispeed_bc_report,
+)
 from fabline.harness.drone_bouncing_report import (
     DroneBouncingReportConfig,
     run_drone_bouncing_report,
@@ -1708,6 +1713,55 @@ def cmd_drone_bouncing_speed_bc(args: argparse.Namespace) -> int:
     )
     report = run_drone_bouncing_speed_bc(cfg)
     path = write_drone_bouncing_speed_bc_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "cross_speed_mean": report["cross_speed_mean"],
+                "results": [
+                    {
+                        "speed": row["speed"],
+                        "teacher": row["teacher"]["success_rate"],
+                        "bc": row["receiver_bc"]["success_rate"],
+                        "dagger": row["receiver_dagger"][
+                            "success_rate"
+                        ],
+                    }
+                    for row in report["results"]
+                ],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_bouncing_multispeed_bc(args: argparse.Namespace) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    train_speeds = tuple(
+        float(value) for value in args.train_speeds.split(",")
+    )
+    eval_speeds = tuple(
+        float(value) for value in args.eval_speeds.split(",")
+    )
+    cfg = DroneBouncingMultiSpeedBCConfig(
+        train_speeds=train_speeds,
+        eval_speeds=eval_speeds,
+        episodes_per_speed=args.episodes_per_speed,
+        train_seed_start=args.train_seed_start,
+        dagger_rounds=args.dagger_rounds,
+        dagger_episodes_per_speed=args.dagger_episodes_per_speed,
+        hidden=args.hidden,
+        max_iter=args.max_iter,
+        eval_seeds=seeds,
+    )
+    report = run_drone_bouncing_multispeed_bc(cfg)
+    path = write_drone_bouncing_multispeed_bc_report(
+        args.out, report
+    )
     print(
         json.dumps(
             {
@@ -8884,6 +8938,48 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_bouncing_speed_bc.set_defaults(
         func=cmd_drone_bouncing_speed_bc
+    )
+
+    drone_bouncing_multispeed_bc = subparsers.add_parser(
+        "drone-bouncing-multispeed-bc",
+        help="train a multi-speed learned bouncing receiver",
+    )
+    drone_bouncing_multispeed_bc.add_argument(
+        "--out", type=str, default="results/drone-bouncing-multispeed-bc"
+    )
+    drone_bouncing_multispeed_bc.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(110150, 110170)),
+    )
+    drone_bouncing_multispeed_bc.add_argument(
+        "--train-speeds", type=str, default="0.2,0.4,0.5,0.6,0.8,1.0"
+    )
+    drone_bouncing_multispeed_bc.add_argument(
+        "--eval-speeds",
+        type=str,
+        default="0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0",
+    )
+    drone_bouncing_multispeed_bc.add_argument(
+        "--episodes-per-speed", type=int, default=20
+    )
+    drone_bouncing_multispeed_bc.add_argument(
+        "--train-seed-start", type=int, default=31_000
+    )
+    drone_bouncing_multispeed_bc.add_argument(
+        "--dagger-rounds", type=int, default=2
+    )
+    drone_bouncing_multispeed_bc.add_argument(
+        "--dagger-episodes-per-speed", type=int, default=20
+    )
+    drone_bouncing_multispeed_bc.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_bouncing_multispeed_bc.add_argument(
+        "--max-iter", type=int, default=300
+    )
+    drone_bouncing_multispeed_bc.set_defaults(
+        func=cmd_drone_bouncing_multispeed_bc
     )
 
     drone_noisy_partial_report = subparsers.add_parser(

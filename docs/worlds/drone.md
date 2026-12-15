@@ -17,8 +17,8 @@
   receiver saturated (0191) + flat delay sweep (0192) + fast delay-sensitive
   regime (0193) + learned long-delay receiver mixed (0194) + bouncing-target
   delayed report (0195) + learned bouncing receiver saturated (0196) + bouncing
-  speed sweep (0197) + cross-speed learned receiver negative (0198); no
-  benchmark; renderer pending
+  speed sweep (0197) + cross-speed learned receiver negative (0198) + multi-speed
+  learned receiver mixed (0199); no benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -209,7 +209,9 @@ trained on the 31-feature observation reaches BC 1.00, slightly faster than the
 teacher (343.3 vs 351.6 steps); BC saturates (0196). A speed sweep (0.2–1.0)
 shows stale velocity works at 0.2/0.4, drops to 0.35 at 0.5, and fails at 0.6+;
 lead stays 1.00 throughout (0197). A receiver trained at 0.6 gets 1.00 there
-but 0.00–0.20 at other speeds; cross-speed generalization fails (0198). See
+but 0.00–0.20 at other speeds; cross-speed generalization fails (0198).
+Multi-speed training reaches 1.00 at all train speeds and 0.7/0.9 but fails at
+held-out 0.3 (0199). See
 [`tasks/drone-bouncing-report.md`](../tasks/drone-bouncing-report.md).
 
 ## CLI
@@ -250,6 +252,7 @@ but 0.00–0.20 at other speeds; cross-speed generalization fails (0198). See
 .venv/bin/python -m fabline drone-bouncing-report-bc --out results/drone-bouncing-report-bc
 .venv/bin/python -m fabline drone-bouncing-speed-sweep --out results/drone-bouncing-speed-sweep
 .venv/bin/python -m fabline drone-bouncing-speed-bc --out results/drone-bouncing-speed-bc
+.venv/bin/python -m fabline drone-bouncing-multispeed-bc --out results/drone-bouncing-multispeed-bc
 ```
 
 ## Planned tasks
@@ -285,11 +288,12 @@ but 0.00–0.20 at other speeds; cross-speed generalization fails (0198). See
 29. learned bouncing receiver — BC 1.00, saturated, slightly faster than teacher (0196);
 30. bouncing speed sweep — velocity report needed ≥0.6; lead 1.00 throughout (0197);
 31. cross-speed learned receiver — in-distribution 1.00, cross-speed mean 0.01; negative (0198);
-32. multi-speed training, delay × speed grid, or learned reporter;
-33. drone-drone collision or formation with RFC;
-34. actuator-delay task, sensor-noise contract;
-35. offline flight-log control;
-36. next-state/world model.
+32. multi-speed learned receiver — train speeds 1.00, held-out 0.3 fails; mixed (0199);
+33. dense-speed/phase-aware training, delay × speed grid, or learned reporter;
+34. drone-drone collision or formation with RFC;
+35. actuator-delay task, sensor-noise contract;
+36. offline flight-log control;
+37. next-state/world model.
 
 ## Non-goals
 
@@ -361,6 +365,7 @@ but 0.00–0.20 at other speeds; cross-speed generalization fails (0198). See
   (0196) saturates at BC 1.00 and is slightly faster than the teacher. The speed
   sweep (0197) makes stale velocity fail at 0.6+ while lead stays 1.00. A
   receiver trained at speed 0.6 fails cross-speed generalization (0.00–0.20
-  elsewhere; 0198).
+  elsewhere; 0198). Multi-speed training reaches 1.00 at all train speeds and
+  0.7/0.9 but fails at held-out 0.3 (0199).
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

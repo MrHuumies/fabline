@@ -81,10 +81,10 @@ rounds; 87.1 s. Replay: seed 110150, speed 0.6, 340 actions, hash
 
 ## Next
 
-1. Multi-speed training (mixed speeds in teacher/DAgger data), under a new
-   pre-registration.
-2. A delay × speed grid.
-3. Learned reporter with a report cost.
+1. Multi-speed training is 0199: train speeds 1.00, held-out 0.7/0.9 1.00,
+   held-out 0.3 0.00; mixed.
+2. Dense-speed/phase-aware training, under a new pre-registration.
+3. A delay × speed grid, or a learned reporter with a report cost.
 4. Do not tune MLP size, DAgger budget, training speed, eval speeds, observation
    features, controller gains, seeds, or task on test.
 

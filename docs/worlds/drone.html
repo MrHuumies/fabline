@@ -365,6 +365,11 @@
                 <td>Does a receiver trained at 0.6 generalize?</td>
                 <td>0.6: 1.00; other speeds 0.00–0.20; <span class="bad">negative</span>.</td>
               </tr>
+              <tr>
+                <td><strong>Multi-speed learned receiver</strong></td>
+                <td>Does mixed-speed training generalize?</td>
+                <td>Train speeds and 0.7/0.9: 1.00; held-out 0.3: 0.00; <span class="bad">mixed</span>.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -512,8 +517,9 @@
               includes velocity, and the lead succeeds 1.00 while a stale-velocity
               receiver fails 0.00; the learned bouncing receiver saturates at BC
               1.00. The speed sweep shows reported velocity becomes necessary at
-              0.6+. A receiver trained at 0.6 fails cross-speed generalization.
-              Learned reporters, multi-speed training, assignment, and collision
+              0.6+. A receiver trained at 0.6 fails cross-speed generalization;
+              multi-speed training fixes most speeds but leaves a 0.3 failure
+              pocket. Learned reporters, denser training, assignment, and collision
               are still open.
             </p>
           </div>
