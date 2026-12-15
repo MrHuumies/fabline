@@ -67,7 +67,7 @@ Architecture decision records. New behavior or scope changes need an ADR.
 - [0064 — Local-view shared repair bay Phase 2a](0064-shared-local-views.md) — accepted; 0159 audit positive; no freeze.
 - [0065 — Per-crew report channel Phase 2c](0065-shared-report-channel.md) — accepted; 0163 audit positive; no freeze.
 - [0066 — Close the shared-bay method line](0066-close-shared-bay-line.md) — accepted; diagnostic; no freeze; no further head variants.
-- [0067 — Accept the 2D drone world MVP](0067-drone-world-mvp.md) — accepted; deterministic core + first tasks (0165–0216); no benchmark freeze.
+- [0067 — Accept the 2D drone world MVP](0067-drone-world-mvp.md) — accepted; deterministic core + first tasks (0165–0218); no benchmark freeze.
 - [0068 — Add the blocked-waypoint drone task](0068-drone-blocked-waypoint.md) — accepted; sensing-dependent layout (0168); BC/DAgger saturated (0169); no benchmark freeze.
 - [0069 — Add the offset-gap drone task](0069-drone-gap-waypoint.md) — accepted; spatial task (0170); limited-data BC 0.60 → DAgger 1.00 (0171); no benchmark freeze.
 - [0070 — Add the target-search drone task](0070-drone-target-search.md) — accepted; target hidden beyond 30 units (0172); no benchmark freeze.
@@ -96,3 +96,4 @@ Architecture decision records. New behavior or scope changes need an ADR.
 - [0093 — Sweep separation thresholds for the crossing-swap task](0093-drone-crossing-swap-threshold-sweep.md) — accepted; threshold 8 teacher 1.00/local 0.85 (~1.6–1.8 margin); threshold 10 0.85/0.65; threshold 12 0.20/0.00; independent fails all; all gates pass (0215); no benchmark freeze.
 - [0094 — Add opt-in canonical drone–drone collision and collision-swap task](0094-drone-collision-swap.md) — accepted; `DroneConfig.drone_collision_radius=0.0` default unchanged; radius 1 collision-swap: independent collision 1.00/task 0.00, separation-aware 1.00/0 collisions/min sep 9.94; all gates pass (0216); no benchmark freeze.
 - [0095 — Sweep canonical collision radii on the collision-swap task](0095-drone-collision-swap-radius-sweep.md) — accepted; independent collides 1.00 at radii ≥0.5; teacher/local DAgger 1.00/0.90 through radius 8 (min sep 9.93/9.74), 0.95/0.80 at 10, break at 12; all gates pass (0217); no benchmark freeze.
+- [0096 — Add a four-drone canonical collision crossing task](0096-drone-collision-crossing.md) — accepted; 4-drone antipodal crossing; independent collision 1.00/task 0.00; all-pairs separation-aware 1.00/0 collisions/min sep 7.81; all gates pass (0218); no benchmark freeze.

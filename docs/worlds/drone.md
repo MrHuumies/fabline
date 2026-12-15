@@ -29,7 +29,8 @@
   robustness (0212) + local sensor-range sweep and transfer (0213) +
   range-augmented local DAgger (0214) + separation-threshold margin sweep
   (0215) + opt-in canonical collision-swap task (0216) + collision-radius
-  safety-margin sweep (0217); no benchmark; renderer pending
+  safety-margin sweep (0217) + four-drone canonical collision crossing task
+  (0218); no benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -327,6 +328,18 @@ through radius 8 (min sep 9.93/9.74), drop at radius 10 to 0.95/0.80
 collisions). Local BC world success is 0.75 with 0.20–0.25 collisions at radii
 2–10. All nine 0217 gates pass; replay exact; no benchmark freeze.
 
+## Seventeenth task — four-drone canonical collision crossing (0218)
+
+Four drones start on a seeded circle around a common center and swap to
+antipodal targets; canonical collision radius 1.0 makes independent PD collide
+and die in 1.00 of episodes (task/world 0.00, min pairwise sep 0.31, 99.5
+steps). An all-pairs separation-aware policy (repulsion 3.0, side gain 4.0,
+avoid radius 35) reaches 1.00 task/world success / 0 collisions / min sep 7.81
+/ 342.9 steps / 10.3433 score; hover and random fail (random collides in 0.05
+of episodes). Fresh formal seeds 200150–200169; all seven 0218 gates pass;
+replay exact; no benchmark freeze. See
+[`tasks/drone-collision-crossing.md`](../tasks/drone-collision-crossing.md).
+
 ## CLI
 
 ```bash
@@ -384,6 +397,7 @@ collisions). Local BC world success is 0.75 with 0.20–0.25 collisions at radii
 .venv/bin/python -m fabline drone-crossing-swap-threshold-sweep --out results/drone-crossing-swap-threshold-sweep
 .venv/bin/python -m fabline drone-collision-swap --out results/drone-collision-swap
 .venv/bin/python -m fabline drone-collision-swap-radius-sweep --out results/drone-collision-swap-radius-sweep
+.venv/bin/python -m fabline drone-collision-crossing --out results/drone-collision-crossing
 ```
 
 ## Planned tasks
@@ -439,10 +453,11 @@ collisions). Local BC world success is 0.75 with 0.20–0.25 collisions at radii
 49. separation-threshold margin sweep — sep8 teacher 1.00/local 0.85, sep10 0.85/0.65, sep12 0.20/0.00 (0215);
 50. canonical collision-swap task — opt-in radius 1; independent collides 1.00/dies, sep-aware 1.00/0 collisions/min sep 9.94 (0216);
 51. collision-radius safety-margin sweep — independent collides 1.00 at radii ≥0.5; teacher/local DAgger 1.00/0.90 through 8, break at 12 (0217);
-52. learned collision baseline, recovery-after-collision, or corridor/formation collision variant under RFC 0050;
-53. combined geometry+range augmentation; actuator-delay task, sensor-noise contract;
-54. offline flight-log control;
-55. next-state/world model.
+52. four-drone canonical collision crossing — antipodal 4-drone crossing; independent collides 1.00/dies, all-pairs sep-aware 1.00/0 collisions/min sep 7.81 (0218);
+53. learned multi-drone collision baseline, recovery-after-collision, or formation/corridor collision variant under RFC 0050;
+54. combined geometry+range augmentation; actuator-delay task, sensor-noise contract;
+55. offline flight-log control;
+56. next-state/world model.
 
 ## Non-goals
 
@@ -565,6 +580,10 @@ collisions). Local BC world success is 0.75 with 0.20–0.25 collisions at radii
   radius 0.0 leaves existing behavior/hashes unchanged. The 0217 radius sweep
   finds independent collides 1.00 at radii ≥0.5, teacher/local DAgger stay
   1.00/0.90 through radius 8 (min sep 9.93/9.74), drop at 10 (0.95/0.80), and
-  break at 12 (0.10/0.00 success, 0.90/0.90 collisions).
+  break at 12 (0.10/0.00 success, 0.90/0.90 collisions). The 0218 four-drone
+  antipodal collision crossing makes independent PD collide and die in 1.00 of
+  episodes (task/world 0.00, min sep 0.31) while an all-pairs separation-aware
+  policy succeeds 1.00 / 0 collisions / min sep 7.81; hover and random fail
+  (random collisions 0.05).
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

@@ -460,6 +460,11 @@
                 <td>How much collision radius can policies tolerate?</td>
                 <td>Independent fails at radii ≥0.5; teacher/local DAgger 1.00/0.90 through 8 (min sep 9.93/9.74), 0.95/0.80 at 10, break at 12.</td>
               </tr>
+              <tr>
+                <td><strong>Four-drone collision crossing</strong></td>
+                <td>Does canonical collision handle four-drone crossings?</td>
+                <td><span class="good">Independent collides 1.00 / dies</span>; all-pairs separation-aware 1.00 / 0 collisions / min sep 7.81; no learned baseline.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -655,9 +660,13 @@
               independent PD collides 1.00 at radii ≥0.5, teacher/local DAgger
               stay 1.00/0.90 through radius 8 (min sep 9.93/9.74), drop to
               0.95/0.80 at 10, and break at 12 (0.10/0.00 success, 0.90
-              collisions). Probability-calibrated policies, history-based
-              reporters, phase-aware observation, assignment, recovery, and
-              formation physics remain open.
+              collisions). A four-drone antipodal collision crossing (0218)
+              makes independent PD collide and die 1.00 (task 0.00, min sep
+              0.31) while all-pairs separation-aware PD succeeds 1.00 / 0
+              collisions / min sep 7.81; hover/random fail. Probability-
+              calibrated policies, history-based reporters, phase-aware
+              observation, assignment, recovery, learned multi-drone control,
+              and formation physics remain open.
             </p>
           </div>
         </div>
