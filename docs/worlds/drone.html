@@ -410,6 +410,11 @@
                 <td>Can separation stay above 8 units during a head-on swap?</td>
                 <td><span class="good">Separation-aware 1.00 / 0 violations</span> (min sep 9.94); independent 0.00 / violations 1.00 (min 0.005); task-layer only.</td>
               </tr>
+              <tr>
+                <td><strong>Learned separation</strong></td>
+                <td>Can BC/DAgger learn separation-aware passing?</td>
+                <td>BC 0.10 / 0.55 violations; <span class="good">DAgger 0.95 / 0 violations</span>, min sep 9.90; teacher 1.00.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -578,10 +583,12 @@
               +0.80 over N=16. The 0207 crossing-swap separation task checks
               pairwise distance during a head-on swap: separation-aware PD
               succeeds (min sep 9.94), independent PD violates every episode
-              (min sep 0.005); task-layer only, no learned baseline or canonical
-              collision physics. Probability-calibrated policies, history-based
-              reporters, phase-aware observation, assignment, and learned
-              separation remain open.
+              (min sep 0.005); task-layer only. A centralized learned baseline
+              fails with BC (0.10 success, 0.55 violations) but two DAgger
+              rounds reach 0.95 success with 0 violations and min sep 9.90.
+              Probability-calibrated policies, history-based reporters,
+              phase-aware observation, assignment, and canonical collision
+              physics remain open.
             </p>
           </div>
         </div>

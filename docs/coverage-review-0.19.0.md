@@ -121,11 +121,13 @@
 > noise 10/12, and raises worst-noise net by +0.80 over N=16. The 0207
 > crossing-swap task opens task-layer pairwise separation: separation-aware
 > PD succeeds 1.00 with 0 violations and min separation 9.94 vs independent
-> 0.00 / violations 1.00 / min sep 0.005; no learned baseline and no canonical
-> collision physics yet. There is no learned assignment. Probability-calibrated
-> policies, history-based reporters, phase-aware observation, or turning-point
-> sweeps are next before a benchmark. A proper actor-critic at a much larger
-> budget remains a separate decision.
+> 0.00 / violations 1.00 / min sep 0.005; no canonical collision physics yet.
+> The 0208 learned separation baseline shows BC fails (0.10 success, 0.55
+> violations) while two DAgger rounds reach 0.95 success / 0 violations / min
+> sep 9.90 / score 9.9476 vs teacher 1.00 / 0.00 / 9.94 / 10.4491. There is no
+> learned assignment. Probability-calibrated policies, history-based reporters,
+> phase-aware observation, or turning-point sweeps are next before a benchmark.
+> A proper actor-critic at a much larger budget remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
 

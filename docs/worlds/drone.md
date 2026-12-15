@@ -23,7 +23,8 @@
   noisy partial-observation report precision (0203) + geometry-leak audit and
   leak-free noise sweep (0204) + leak-free threshold sweep and calibration
   audit (0205) + validation-size and full-cutoff calibration (0206) +
-  crossing-swap separation task (0207); no benchmark; renderer pending
+  crossing-swap separation task (0207) + learned separation baseline (0208);
+  no benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -263,8 +264,12 @@ minimum-separation check (8 units) fails head-on passes. Separation-aware PD
 (repulsion + right-hand side force) reaches task success 1.00 with 0
 violations and min separation 9.94; independent PD reaches world success 1.00
 but violates in 1.00 of episodes (task success 0.00, min separation 0.005);
-hover and random fail. All ten 0207 gates pass; replay exact; no learned
-baseline; no canonical collision physics. See
+hover and random fail. All ten 0207 gates pass; replay exact; no canonical
+collision physics. The 0208 learned baseline clones the separation-aware
+teacher with a centralized MLP: BC is weak (task success 0.10, violations
+0.55, min sep 0.01), while two DAgger rounds reach 0.95 task success, 0.00
+violations, min sep 9.90, score 9.9476, 368.8 steps (teacher 1.00 / 0.00 /
+9.94 / 10.4491 / 291.3). All nine 0208 gates pass; replay exact. See
 [`tasks/drone-crossing-swap.md`](../tasks/drone-crossing-swap.md).
 
 ## CLI
@@ -314,6 +319,7 @@ baseline; no canonical collision physics. See
 .venv/bin/python -m fabline drone-noisy-report-precision-threshold-sweep --out results/drone-noisy-report-precision-threshold-sweep
 .venv/bin/python -m fabline drone-noisy-report-precision-validation-calibration --out results/drone-noisy-report-precision-validation-calibration
 .venv/bin/python -m fabline drone-crossing-swap --out results/drone-crossing-swap
+.venv/bin/python -m fabline drone-crossing-swap-bc --out results/drone-crossing-swap-bc
 ```
 
 ## Planned tasks
@@ -359,10 +365,11 @@ baseline; no canonical collision physics. See
 39. validation-size + full-cutoff calibration — N=256 never regresses, gains +0.40/+0.80 high noise (0206);
 40. probability-calibrated / noise-conditioned policy, history-based reporter, phase-aware observation, or turning-point sweep;
 41. crossing-swap separation task — scripted separation-aware baseline positive; task-layer only (0207);
-42. learned separation baseline, corridor/formation variant, or canonical collision physics with RFC;
-43. actuator-delay task, sensor-noise contract;
-44. offline flight-log control;
-45. next-state/world model.
+42. learned separation baseline — BC 0.10 → DAgger 0.95, 0 violations, min sep 9.90 (0208);
+43. separation-threshold/corridor/formation variant, or canonical collision physics with RFC;
+44. actuator-delay task, sensor-noise contract;
+45. offline flight-log control;
+46. next-state/world model.
 
 ## Non-goals
 
@@ -456,6 +463,9 @@ baseline; no canonical collision physics. See
   7.8342, and raises worst-noise net by +0.80 over N=16. The 0207 crossing-swap
   separation task is task-layer only: separation-aware PD task success 1.00 /
   violations 0 / min separation 9.94 vs independent 0.00 / 1.00 / 0.005; no
-  learned separation baseline and no canonical collision physics.
+  canonical collision physics. The 0208 learned separation baseline shows BC
+  fails (0.10 success, 0.55 violations) while two DAgger rounds recover 0.95
+  success / 0.00 violations / min sep 9.90 / score 9.9476 vs teacher 1.00 /
+  0.00 / 9.94 / 10.4491.
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

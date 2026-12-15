@@ -67,7 +67,7 @@ Architecture decision records. New behavior or scope changes need an ADR.
 - [0064 — Local-view shared repair bay Phase 2a](0064-shared-local-views.md) — accepted; 0159 audit positive; no freeze.
 - [0065 — Per-crew report channel Phase 2c](0065-shared-report-channel.md) — accepted; 0163 audit positive; no freeze.
 - [0066 — Close the shared-bay method line](0066-close-shared-bay-line.md) — accepted; diagnostic; no freeze; no further head variants.
-- [0067 — Accept the 2D drone world MVP](0067-drone-world-mvp.md) — accepted; deterministic core + first tasks (0165–0207); no benchmark freeze.
+- [0067 — Accept the 2D drone world MVP](0067-drone-world-mvp.md) — accepted; deterministic core + first tasks (0165–0208); no benchmark freeze.
 - [0068 — Add the blocked-waypoint drone task](0068-drone-blocked-waypoint.md) — accepted; sensing-dependent layout (0168); BC/DAgger saturated (0169); no benchmark freeze.
 - [0069 — Add the offset-gap drone task](0069-drone-gap-waypoint.md) — accepted; spatial task (0170); limited-data BC 0.60 → DAgger 1.00 (0171); no benchmark freeze.
 - [0070 — Add the target-search drone task](0070-drone-target-search.md) — accepted; target hidden beyond 30 units (0172); no benchmark freeze.
@@ -86,3 +86,4 @@ Architecture decision records. New behavior or scope changes need an ADR.
 - [0083 — Sweep leak-free precision thresholds and audit validation calibration](0083-drone-leak-free-threshold-sweep.md) — accepted; no single threshold spans noise (t=0.3 oracle at noise 0, t=0.05 beats always-state at noise 12); 16-seed validation calibration helps high noise but loses 0.70 net at noise 1–2; all gates pass (0205); no benchmark freeze.
 - [0084 — Scale validation and select full cutoffs for leak-free report precision](0084-drone-validation-calibration.md) — accepted; N=256 full-cutoff never regresses vs fixed 0.20, gains +0.40/+0.80 at noise 10/12, average 8.0345 vs 7.8342, min-noise stability +0.80 vs N=16; all gates pass (0206); no benchmark freeze.
 - [0085 — Add a task-layer crossing-swap separation task](0085-drone-crossing-swap.md) — accepted; sep-aware task success 1.00/0 violations/min sep 9.94 vs independent 0.00/1.00/0.005; all gates pass (0207); task-layer only, no learned baseline; no benchmark freeze.
+- [0086 — Add a learned separation baseline on crossing-swap](0086-drone-crossing-swap-bc.md) — accepted; BC 0.10/0.55 violations; DAgger round 2 0.95/0 violations/min sep 9.90/score 9.9476; all gates pass (0208); no benchmark freeze.

@@ -49,6 +49,9 @@ before any learned policy or canonical collision mechanic is considered.
 - 0207 task audit seeds 110150–110169: separation-aware success ≥0.80,
   violations ≤0.05, min separation ≥8; independent violation ≥0.80 and task
   success ≤0.20; hover/random fail; replay exact.
+- Learned baseline 0208: centralized BC from separation-aware teacher fails
+  (0.10 success, 0.55 violations); two DAgger rounds recover 0.95 success,
+  0.00 violations, min sep 9.90; replay exact.
 - If the scripted audit fails, do not add a learned baseline to it.
 
 ## Kill or rescope if
