@@ -4,7 +4,8 @@
 - **Version:** 0.1.0
 - **Status:** task audit positive (0195); learned receiver positive and saturated
   (0196); speed sweep positive (0197); cross-speed learned receiver negative
-  (0198); multi-speed training mixed (0199); no benchmark freeze
+  (0198); multi-speed training mixed (0199); dense-speed training positive
+  (0200); no benchmark freeze
 - **World:** `drone` world #2 (2D point-mass, optional moving targets)
 - **Owner:** FABLINE
 - **Date:** 2026-12-14
@@ -126,6 +127,12 @@ training speeds and at held-out 0.7/0.9, but **0.00 at held-out 0.3**; cross
 mean 0.889, so H4 passes and H3 fails. The 0.3 pocket is a phase/report-timing
 failure, not simple interpolation.
 
+## Dense-speed learned receiver — 0200
+
+Training on a 0.1 grid (0.2–1.0) and evaluating on fresh seeds 140150–140169 at
+17 speeds closes the pocket: DAgger is **1.00 at every speed** (including
+midpoints 0.25–0.95), BC 0.90–1.00, teacher 0.95–1.00. All seven gates pass.
+
 ## Known pitfalls
 
 - **No obstacles.** This isolates the turn; it is not a wall-navigation task.
@@ -137,7 +144,8 @@ failure, not simple interpolation.
   crossing.
 - **The learned receiver is speed-specific.** Training at 0.6 gives 1.00 at 0.6
   but 0.00–0.20 elsewhere; multi-speed training reaches 1.00 at all train speeds
-  and 0.7/0.9 but fails at held-out 0.3.
+  and 0.7/0.9 but fails at held-out 0.3. Dense 0.1-grid training reaches 1.00 at
+  all 17 eval speeds on fresh seeds.
 - **One bounce, one delay.** Not a general turning-point benchmark.
 - **The receiver is scripted in 0195; the learned receiver saturates.** BC 1.00
   and slightly faster than the teacher; DAgger adds nothing.
@@ -148,9 +156,9 @@ failure, not simple interpolation.
 
 ## Next
 
-1. Dense speed training or phase-aware observation.
-2. A delay × speed grid.
-3. Learned reporter with a report cost.
+1. A delay × speed grid.
+2. A learned reporter with a report cost.
+3. A phase-aware observation or turning-point sweep.
 
 ## Version
 

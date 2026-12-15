@@ -266,6 +266,11 @@ from fabline.harness.drone_block_bc import (
     run_drone_block_bc,
     write_drone_block_bc_report,
 )
+from fabline.harness.drone_bouncing_dense_bc import (
+    DroneBouncingDenseBCConfig,
+    run_drone_bouncing_dense_bc,
+    write_drone_bouncing_dense_bc_report,
+)
 from fabline.harness.drone_bouncing_multispeed_bc import (
     DroneBouncingMultiSpeedBCConfig,
     run_drone_bouncing_multispeed_bc,
@@ -1762,6 +1767,44 @@ def cmd_drone_bouncing_multispeed_bc(args: argparse.Namespace) -> int:
     path = write_drone_bouncing_multispeed_bc_report(
         args.out, report
     )
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "cross_speed_mean": report["cross_speed_mean"],
+                "results": [
+                    {
+                        "speed": row["speed"],
+                        "teacher": row["teacher"]["success_rate"],
+                        "bc": row["receiver_bc"]["success_rate"],
+                        "dagger": row["receiver_dagger"][
+                            "success_rate"
+                        ],
+                    }
+                    for row in report["results"]
+                ],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_bouncing_dense_bc(args: argparse.Namespace) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    cfg = DroneBouncingDenseBCConfig(
+        episodes_per_speed=args.episodes_per_speed,
+        dagger_rounds=args.dagger_rounds,
+        dagger_episodes_per_speed=args.dagger_episodes_per_speed,
+        hidden=args.hidden,
+        max_iter=args.max_iter,
+        eval_seeds=seeds,
+    )
+    report = run_drone_bouncing_dense_bc(cfg)
+    path = write_drone_bouncing_dense_bc_report(args.out, report)
     print(
         json.dumps(
             {
@@ -8980,6 +9023,37 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_bouncing_multispeed_bc.set_defaults(
         func=cmd_drone_bouncing_multispeed_bc
+    )
+
+    drone_bouncing_dense_bc = subparsers.add_parser(
+        "drone-bouncing-dense-bc",
+        help="train the dense-speed learned bouncing receiver",
+    )
+    drone_bouncing_dense_bc.add_argument(
+        "--out", type=str, default="results/drone-bouncing-dense-bc"
+    )
+    drone_bouncing_dense_bc.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(140150, 140170)),
+    )
+    drone_bouncing_dense_bc.add_argument(
+        "--episodes-per-speed", type=int, default=10
+    )
+    drone_bouncing_dense_bc.add_argument(
+        "--dagger-rounds", type=int, default=2
+    )
+    drone_bouncing_dense_bc.add_argument(
+        "--dagger-episodes-per-speed", type=int, default=10
+    )
+    drone_bouncing_dense_bc.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_bouncing_dense_bc.add_argument(
+        "--max-iter", type=int, default=300
+    )
+    drone_bouncing_dense_bc.set_defaults(
+        func=cmd_drone_bouncing_dense_bc
     )
 
     drone_noisy_partial_report = subparsers.add_parser(

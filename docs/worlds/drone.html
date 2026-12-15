@@ -370,6 +370,11 @@
                 <td>Does mixed-speed training generalize?</td>
                 <td>Train speeds and 0.7/0.9: 1.00; held-out 0.3: 0.00; <span class="bad">mixed</span>.</td>
               </tr>
+              <tr>
+                <td><strong>Dense-speed learned receiver</strong></td>
+                <td>Does a 0.1 speed grid close the pockets?</td>
+                <td><span class="good">DAgger 1.00 at all 17 speeds</span>; fresh seeds; BC 0.90–1.00.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -519,7 +524,8 @@
               1.00. The speed sweep shows reported velocity becomes necessary at
               0.6+. A receiver trained at 0.6 fails cross-speed generalization;
               multi-speed training fixes most speeds but leaves a 0.3 failure
-              pocket. Learned reporters, denser training, assignment, and collision
+              pocket; dense 0.1-grid training closes all 17 speeds on fresh seeds.
+              Learned reporters, a delay × speed grid, assignment, and collision
               are still open.
             </p>
           </div>

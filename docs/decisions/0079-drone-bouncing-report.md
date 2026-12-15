@@ -2,11 +2,12 @@
 
 - **Status:** accepted; experimental task-layer turning-point contract; learned
   receiver saturated (0196); speed sweep (0197); cross-speed receiver negative
-  (0198); multi-speed training mixed (0199); no benchmark freeze
+  (0198); multi-speed training mixed (0199); dense-speed positive (0200); no
+  benchmark freeze
 - **Date:** 2026-12-14
 - **Related:** RFC 0048, ADR 0078,
   [world card](../worlds/drone.md),
-  [task card](../tasks/drone-bouncing-report.md), experiments 0195–0199
+  [task card](../tasks/drone-bouncing-report.md), experiments 0195–0200
 
 ## Context
 
@@ -48,6 +49,8 @@ state. The report and its velocity payload are task-layer content.
   0.00–0.20 cross-speed (mean 0.01); speed generalization fails.
 - Multi-speed training (0199) reaches 1.00 at all train speeds and held-out
   0.7/0.9, but 0.00 at held-out 0.3; cross mean 0.889.
+- Dense 0.1-grid training (0200) reaches DAgger 1.00 at all 17 eval speeds on
+  fresh seeds 140150–140169; BC 0.90–1.00; all gates pass.
 - No learned reporter; no benchmark freeze.
 
 ## Alternatives

@@ -66,3 +66,5 @@ motion-model receiver intercepts.
   1.00, cross-speed mean 0.01; generalization fails.
 - Multi-speed learned bouncing receiver 0199: train speeds 1.00, held-out 0.7/0.9
   1.00, held-out 0.3 0.00; cross mean 0.889.
+- Dense-speed learned bouncing receiver 0200: DAgger 1.00 at all 17 eval speeds
+  on fresh seeds; BC 0.90–1.00; all gates pass.

@@ -83,7 +83,8 @@ DAgger rounds; 143.4 s. Replay: seed 110150, speed 1.0, 399 actions, hash
 
 ## Next
 
-1. Dense speed training or phase-aware observation, under a new pre-registration.
+1. Dense-speed training is 0200: DAgger 1.00 at all 17 eval speeds on fresh
+   seeds; BC 0.90–1.00; all gates pass.
 2. A delay × speed grid.
 3. Learned reporter with a report cost.
 4. Do not tune MLP size, DAgger budget, train/eval speeds, observation features,

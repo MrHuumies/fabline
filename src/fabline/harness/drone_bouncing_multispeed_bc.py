@@ -148,6 +148,8 @@ def _record_replay(
 
 def run_drone_bouncing_multispeed_bc(
     cfg: DroneBouncingMultiSpeedBCConfig | None = None,
+    *,
+    experiment: str = DRONE_BOUNCING_MULTISPEED_EXPERIMENT,
 ) -> dict[str, Any]:
     cfg = cfg or DroneBouncingMultiSpeedBCConfig()
     started = time.perf_counter()
@@ -264,7 +266,7 @@ def run_drone_bouncing_multispeed_bc(
         ),
     }
     return {
-        "experiment": DRONE_BOUNCING_MULTISPEED_EXPERIMENT,
+        "experiment": experiment,
         "task": DRONE_BOUNCING_REPORT_TASK_ID,
         "config": {
             "train_speeds": list(cfg.train_speeds),
