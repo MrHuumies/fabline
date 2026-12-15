@@ -46,7 +46,8 @@ receiver (0191), the flat delay sweep (0192), the fast delay-sensitive regime
 delayed report (0195, ADR 0079), its saturated learned receiver (0196), the
 bouncing speed sweep (0197), the negative cross-speed learned receiver (0198),
 the mixed multi-speed learned receiver (0199), the positive dense-speed
-learned receiver (0200), and the bouncing delay × speed grid (0201). A renderer
+learned receiver (0200), the bouncing delay × speed grid (0201), and the
+cost-aware report-precision task + learned reporter (0202, ADR 0080). A renderer
 is not part of this ADR.
 
 ## Consequences

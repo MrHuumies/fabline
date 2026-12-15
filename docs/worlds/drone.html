@@ -380,6 +380,11 @@
                 <td>How do delay and speed interact?</td>
                 <td>Lead 1.00 in 24/25 cells; 0.85 at speed 1.0/delay 60; stale boundary by speed.</td>
               </tr>
+              <tr>
+                <td><strong>Cost-aware precision</strong></td>
+                <td>Should the scout pay for velocity?</td>
+                <td><span class="good">Learned = oracle</span> net 8.3665; always-state 7.3665; always-position 0.50.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -531,8 +536,11 @@
               multi-speed training fixes most speeds but leaves a 0.3 failure
               pocket; dense 0.1-grid training closes all 17 speeds on fresh seeds.
               The delay × speed grid keeps lead near 1.00, with only the
-              max-speed/max-delay corner at 0.85. Learned reporters, a phase-aware
-              observation, assignment, and collision are still open.
+              max-speed/max-delay corner at 0.85. The cost-aware precision task lets
+              the learned reporter choose position-only vs state and match the
+              oracle, saving 1.0 net score over always-state. Learned reporters on
+              harder observations, a phase-aware observation, assignment, and
+              collision are still open.
             </p>
           </div>
         </div>

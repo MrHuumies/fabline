@@ -28,7 +28,8 @@ Add `world.drone.bouncing-report.v1` as a task-layer turning-point variant:
 - the lead receiver uses the reported velocity and reflected prediction with a
   thrust-normalized velocity-feedforward controller (`kp=1.0`);
 - stale uses the initial velocity; naive uses the reported point only;
-- no learned receiver/reporter in this decision.
+- no learned receiver/reporter in this decision (the separate cost-aware
+  precision task and learned reporter are ADR 0080).
 
 The world step function does not change; target velocities remain canonical
 state. The report and its velocity payload are task-layer content.
@@ -53,7 +54,8 @@ state. The report and its velocity payload are task-layer content.
   fresh seeds 140150–140169; BC 0.90–1.00; all gates pass.
 - The delay × speed grid (0201) is lead 1.00 in 24/25 cells, with 0.85 only at
   speed 1.0/delay 60; stale 1.00 at 0.2/0.4 and 0.00 at 0.6+.
-- No learned reporter; no benchmark freeze.
+- No learned reporter here; ADR 0080 adds the cost-aware report-precision task
+  and a learned reporter; no benchmark freeze.
 
 ## Alternatives
 

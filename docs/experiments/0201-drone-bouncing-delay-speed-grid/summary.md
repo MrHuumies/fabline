@@ -91,9 +91,11 @@ Replay: seed 110150, speed 1.0, delay 60, 379 actions, hash
 
 ## Next
 
-1. A phase-aware observation or turning-point sweep.
-2. A learned reporter with a report cost.
-3. Do not tune speeds, delays, start, controller gains, radius, seeds, or task
+1. Cost-aware report precision is 0202: learned reporter matches oracle net
+   8.3665 vs always-state 7.3665; always-position 0.50.
+2. A phase-aware observation or turning-point sweep.
+3. A noisy reporter or multi-seed/start distribution.
+4. Do not tune speeds, delays, start, controller gains, radius, seeds, or task
    on test.
 
 ## Artifacts

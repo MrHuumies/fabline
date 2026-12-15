@@ -19,7 +19,8 @@
   delayed report (0195) + learned bouncing receiver saturated (0196) + bouncing
   speed sweep (0197) + cross-speed learned receiver negative (0198) + multi-speed
   learned receiver mixed (0199) + dense-speed learned receiver positive (0200) +
-  bouncing delay × speed grid (0201); no benchmark; renderer pending
+  bouncing delay × speed grid (0201) + cost-aware report precision (0202); no
+  benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -219,6 +220,15 @@ grid (0.2–1.0 × 0–60) is lead 1.00 in 24/25 cells, with 0.85 only at speed
 speed 0.2 with delay (1.00→0.70) (0201). See
 [`tasks/drone-bouncing-report.md`](../tasks/drone-bouncing-report.md).
 
+## Thirteenth task — cost-aware report precision (0202)
+
+The scout chooses between a cheap position-only report (cost 1) and a costly
+position+velocity report (cost 3). Far-start targets need position only;
+near-boundary targets bounce before reporting and need velocity. Oracle and
+learned reporter both reach 1.00 / net 8.3665 / cost 2.00; always-state is
+1.00 / 7.3665 / cost 3.00; always-position is 0.50 / 4.3631. See
+[`tasks/drone-report-precision.md`](../tasks/drone-report-precision.md).
+
 ## CLI
 
 ```bash
@@ -260,6 +270,7 @@ speed 0.2 with delay (1.00→0.70) (0201). See
 .venv/bin/python -m fabline drone-bouncing-multispeed-bc --out results/drone-bouncing-multispeed-bc
 .venv/bin/python -m fabline drone-bouncing-dense-bc --out results/drone-bouncing-dense-bc
 .venv/bin/python -m fabline drone-bouncing-delay-speed-grid --out results/drone-bouncing-delay-speed-grid
+.venv/bin/python -m fabline drone-report-precision --out results/drone-report-precision
 ```
 
 ## Planned tasks
@@ -298,11 +309,12 @@ speed 0.2 with delay (1.00→0.70) (0201). See
 32. multi-speed learned receiver — train speeds 1.00, held-out 0.3 fails; mixed (0199);
 33. dense-speed learned receiver — DAgger 1.00 at all 17 speeds; positive (0200);
 34. delay × speed grid — lead 1.00 24/25 cells; 0.85 at 1.0/60 (0201);
-35. phase-aware observation, turning-point sweep, or learned reporter;
-36. drone-drone collision or formation with RFC;
-37. actuator-delay task, sensor-noise contract;
-38. offline flight-log control;
-39. next-state/world model.
+35. cost-aware report precision — learned reporter matches oracle; net 8.3665 vs 7.3665 (0202);
+36. phase-aware observation, turning-point sweep, or noisy reporter;
+37. drone-drone collision or formation with RFC;
+38. actuator-delay task, sensor-noise contract;
+39. offline flight-log control;
+40. next-state/world model.
 
 ## Non-goals
 
@@ -379,6 +391,8 @@ speed 0.2 with delay (1.00→0.70) (0201). See
   DAgger 1.00 at all 17 eval speeds on fresh seeds (0200). The delay × speed
   grid leaves lead at 1.00 in 24/25 cells and 0.85 at speed 1.0/delay 60;
   stale is 1.00 at 0.2/0.4 and 0.00 at 0.6+; naive degrades at speed 0.2 with
-  delay (1.00→0.70) (0201).
+  delay (1.00→0.70) (0201). Cost-aware report precision lets the scout choose
+  position-only (cost 1) vs state (cost 3): learned reporter matches oracle at
+  net 8.3665 vs always-state 7.3665; always-position 0.50 (0202).
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

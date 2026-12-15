@@ -67,6 +67,10 @@ state, and not a general communication model.
     matching the teacher; history resolves the band phase.
   - The moving-target delayed report (0190) adds constant-velocity target motion
     and a 30-step delay; lead 1.00 vs naive 0.00.
+  - The delay × speed grid (0201) keeps lead at 1.00 in 24/25 cells.
+  - Cost-aware report precision (0202) chooses position-only (cost 1) vs
+    position+velocity (cost 3); learned reporter matches oracle and beats
+    always-state net score (8.3665 vs 7.3665).
   - Delay is now tested with motion; a static delayed exact x is still exact.
 
 Kill or rescope if:
