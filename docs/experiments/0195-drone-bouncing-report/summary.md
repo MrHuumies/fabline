@@ -84,9 +84,9 @@ episodes. Replay: seed 110150, delay 30, 348 actions, hash
 
 ## Next
 
-1. A learned receiver for the bouncing-target report, under a new
-   pre-registration.
-2. A turning-point/target-speed sweep.
+1. Learned receiver for the bouncing-target report is 0196: BC 1.00, slightly
+   faster than the teacher; saturated.
+2. A turning-point or target-speed sweep, under a new pre-registration.
 3. A learned reporter with a report cost.
 4. Do not tune target start/velocity, delay, bounds, controller gains, radius,
    seeds, or task on test.

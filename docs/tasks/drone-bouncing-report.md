@@ -2,8 +2,8 @@
 
 - **Task ID:** `world.drone.bouncing-report.v1`
 - **Version:** 0.1.0
-- **Status:** task audit positive (0195); scripted lead/stale/naive receivers;
-  no learned receiver; no benchmark freeze
+- **Status:** task audit positive (0195); learned receiver positive and saturated
+  (0196: BC 1.00, slightly faster than teacher); no benchmark freeze
 - **World:** `drone` world #2 (2D point-mass, optional moving targets)
 - **Owner:** FABLINE
 - **Date:** 2026-12-14
@@ -42,6 +42,8 @@ initial velocity predicts the wrong direction and fails.
 | stale | uses initial velocity, wrong after bounce |
 | naive | reported point only |
 | no report | scripted search without a report |
+| receiver BC | MLP cloned from the lead teacher |
+| receiver DAgger | MLP trained on two DAgger rounds |
 
 ## Results — 0195
 
@@ -66,6 +68,34 @@ initial velocity predicts the wrong direction and fails.
 | H8 replay/hash | exact | pass |
 | H9 cost | seeds/steps/reports reported | pass |
 
+## Results — 0196 (learned receiver)
+
+| Policy | Score | Success | Collision | Steps | Final distance | Reports |
+|---|---:|---:|---:|---:|---:|---:|
+| teacher | 10.4666 | 1.00 | 0.00 | 351.6 | 0.69 | 1 |
+| receiver BC | 10.4664 | 1.00 | 0.00 | 343.3 | 0.72 | 1 |
+| receiver DAgger | 10.4664 | 1.00 | 0.00 | 345.1 | 0.72 | 1 |
+| stale | 0.4604 | 0.00 | 0.00 | 800.0 | 1.57 | 1 |
+| naive | 0.3972 | 0.00 | 0.00 | 800.0 | 10.51 | 1 |
+
+Rows: 7,264 teacher / 21,560 after two DAgger rounds; 27.5 s.
+
+## Gates — 0196
+
+| Gate | Threshold | Result |
+|---|---|---|
+| H1 teacher success | teacher ≥0.80 | pass, 1.00 |
+| H2 BC success | BC ≥0.80 | pass, 1.00 |
+| H3 DAgger success | DAgger ≥0.80 | pass, 1.00 |
+| H4 near teacher score | DAgger ≥0.90 × teacher | pass, 1.00× |
+| H5 stale fails | stale ≤0.20 | pass, 0.00 |
+| H6 naive fails | naive ≤0.20 | pass, 0.00 |
+| H7 one report | exactly 1 per reported episode | pass, 1.0 |
+| H8 replay/hash | exact | pass |
+| H9 cost | rows/seconds reported | pass |
+
+BC saturates; this is a positive baseline, not a challenge.
+
 ## Known pitfalls
 
 - **No obstacles.** This isolates the turn; it is not a wall-navigation task.
@@ -73,16 +103,17 @@ initial velocity predicts the wrong direction and fails.
   controller with `kp=1.0`; the static potential controller lags.
 - **Stale still gets close** (final distance 1.57), but outside the 1.0 radius.
 - **One speed, one bounce, one delay.** Not a general turning-point benchmark.
-- **The receiver is scripted.** A learned bouncing receiver is open.
+- **The receiver is scripted in 0195; the learned receiver saturates.** BC 1.00
+  and slightly faster than the teacher; DAgger adds nothing.
 - **Report velocity is task-layer.** Replay reconstructs it from state/actions.
 - Not a benchmark; do not mix with factory scores.
 - Do not tune target start/velocity, delay, bounds, controller gains, radius,
-  seeds, or task on test.
+  seeds, MLP size, DAgger budget, or task on test.
 
 ## Next
 
-1. Learned receiver for the bouncing-target report.
-2. Turning-point/target-speed sweep.
+1. A turning-point or target-speed sweep, under a new pre-registration.
+2. A learned receiver without the reported-velocity feature, using history.
 3. Learned reporter with a report cost.
 
 ## Version

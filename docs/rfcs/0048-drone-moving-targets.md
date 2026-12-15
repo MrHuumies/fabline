@@ -58,3 +58,5 @@ motion-model receiver intercepts.
 - Bouncing-target delayed report 0195: boundary bounce; report includes target
   velocity; lead 1.00 vs stale 0.00/naive 0.00; velocity is needed after the
   turn.
+- Learned bouncing receiver 0196: BC 1.00, slightly faster than the teacher;
+  saturated baseline.

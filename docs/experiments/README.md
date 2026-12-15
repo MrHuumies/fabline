@@ -353,5 +353,7 @@ The current frozen benchmark is documented separately in
 
 - [0195 — Bouncing-target delayed report](0195-drone-bouncing-report/summary.md) — reported velocity needed after bounce; lead 1.00 vs stale 0.00; no freeze.
 
+- [0196 — Learned bouncing-target receiver](0196-drone-bouncing-report-bc/summary.md) — BC 1.00, slightly faster than teacher; saturated baseline; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

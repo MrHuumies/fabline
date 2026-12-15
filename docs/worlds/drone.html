@@ -350,6 +350,11 @@
                 <td>Does reported velocity matter after a boundary bounce?</td>
                 <td><span class="good">Lead 1.00</span>; stale 0.00; naive 0.00.</td>
               </tr>
+              <tr>
+                <td><strong>Learned bouncing receiver</strong></td>
+                <td>Can a policy learn the delayed turn?</td>
+                <td>BC 1.00, slightly faster than teacher; <span class="good">saturated</span>.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -495,8 +500,9 @@
               delay 90 reaches DAgger 0.80/0.50 at delays 60/90, beating the lead;
               its pre-registered H1 was mis-specified. A bouncing-target report
               includes velocity, and the lead succeeds 1.00 while a stale-velocity
-              receiver fails 0.00. Learned reporters, a learned bouncing receiver,
-              assignment, and collision are still open.
+              receiver fails 0.00; the learned bouncing receiver saturates at BC
+              1.00. Learned reporters, a harder turning-point variant, assignment,
+              and collision are still open.
             </p>
           </div>
         </div>

@@ -1,11 +1,11 @@
 # ADR 0079 — Add a bouncing-target delayed report task
 
-- **Status:** accepted; experimental task-layer turning-point contract; no
-  benchmark freeze
+- **Status:** accepted; experimental task-layer turning-point contract; learned
+  receiver saturated (0196); no benchmark freeze
 - **Date:** 2026-12-14
 - **Related:** RFC 0048, ADR 0078,
   [world card](../worlds/drone.md),
-  [task card](../tasks/drone-bouncing-report.md), experiment 0195
+  [task card](../tasks/drone-bouncing-report.md), experiments 0195–0196
 
 ## Context
 
@@ -39,8 +39,9 @@ state. The report and its velocity payload are task-layer content.
 - Removing obstacles isolates the turn; controller normalization is required.
 - This is one speed, one bounce, one delay. It is not a general turning-point or
   delay result.
-- A learned bouncing receiver requires a separate pre-registration.
-- No benchmark freeze.
+- A 31-feature feed-forward receiver (0196) reaches BC 1.00 / 10.4664 / 343.3,
+  slightly faster than the teacher; BC saturates.
+- No learned reporter; no benchmark freeze.
 
 ## Alternatives
 

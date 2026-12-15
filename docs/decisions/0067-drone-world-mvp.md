@@ -42,8 +42,9 @@ noisy partial-coordinate report (0187, ADR 0077), the negative feed-forward
 noisy receiver (0188), the positive fixed-window GRU noisy receiver (0189), and
 the moving-target delayed report (0190, RFC 0048/ADR 0078), its saturated learned
 receiver (0191), the flat delay sweep (0192), the fast delay-sensitive regime
-(0193), the mixed learned long-delay receiver (0194), and the bouncing-target
-delayed report (0195, ADR 0079). A renderer is not part of this ADR.
+(0193), the mixed learned long-delay receiver (0194), the bouncing-target
+delayed report (0195, ADR 0079), and its saturated learned receiver (0196). A
+renderer is not part of this ADR.
 
 ## Consequences
 

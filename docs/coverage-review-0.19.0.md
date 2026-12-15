@@ -95,10 +95,11 @@
 > 0.60/0.45; H1 in 0194 was mis-specified, so that run is formally mixed. The
 > bouncing-target delayed report (0195) adds a boundary turn and a reported
 > velocity: lead 1.00 vs stale 0.00/naive 0.00; the reported velocity is needed
-> after the turn. The reporter remains scripted. There is no learned reporter,
-> assignment, or collision. A learned bouncing receiver, a corrected-gate
-> rerun, or a learned reporter with cost is the next step before a benchmark. A
-> proper actor-critic at a much larger budget remains a separate decision.
+> after the turn. Its learned receiver (0196) saturates at BC 1.00. The reporter
+> remains scripted. There is no learned reporter, assignment, or collision. A
+> turning-point sweep, a no-velocity history receiver, or a learned reporter
+> with cost is the next step before a benchmark. A proper actor-critic at a much
+> larger budget remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
 
