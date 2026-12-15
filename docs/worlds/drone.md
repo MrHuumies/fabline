@@ -26,8 +26,8 @@
   crossing-swap separation task (0207) + learned separation baseline (0208) +
   geometry-shift robustness (0209) + geometry-coverage DAgger recovery (0210) +
   factored local-observation separation policy (0211) + local-policy geometry
-  robustness (0212) + local sensor-range sweep and transfer (0213); no
-  benchmark; renderer pending
+  robustness (0212) + local sensor-range sweep and transfer (0213) +
+  range-augmented local DAgger (0214); no benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -293,7 +293,11 @@ control 0.55/0.40 on edge lanes. All ten 0212 gates pass; replay exact. The
 0213 sensor-range sweep shows retrained local DAgger succeeds (0.95–1.00 / 0
 violations) at every range 20–100, while the range-60 policy transfers badly:
 0.00 / 1.00 violations at range 20, 0.90 / 0.10 at 40, 0.95 at 60, 0.35 at
-80/100. All eight 0213 gates pass; replay exact. See
+80/100. All eight 0213 gates pass; replay exact. The 0214 range-augmented
+local DAgger trains one policy across all five masks and reaches 1.00 task
+success / 0 violations / min sep 9.87–10.16 at every mask, while the range-60
+control transfers at 0.00 (range 20) and 0.20 (80/100). All nine 0214 gates
+pass; replay exact. See
 [`tasks/drone-crossing-swap.md`](../tasks/drone-crossing-swap.md).
 
 ## CLI
@@ -349,6 +353,7 @@ violations) at every range 20–100, while the range-60 policy transfers badly:
 .venv/bin/python -m fabline drone-crossing-swap-local-bc --out results/drone-crossing-swap-local-bc
 .venv/bin/python -m fabline drone-crossing-swap-local-robustness --out results/drone-crossing-swap-local-robustness
 .venv/bin/python -m fabline drone-crossing-swap-sensor-sweep --out results/drone-crossing-swap-sensor-sweep
+.venv/bin/python -m fabline drone-crossing-swap-range-augmented --out results/drone-crossing-swap-range-augmented
 ```
 
 ## Planned tasks
@@ -400,10 +405,11 @@ violations) at every range 20–100, while the range-60 policy transfers badly:
 45. factored local-observation separation policy — local BC 0.65 → DAgger 0.90/0 violations/min sep 9.77 (0211);
 46. local-policy geometry robustness — 0.85–1.00/0 violations across six variants without coverage training (0212);
 47. sensor-range sweep/transfer — retrained 0.95–1.00 at 20–100; range-60 transfer fails at 20 and slows at 80/100 (0213);
-48. range-augmented local training, separation-threshold/corridor/formation variant, or canonical collision physics with RFC;
-49. actuator-delay task, sensor-noise contract;
-50. offline flight-log control;
-51. next-state/world model.
+48. range-augmented local DAgger — one policy 1.00/0 violations at all masks 20–100 (0214);
+49. combined geometry+range augmentation, separation-threshold/corridor/formation variant, or canonical collision physics with RFC;
+50. actuator-delay task, sensor-noise contract;
+51. offline flight-log control;
+52. next-state/world model.
 
 ## Non-goals
 
@@ -512,6 +518,8 @@ violations) at every range 20–100, while the range-60 policy transfers badly:
   and no coverage training, vs centralized control 0.55/0.40 on edge lanes.
   The 0213 sensor sweep shows retrained local DAgger 0.95–1.00 / 0 violations
   at ranges 20–100, but range-60 transfer fails at range 20 (0.00 / 1.00
-  violations) and drops to 0.35 at 80/100.
+  violations) and drops to 0.35 at 80/100. Range-augmented local DAgger (0214)
+  trains one policy across masks 20–100 and reaches 1.00 / 0 violations at
+  every mask (min sep 9.87–10.16).
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

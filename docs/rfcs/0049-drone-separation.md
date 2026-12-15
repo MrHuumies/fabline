@@ -67,6 +67,9 @@ before any learned policy or canonical collision mechanic is considered.
 - Local sensor-range sweep 0213: retrained local DAgger 0.95–1.00 / 0
   violations at ranges 20–100; range-60 transfer gives 0.00 / 1.00 violations
   at range 20 and 0.35 at 80/100.
+- Range-augmented local DAgger 0214: one policy trained across masks 20–100
+  reaches 1.00 / 0 violations at every mask; range-60 control transfers poorly
+  (0.00 at 20, 0.20 at 80/100).
 - If the scripted audit fails, do not add a learned baseline to it.
 
 ## Kill or rescope if

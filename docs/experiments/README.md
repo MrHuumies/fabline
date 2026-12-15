@@ -389,5 +389,7 @@ The current frozen benchmark is documented separately in
 
 - [0213 — Local sensor-range sweep and transfer](0213-drone-crossing-swap-sensor-sweep/summary.md) — retrained local DAgger 0.95–1.00 / 0 violations at ranges 20–100; range-60 transfer 0.00 at 20 and 0.35 at 80/100; all gates pass; no freeze.
 
+- [0214 — Range-augmented local separation training](0214-drone-crossing-swap-range-augmented/summary.md) — one augmented local DAgger 1.00 / 0 violations at every mask 20–100 vs range-60 control 0.00 at 20 and 0.20 at 80/100; all gates pass; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
