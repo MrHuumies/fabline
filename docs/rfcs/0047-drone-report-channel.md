@@ -78,6 +78,10 @@ state, and not a general communication model.
     target position via scout state at fixed report range; leak-free 3-feature
     net falls 8.1126 at noise ≤1 to 7.1115 at noise 10 (below always-state
     7.4126).
+  - Threshold sweep (0205) finds no single threshold across noise: t=0.3
+    matches oracle at noise 0, t=0.05 beats always-state at noise 10–12;
+    16-seed validation calibration helps high noise but loses 0.70 net at
+    noise 1–2.
   - Delay is now tested with motion; a static delayed exact x is still exact.
 
 Kill or rescope if:

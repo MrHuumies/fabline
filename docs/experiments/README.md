@@ -371,5 +371,7 @@ The current frozen benchmark is documented separately in
 
 - [0204 — Geometry-leak audit and leak-free noisy report precision](0204-drone-noisy-report-precision-leak-sweep/summary.md) — full view leaks target position via scout state; leak-free net falls 8.1126 → 6.9112 and loses to always-state at noise 10; all gates pass; no freeze.
 
+- [0205 — Leak-free report-precision threshold sweep and calibration](0205-drone-leak-free-threshold-sweep/summary.md) — no single threshold spans noise; validation calibration helps high noise but loses 0.70 net at noise 1–2; all gates pass; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

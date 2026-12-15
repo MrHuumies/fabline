@@ -78,3 +78,6 @@ motion-model receiver intercepts.
 - Geometry-leak audit + leak-free noise sweep 0204: full view leaks target
   position via scout state; leak-free net 8.1126 at noise 1 → 7.1115 at noise
   10 (below always-state 7.4126); all gates pass.
+- Leak-free threshold sweep + calibration audit 0205: no single threshold spans
+  noise; t=0.3 matches oracle at noise 0, t=0.05 beats always-state at noise
+  10–12; 16-seed validation calibration mixed; all gates pass.

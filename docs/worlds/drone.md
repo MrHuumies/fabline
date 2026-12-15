@@ -21,7 +21,8 @@
   learned receiver mixed (0199) + dense-speed learned receiver positive (0200) +
   bouncing delay × speed grid (0201) + cost-aware report precision (0202) +
   noisy partial-observation report precision (0203) + geometry-leak audit and
-  leak-free noise sweep (0204); no benchmark; renderer pending
+  leak-free noise sweep (0204) + leak-free threshold sweep and calibration
+  audit (0205); no benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -242,7 +243,12 @@ shows the 25-feature view leaks target position via scout state at fixed report
 range: at noise 10.0 both full and scout-only (no target x/y) score 8.3126,
 while the leak-free 3-feature view scores 7.1115 (success 0.90), below
 always-state. Leak-free net falls from 8.1126 at noise ≤1.0 to 6.9112 at noise
-12.0 (success 1.00 → 0.85). All twelve 0204 gates pass. See
+12.0 (success 1.00 → 0.85). All twelve 0204 gates pass. The 0205 threshold
+sweep finds no single threshold spans noise: at noise 0 threshold 0.3 matches
+oracle 8.4126 / success 1.00 while 0.05 is 7.9126; at noise 12 threshold 0.05
+is 7.5121 / success 0.95 while 0.3 is 7.0112. Validation calibration on 16
+seeds helps high noise (+0.40/+0.60 over fixed 0.20) but loses 0.70 net at
+noise 1–2; all twelve 0205 gates pass. See
 [`tasks/drone-noisy-report-precision.md`](../tasks/drone-noisy-report-precision.md).
 
 ## CLI
@@ -289,6 +295,7 @@ always-state. Leak-free net falls from 8.1126 at noise ≤1.0 to 6.9112 at noise
 .venv/bin/python -m fabline drone-report-precision --out results/drone-report-precision
 .venv/bin/python -m fabline drone-noisy-report-precision --out results/drone-noisy-report-precision
 .venv/bin/python -m fabline drone-noisy-report-precision-sweep --out results/drone-noisy-report-precision-sweep
+.venv/bin/python -m fabline drone-noisy-report-precision-threshold-sweep --out results/drone-noisy-report-precision-threshold-sweep
 ```
 
 ## Planned tasks
@@ -330,11 +337,12 @@ always-state. Leak-free net falls from 8.1126 at noise ≤1.0 to 6.9112 at noise
 35. cost-aware report precision — learned reporter matches oracle; net 8.3665 vs 7.3665 (0202);
 36. noisy partial-observation report precision — learned net 8.3126 vs always-state 7.4126 (0203);
 37. geometry-leak audit + leak-free noise sweep — full view leaks via scout state; leak-free advantage lost at noise 10 (0204);
-38. history-based reporter, phase-aware observation, or turning-point sweep;
-39. drone-drone collision or formation with RFC;
-40. actuator-delay task, sensor-noise contract;
-41. offline flight-log control;
-42. next-state/world model.
+38. leak-free threshold sweep + calibration — no single threshold spans noise; 16-seed calibration mixed (0205);
+39. noise-conditioned threshold, calibrated probabilities, history-based reporter, phase-aware observation, or turning-point sweep;
+40. drone-drone collision or formation with RFC;
+41. actuator-delay task, sensor-noise contract;
+42. offline flight-log control;
+43. next-state/world model.
 
 ## Non-goals
 
@@ -419,6 +427,9 @@ always-state. Leak-free net falls from 8.1126 at noise ≤1.0 to 6.9112 at noise
   always-state 7.4126 vs oracle 8.4126 (0203). The 0204 audit finds the full
   25-feature view leaks target position via scout state; the leak-free
   3-feature view falls from net 8.1126 at noise ≤1.0 to 7.1115 at noise 10.0
-  (below always-state 7.4126) and 6.9112 at noise 12.0.
+  (below always-state 7.4126) and 6.9112 at noise 12.0. The 0205 threshold
+  sweep finds no single threshold spans noise (t=0.3 matches oracle at noise 0;
+  t=0.05 beats always-state at noise 10–12) and 16-seed validation calibration
+  is mixed (helps high noise, loses 0.70 net at noise 1–2).
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

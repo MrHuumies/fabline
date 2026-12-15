@@ -67,7 +67,7 @@ Architecture decision records. New behavior or scope changes need an ADR.
 - [0064 — Local-view shared repair bay Phase 2a](0064-shared-local-views.md) — accepted; 0159 audit positive; no freeze.
 - [0065 — Per-crew report channel Phase 2c](0065-shared-report-channel.md) — accepted; 0163 audit positive; no freeze.
 - [0066 — Close the shared-bay method line](0066-close-shared-bay-line.md) — accepted; diagnostic; no freeze; no further head variants.
-- [0067 — Accept the 2D drone world MVP](0067-drone-world-mvp.md) — accepted; deterministic core + first tasks (0165–0204); no benchmark freeze.
+- [0067 — Accept the 2D drone world MVP](0067-drone-world-mvp.md) — accepted; deterministic core + first tasks (0165–0205); no benchmark freeze.
 - [0068 — Add the blocked-waypoint drone task](0068-drone-blocked-waypoint.md) — accepted; sensing-dependent layout (0168); BC/DAgger saturated (0169); no benchmark freeze.
 - [0069 — Add the offset-gap drone task](0069-drone-gap-waypoint.md) — accepted; spatial task (0170); limited-data BC 0.60 → DAgger 1.00 (0171); no benchmark freeze.
 - [0070 — Add the target-search drone task](0070-drone-target-search.md) — accepted; target hidden beyond 30 units (0172); no benchmark freeze.
@@ -83,3 +83,4 @@ Architecture decision records. New behavior or scope changes need an ADR.
 - [0080 — Add a cost-aware report-precision task](0080-drone-report-precision.md) — accepted; position cost 1 vs state cost 3; oracle/learned net 8.3665 vs always-state 7.3665; all gates pass (0202); no benchmark freeze.
 - [0081 — Add a noisy partial-observation report-precision task](0081-drone-noisy-report-precision.md) — accepted; ±1.0 position-only decision noise; learned net 8.3126 vs always-state 7.4126 vs oracle 8.4126; all gates pass (0203); geometry-leak caveat (0204); no benchmark freeze.
 - [0082 — Audit the noisy-report observation leak and sweep noise](0082-drone-noisy-report-leak-sweep.md) — accepted; full 25-feature view leaks target position via scout state; leak-free net 8.1126 at noise 1 → 7.1115 at noise 10 (below always-state 7.4126); all gates pass (0204); no benchmark freeze.
+- [0083 — Sweep leak-free precision thresholds and audit validation calibration](0083-drone-leak-free-threshold-sweep.md) — accepted; no single threshold spans noise (t=0.3 oracle at noise 0, t=0.05 beats always-state at noise 12); 16-seed validation calibration helps high noise but loses 0.70 net at noise 1–2; all gates pass (0205); no benchmark freeze.

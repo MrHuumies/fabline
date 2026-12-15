@@ -431,6 +431,11 @@ from fabline.harness.drone_report_precision_noise import (
     run_drone_report_precision_noise,
     write_drone_report_precision_noise_report,
 )
+from fabline.harness.drone_report_precision_threshold_sweep import (
+    DroneReportPrecisionThresholdSweepConfig,
+    run_drone_report_precision_threshold_sweep,
+    write_drone_report_precision_threshold_sweep_report,
+)
 from fabline.harness.drone_search import (
     DroneSearchConfig,
     run_drone_search,
@@ -2042,6 +2047,93 @@ def cmd_drone_noisy_report_precision_sweep(
                         "learned"
                     ].items()
                 },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_noisy_report_precision_threshold_sweep(
+    args: argparse.Namespace,
+) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    validation_seeds = tuple(
+        int(value) for value in args.validation_seeds.split(",")
+    )
+    starts = tuple(
+        float(value) for value in args.starts.split(",")
+    )
+    noise_bounds = tuple(
+        float(value) for value in args.noise_bounds.split(",")
+    )
+    thresholds = tuple(
+        float(value) for value in args.thresholds.split(",")
+    )
+    calibration_low_noise = tuple(
+        float(value)
+        for value in args.calibration_low_noise.split(",")
+    )
+    calibration_high_noise = tuple(
+        float(value)
+        for value in args.calibration_high_noise.split(",")
+    )
+    cfg = DroneReportPrecisionThresholdSweepConfig(
+        seeds=seeds,
+        validation_seeds=validation_seeds,
+        starts=starts,
+        noise_bounds=noise_bounds,
+        thresholds=thresholds,
+        fixed_threshold=args.fixed_threshold,
+        low_noise_threshold=args.low_noise_threshold,
+        high_noise_threshold=args.high_noise_threshold,
+        low_noise_reference=args.low_noise_reference,
+        boundary_high_noise=args.boundary_high_noise,
+        calibration_low_noise=calibration_low_noise,
+        calibration_high_noise=calibration_high_noise,
+        train_episodes=args.train_episodes,
+        train_seed_start=args.train_seed_start,
+        hidden=args.hidden,
+        max_iter=args.max_iter,
+        speed=args.speed,
+        report_delay=args.report_delay,
+        max_steps=args.max_steps,
+        kp=args.kp,
+    )
+    report = run_drone_report_precision_threshold_sweep(cfg)
+    path = write_drone_report_precision_threshold_sweep_report(
+        args.out, report
+    )
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "baselines": {
+                    name: {
+                        "score": row["mean_score"],
+                        "success": row["success_rate"],
+                        "cost": row["report_cost"],
+                    }
+                    for name, row in report["baselines"].items()
+                },
+                "calibration": [
+                    {
+                        "noise": cell["noise"],
+                        "threshold": cell["calibration"][
+                            "selected_threshold"
+                        ],
+                        "score": cell["calibration"]["test"][
+                            "mean_score"
+                        ],
+                        "success": cell["calibration"]["test"][
+                            "success_rate"
+                        ],
+                    }
+                    for cell in report["sweep"]
+                ],
             },
             indent=2,
             sort_keys=True,
@@ -9463,6 +9555,95 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_noisy_report_precision_sweep.set_defaults(
         func=cmd_drone_noisy_report_precision_sweep
+    )
+
+    drone_noisy_report_precision_threshold_sweep = (
+        subparsers.add_parser(
+            "drone-noisy-report-precision-threshold-sweep",
+            help="run the leak-free threshold sweep and calibration audit",
+        )
+    )
+    drone_noisy_report_precision_threshold_sweep.add_argument(
+        "--out",
+        type=str,
+        default="results/drone-noisy-report-precision-threshold-sweep",
+    )
+    drone_noisy_report_precision_threshold_sweep.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(110150, 110170)),
+    )
+    drone_noisy_report_precision_threshold_sweep.add_argument(
+        "--validation-seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(32000, 32016)),
+    )
+    drone_noisy_report_precision_threshold_sweep.add_argument(
+        "--starts",
+        type=str,
+        default="60,96,98,99",
+    )
+    drone_noisy_report_precision_threshold_sweep.add_argument(
+        "--noise-bounds",
+        type=str,
+        default="0,1,2,5,7,10,12",
+    )
+    drone_noisy_report_precision_threshold_sweep.add_argument(
+        "--thresholds",
+        type=str,
+        default="0.05,0.1,0.2,0.3,0.5,0.7",
+    )
+    drone_noisy_report_precision_threshold_sweep.add_argument(
+        "--fixed-threshold", type=float, default=0.20
+    )
+    drone_noisy_report_precision_threshold_sweep.add_argument(
+        "--low-noise-threshold", type=float, default=0.30
+    )
+    drone_noisy_report_precision_threshold_sweep.add_argument(
+        "--high-noise-threshold", type=float, default=0.05
+    )
+    drone_noisy_report_precision_threshold_sweep.add_argument(
+        "--low-noise-reference", type=float, default=0.0
+    )
+    drone_noisy_report_precision_threshold_sweep.add_argument(
+        "--boundary-high-noise", type=float, default=12.0
+    )
+    drone_noisy_report_precision_threshold_sweep.add_argument(
+        "--calibration-low-noise",
+        type=str,
+        default="1,2",
+    )
+    drone_noisy_report_precision_threshold_sweep.add_argument(
+        "--calibration-high-noise",
+        type=str,
+        default="10,12",
+    )
+    drone_noisy_report_precision_threshold_sweep.add_argument(
+        "--train-episodes", type=int, default=40
+    )
+    drone_noisy_report_precision_threshold_sweep.add_argument(
+        "--train-seed-start", type=int, default=31_000
+    )
+    drone_noisy_report_precision_threshold_sweep.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_noisy_report_precision_threshold_sweep.add_argument(
+        "--max-iter", type=int, default=300
+    )
+    drone_noisy_report_precision_threshold_sweep.add_argument(
+        "--speed", type=float, default=0.6
+    )
+    drone_noisy_report_precision_threshold_sweep.add_argument(
+        "--report-delay", type=int, default=30
+    )
+    drone_noisy_report_precision_threshold_sweep.add_argument(
+        "--max-steps", type=int, default=800
+    )
+    drone_noisy_report_precision_threshold_sweep.add_argument(
+        "--kp", type=float, default=1.0
+    )
+    drone_noisy_report_precision_threshold_sweep.set_defaults(
+        func=cmd_drone_noisy_report_precision_threshold_sweep
     )
 
     drone_noisy_partial_report = subparsers.add_parser(

@@ -395,6 +395,11 @@
                 <td>Does noisy precision survive without scout-state geometry?</td>
                 <td><strong>Leak found</strong>: full 8.3126 = scout-only; leak-free 7.1115 at noise 10 (below always-state 7.4126).</td>
               </tr>
+              <tr>
+                <td><strong>Threshold sweep</strong></td>
+                <td>Does one threshold span all noise levels?</td>
+                <td><strong>No</strong>: t=0.3 matches oracle at noise 0; t=0.05 beats always-state at noise 10–12; 16-seed calibration mixed.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -554,9 +559,11 @@
               learned reporter scores 8.3126 vs always-state 7.4126 and oracle
               8.4126. The 0204 audit finds the full view leaks target position
               via scout state; the leak-free 3-feature view falls from 8.1126 at
-              noise 1.0 to 7.1115 at noise 10.0 (below always-state 7.4126).
-              A history-based reporter, phase-aware observation, assignment, and
-              collision are still open.
+              noise 1.0 to 7.1115 at noise 10.0 (below always-state 7.4126). The
+              0205 threshold sweep finds no single threshold spans noise; 16-seed
+              validation calibration helps high noise but loses 0.70 net at noise
+              1–2. A noise-conditioned threshold, history-based reporter,
+              phase-aware observation, assignment, and collision are still open.
             </p>
           </div>
         </div>

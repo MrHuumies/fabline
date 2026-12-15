@@ -125,8 +125,10 @@ hash `6fcd095422d0f1c477815942bb73087b932ca780d87bda40d48bc0f68267221f`.
 
 ## Next
 
-1. A history-based reporter (frame stack or GRU) on the leak-free view.
-2. A calibrated threshold or cost-ratio sweep under noise.
+1. Threshold sweep + validation-calibration audit is 0205: no single threshold
+   spans noise; 16-seed calibration is mixed.
+2. A history-based reporter (frame stack or GRU) or cost-ratio sweep on the
+   leak-free view.
 3. A phase-aware observation or turning-point sweep.
 4. Do not tune noise bounds, audit noise, threshold, starts, costs, speed,
    delay, classifier size, teacher episodes, observation views, controller

@@ -112,10 +112,14 @@
 > 7.4126 vs oracle 8.4126. The 0204 audit finds the full 25-feature view leaks
 > target position via scout state at fixed report range; the leak-free
 > 3-feature view falls from net 8.1126 at noise 1.0 to 7.1115 at noise 10.0
-> (below always-state 7.4126) and 6.9112 at noise 12.0. There is no learned
-> assignment or collision. A history-based reporter, phase-aware observation,
-> or turning-point sweep is the next step before a benchmark. A proper
-> actor-critic at a much larger budget remains a separate decision.
+> (below always-state 7.4126) and 6.9112 at noise 12.0. The 0205 threshold
+> sweep finds no single threshold spans noise: t=0.3 matches oracle at noise 0,
+> while t=0.05 beats always-state at noise 10–12; 16-seed validation
+> calibration helps high noise but loses 0.70 net at noise 1–2. There is no
+> learned assignment or collision. A noise-conditioned threshold, history-based
+> reporter, phase-aware observation, or turning-point sweep is the next step
+> before a benchmark. A proper actor-critic at a much larger budget remains a
+> separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
 
