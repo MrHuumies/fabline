@@ -64,6 +64,9 @@ before any learned policy or canonical collision mechanic is considered.
 - Factored local geometry robustness 0212: trained on default only, local
   DAgger reaches 0.85–1.00 across all six variants with 0 violations and min
   sep ≥8.72; centralized default control 0.55/0.40 on boundary lanes.
+- Local sensor-range sweep 0213: retrained local DAgger 0.95–1.00 / 0
+  violations at ranges 20–100; range-60 transfer gives 0.00 / 1.00 violations
+  at range 20 and 0.35 at 80/100.
 - If the scripted audit fails, do not add a learned baseline to it.
 
 ## Kill or rescope if

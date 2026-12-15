@@ -26,7 +26,8 @@
   crossing-swap separation task (0207) + learned separation baseline (0208) +
   geometry-shift robustness (0209) + geometry-coverage DAgger recovery (0210) +
   factored local-observation separation policy (0211) + local-policy geometry
-  robustness (0212); no benchmark; renderer pending
+  robustness (0212) + local sensor-range sweep and transfer (0213); no
+  benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -288,7 +289,11 @@ vs teacher 1.00 / 0 / 9.94 / 10.4491. All eleven 0211 gates pass; replay exact.
 The 0212 local-policy geometry audit shows default-trained local DAgger
 generalizes without coverage training: 0.90 default, 0.95 narrow, 0.90/0.85
 edge lanes, 1.00 wide/far, all 0 violations and min sep ≥8.72, vs centralized
-control 0.55/0.40 on edge lanes. All ten 0212 gates pass; replay exact. See
+control 0.55/0.40 on edge lanes. All ten 0212 gates pass; replay exact. The
+0213 sensor-range sweep shows retrained local DAgger succeeds (0.95–1.00 / 0
+violations) at every range 20–100, while the range-60 policy transfers badly:
+0.00 / 1.00 violations at range 20, 0.90 / 0.10 at 40, 0.95 at 60, 0.35 at
+80/100. All eight 0213 gates pass; replay exact. See
 [`tasks/drone-crossing-swap.md`](../tasks/drone-crossing-swap.md).
 
 ## CLI
@@ -343,6 +348,7 @@ control 0.55/0.40 on edge lanes. All ten 0212 gates pass; replay exact. See
 .venv/bin/python -m fabline drone-crossing-swap-coverage --out results/drone-crossing-swap-coverage
 .venv/bin/python -m fabline drone-crossing-swap-local-bc --out results/drone-crossing-swap-local-bc
 .venv/bin/python -m fabline drone-crossing-swap-local-robustness --out results/drone-crossing-swap-local-robustness
+.venv/bin/python -m fabline drone-crossing-swap-sensor-sweep --out results/drone-crossing-swap-sensor-sweep
 ```
 
 ## Planned tasks
@@ -393,10 +399,11 @@ control 0.55/0.40 on edge lanes. All ten 0212 gates pass; replay exact. See
 44. geometry-coverage DAgger recovery — 1.00/0 violations on all six variants; coverage BC 0.10–0.35 (0210);
 45. factored local-observation separation policy — local BC 0.65 → DAgger 0.90/0 violations/min sep 9.77 (0211);
 46. local-policy geometry robustness — 0.85–1.00/0 violations across six variants without coverage training (0212);
-47. sensor-range sweep, separation-threshold/corridor/formation variant, or canonical collision physics with RFC;
-48. actuator-delay task, sensor-noise contract;
-49. offline flight-log control;
-50. next-state/world model.
+47. sensor-range sweep/transfer — retrained 0.95–1.00 at 20–100; range-60 transfer fails at 20 and slows at 80/100 (0213);
+48. range-augmented local training, separation-threshold/corridor/formation variant, or canonical collision physics with RFC;
+49. actuator-delay task, sensor-noise contract;
+50. offline flight-log control;
+51. next-state/world model.
 
 ## Non-goals
 
@@ -503,5 +510,8 @@ control 0.55/0.40 on edge lanes. All ten 0212 gates pass; replay exact. See
   violations and local DAgger 0.90 / 0 violations / min sep 9.77; its 0212
   geometry audit reaches 0.85–1.00 across all six variants with 0 violations
   and no coverage training, vs centralized control 0.55/0.40 on edge lanes.
+  The 0213 sensor sweep shows retrained local DAgger 0.95–1.00 / 0 violations
+  at ranges 20–100, but range-60 transfer fails at range 20 (0.00 / 1.00
+  violations) and drops to 0.35 at 80/100.
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

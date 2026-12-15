@@ -331,6 +331,11 @@ from fabline.harness.drone_crossing_swap_robustness import (
     run_drone_crossing_swap_robustness,
     write_drone_crossing_swap_robustness_report,
 )
+from fabline.harness.drone_crossing_swap_sensor_sweep import (
+    DroneCrossingSwapSensorSweepConfig,
+    run_drone_crossing_swap_sensor_sweep,
+    write_drone_crossing_swap_sensor_sweep_report,
+)
 from fabline.harness.drone_gap import (
     DroneGapConfig,
     run_drone_gap,
@@ -2911,6 +2916,69 @@ def cmd_drone_crossing_swap_local_robustness(
                         ]["min_min_separation"],
                     }
                     for variant in report["variants"]
+                ],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_crossing_swap_sensor_sweep(
+    args: argparse.Namespace,
+) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    sensor_ranges = tuple(
+        float(value) for value in args.sensor_ranges.split(",")
+    )
+    cfg = DroneCrossingSwapSensorSweepConfig(
+        eval_seeds=seeds,
+        sensor_ranges=sensor_ranges,
+        transfer_source_range=args.transfer_source_range,
+        train_episodes=args.train_episodes,
+        dagger_rounds=args.dagger_rounds,
+        dagger_episodes=args.dagger_episodes,
+        train_seed_start=args.train_seed_start,
+        hidden=args.hidden,
+        max_iter=args.max_iter,
+    )
+    report = run_drone_crossing_swap_sensor_sweep(cfg)
+    path = write_drone_crossing_swap_sensor_sweep_report(
+        args.out, report
+    )
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "sweep": [
+                    {
+                        "sensor_range": item["sensor_range"],
+                        "bc": item["results"]["local_bc"][
+                            "success_rate"
+                        ],
+                        "dagger": item["results"]["local_dagger"][
+                            "success_rate"
+                        ],
+                        "violations": item["results"][
+                            "local_dagger"
+                        ]["violation_rate"],
+                    }
+                    for item in report["sweep"]
+                ],
+                "transfer": [
+                    {
+                        "eval_sensor_range": item[
+                            "eval_sensor_range"
+                        ],
+                        "success": item["results"]["success_rate"],
+                        "violations": item["results"][
+                            "violation_rate"
+                        ],
+                    }
+                    for item in report["transfer"]
                 ],
             },
             indent=2,
@@ -10413,6 +10481,53 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_crossing_swap_local_robustness.set_defaults(
         func=cmd_drone_crossing_swap_local_robustness
+    )
+
+    drone_crossing_swap_sensor_sweep = subparsers.add_parser(
+        "drone-crossing-swap-sensor-sweep",
+        help=(
+            "run local sensor-range sweep and transfer on "
+            "crossing-swap"
+        ),
+    )
+    drone_crossing_swap_sensor_sweep.add_argument(
+        "--out",
+        type=str,
+        default="results/drone-crossing-swap-sensor-sweep",
+    )
+    drone_crossing_swap_sensor_sweep.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(140150, 140170)),
+    )
+    drone_crossing_swap_sensor_sweep.add_argument(
+        "--sensor-ranges",
+        type=str,
+        default="20,40,60,80,100",
+    )
+    drone_crossing_swap_sensor_sweep.add_argument(
+        "--transfer-source-range", type=float, default=60.0
+    )
+    drone_crossing_swap_sensor_sweep.add_argument(
+        "--train-episodes", type=int, default=20
+    )
+    drone_crossing_swap_sensor_sweep.add_argument(
+        "--dagger-rounds", type=int, default=2
+    )
+    drone_crossing_swap_sensor_sweep.add_argument(
+        "--dagger-episodes", type=int, default=20
+    )
+    drone_crossing_swap_sensor_sweep.add_argument(
+        "--train-seed-start", type=int, default=31_000
+    )
+    drone_crossing_swap_sensor_sweep.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_crossing_swap_sensor_sweep.add_argument(
+        "--max-iter", type=int, default=300
+    )
+    drone_crossing_swap_sensor_sweep.set_defaults(
+        func=cmd_drone_crossing_swap_sensor_sweep
     )
 
     drone_noisy_partial_report = subparsers.add_parser(
