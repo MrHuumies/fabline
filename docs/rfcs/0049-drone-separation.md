@@ -55,6 +55,9 @@ before any learned policy or canonical collision mechanic is considered.
 - Geometry-shift robustness 0209: DAgger generalizes to interior shifts
   (0.90 success, 0 violations) but drops to 0.55/0.40 on boundary lanes while
   preserving safety; teacher 1.00 on all variants.
+- Geometry-coverage DAgger 0210: training across all six variants reaches 1.00
+  task success / 0 violations on every variant (min sep 8.85–10.25), while
+  coverage BC remains 0.10–0.35.
 - If the scripted audit fails, do not add a learned baseline to it.
 
 ## Kill or rescope if

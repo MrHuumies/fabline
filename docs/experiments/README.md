@@ -381,5 +381,7 @@ The current frozen benchmark is documented separately in
 
 - [0209 — Geometry-shift robustness of the learned separation policy](0209-drone-crossing-swap-robustness/summary.md) — DAgger interior shifts 0.90/0 violations; boundary lanes 0.55/0.40 with 0 violations; teacher 1.00 all; all gates pass; no freeze.
 
+- [0210 — Geometry-coverage DAgger for crossing-swap separation](0210-drone-crossing-swap-coverage/summary.md) — coverage DAgger 1.00/0 violations on all six variants vs control 0.55/0.40 boundary; teacher 1.00; all gates pass; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

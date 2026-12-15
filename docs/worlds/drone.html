@@ -420,6 +420,11 @@
                 <td>Does DAgger generalize across lane/start shifts?</td>
                 <td>Interior 0.90 / 0 violations; boundary lanes 0.55/0.40 with 0 violations; teacher 1.00 all.</td>
               </tr>
+              <tr>
+                <td><strong>Coverage recovery</strong></td>
+                <td>Does geometry-coverage DAgger recover boundary lanes?</td>
+                <td><span class="good">1.00 / 0 violations on all six variants</span>; min sep 8.85–10.25; coverage BC 0.10–0.35.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -594,9 +599,11 @@
               Its geometry-shift audit generalizes to interior shifts (0.90,
               0 violations) but degrades near boundary lanes (0.55/0.40,
               still 0 violations); the scripted teacher is 1.00 everywhere.
-              Probability-calibrated policies, history-based reporters,
-              phase-aware observation, assignment, and canonical collision
-              physics remain open.
+              Geometry-coverage DAgger recovers all six variants to 1.00 /
+              0 violations (min sep 8.85–10.25), while coverage BC remains
+              0.10–0.35. Probability-calibrated policies, history-based
+              reporters, phase-aware observation, assignment, and canonical
+              collision physics remain open.
             </p>
           </div>
         </div>

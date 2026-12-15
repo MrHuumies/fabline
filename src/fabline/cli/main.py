@@ -311,6 +311,11 @@ from fabline.harness.drone_crossing_swap_bc import (
     run_drone_crossing_swap_bc,
     write_drone_crossing_swap_bc_report,
 )
+from fabline.harness.drone_crossing_swap_coverage import (
+    DroneCrossingSwapCoverageConfig,
+    run_drone_crossing_swap_coverage,
+    write_drone_crossing_swap_coverage_report,
+)
 from fabline.harness.drone_crossing_swap_robustness import (
     DroneCrossingSwapRobustnessConfig,
     run_drone_crossing_swap_robustness,
@@ -2738,6 +2743,55 @@ def cmd_drone_crossing_swap_robustness(
                         ]["violation_rate"],
                         "dagger_min_separation": variant["results"][
                             "dagger"
+                        ]["min_min_separation"],
+                    }
+                    for variant in report["variants"]
+                ],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_crossing_swap_coverage(
+    args: argparse.Namespace,
+) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    cfg = DroneCrossingSwapCoverageConfig(
+        eval_seeds=seeds,
+        control_episodes=args.control_episodes,
+        coverage_episodes=args.coverage_episodes,
+        train_seed_start=args.train_seed_start,
+        dagger_rounds=args.dagger_rounds,
+        hidden=args.hidden,
+        max_iter=args.max_iter,
+    )
+    report = run_drone_crossing_swap_coverage(cfg)
+    path = write_drone_crossing_swap_coverage_report(
+        args.out, report
+    )
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "variants": [
+                    {
+                        "variant": variant["name"],
+                        "control_dagger": variant["results"][
+                            "control_dagger"
+                        ]["success_rate"],
+                        "coverage_dagger": variant["results"][
+                            "coverage_dagger"
+                        ]["success_rate"],
+                        "coverage_violations": variant["results"][
+                            "coverage_dagger"
+                        ]["violation_rate"],
+                        "coverage_min_separation": variant["results"][
+                            "coverage_dagger"
                         ]["min_min_separation"],
                     }
                     for variant in report["variants"]
@@ -10121,6 +10175,42 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_crossing_swap_robustness.set_defaults(
         func=cmd_drone_crossing_swap_robustness
+    )
+
+    drone_crossing_swap_coverage = subparsers.add_parser(
+        "drone-crossing-swap-coverage",
+        help="run geometry-coverage DAgger for crossing-swap separation",
+    )
+    drone_crossing_swap_coverage.add_argument(
+        "--out",
+        type=str,
+        default="results/drone-crossing-swap-coverage",
+    )
+    drone_crossing_swap_coverage.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(130150, 130170)),
+    )
+    drone_crossing_swap_coverage.add_argument(
+        "--control-episodes", type=int, default=20
+    )
+    drone_crossing_swap_coverage.add_argument(
+        "--coverage-episodes", type=int, default=48
+    )
+    drone_crossing_swap_coverage.add_argument(
+        "--train-seed-start", type=int, default=31_000
+    )
+    drone_crossing_swap_coverage.add_argument(
+        "--dagger-rounds", type=int, default=2
+    )
+    drone_crossing_swap_coverage.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_crossing_swap_coverage.add_argument(
+        "--max-iter", type=int, default=300
+    )
+    drone_crossing_swap_coverage.set_defaults(
+        func=cmd_drone_crossing_swap_coverage
     )
 
     drone_noisy_partial_report = subparsers.add_parser(

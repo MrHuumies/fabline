@@ -99,9 +99,10 @@ Replay: default variant, seed 130150, 1,500 actions (timeout episode), hash
 
 ## Next
 
-1. Edge-lane recovery (lane-coverage/curriculum retraining, larger teacher
-   coverage) or a separation-threshold/corridor variant.
-2. Factored or local-observation separation policies.
+1. Geometry-coverage recovery is 0210: coverage DAgger reaches 1.00 / 0
+   violations on all six variants while control stays 0.55/0.40 on edge lanes.
+2. Separation-threshold/corridor/formation variant or factored/local
+   observation separation policies.
 3. Canonical collision physics only with a separate RFC/ADR.
 4. Do not tune geometry ranges, separation_min, teacher gains, observation
    features, model/DAgger budgets, eval seeds, or task on test.
