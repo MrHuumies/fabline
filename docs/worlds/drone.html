@@ -385,6 +385,11 @@
                 <td>Should the scout pay for velocity?</td>
                 <td><span class="good">Learned = oracle</span> net 8.3665; always-state 7.3665; always-position 0.50.</td>
               </tr>
+              <tr>
+                <td><strong>Noisy report precision</strong></td>
+                <td>Does precision survive noisy position-only sensing?</td>
+                <td><span class="good">Learned 8.3126</span> vs always-state 7.4126; success 1.00; ±1.0 noise.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -538,8 +543,11 @@
               The delay × speed grid keeps lead near 1.00, with only the
               max-speed/max-delay corner at 0.85. The cost-aware precision task lets
               the learned reporter choose position-only vs state and match the
-              oracle, saving 1.0 net score over always-state. Learned reporters on
-              harder observations, a phase-aware observation, assignment, and
+              oracle, saving 1.0 net score over always-state. The noisy
+              partial-observation variant removes velocity and adds ±1.0
+              position noise across pre/post-bounce starts; the cost-aware
+              learned reporter scores 8.3126 vs always-state 7.4126 and oracle
+              8.4126. A noise sweep, phase-aware observation, assignment, and
               collision are still open.
             </p>
           </div>

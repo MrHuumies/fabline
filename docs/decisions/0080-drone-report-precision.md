@@ -48,7 +48,8 @@ World step and canonical state are unchanged; precision/cost are task-layer.
 
 - **Binary send/no-send cost.** Deferred: no-report fails, so sending is always
   optimal.
-- **Noisy scout observations.** Deferred to a follow-up; this task isolates the
-  precision/cost decision.
+- **Noisy scout observations.** Implemented as the separate
+  `world.drone.noisy-report-precision.v1` task (ADR 0081, experiment 0203);
+  this task isolates the precision/cost decision.
 - **Freeze a benchmark now.** Rejected: one saturated reporter rule and one
   start/cost pair, no expected-summary/runner surface.

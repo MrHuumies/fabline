@@ -71,6 +71,9 @@ state, and not a general communication model.
   - Cost-aware report precision (0202) chooses position-only (cost 1) vs
     position+velocity (cost 3); learned reporter matches oracle and beats
     always-state net score (8.3665 vs 7.3665).
+  - Noisy partial-observation report precision (0203) removes direct velocity
+    and adds ±1.0 position noise across pre/post-bounce starts; cost-aware
+    learned net 8.3126 vs always-state 7.4126 vs oracle 8.4126.
   - Delay is now tested with motion; a static delayed exact x is still exact.
 
 Kill or rescope if:

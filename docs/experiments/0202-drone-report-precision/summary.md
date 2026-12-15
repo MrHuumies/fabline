@@ -86,8 +86,9 @@ seed 110150, 348 actions, hash
 
 ## Next
 
-1. Multi-seed/start distribution or noisy scout observations for the reporter.
-2. A report-cost vs precision tradeoff sweep.
+1. Noisy partial-observation report precision is 0203: learned net 8.3126 vs
+   always-state 7.4126 vs oracle 8.4126; all gates pass.
+2. A noise sweep or report-cost vs precision tradeoff sweep.
 3. A phase-aware observation or turning-point sweep.
 4. Do not tune costs, starts, speed, delay, classifier size, teacher episodes,
    observation features, controller gains, seeds, or task on test.

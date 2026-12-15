@@ -421,6 +421,11 @@ from fabline.harness.drone_report_precision import (
     run_drone_report_precision,
     write_drone_report_precision_report,
 )
+from fabline.harness.drone_report_precision_noise import (
+    DroneReportPrecisionNoiseConfig,
+    run_drone_report_precision_noise,
+    write_drone_report_precision_noise_report,
+)
 from fabline.harness.drone_search import (
     DroneSearchConfig,
     run_drone_search,
@@ -1904,6 +1909,55 @@ def cmd_drone_report_precision(args: argparse.Namespace) -> int:
                 "report": str(path),
                 "gates": report["gates"],
                 "positive": report["positive"],
+                "results": {
+                    name: {
+                        "score": row["mean_score"],
+                        "success": row["success_rate"],
+                        "cost": row["report_cost"],
+                    }
+                    for name, row in report["results"].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_noisy_report_precision(
+    args: argparse.Namespace,
+) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    starts = tuple(
+        float(value) for value in args.starts.split(",")
+    )
+    cfg = DroneReportPrecisionNoiseConfig(
+        seeds=seeds,
+        starts=starts,
+        train_episodes=args.train_episodes,
+        train_seed_start=args.train_seed_start,
+        noise_bound=args.noise_bound,
+        threshold=args.threshold,
+        hidden=args.hidden,
+        max_iter=args.max_iter,
+        speed=args.speed,
+        report_delay=args.report_delay,
+        max_steps=args.max_steps,
+        kp=args.kp,
+    )
+    report = run_drone_report_precision_noise(cfg)
+    path = write_drone_report_precision_noise_report(
+        args.out, report
+    )
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "noise_bound": report["config"]["noise_bound"],
+                "threshold": report["config"]["threshold"],
                 "results": {
                     name: {
                         "score": row["mean_score"],
@@ -9219,6 +9273,59 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_report_precision.set_defaults(
         func=cmd_drone_report_precision
+    )
+
+    drone_noisy_report_precision = subparsers.add_parser(
+        "drone-noisy-report-precision",
+        help="run the noisy partial-observation report-precision task",
+    )
+    drone_noisy_report_precision.add_argument(
+        "--out",
+        type=str,
+        default="results/drone-noisy-report-precision",
+    )
+    drone_noisy_report_precision.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(110150, 110170)),
+    )
+    drone_noisy_report_precision.add_argument(
+        "--starts",
+        type=str,
+        default="60,96,98,99",
+    )
+    drone_noisy_report_precision.add_argument(
+        "--train-episodes", type=int, default=40
+    )
+    drone_noisy_report_precision.add_argument(
+        "--train-seed-start", type=int, default=31_000
+    )
+    drone_noisy_report_precision.add_argument(
+        "--noise-bound", type=float, default=1.0
+    )
+    drone_noisy_report_precision.add_argument(
+        "--threshold", type=float, default=0.20
+    )
+    drone_noisy_report_precision.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_noisy_report_precision.add_argument(
+        "--max-iter", type=int, default=300
+    )
+    drone_noisy_report_precision.add_argument(
+        "--speed", type=float, default=0.6
+    )
+    drone_noisy_report_precision.add_argument(
+        "--report-delay", type=int, default=30
+    )
+    drone_noisy_report_precision.add_argument(
+        "--max-steps", type=int, default=800
+    )
+    drone_noisy_report_precision.add_argument(
+        "--kp", type=float, default=1.0
+    )
+    drone_noisy_report_precision.set_defaults(
+        func=cmd_drone_noisy_report_precision
     )
 
     drone_noisy_partial_report = subparsers.add_parser(

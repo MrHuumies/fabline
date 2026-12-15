@@ -19,8 +19,9 @@
   delayed report (0195) + learned bouncing receiver saturated (0196) + bouncing
   speed sweep (0197) + cross-speed learned receiver negative (0198) + multi-speed
   learned receiver mixed (0199) + dense-speed learned receiver positive (0200) +
-  bouncing delay × speed grid (0201) + cost-aware report precision (0202); no
-  benchmark; renderer pending
+  bouncing delay × speed grid (0201) + cost-aware report precision (0202) +
+  noisy partial-observation report precision (0203); no benchmark; renderer
+  pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -229,6 +230,16 @@ learned reporter both reach 1.00 / net 8.3665 / cost 2.00; always-state is
 1.00 / 7.3665 / cost 3.00; always-position is 0.50 / 4.3631. See
 [`tasks/drone-report-precision.md`](../tasks/drone-report-precision.md).
 
+## Fourteenth task — noisy partial-observation report precision (0203)
+
+The reporter makes the same position-only (cost 1) vs state (cost 3) choice
+from a noisy, position-only decision view (no direct velocity; ±1.0 target x/y
+noise; starts 60/96/98/99 split 50/50 pre/post-bounce). The cost-aware learned
+reporter (state iff predicted post-bounce probability ≥ 0.20) reaches 1.00 /
+net 8.3126 / cost 2.10; oracle is 8.4126 / 2.00, always-state 7.4126 / 3.00,
+always-position 4.4080 / success 0.50. All ten gates pass. See
+[`tasks/drone-noisy-report-precision.md`](../tasks/drone-noisy-report-precision.md).
+
 ## CLI
 
 ```bash
@@ -271,6 +282,7 @@ learned reporter both reach 1.00 / net 8.3665 / cost 2.00; always-state is
 .venv/bin/python -m fabline drone-bouncing-dense-bc --out results/drone-bouncing-dense-bc
 .venv/bin/python -m fabline drone-bouncing-delay-speed-grid --out results/drone-bouncing-delay-speed-grid
 .venv/bin/python -m fabline drone-report-precision --out results/drone-report-precision
+.venv/bin/python -m fabline drone-noisy-report-precision --out results/drone-noisy-report-precision
 ```
 
 ## Planned tasks
@@ -310,11 +322,12 @@ learned reporter both reach 1.00 / net 8.3665 / cost 2.00; always-state is
 33. dense-speed learned receiver — DAgger 1.00 at all 17 speeds; positive (0200);
 34. delay × speed grid — lead 1.00 24/25 cells; 0.85 at 1.0/60 (0201);
 35. cost-aware report precision — learned reporter matches oracle; net 8.3665 vs 7.3665 (0202);
-36. phase-aware observation, turning-point sweep, or noisy reporter;
-37. drone-drone collision or formation with RFC;
-38. actuator-delay task, sensor-noise contract;
-39. offline flight-log control;
-40. next-state/world model.
+36. noisy partial-observation report precision — learned net 8.3126 vs always-state 7.4126 (0203);
+37. noise sweep, phase-aware observation, turning-point sweep, or history-based reporter;
+38. drone-drone collision or formation with RFC;
+39. actuator-delay task, sensor-noise contract;
+40. offline flight-log control;
+41. next-state/world model.
 
 ## Non-goals
 
@@ -393,6 +406,9 @@ learned reporter both reach 1.00 / net 8.3665 / cost 2.00; always-state is
   stale is 1.00 at 0.2/0.4 and 0.00 at 0.6+; naive degrades at speed 0.2 with
   delay (1.00→0.70) (0201). Cost-aware report precision lets the scout choose
   position-only (cost 1) vs state (cost 3): learned reporter matches oracle at
-  net 8.3665 vs always-state 7.3665; always-position 0.50 (0202).
+  net 8.3665 vs always-state 7.3665; always-position 0.50 (0202). The noisy
+  partial-observation variant removes direct velocity and adds ±1.0 position
+  noise across pre/post-bounce starts: cost-aware learned net 8.3126 vs
+  always-state 7.4126 vs oracle 8.4126 (0203).
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

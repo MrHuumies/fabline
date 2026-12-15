@@ -72,3 +72,6 @@ motion-model receiver intercepts.
   stale 1.00 at 0.2/0.4 and 0.00 at 0.6+.
 - Cost-aware report precision 0202: oracle/learned net 8.3665 vs always-state
   7.3665; always-position 0.50; all gates pass.
+- Noisy partial-observation report precision 0203: ±1.0 position-only decision
+  noise; learned net 8.3126 vs always-state 7.4126 vs oracle 8.4126; all gates
+  pass.

@@ -106,10 +106,13 @@
 > lead at 1.00 in 24/25 cells, with 0.85 only at speed 1.0/delay 60. The
 > cost-aware report-precision task (0202) lets the scout choose position-only
 > (cost 1) vs state (cost 3); the learned reporter matches the oracle at net
-> 8.3665 vs always-state 7.3665. There is no learned assignment or collision. A
-> phase-aware observation, turning-point sweep, or noisy reporter is the next
-> step before a benchmark. A proper actor-critic at a much larger budget remains
-> a separate decision.
+> 8.3665 vs always-state 7.3665. The noisy partial-observation version (0203)
+> removes direct velocity and adds ±1.0 position noise across pre/post-bounce
+> starts; the cost-aware learned reporter reaches net 8.3126 vs always-state
+> 7.4126 vs oracle 8.4126. There is no learned assignment or collision. A noise
+> sweep, phase-aware observation, or history-based reporter is the next step
+> before a benchmark. A proper actor-critic at a much larger budget remains a
+> separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
 
