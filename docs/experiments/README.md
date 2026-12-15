@@ -385,5 +385,7 @@ The current frozen benchmark is documented separately in
 
 - [0211 — Factored local-observation separation policy](0211-drone-crossing-swap-local-bc/summary.md) — 11-feature per-drone local view; BC 0.65/0.35 violations; DAgger round 2 0.90/0 violations/min sep 9.77; all gates pass; no freeze.
 
+- [0212 — Geometry-shift robustness of the factored local policy](0212-drone-crossing-swap-local-robustness/summary.md) — local DAgger 0.85–1.00 across six variants with 0 violations, no coverage training; centralized control 0.55/0.40 edges; all gates pass; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

@@ -55,8 +55,9 @@ noisy partial-observation report-precision task + learned cost-aware reporter
 the task-layer crossing-swap separation task (0207, ADR 0085), its learned
 BC/DAgger separation baseline (0208, ADR 0086), its geometry-shift
 robustness audit (0209, ADR 0087), the geometry-coverage DAgger recovery
-(0210, ADR 0088), and the factored local-observation separation policy (0211,
-ADR 0089). A renderer is not part of this ADR.
+(0210, ADR 0088), the factored local-observation separation policy (0211, ADR
+0089), and its geometry-shift robustness audit (0212, ADR 0090). A renderer is
+not part of this ADR.
 
 ## Consequences
 

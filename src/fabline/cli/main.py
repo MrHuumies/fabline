@@ -321,6 +321,11 @@ from fabline.harness.drone_crossing_swap_local_bc import (
     run_drone_crossing_swap_local_bc,
     write_drone_crossing_swap_local_bc_report,
 )
+from fabline.harness.drone_crossing_swap_local_robustness import (
+    DroneCrossingSwapLocalRobustnessConfig,
+    run_drone_crossing_swap_local_robustness,
+    write_drone_crossing_swap_local_robustness_report,
+)
 from fabline.harness.drone_crossing_swap_robustness import (
     DroneCrossingSwapRobustnessConfig,
     run_drone_crossing_swap_robustness,
@@ -2853,6 +2858,59 @@ def cmd_drone_crossing_swap_local_bc(
                         ],
                     }
                     for item in report["dagger_history"]
+                ],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_crossing_swap_local_robustness(
+    args: argparse.Namespace,
+) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    cfg = DroneCrossingSwapLocalRobustnessConfig(
+        eval_seeds=seeds,
+        train_episodes=args.train_episodes,
+        dagger_rounds=args.dagger_rounds,
+        dagger_episodes=args.dagger_episodes,
+        train_seed_start=args.train_seed_start,
+        hidden=args.hidden,
+        max_iter=args.max_iter,
+        sensor_range=args.sensor_range,
+    )
+    report = run_drone_crossing_swap_local_robustness(cfg)
+    path = write_drone_crossing_swap_local_robustness_report(
+        args.out, report
+    )
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "variants": [
+                    {
+                        "variant": variant["name"],
+                        "central_dagger": variant["results"][
+                            "central_dagger"
+                        ]["success_rate"],
+                        "local_bc": variant["results"][
+                            "local_bc"
+                        ]["success_rate"],
+                        "local_dagger": variant["results"][
+                            "local_dagger"
+                        ]["success_rate"],
+                        "local_violations": variant["results"][
+                            "local_dagger"
+                        ]["violation_rate"],
+                        "local_min_separation": variant["results"][
+                            "local_dagger"
+                        ]["min_min_separation"],
+                    }
+                    for variant in report["variants"]
                 ],
             },
             indent=2,
@@ -10311,6 +10369,50 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_crossing_swap_local_bc.set_defaults(
         func=cmd_drone_crossing_swap_local_bc
+    )
+
+    drone_crossing_swap_local_robustness = (
+        subparsers.add_parser(
+            "drone-crossing-swap-local-robustness",
+            help=(
+                "run geometry-shift robustness for the local "
+                "separation policy"
+            ),
+        )
+    )
+    drone_crossing_swap_local_robustness.add_argument(
+        "--out",
+        type=str,
+        default="results/drone-crossing-swap-local-robustness",
+    )
+    drone_crossing_swap_local_robustness.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(130150, 130170)),
+    )
+    drone_crossing_swap_local_robustness.add_argument(
+        "--train-episodes", type=int, default=20
+    )
+    drone_crossing_swap_local_robustness.add_argument(
+        "--dagger-rounds", type=int, default=2
+    )
+    drone_crossing_swap_local_robustness.add_argument(
+        "--dagger-episodes", type=int, default=20
+    )
+    drone_crossing_swap_local_robustness.add_argument(
+        "--train-seed-start", type=int, default=31_000
+    )
+    drone_crossing_swap_local_robustness.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_crossing_swap_local_robustness.add_argument(
+        "--max-iter", type=int, default=300
+    )
+    drone_crossing_swap_local_robustness.add_argument(
+        "--sensor-range", type=float, default=60.0
+    )
+    drone_crossing_swap_local_robustness.set_defaults(
+        func=cmd_drone_crossing_swap_local_robustness
     )
 
     drone_noisy_partial_report = subparsers.add_parser(

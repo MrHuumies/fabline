@@ -430,6 +430,11 @@
                 <td>Can a shared per-drone local-view policy separate?</td>
                 <td>Local BC 0.65 / 0.35 violations; <span class="good">DAgger 0.90 / 0 violations</span>, min sep 9.77; teacher 1.00.</td>
               </tr>
+              <tr>
+                <td><strong>Local policy robustness</strong></td>
+                <td>Does the local policy generalize across geometry shifts?</td>
+                <td><span class="good">0.85–1.00 / 0 violations</span> across six variants without coverage training; centralized control 0.55/0.40 on edges.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -608,9 +613,12 @@
               0 violations (min sep 8.85–10.25), while coverage BC remains
               0.10–0.35. A shared per-drone local-observation policy (other
               masked outside 60) gets 0.65 BC and 0.90 DAgger with 0 violations
-              and min sep 9.77. Probability-calibrated policies, history-based
-              reporters, phase-aware observation, assignment, and canonical
-              collision physics remain open.
+              and min sep 9.77; trained on default only it generalizes to
+              0.85–1.00 across all six geometry variants with 0 violations,
+              while the centralized default control stays 0.55/0.40 on edge
+              lanes. Probability-calibrated policies, history-based reporters,
+              phase-aware observation, assignment, and canonical collision
+              physics remain open.
             </p>
           </div>
         </div>

@@ -132,10 +132,12 @@
 > 8.85–10.25), while coverage BC remains 0.10–0.35. A factored shared
 > per-drone local-observation policy (other masked outside 60) gets local BC
 > 0.65 success / 0.35 violations and local DAgger 0.90 / 0 violations / min
-> sep 9.77 (0211). There is no learned assignment. Probability-calibrated
-> policies, history-based reporters, phase-aware observation, or turning-point
-> sweeps are next before a benchmark. A proper actor-critic at a much larger
-> budget remains a separate decision.
+> sep 9.77 (0211); trained on default only, local DAgger reaches 0.85–1.00
+> across all six geometry variants with 0 violations, vs centralized control
+> 0.55/0.40 on edge lanes (0212). There is no learned assignment.
+> Probability-calibrated policies, history-based reporters, phase-aware
+> observation, or turning-point sweeps are next before a benchmark. A proper
+> actor-critic at a much larger budget remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
 
