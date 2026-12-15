@@ -107,15 +107,21 @@ on unknown hardware. A same-machine regression is a test failure.
 
 **Current status:** GitHub Actions workflows are disabled manually to stay
 within the monthly minutes limit. Pushes do not run remote CI; local checks
-(`pytest -q -n auto`, `scripts/audit_quick.py --full`) are authoritative until
-the workflows are re-enabled.
+(`pytest -q -n 2`, `scripts/audit_quick.py --full`) are authoritative until the
+workflows are re-enabled.
+
+Use targeted test files during normal iteration. Run the full suite at
+milestones with a capped worker count (`-n 2` locally); do not use `-n auto` on
+an 8-core workstation — the xdist workers can saturate every core and starve
+other work.
 
 GitHub CI, when enabled, is split into parallel jobs so the wall time is bounded
 by the slowest job rather than the sum:
 
 - **lint:** `ruff check src tests scripts`, `mypy src`, and wheel build;
 - **test:** two matrix shards using `scripts/ci_test_shard.py` with
-  `pytest -q -n auto` and `SDL_VIDEODRIVER=dummy`;
+  `pytest -q -n <workers>` (capped at `min(4, cpu_count)`) and
+  `SDL_VIDEODRIVER=dummy`;
 - **benchmark-v03:** the frozen `factory-v0.3` regression check with planning,
   diagnostics, and production skipped.
 

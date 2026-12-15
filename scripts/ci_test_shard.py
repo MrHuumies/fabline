@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import subprocess
 import sys
 from collections.abc import Sequence
@@ -79,8 +80,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--shard-count", type=int, default=2)
     parser.add_argument(
         "--workers",
-        default="auto",
-        help="pytest-xdist worker count (default: auto)",
+        default=None,
+        help="pytest-xdist worker count (default: min(4, cpu_count))",
     )
     parser.add_argument(
         "--list-assignment",
@@ -109,13 +110,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     if not selected:
         print("no test files selected", file=sys.stderr)
         return 1
+    workers = args.workers or str(min(4, os.cpu_count() or 1))
     command = [
         sys.executable,
         "-m",
         "pytest",
         "-q",
         "-n",
-        args.workers,
+        workers,
         "--durations=10",
         *selected,
     ]
