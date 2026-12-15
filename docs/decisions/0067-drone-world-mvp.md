@@ -47,9 +47,10 @@ delayed report (0195, ADR 0079), its saturated learned receiver (0196), the
 bouncing speed sweep (0197), the negative cross-speed learned receiver (0198),
 the mixed multi-speed learned receiver (0199), the positive dense-speed
 learned receiver (0200), the bouncing delay × speed grid (0201), the
-cost-aware report-precision task + learned reporter (0202, ADR 0080), and the
+cost-aware report-precision task + learned reporter (0202, ADR 0080), the
 noisy partial-observation report-precision task + learned cost-aware reporter
-(0203, ADR 0081). A renderer is not part of this ADR.
+(0203, ADR 0081), and the geometry-leak audit + leak-free noise sweep (0204,
+ADR 0082). A renderer is not part of this ADR.
 
 ## Consequences
 

@@ -109,10 +109,13 @@
 > 8.3665 vs always-state 7.3665. The noisy partial-observation version (0203)
 > removes direct velocity and adds ±1.0 position noise across pre/post-bounce
 > starts; the cost-aware learned reporter reaches net 8.3126 vs always-state
-> 7.4126 vs oracle 8.4126. There is no learned assignment or collision. A noise
-> sweep, phase-aware observation, or history-based reporter is the next step
-> before a benchmark. A proper actor-critic at a much larger budget remains a
-> separate decision.
+> 7.4126 vs oracle 8.4126. The 0204 audit finds the full 25-feature view leaks
+> target position via scout state at fixed report range; the leak-free
+> 3-feature view falls from net 8.1126 at noise 1.0 to 7.1115 at noise 10.0
+> (below always-state 7.4126) and 6.9112 at noise 12.0. There is no learned
+> assignment or collision. A history-based reporter, phase-aware observation,
+> or turning-point sweep is the next step before a benchmark. A proper
+> actor-critic at a much larger budget remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
 

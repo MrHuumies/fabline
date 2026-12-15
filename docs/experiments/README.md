@@ -369,5 +369,7 @@ The current frozen benchmark is documented separately in
 
 - [0203 — Noisy partial-observation report precision](0203-drone-noisy-report-precision/summary.md) — learned cost-aware reporter under ±1.0 position-only noise: net 8.3126 vs always-state 7.4126; all gates pass; no freeze.
 
+- [0204 — Geometry-leak audit and leak-free noisy report precision](0204-drone-noisy-report-precision-leak-sweep/summary.md) — full view leaks target position via scout state; leak-free net falls 8.1126 → 6.9112 and loses to always-state at noise 10; all gates pass; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

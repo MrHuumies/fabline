@@ -89,6 +89,10 @@ Mean learned state probability: 0.514.
   1.00, and the payoff-derived 0.20 threshold is pre-registered.
 - **The learned reporter spends 2.10 on average, not 2.00.** It sends one extra
   state report on a pre-bounce episode, a small cost-aware ambiguity penalty.
+- **0204 audit caveat:** the 25-feature view includes scout own position, and
+  reports fire at fixed range 30, so scout position + tick reconstructs target
+  position. The flat noise sweep in 0204 exposed this; the leak-free 3-feature
+  view loses to always-state at noise 10.0.
 - **Noise only corrupts the decision stream.** The selected report payload uses
   canonical target state, isolating reporter decision quality from controller
   noise.
@@ -99,10 +103,11 @@ Mean learned state probability: 0.514.
 
 ## Next
 
-1. A noise sweep to find where the learned reporter's cost advantage
-   disappears.
-2. A report-cost-vs-precision sweep or history-based reporter (frame stack /
-   GRU) with noisy partial observations.
+1. Geometry-leak audit + leak-free noise sweep is 0204: full view leaks target
+   position; leak-free net 8.1126 at noise ≤1.0, 7.1115 at 10.0 (below
+   always-state).
+2. A history-based reporter (frame stack / GRU) on the leak-free view or a
+   report-cost-vs-precision sweep.
 3. Phase-aware observation or turning-point sweep.
 4. Do not tune noise bound, starts, threshold, costs, speed, delay, classifier
    size, teacher episodes, observation features, controller gains, seeds, or

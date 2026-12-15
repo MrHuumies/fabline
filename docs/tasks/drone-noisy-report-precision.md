@@ -1,15 +1,17 @@
 # Task card — drone noisy partial-observation report precision
 
 - **Task ID:** `world.drone.noisy-report-precision.v1`
-- **Version:** 0.1.0
-- **Status:** task audit positive (0203); learned cost-aware reporter works
-  under noisy position-only decision view; no benchmark freeze
+- **Version:** 0.1.1
+- **Status:** task audit positive (0203) with geometry-leak caveat (0204);
+  full view leaks target position via scout state, leak-free view loses to
+  always-state at noise 10.0; no benchmark freeze
 - **World:** `drone` world #2 (2D point-mass, bouncing target)
 - **Owner:** FABLINE
 - **Date:** 2026-12-15
 - **RFC:** [`0047-drone-report-channel.md`](../rfcs/0047-drone-report-channel.md),
   [`0048-drone-moving-targets.md`](../rfcs/0048-drone-moving-targets.md)
-- **ADR:** [`0081-drone-noisy-report-precision.md`](../decisions/0081-drone-noisy-report-precision.md),
+- **ADR:** [`0082-drone-noisy-report-leak-sweep.md`](../decisions/0082-drone-noisy-report-leak-sweep.md),
+  [`0081-drone-noisy-report-precision.md`](../decisions/0081-drone-noisy-report-precision.md),
   [`0080-drone-report-precision.md`](../decisions/0080-drone-report-precision.md)
 - **World card:** [`drone.md`](../worlds/drone.md)
 
@@ -79,8 +81,22 @@ The reporter trades report cost against the risk of a stale prediction.
 | H9 replay/hash | exact | pass |
 | H10 cost | rows/seconds/costs reported | pass |
 
+## Geometry-leak audit and leak-free sweep — 0204
+
+The 25-feature 0203 view includes scout own x/y; reports fire at fixed range
+30, so scout position + tick reconstructs target position. At noise 10.0 the
+full view and a `scout_only` control with noisy target x/y removed both score
+net 8.3126 / success 1.00 / cost 2.10 / state reports 0.55. The leak-free
+3-feature view (noisy target x/y + tick) scores net 7.1115 / success 0.90 /
+cost 2.30 / state reports 0.65, below always-state 7.4126. Leak-free net falls
+from 8.1126 at noise 0.0–1.0 to 6.9112 at noise 12.0 (success 1.00 → 0.85).
+All twelve 0204 gates pass; no benchmark freeze.
+
 ## Known pitfalls
 
+- **The 0203 full view has a geometry leak.** Scout own position + tick
+  reconstructs target position at the fixed report range; use the leak-free
+  3-feature view for noise claims.
 - **Noise affects only the decision view.** Payloads use canonical state; this
   isolates reporter decisions from controller noise.
 - **Decision threshold is cost-sensitive.** Argmax threshold 0.5 can miss a
@@ -99,10 +115,10 @@ The reporter trades report cost against the risk of a stale prediction.
 
 ## Next
 
-1. Noise sweep to locate the cost-advantage boundary.
-2. Report-cost vs precision sweep or history-based reporter.
+1. History-based reporter (frame stack / GRU) on the leak-free view.
+2. Report-cost vs precision sweep or threshold calibration under noise.
 3. Phase-aware observation or turning-point sweep.
 
 ## Version
 
-`world.drone.noisy-report-precision.v1` / 0.1.0. Not a frozen benchmark.
+`world.drone.noisy-report-precision.v1` / 0.1.1. Not a frozen benchmark.

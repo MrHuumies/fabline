@@ -1,8 +1,9 @@
 # ADR 0081 — Add a noisy partial-observation report-precision task
 
 - **Status:** accepted; experimental task-layer noisy report-precision
-  decision contract; learned cost-aware reporter works (0203); no benchmark
-  freeze
+  decision contract; learned cost-aware reporter works (0203), but the
+  25-feature view has a scout-state geometry leak found by the 0204 audit;
+  no benchmark freeze
 - **Date:** 2026-12-15
 - **Related:** RFC 0047, RFC 0048, ADR 0079, ADR 0080,
   [world card](../worlds/drone.md),
@@ -51,6 +52,9 @@ cost are task-layer.
   canonical state.
 - One start set, noise bound, threshold, speed, delay, and cost pair: not a
   general noisy-report model.
+- **0204 audit caveat:** full 25-feature view leaks target position through
+  scout position + fixed report range; see ADR 0082 for the leak-free view and
+  noise boundary.
 - No benchmark freeze.
 
 ## Alternatives

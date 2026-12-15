@@ -421,6 +421,11 @@ from fabline.harness.drone_report_precision import (
     run_drone_report_precision,
     write_drone_report_precision_report,
 )
+from fabline.harness.drone_report_precision_leak_sweep import (
+    DroneReportPrecisionLeakSweepConfig,
+    run_drone_report_precision_leak_sweep,
+    write_drone_report_precision_leak_sweep_report,
+)
 from fabline.harness.drone_report_precision_noise import (
     DroneReportPrecisionNoiseConfig,
     run_drone_report_precision_noise,
@@ -1965,6 +1970,77 @@ def cmd_drone_noisy_report_precision(
                         "cost": row["report_cost"],
                     }
                     for name, row in report["results"].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_noisy_report_precision_sweep(
+    args: argparse.Namespace,
+) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    starts = tuple(
+        float(value) for value in args.starts.split(",")
+    )
+    noise_bounds = tuple(
+        float(value) for value in args.noise_bounds.split(",")
+    )
+    cfg = DroneReportPrecisionLeakSweepConfig(
+        seeds=seeds,
+        starts=starts,
+        noise_bounds=noise_bounds,
+        leak_audit_noise=args.leak_audit_noise,
+        low_noise_reference=args.low_noise_reference,
+        train_episodes=args.train_episodes,
+        train_seed_start=args.train_seed_start,
+        threshold=args.threshold,
+        hidden=args.hidden,
+        max_iter=args.max_iter,
+        speed=args.speed,
+        report_delay=args.report_delay,
+        max_steps=args.max_steps,
+        kp=args.kp,
+    )
+    report = run_drone_report_precision_leak_sweep(cfg)
+    path = write_drone_report_precision_leak_sweep_report(
+        args.out, report
+    )
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "baselines": {
+                    name: {
+                        "score": row["mean_score"],
+                        "success": row["success_rate"],
+                        "cost": row["report_cost"],
+                    }
+                    for name, row in report["baselines"].items()
+                },
+                "sweep": [
+                    {
+                        "noise": cell["noise"],
+                        "score": cell["learned"]["mean_score"],
+                        "success": cell["learned"]["success_rate"],
+                        "cost": cell["learned"]["report_cost"],
+                    }
+                    for cell in report["sweep"]
+                ],
+                "leak_audit": {
+                    name: {
+                        "score": row["mean_score"],
+                        "success": row["success_rate"],
+                        "cost": row["report_cost"],
+                    }
+                    for name, row in report["leak_audit"][
+                        "learned"
+                    ].items()
                 },
             },
             indent=2,
@@ -9326,6 +9402,67 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_noisy_report_precision.set_defaults(
         func=cmd_drone_noisy_report_precision
+    )
+
+    drone_noisy_report_precision_sweep = subparsers.add_parser(
+        "drone-noisy-report-precision-sweep",
+        help="run the geometry-leak audit and noise sweep",
+    )
+    drone_noisy_report_precision_sweep.add_argument(
+        "--out",
+        type=str,
+        default="results/drone-noisy-report-precision-sweep",
+    )
+    drone_noisy_report_precision_sweep.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(110150, 110170)),
+    )
+    drone_noisy_report_precision_sweep.add_argument(
+        "--starts",
+        type=str,
+        default="60,96,98,99",
+    )
+    drone_noisy_report_precision_sweep.add_argument(
+        "--noise-bounds",
+        type=str,
+        default="0,0.5,1,2,3,5,7,8,9,10,12",
+    )
+    drone_noisy_report_precision_sweep.add_argument(
+        "--leak-audit-noise", type=float, default=10.0
+    )
+    drone_noisy_report_precision_sweep.add_argument(
+        "--low-noise-reference", type=float, default=1.0
+    )
+    drone_noisy_report_precision_sweep.add_argument(
+        "--train-episodes", type=int, default=40
+    )
+    drone_noisy_report_precision_sweep.add_argument(
+        "--train-seed-start", type=int, default=31_000
+    )
+    drone_noisy_report_precision_sweep.add_argument(
+        "--threshold", type=float, default=0.20
+    )
+    drone_noisy_report_precision_sweep.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_noisy_report_precision_sweep.add_argument(
+        "--max-iter", type=int, default=300
+    )
+    drone_noisy_report_precision_sweep.add_argument(
+        "--speed", type=float, default=0.6
+    )
+    drone_noisy_report_precision_sweep.add_argument(
+        "--report-delay", type=int, default=30
+    )
+    drone_noisy_report_precision_sweep.add_argument(
+        "--max-steps", type=int, default=800
+    )
+    drone_noisy_report_precision_sweep.add_argument(
+        "--kp", type=float, default=1.0
+    )
+    drone_noisy_report_precision_sweep.set_defaults(
+        func=cmd_drone_noisy_report_precision_sweep
     )
 
     drone_noisy_partial_report = subparsers.add_parser(

@@ -390,6 +390,11 @@
                 <td>Does precision survive noisy position-only sensing?</td>
                 <td><span class="good">Learned 8.3126</span> vs always-state 7.4126; success 1.00; ±1.0 noise.</td>
               </tr>
+              <tr>
+                <td><strong>Leak-free noise sweep</strong></td>
+                <td>Does noisy precision survive without scout-state geometry?</td>
+                <td><strong>Leak found</strong>: full 8.3126 = scout-only; leak-free 7.1115 at noise 10 (below always-state 7.4126).</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -547,7 +552,10 @@
               partial-observation variant removes velocity and adds ±1.0
               position noise across pre/post-bounce starts; the cost-aware
               learned reporter scores 8.3126 vs always-state 7.4126 and oracle
-              8.4126. A noise sweep, phase-aware observation, assignment, and
+              8.4126. The 0204 audit finds the full view leaks target position
+              via scout state; the leak-free 3-feature view falls from 8.1126 at
+              noise 1.0 to 7.1115 at noise 10.0 (below always-state 7.4126).
+              A history-based reporter, phase-aware observation, assignment, and
               collision are still open.
             </p>
           </div>

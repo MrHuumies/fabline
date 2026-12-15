@@ -20,8 +20,8 @@
   speed sweep (0197) + cross-speed learned receiver negative (0198) + multi-speed
   learned receiver mixed (0199) + dense-speed learned receiver positive (0200) +
   bouncing delay × speed grid (0201) + cost-aware report precision (0202) +
-  noisy partial-observation report precision (0203); no benchmark; renderer
-  pending
+  noisy partial-observation report precision (0203) + geometry-leak audit and
+  leak-free noise sweep (0204); no benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -237,7 +237,12 @@ from a noisy, position-only decision view (no direct velocity; ±1.0 target x/y
 noise; starts 60/96/98/99 split 50/50 pre/post-bounce). The cost-aware learned
 reporter (state iff predicted post-bounce probability ≥ 0.20) reaches 1.00 /
 net 8.3126 / cost 2.10; oracle is 8.4126 / 2.00, always-state 7.4126 / 3.00,
-always-position 4.4080 / success 0.50. All ten gates pass. See
+always-position 4.4080 / success 0.50. All ten gates pass. The 0204 audit
+shows the 25-feature view leaks target position via scout state at fixed report
+range: at noise 10.0 both full and scout-only (no target x/y) score 8.3126,
+while the leak-free 3-feature view scores 7.1115 (success 0.90), below
+always-state. Leak-free net falls from 8.1126 at noise ≤1.0 to 6.9112 at noise
+12.0 (success 1.00 → 0.85). All twelve 0204 gates pass. See
 [`tasks/drone-noisy-report-precision.md`](../tasks/drone-noisy-report-precision.md).
 
 ## CLI
@@ -283,6 +288,7 @@ always-position 4.4080 / success 0.50. All ten gates pass. See
 .venv/bin/python -m fabline drone-bouncing-delay-speed-grid --out results/drone-bouncing-delay-speed-grid
 .venv/bin/python -m fabline drone-report-precision --out results/drone-report-precision
 .venv/bin/python -m fabline drone-noisy-report-precision --out results/drone-noisy-report-precision
+.venv/bin/python -m fabline drone-noisy-report-precision-sweep --out results/drone-noisy-report-precision-sweep
 ```
 
 ## Planned tasks
@@ -323,11 +329,12 @@ always-position 4.4080 / success 0.50. All ten gates pass. See
 34. delay × speed grid — lead 1.00 24/25 cells; 0.85 at 1.0/60 (0201);
 35. cost-aware report precision — learned reporter matches oracle; net 8.3665 vs 7.3665 (0202);
 36. noisy partial-observation report precision — learned net 8.3126 vs always-state 7.4126 (0203);
-37. noise sweep, phase-aware observation, turning-point sweep, or history-based reporter;
-38. drone-drone collision or formation with RFC;
-39. actuator-delay task, sensor-noise contract;
-40. offline flight-log control;
-41. next-state/world model.
+37. geometry-leak audit + leak-free noise sweep — full view leaks via scout state; leak-free advantage lost at noise 10 (0204);
+38. history-based reporter, phase-aware observation, or turning-point sweep;
+39. drone-drone collision or formation with RFC;
+40. actuator-delay task, sensor-noise contract;
+41. offline flight-log control;
+42. next-state/world model.
 
 ## Non-goals
 
@@ -409,6 +416,9 @@ always-position 4.4080 / success 0.50. All ten gates pass. See
   net 8.3665 vs always-state 7.3665; always-position 0.50 (0202). The noisy
   partial-observation variant removes direct velocity and adds ±1.0 position
   noise across pre/post-bounce starts: cost-aware learned net 8.3126 vs
-  always-state 7.4126 vs oracle 8.4126 (0203).
+  always-state 7.4126 vs oracle 8.4126 (0203). The 0204 audit finds the full
+  25-feature view leaks target position via scout state; the leak-free
+  3-feature view falls from net 8.1126 at noise ≤1.0 to 7.1115 at noise 10.0
+  (below always-state 7.4126) and 6.9112 at noise 12.0.
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

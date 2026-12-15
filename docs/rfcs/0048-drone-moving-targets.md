@@ -75,3 +75,6 @@ motion-model receiver intercepts.
 - Noisy partial-observation report precision 0203: ±1.0 position-only decision
   noise; learned net 8.3126 vs always-state 7.4126 vs oracle 8.4126; all gates
   pass.
+- Geometry-leak audit + leak-free noise sweep 0204: full view leaks target
+  position via scout state; leak-free net 8.1126 at noise 1 → 7.1115 at noise
+  10 (below always-state 7.4126); all gates pass.

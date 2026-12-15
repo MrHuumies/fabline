@@ -74,6 +74,10 @@ state, and not a general communication model.
   - Noisy partial-observation report precision (0203) removes direct velocity
     and adds ±1.0 position noise across pre/post-bounce starts; cost-aware
     learned net 8.3126 vs always-state 7.4126 vs oracle 8.4126.
+  - Geometry-leak audit (0204) finds the full 25-feature view reconstructs
+    target position via scout state at fixed report range; leak-free 3-feature
+    net falls 8.1126 at noise ≤1 to 7.1115 at noise 10 (below always-state
+    7.4126).
   - Delay is now tested with motion; a static delayed exact x is still exact.
 
 Kill or rescope if:
