@@ -2,7 +2,8 @@
 
 - **Status:** accepted; opt-in canonical collision physics; 0216 task audit
   positive (independent dies 1.00 collisions, separation-aware 1.00 success /
-  0 collisions / min sep 9.94); no benchmark freeze
+  0 collisions / min sep 9.94); 0217 radius sweep maps wide margin through
+  radius 8 and break at 12; no benchmark freeze
 - **Date:** 2026-12-16
 - **Related:** RFC 0046, RFC 0049, ADR 0067, ADR 0094,
   [world card](../worlds/drone.md),
@@ -50,6 +51,9 @@ frozen factory benchmarks are untouched.
 - 0216 collision-swap audit: independent PD collides/dies (task 0.00,
   collision 1.00); separation-aware PD succeeds 1.00 / 0 collisions / min sep
   9.94; hover/random fail; replay exact.
+- 0217 collision-radius sweep: independent collides 1.00 for radii ≥0.5;
+  teacher/local DAgger stay 1.00/0.90 through radius 8 (min sep 9.93/9.74),
+  drop at 10 (0.95/0.80), and break at 12 (0.10/0.00, 0.90 collisions).
 
 ## Kill or rescope if
 

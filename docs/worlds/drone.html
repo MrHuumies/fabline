@@ -455,6 +455,11 @@
                 <td>Can opt-in collision make head-on crossing fail canonically?</td>
                 <td><span class="good">Independent collides 1.00 / dies</span>; separation-aware 1.00 / 0 collisions / min sep 9.94; default radius 0 unchanged.</td>
               </tr>
+              <tr>
+                <td><strong>Collision radius margin</strong></td>
+                <td>How much collision radius can policies tolerate?</td>
+                <td>Independent fails at radii ≥0.5; teacher/local DAgger 1.00/0.90 through 8 (min sep 9.93/9.74), 0.95/0.80 at 10, break at 12.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -646,8 +651,12 @@
               Opt-in canonical collision radius 1 makes independent PD collide
               and die (task 0.00, collisions 1.00, min sep 0.18) while
               separation-aware PD succeeds 1.00 / 0 collisions / min sep 9.94;
-              default radius 0 unchanged. Probability-calibrated policies,
-              history-based reporters, phase-aware observation, assignment, and
+              default radius 0 unchanged. A collision-radius sweep (0217) finds
+              independent PD collides 1.00 at radii ≥0.5, teacher/local DAgger
+              stay 1.00/0.90 through radius 8 (min sep 9.93/9.74), drop to
+              0.95/0.80 at 10, and break at 12 (0.10/0.00 success, 0.90
+              collisions). Probability-calibrated policies, history-based
+              reporters, phase-aware observation, assignment, recovery, and
               formation physics remain open.
             </p>
           </div>
@@ -655,7 +664,7 @@
       </section>
 
       <div class="footer">
-        <span>FABLINE · World #2 · updated 2026-12-05</span>
+        <span>FABLINE · World #2 · updated 2026-12-16</span>
         <span>
           <a href="drone.md">World card</a> ·
           <a href="../coverage-map.md">Coverage map</a> ·

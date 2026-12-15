@@ -395,5 +395,7 @@ The current frozen benchmark is documented separately in
 
 - [0216 — Canonical collision-swap task audit](0216-drone-collision-swap/summary.md) — opt-in canonical collision radius 1; independent collides 1.00 and dies; separation-aware 1.00/0 collisions/min sep 9.94; all gates pass; no freeze.
 
+- [0217 — Collision-radius safety-margin sweep](0217-drone-collision-swap-radius-sweep/summary.md) — independent collides 1.00 at radii ≥0.5; teacher/local DAgger 1.00/0.90 through radius 8, 0.95/0.80 at 10, break at 12; all gates pass; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

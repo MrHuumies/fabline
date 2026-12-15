@@ -144,8 +144,11 @@
 > fails all thresholds. Opt-in canonical collision (0216, radius 1) makes
 > independent head-on PD collide and die (task 0.00, collisions 1.00, min sep
 > 0.18) while separation-aware PD succeeds 1.00 / 0 collisions / min sep 9.94;
-> default radius 0 leaves existing behavior/hashes unchanged. There is no
-> learned assignment. Probability-calibrated policies, history-based
+> default radius 0 leaves existing behavior/hashes unchanged. The 0217
+> collision-radius sweep finds independent collides 1.00 for radii ≥0.5;
+> teacher/local DAgger stay 1.00/0.90 through radius 8 (min sep 9.93/9.74),
+> drop to 0.95/0.80 at 10, and break at 12 (0.10/0.00 success, 0.90
+> collisions). There is no learned assignment. Probability-calibrated policies, history-based
 > reporters, phase-aware observation, or turning-point sweeps are next before
 > a benchmark. A proper actor-critic at a much larger budget remains a
 > separate decision.

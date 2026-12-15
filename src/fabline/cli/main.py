@@ -306,6 +306,11 @@ from fabline.harness.drone_collision_swap import (
     run_drone_collision_swap,
     write_drone_collision_swap_report,
 )
+from fabline.harness.drone_collision_swap_radius_sweep import (
+    DroneCollisionSwapRadiusSweepConfig,
+    run_drone_collision_swap_radius_sweep,
+    write_drone_collision_swap_radius_sweep_report,
+)
 from fabline.harness.drone_crossing_swap import (
     DroneCrossingSwapConfig,
     run_drone_crossing_swap,
@@ -3143,6 +3148,60 @@ def cmd_drone_collision_swap(args: argparse.Namespace) -> int:
                     }
                     for name, row in report["results"].items()
                 },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_collision_swap_radius_sweep(
+    args: argparse.Namespace,
+) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    radii = tuple(
+        float(value) for value in args.radii.split(",")
+    )
+    cfg = DroneCollisionSwapRadiusSweepConfig(
+        eval_seeds=seeds,
+        radii=radii,
+        base_collision_radius=args.base_collision_radius,
+        safety_margin_high=args.safety_margin_high,
+        train_episodes=args.train_episodes,
+        dagger_rounds=args.dagger_rounds,
+        dagger_episodes=args.dagger_episodes,
+        train_seed_start=args.train_seed_start,
+        hidden=args.hidden,
+        max_iter=args.max_iter,
+        sensor_range=args.sensor_range,
+    )
+    report = run_drone_collision_swap_radius_sweep(cfg)
+    path = write_drone_collision_swap_radius_sweep_report(
+        args.out, report
+    )
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "margins": report["policy_margins"],
+                "sweep": [
+                    {
+                        "radius": item["radius"],
+                        "teacher": item["results"]["teacher"][
+                            "success_rate"
+                        ],
+                        "local_dagger": item["results"][
+                            "local_dagger"
+                        ]["success_rate"],
+                        "independent_collisions": item["results"][
+                            "independent"
+                        ]["collision_rate"],
+                    }
+                    for item in report["sweep"]
+                ],
             },
             indent=2,
             sort_keys=True,
@@ -10830,6 +10889,58 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_collision_swap.set_defaults(
         func=cmd_drone_collision_swap
+    )
+
+    drone_collision_swap_radius_sweep = (
+        subparsers.add_parser(
+            "drone-collision-swap-radius-sweep",
+            help="run canonical collision-radius sweep on crossing-swap",
+        )
+    )
+    drone_collision_swap_radius_sweep.add_argument(
+        "--out",
+        type=str,
+        default="results/drone-collision-swap-radius-sweep",
+    )
+    drone_collision_swap_radius_sweep.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(170150, 170170)),
+    )
+    drone_collision_swap_radius_sweep.add_argument(
+        "--radii",
+        type=str,
+        default="0.25,0.5,1,2,5,8,10,12",
+    )
+    drone_collision_swap_radius_sweep.add_argument(
+        "--base-collision-radius", type=float, default=1.0
+    )
+    drone_collision_swap_radius_sweep.add_argument(
+        "--safety-margin-high", type=float, default=12.0
+    )
+    drone_collision_swap_radius_sweep.add_argument(
+        "--train-episodes", type=int, default=20
+    )
+    drone_collision_swap_radius_sweep.add_argument(
+        "--dagger-rounds", type=int, default=2
+    )
+    drone_collision_swap_radius_sweep.add_argument(
+        "--dagger-episodes", type=int, default=20
+    )
+    drone_collision_swap_radius_sweep.add_argument(
+        "--train-seed-start", type=int, default=31_000
+    )
+    drone_collision_swap_radius_sweep.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_collision_swap_radius_sweep.add_argument(
+        "--max-iter", type=int, default=300
+    )
+    drone_collision_swap_radius_sweep.add_argument(
+        "--sensor-range", type=float, default=60.0
+    )
+    drone_collision_swap_radius_sweep.set_defaults(
+        func=cmd_drone_collision_swap_radius_sweep
     )
 
     drone_noisy_partial_report = subparsers.add_parser(

@@ -1,15 +1,17 @@
 # Task card — drone canonical collision swap
 
 - **Task ID:** `world.drone.collision-swap.v1`
-- **Version:** 0.1.0
+- **Version:** 0.1.1
 - **Status:** task audit positive (0216); independent PD collides/dies,
-  separation-aware PD succeeds; no learned baseline; no benchmark freeze
+  separation-aware PD succeeds; collision-radius margin mapped (0217); no
+  learned collision-specific baseline; no benchmark freeze
 - **World:** `drone` world #2 (2D point-mass, 2 drones, opt-in collision)
 - **Owner:** FABLINE
 - **Date:** 2026-12-16
 - **RFC:** [`0050-drone-collision.md`](../rfcs/0050-drone-collision.md),
   [`0049-drone-separation.md`](../rfcs/0049-drone-separation.md)
-- **ADR:** [`0094-drone-collision-swap.md`](../decisions/0094-drone-collision-swap.md),
+- **ADR:** [`0095-drone-collision-swap-radius-sweep.md`](../decisions/0095-drone-collision-swap-radius-sweep.md),
+  [`0094-drone-collision-swap.md`](../decisions/0094-drone-collision-swap.md),
   [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **World card:** [`drone.md`](../worlds/drone.md)
 
@@ -65,26 +67,38 @@ default 0.0 preserves existing behavior.
 | H6 replay/hash | exact | pass |
 | H7 cost | rows/params reported | pass |
 
+## Collision-radius sweep — 0217
+
+At radius 1, independent PD collides 1.00 and dies; teacher/local DAgger
+succeed 1.00/0.90 with 0 collisions. Teacher and local DAgger stay 1.00/0.90
+through radius 8 (min sep 9.93/9.74), drop at 10 to 0.95/0.80 (collisions
+0.05/0.10), and break at 12 (0.10/0.00 success, 0.90/0.90 collisions).
+Independent collides 1.00 for radii ≥0.5 (0.65 at 0.25); local BC world
+success 0.75 with collisions 0.20–0.25 at radii 2–10. All nine 0217 gates
+pass; replay exact; no benchmark freeze.
+
 ## Known pitfalls
 
 - **Collision is opt-in.** Default `drone_collision_radius=0.0` leaves all
   existing tasks and hashes unchanged; this task sets 1.0 explicitly.
 - **No new canonical collision state field.** Death is represented by existing
   `DroneBody.alive`; the canonical state hash changes through it.
-- **No learned collision baseline yet.** Scripted audit only; cross-swap
-  learned baselines use the same teacher but are evaluated under task-layer
-  separation (0207–0215).
-- **One head-on lane, one collision radius, one pair of policies.**
+- **No learned collision-specific baseline yet.** Scripted audit and
+  local-view radius sweep only; cross-swap learned baselines use the same
+  teacher under task-layer separation (0207–0215).
+- **Collision radius has ~1.7–1.9 margin above 1.** Radius 10 starts biting;
+  radius 12 breaks teacher and DAgger.
+- **One head-on lane, one geometry set, four policies.**
 - Not a benchmark; do not mix with factory scores.
-- Do not tune collision_radius, lane/ranges, gains, avoid radius, seeds, task,
-  or world defaults on test.
+- Do not tune collision_radius, radii sweep, lane/ranges, gains, avoid radius,
+  seeds, task, or world defaults on test.
 
 ## Next
 
-1. Learned collision baseline or collision-radius sweep.
+1. Learned collision-specific baseline or recovery-after-collision variant.
 2. Formation/corridor collision variant under RFC 0050.
 3. Canonical multi-drone collision tests if n_drones > 2 tasks are added.
 
 ## Version
 
-`world.drone.collision-swap.v1` / 0.1.0. Not a frozen benchmark.
+`world.drone.collision-swap.v1` / 0.1.1. Not a frozen benchmark.

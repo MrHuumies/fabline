@@ -28,8 +28,8 @@
   factored local-observation separation policy (0211) + local-policy geometry
   robustness (0212) + local sensor-range sweep and transfer (0213) +
   range-augmented local DAgger (0214) + separation-threshold margin sweep
-  (0215) + opt-in canonical collision-swap task (0216); no benchmark; renderer
-  pending
+  (0215) + opt-in canonical collision-swap task (0216) + collision-radius
+  safety-margin sweep (0217); no benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -272,8 +272,9 @@ minimum-separation check (8 units) fails head-on passes. Separation-aware PD
 (repulsion + right-hand side force) reaches task success 1.00 with 0
 violations and min separation 9.94; independent PD reaches world success 1.00
 but violates in 1.00 of episodes (task success 0.00, min separation 0.005);
-hover and random fail. All ten 0207 gates pass; replay exact; no canonical
-collision physics. The 0208 learned baseline clones the separation-aware
+hover and random fail. All ten 0207 gates pass; replay exact; task-layer only
+at 0207 (opt-in canonical collision was added later in 0216; radius sweep
+0217). The 0208 learned baseline clones the separation-aware
 teacher with a centralized MLP: BC is weak (task success 0.10, violations
 0.55, min sep 0.01), while two DAgger rounds reach 0.95 task success, 0.00
 violations, min sep 9.90, score 9.9476, 368.8 steps (teacher 1.00 / 0.00 /
@@ -317,6 +318,14 @@ reaches 1.00 task success / 0 collisions / min sep 9.94 / 291.3 steps; hover
 and random fail. All seven 0216 gates pass; replay exact; default-config
 behavior and hashes unchanged. See
 [`tasks/drone-collision-swap.md`](../tasks/drone-collision-swap.md).
+
+The 0217 collision-radius sweep over `(0.25, 0.5, 1, 2, 5, 8, 10, 12)` shows
+independent PD collides 1.00 at every radius ≥0.5 (0.65 at 0.25), while the
+teacher and local DAgger stay at 1.00/0.90 task success with 0 collisions
+through radius 8 (min sep 9.93/9.74), drop at radius 10 to 0.95/0.80
+(collisions 0.05/0.10), and break at radius 12 (0.10/0.00 success, 0.90/0.90
+collisions). Local BC world success is 0.75 with 0.20–0.25 collisions at radii
+2–10. All nine 0217 gates pass; replay exact; no benchmark freeze.
 
 ## CLI
 
@@ -374,6 +383,7 @@ behavior and hashes unchanged. See
 .venv/bin/python -m fabline drone-crossing-swap-range-augmented --out results/drone-crossing-swap-range-augmented
 .venv/bin/python -m fabline drone-crossing-swap-threshold-sweep --out results/drone-crossing-swap-threshold-sweep
 .venv/bin/python -m fabline drone-collision-swap --out results/drone-collision-swap
+.venv/bin/python -m fabline drone-collision-swap-radius-sweep --out results/drone-collision-swap-radius-sweep
 ```
 
 ## Planned tasks
@@ -428,10 +438,11 @@ behavior and hashes unchanged. See
 48. range-augmented local DAgger — one policy 1.00/0 violations at all masks 20–100 (0214);
 49. separation-threshold margin sweep — sep8 teacher 1.00/local 0.85, sep10 0.85/0.65, sep12 0.20/0.00 (0215);
 50. canonical collision-swap task — opt-in radius 1; independent collides 1.00/dies, sep-aware 1.00/0 collisions/min sep 9.94 (0216);
-51. learned collision baseline, collision-radius sweep, or corridor/formation collision variant under RFC 0050;
-52. combined geometry+range augmentation; actuator-delay task, sensor-noise contract;
-53. offline flight-log control;
-54. next-state/world model.
+51. collision-radius safety-margin sweep — independent collides 1.00 at radii ≥0.5; teacher/local DAgger 1.00/0.90 through 8, break at 12 (0217);
+52. learned collision baseline, recovery-after-collision, or corridor/formation collision variant under RFC 0050;
+53. combined geometry+range augmentation; actuator-delay task, sensor-noise contract;
+54. offline flight-log control;
+55. next-state/world model.
 
 ## Non-goals
 
@@ -526,8 +537,9 @@ behavior and hashes unchanged. See
   oracle at noise 0, gains +0.40/+0.80 at noise 10/12, averages 8.0345 vs
   7.8342, and raises worst-noise net by +0.80 over N=16. The 0207 crossing-swap
   separation task is task-layer only: separation-aware PD task success 1.00 /
-  violations 0 / min separation 9.94 vs independent 0.00 / 1.00 / 0.005; no
-  canonical collision physics. The 0208 learned separation baseline shows BC
+  violations 0 / min separation 9.94 vs independent 0.00 / 1.00 / 0.005;
+  task-layer only at 0207 (opt-in canonical collision was added later in 0216;
+  radius sweep 0217). The 0208 learned separation baseline shows BC
   fails (0.10 success, 0.55 violations) while two DAgger rounds recover 0.95
   success / 0.00 violations / min sep 9.90 / score 9.9476 vs teacher 1.00 /
   0.00 / 9.94 / 10.4491. The 0209 geometry-shift audit shows interior shifts
@@ -550,6 +562,9 @@ behavior and hashes unchanged. See
   0216 opt-in canonical collision mechanic (`drone_collision_radius=1.0`) makes
   independent PD collide/die (task 0.00, collisions 1.00, min sep 0.18) while
   separation-aware PD succeeds 1.00 / 0 collisions / min sep 9.94; default
-  radius 0.0 leaves existing behavior/hashes unchanged.
+  radius 0.0 leaves existing behavior/hashes unchanged. The 0217 radius sweep
+  finds independent collides 1.00 at radii ≥0.5, teacher/local DAgger stay
+  1.00/0.90 through radius 8 (min sep 9.93/9.74), drop at 10 (0.95/0.80), and
+  break at 12 (0.10/0.00 success, 0.90/0.90 collisions).
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

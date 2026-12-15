@@ -60,8 +60,9 @@ robustness audit (0209, ADR 0087), the geometry-coverage DAgger recovery
 sensor-range sweep/transfer audit (0213, ADR 0091), and the range-augmented
 local DAgger training (0214, ADR 0092), and the separation-threshold
 safety-margin sweep (0215, ADR 0093), and the opt-in canonical collision
-mechanic + collision-swap task audit (0216, RFC 0050, ADR 0094). A renderer is
-not part of this ADR.
+mechanic + collision-swap task audit (0216, RFC 0050, ADR 0094), and the
+collision-radius safety-margin sweep (0217, ADR 0095). A renderer is not part
+of this ADR.
 
 ## Consequences
 
