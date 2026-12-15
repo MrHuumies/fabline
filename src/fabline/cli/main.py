@@ -301,6 +301,11 @@ from fabline.harness.drone_bouncing_speed_sweep import (
     run_drone_bouncing_speed_sweep,
     write_drone_bouncing_speed_sweep_report,
 )
+from fabline.harness.drone_crossing_swap import (
+    DroneCrossingSwapConfig,
+    run_drone_crossing_swap,
+    write_drone_crossing_swap_report,
+)
 from fabline.harness.drone_gap import (
     DroneGapConfig,
     run_drone_gap,
@@ -2583,6 +2588,46 @@ def cmd_drone_bc(args: argparse.Namespace) -> int:
                         "score": row["mean_score"],
                         "success": row["success_rate"],
                         "steps": row["mean_steps"],
+                    }
+                    for name, row in report["results"].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_crossing_swap(args: argparse.Namespace) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    cfg = DroneCrossingSwapConfig(
+        seeds=seeds,
+        max_steps=args.max_steps,
+        separation_min=args.separation_min,
+        kp=args.kp,
+        kd=args.kd,
+        avoid_radius=args.avoid_radius,
+        repulsion=args.repulsion,
+        side_gain=args.side_gain,
+    )
+    report = run_drone_crossing_swap(cfg)
+    path = write_drone_crossing_swap_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": {
+                    name: {
+                        "success": row["success_rate"],
+                        "world_success": row["world_success_rate"],
+                        "violations": row["violation_rate"],
+                        "min_separation": row[
+                            "min_min_separation"
+                        ],
+                        "score": row["mean_score"],
                     }
                     for name, row in report["results"].items()
                 },
@@ -9854,6 +9899,45 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_noisy_report_precision_validation.set_defaults(
         func=cmd_drone_noisy_report_precision_validation
+    )
+
+    drone_crossing_swap = subparsers.add_parser(
+        "drone-crossing-swap",
+        help="run the two-drone crossing-swap separation task",
+    )
+    drone_crossing_swap.add_argument(
+        "--out",
+        type=str,
+        default="results/drone-crossing-swap",
+    )
+    drone_crossing_swap.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(110150, 110170)),
+    )
+    drone_crossing_swap.add_argument(
+        "--max-steps", type=int, default=1500
+    )
+    drone_crossing_swap.add_argument(
+        "--separation-min", type=float, default=8.0
+    )
+    drone_crossing_swap.add_argument(
+        "--kp", type=float, default=0.2
+    )
+    drone_crossing_swap.add_argument(
+        "--kd", type=float, default=0.5
+    )
+    drone_crossing_swap.add_argument(
+        "--avoid-radius", type=float, default=60.0
+    )
+    drone_crossing_swap.add_argument(
+        "--repulsion", type=float, default=1.0
+    )
+    drone_crossing_swap.add_argument(
+        "--side-gain", type=float, default=3.0
+    )
+    drone_crossing_swap.set_defaults(
+        func=cmd_drone_crossing_swap
     )
 
     drone_noisy_partial_report = subparsers.add_parser(

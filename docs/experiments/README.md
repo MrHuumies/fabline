@@ -375,5 +375,7 @@ The current frozen benchmark is documented separately in
 
 - [0206 — Validation-size scaling and cutoff calibration](0206-drone-validation-calibration/summary.md) — 256-seed full-cutoff calibration never loses to fixed 0.20, gains +0.40/+0.80 at noise 10/12, matches oracle at noise 0; all gates pass; no freeze.
 
+- [0207 — Crossing-swap separation task](0207-drone-crossing-swap/summary.md) — sep-aware task success 1.00/0 violations/min sep 9.94 vs independent 0.00/1.00/0.005; all gates pass; no learned baseline; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

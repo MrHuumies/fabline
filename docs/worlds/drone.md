@@ -22,8 +22,8 @@
   bouncing delay × speed grid (0201) + cost-aware report precision (0202) +
   noisy partial-observation report precision (0203) + geometry-leak audit and
   leak-free noise sweep (0204) + leak-free threshold sweep and calibration
-  audit (0205) + validation-size and full-cutoff calibration (0206); no
-  benchmark; renderer pending
+  audit (0205) + validation-size and full-cutoff calibration (0206) +
+  crossing-swap separation task (0207); no benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -256,6 +256,17 @@ oracle at noise 0 (8.4059), gains +0.40/+0.80 at noise 10/12, and averages
 0206 gates pass. See
 [`tasks/drone-noisy-report-precision.md`](../tasks/drone-noisy-report-precision.md).
 
+## Fifteenth task — crossing-swap separation (0207)
+
+Two drones swap positions on a seeded horizontal lane; a task-layer
+minimum-separation check (8 units) fails head-on passes. Separation-aware PD
+(repulsion + right-hand side force) reaches task success 1.00 with 0
+violations and min separation 9.94; independent PD reaches world success 1.00
+but violates in 1.00 of episodes (task success 0.00, min separation 0.005);
+hover and random fail. All ten 0207 gates pass; replay exact; no learned
+baseline; no canonical collision physics. See
+[`tasks/drone-crossing-swap.md`](../tasks/drone-crossing-swap.md).
+
 ## CLI
 
 ```bash
@@ -302,6 +313,7 @@ oracle at noise 0 (8.4059), gains +0.40/+0.80 at noise 10/12, and averages
 .venv/bin/python -m fabline drone-noisy-report-precision-sweep --out results/drone-noisy-report-precision-sweep
 .venv/bin/python -m fabline drone-noisy-report-precision-threshold-sweep --out results/drone-noisy-report-precision-threshold-sweep
 .venv/bin/python -m fabline drone-noisy-report-precision-validation-calibration --out results/drone-noisy-report-precision-validation-calibration
+.venv/bin/python -m fabline drone-crossing-swap --out results/drone-crossing-swap
 ```
 
 ## Planned tasks
@@ -346,10 +358,11 @@ oracle at noise 0 (8.4059), gains +0.40/+0.80 at noise 10/12, and averages
 38. leak-free threshold sweep + calibration — no single threshold spans noise; 16-seed calibration mixed (0205);
 39. validation-size + full-cutoff calibration — N=256 never regresses, gains +0.40/+0.80 high noise (0206);
 40. probability-calibrated / noise-conditioned policy, history-based reporter, phase-aware observation, or turning-point sweep;
-41. drone-drone collision or formation with RFC;
-42. actuator-delay task, sensor-noise contract;
-43. offline flight-log control;
-44. next-state/world model.
+41. crossing-swap separation task — scripted separation-aware baseline positive; task-layer only (0207);
+42. learned separation baseline, corridor/formation variant, or canonical collision physics with RFC;
+43. actuator-delay task, sensor-noise contract;
+44. offline flight-log control;
+45. next-state/world model.
 
 ## Non-goals
 
@@ -440,6 +453,9 @@ oracle at noise 0 (8.4059), gains +0.40/+0.80 at noise 10/12, and averages
   is mixed (helps high noise, loses 0.70 net at noise 1–2). The 0206 validation
   calibration shows N=256 full-cutoff never regresses vs fixed 0.20, matches
   oracle at noise 0, gains +0.40/+0.80 at noise 10/12, averages 8.0345 vs
-  7.8342, and raises worst-noise net by +0.80 over N=16.
+  7.8342, and raises worst-noise net by +0.80 over N=16. The 0207 crossing-swap
+  separation task is task-layer only: separation-aware PD task success 1.00 /
+  violations 0 / min separation 9.94 vs independent 0.00 / 1.00 / 0.005; no
+  learned separation baseline and no canonical collision physics.
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

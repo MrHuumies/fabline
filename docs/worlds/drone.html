@@ -405,6 +405,11 @@
                 <td>Does a larger validation block fix cutoff selection?</td>
                 <td><span class="good">N=256 full-cutoff</span>: never below fixed 0.20; +0.40/+0.80 at noise 10/12; oracle at noise 0.</td>
               </tr>
+              <tr>
+                <td><strong>Crossing-swap separation</strong></td>
+                <td>Can separation stay above 8 units during a head-on swap?</td>
+                <td><span class="good">Separation-aware 1.00 / 0 violations</span> (min sep 9.94); independent 0.00 / violations 1.00 (min 0.005); task-layer only.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -570,9 +575,13 @@
               1–2. The 0206 calibration uses 256 validation seeds and full-cutoff
               selection: it never regresses vs fixed 0.20, matches oracle at noise
               0, gains +0.40/+0.80 at noise 10/12, and raises worst-noise net by
-              +0.80 over N=16. Probability-calibrated policies, history-based
-              reporters, phase-aware observation, assignment, and collision
-              remain open.
+              +0.80 over N=16. The 0207 crossing-swap separation task checks
+              pairwise distance during a head-on swap: separation-aware PD
+              succeeds (min sep 9.94), independent PD violates every episode
+              (min sep 0.005); task-layer only, no learned baseline or canonical
+              collision physics. Probability-calibrated policies, history-based
+              reporters, phase-aware observation, assignment, and learned
+              separation remain open.
             </p>
           </div>
         </div>

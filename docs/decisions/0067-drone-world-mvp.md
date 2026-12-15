@@ -51,8 +51,9 @@ cost-aware report-precision task + learned reporter (0202, ADR 0080), the
 noisy partial-observation report-precision task + learned cost-aware reporter
 (0203, ADR 0081), the geometry-leak audit + leak-free noise sweep (0204, ADR
 0082), the leak-free threshold sweep + validation-calibration audit (0205, ADR
-0083), and the validation-size + full-cutoff calibration audit (0206, ADR
-0084). A renderer is not part of this ADR.
+0083), the validation-size + full-cutoff calibration audit (0206, ADR 0084),
+and the task-layer crossing-swap separation task (0207, ADR 0085). A renderer
+is not part of this ADR.
 
 ## Consequences
 
