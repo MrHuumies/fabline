@@ -97,11 +97,13 @@
 > velocity: lead 1.00 vs stale 0.00/naive 0.00; the reported velocity is needed
 > after the turn. Its learned receiver (0196) saturates at BC 1.00. The speed
 > sweep (0197) shows stale velocity works at 0.2/0.4, drops to 0.35 at 0.5, and
-> fails at 0.6+, while lead stays 1.00 throughout. The reporter remains
-> scripted. There is no learned reporter, assignment, or collision. A learned
-> receiver at failing speeds, a delay × speed grid, or a learned reporter with
-> cost is the next step before a benchmark. A proper actor-critic at a much
-> larger budget remains a separate decision.
+> fails at 0.6+, while lead stays 1.00 throughout. The cross-speed learned
+> receiver (0198) reaches 1.00 at 0.6 but only 0.00–0.20 elsewhere; cross-speed
+> generalization fails (mean 0.01). The reporter remains scripted. There is no
+> learned reporter, assignment, or collision. Multi-speed training, a delay ×
+> speed grid, or a learned reporter with cost is the next step before a
+> benchmark. A proper actor-critic at a much larger budget remains a separate
+> decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
 

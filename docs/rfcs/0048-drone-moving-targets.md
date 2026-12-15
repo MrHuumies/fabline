@@ -62,3 +62,5 @@ motion-model receiver intercepts.
   saturated baseline.
 - Bouncing speed sweep 0197: speed 0.2/0.4 stale works; 0.5 stale 0.35; 0.6+
   stale 0.00; lead 1.00 throughout.
+- Cross-speed learned bouncing receiver 0198: trained at 0.6, in-distribution
+  1.00, cross-speed mean 0.01; generalization fails.

@@ -276,6 +276,11 @@ from fabline.harness.drone_bouncing_report_bc import (
     run_drone_bouncing_report_bc,
     write_drone_bouncing_report_bc_report,
 )
+from fabline.harness.drone_bouncing_speed_bc import (
+    DroneBouncingSpeedBCConfig,
+    run_drone_bouncing_speed_bc,
+    write_drone_bouncing_speed_bc_report,
+)
 from fabline.harness.drone_bouncing_speed_sweep import (
     DroneBouncingSpeedSweepConfig,
     run_drone_bouncing_speed_sweep,
@@ -1674,6 +1679,50 @@ def cmd_drone_bouncing_speed_sweep(args: argparse.Namespace) -> int:
                         "lead": row["lead"]["success_rate"],
                         "stale": row["stale"]["success_rate"],
                         "naive": row["naive"]["success_rate"],
+                    }
+                    for row in report["results"]
+                ],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_bouncing_speed_bc(args: argparse.Namespace) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    eval_speeds = tuple(
+        float(value) for value in args.eval_speeds.split(",")
+    )
+    cfg = DroneBouncingSpeedBCConfig(
+        train_speed=args.train_speed,
+        eval_speeds=eval_speeds,
+        train_episodes=args.train_episodes,
+        train_seed_start=args.train_seed_start,
+        dagger_rounds=args.dagger_rounds,
+        dagger_episodes=args.dagger_episodes,
+        hidden=args.hidden,
+        max_iter=args.max_iter,
+        eval_seeds=seeds,
+    )
+    report = run_drone_bouncing_speed_bc(cfg)
+    path = write_drone_bouncing_speed_bc_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "cross_speed_mean": report["cross_speed_mean"],
+                "results": [
+                    {
+                        "speed": row["speed"],
+                        "teacher": row["teacher"]["success_rate"],
+                        "bc": row["receiver_bc"]["success_rate"],
+                        "dagger": row["receiver_dagger"][
+                            "success_rate"
+                        ],
                     }
                     for row in report["results"]
                 ],
@@ -8795,6 +8844,46 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_bouncing_speed_sweep.set_defaults(
         func=cmd_drone_bouncing_speed_sweep
+    )
+
+    drone_bouncing_speed_bc = subparsers.add_parser(
+        "drone-bouncing-speed-bc",
+        help="evaluate a learned bouncing receiver across speeds",
+    )
+    drone_bouncing_speed_bc.add_argument(
+        "--out", type=str, default="results/drone-bouncing-speed-bc"
+    )
+    drone_bouncing_speed_bc.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(110150, 110170)),
+    )
+    drone_bouncing_speed_bc.add_argument(
+        "--eval-speeds", type=str, default="0.2,0.4,0.5,0.6,0.8,1.0"
+    )
+    drone_bouncing_speed_bc.add_argument(
+        "--train-speed", type=float, default=0.6
+    )
+    drone_bouncing_speed_bc.add_argument(
+        "--train-episodes", type=int, default=20
+    )
+    drone_bouncing_speed_bc.add_argument(
+        "--train-seed-start", type=int, default=31_000
+    )
+    drone_bouncing_speed_bc.add_argument(
+        "--dagger-rounds", type=int, default=2
+    )
+    drone_bouncing_speed_bc.add_argument(
+        "--dagger-episodes", type=int, default=20
+    )
+    drone_bouncing_speed_bc.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_bouncing_speed_bc.add_argument(
+        "--max-iter", type=int, default=300
+    )
+    drone_bouncing_speed_bc.set_defaults(
+        func=cmd_drone_bouncing_speed_bc
     )
 
     drone_noisy_partial_report = subparsers.add_parser(

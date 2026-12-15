@@ -1,11 +1,12 @@
 # ADR 0079 — Add a bouncing-target delayed report task
 
 - **Status:** accepted; experimental task-layer turning-point contract; learned
-  receiver saturated (0196); speed sweep (0197); no benchmark freeze
+  receiver saturated (0196); speed sweep (0197); cross-speed receiver negative
+  (0198); no benchmark freeze
 - **Date:** 2026-12-14
 - **Related:** RFC 0048, ADR 0078,
   [world card](../worlds/drone.md),
-  [task card](../tasks/drone-bouncing-report.md), experiments 0195–0197
+  [task card](../tasks/drone-bouncing-report.md), experiments 0195–0198
 
 ## Context
 
@@ -43,6 +44,8 @@ state. The report and its velocity payload are task-layer content.
   slightly faster than the teacher; BC saturates.
 - The speed sweep (0197) shows stale velocity works at 0.2/0.4, drops to 0.35
   at 0.5, and fails at 0.6+; lead stays 1.00 throughout.
+- The learned receiver trained at 0.6 (0198) reaches 1.00 in-distribution but
+  0.00–0.20 cross-speed (mean 0.01); speed generalization fails.
 - No learned reporter; no benchmark freeze.
 
 ## Alternatives

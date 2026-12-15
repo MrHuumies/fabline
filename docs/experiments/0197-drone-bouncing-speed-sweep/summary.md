@@ -77,9 +77,10 @@ Replay: seed 110150, speed 1.0, 401 actions, hash
 
 ## Next
 
-1. A learned receiver at the failing speeds, under a new pre-registration.
-2. A delay × speed grid.
-3. A learned reporter with a report cost.
+1. Cross-speed learned receiver is 0198: trained at 0.6, in-distribution 1.00,
+   cross-speed mean 0.01; negative.
+2. Multi-speed training, under a new pre-registration.
+3. A delay × speed grid, or a learned reporter with a report cost.
 4. Do not tune speeds, start, delay, controller gains, radius, seeds, or task on
    test.
 

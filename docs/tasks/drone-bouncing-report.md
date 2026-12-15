@@ -3,7 +3,8 @@
 - **Task ID:** `world.drone.bouncing-report.v1`
 - **Version:** 0.1.0
 - **Status:** task audit positive (0195); learned receiver positive and saturated
-  (0196: BC 1.00, slightly faster than teacher); no benchmark freeze
+  (0196); speed sweep positive (0197); cross-speed learned receiver negative
+  (0198); no benchmark freeze
 - **World:** `drone` world #2 (2D point-mass, optional moving targets)
 - **Owner:** FABLINE
 - **Date:** 2026-12-14
@@ -111,6 +112,13 @@ The reported velocity becomes necessary above speed 0.5. The no-report 0.35
 at speed 0.8 is an accidental crossing by the sweeping blind, not a
 communication success.
 
+## Cross-speed learned receiver — 0198
+
+A receiver trained at speed 0.6 generalizes in-distribution (1.00) but not
+across speeds: DAgger is 0.00–0.05 at 0.2–0.5 and 0.8–1.0 (cross-speed mean
+0.01), while the teacher stays 1.00 at every speed. The velocity feature alone
+does not make the learned policy speed-robust.
+
 ## Known pitfalls
 
 - **No obstacles.** This isolates the turn; it is not a wall-navigation task.
@@ -120,6 +128,8 @@ communication success.
 - **The speed boundary is real.** Stale-velocity works at 0.2/0.4, drops to 0.35
   at 0.5, and fails at 0.6+. No-report succeeds 0.35 at 0.8 by accidental
   crossing.
+- **The learned receiver is speed-specific.** Training at 0.6 gives 1.00 at 0.6
+  but 0.00–0.20 elsewhere; multi-speed training is a new pre-registration.
 - **One bounce, one delay.** Not a general turning-point benchmark.
 - **The receiver is scripted in 0195; the learned receiver saturates.** BC 1.00
   and slightly faster than the teacher; DAgger adds nothing.
@@ -130,8 +140,8 @@ communication success.
 
 ## Next
 
-1. A learned receiver at failing speeds or a delay × speed grid.
-2. A learned receiver without the reported-velocity feature, using history.
+1. Multi-speed training (mixed speeds in teacher/DAgger data).
+2. A delay × speed grid.
 3. Learned reporter with a report cost.
 
 ## Version

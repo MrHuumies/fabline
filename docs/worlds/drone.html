@@ -360,6 +360,11 @@
                 <td>When does reported velocity become necessary?</td>
                 <td>Stale works ≤0.4, 0.35 at 0.5, 0.00 at ≥0.6; lead 1.00 throughout.</td>
               </tr>
+              <tr>
+                <td><strong>Cross-speed learned receiver</strong></td>
+                <td>Does a receiver trained at 0.6 generalize?</td>
+                <td>0.6: 1.00; other speeds 0.00–0.20; <span class="bad">negative</span>.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -507,8 +512,9 @@
               includes velocity, and the lead succeeds 1.00 while a stale-velocity
               receiver fails 0.00; the learned bouncing receiver saturates at BC
               1.00. The speed sweep shows reported velocity becomes necessary at
-              0.6+. Learned reporters, a harder turning-point variant, assignment,
-              and collision are still open.
+              0.6+. A receiver trained at 0.6 fails cross-speed generalization.
+              Learned reporters, multi-speed training, assignment, and collision
+              are still open.
             </p>
           </div>
         </div>

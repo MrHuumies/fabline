@@ -357,5 +357,7 @@ The current frozen benchmark is documented separately in
 
 - [0197 — Bouncing-target speed sweep](0197-drone-bouncing-speed-sweep/summary.md) — velocity report needed at speed ≥0.6; stale 0.00 above 0.5; no freeze.
 
+- [0198 — Cross-speed learned bouncing receiver](0198-drone-bouncing-speed-bc/summary.md) — in-distribution 1.00; cross-speed mean 0.01; negative generalization; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
