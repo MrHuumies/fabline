@@ -58,6 +58,9 @@ before any learned policy or canonical collision mechanic is considered.
 - Geometry-coverage DAgger 0210: training across all six variants reaches 1.00
   task success / 0 violations on every variant (min sep 8.85–10.25), while
   coverage BC remains 0.10–0.35.
+- Factored local-observation baseline 0211: 11-feature per-drone observation
+  (other masked outside 60); local BC 0.65 success / 0.35 violations; local
+  DAgger round 2 0.90 success / 0 violations / min sep 9.77; teacher 1.00.
 - If the scripted audit fails, do not add a learned baseline to it.
 
 ## Kill or rescope if

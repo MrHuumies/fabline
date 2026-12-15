@@ -383,5 +383,7 @@ The current frozen benchmark is documented separately in
 
 - [0210 — Geometry-coverage DAgger for crossing-swap separation](0210-drone-crossing-swap-coverage/summary.md) — coverage DAgger 1.00/0 violations on all six variants vs control 0.55/0.40 boundary; teacher 1.00; all gates pass; no freeze.
 
+- [0211 — Factored local-observation separation policy](0211-drone-crossing-swap-local-bc/summary.md) — 11-feature per-drone local view; BC 0.65/0.35 violations; DAgger round 2 0.90/0 violations/min sep 9.77; all gates pass; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

@@ -129,10 +129,13 @@
 > while boundary lanes degrade to 0.55/0.40 (still 0 violations); the teacher
 > is 1.00 everywhere. Geometry-coverage DAgger (0210) trains across all six
 > variants and reaches 1.00 success / 0 violations everywhere (min sep
-> 8.85–10.25), while coverage BC remains 0.10–0.35. There is no learned
-> assignment. Probability-calibrated policies, history-based reporters,
-> phase-aware observation, or turning-point sweeps are next before a benchmark.
-> A proper actor-critic at a much larger budget remains a separate decision.
+> 8.85–10.25), while coverage BC remains 0.10–0.35. A factored shared
+> per-drone local-observation policy (other masked outside 60) gets local BC
+> 0.65 success / 0.35 violations and local DAgger 0.90 / 0 violations / min
+> sep 9.77 (0211). There is no learned assignment. Probability-calibrated
+> policies, history-based reporters, phase-aware observation, or turning-point
+> sweeps are next before a benchmark. A proper actor-critic at a much larger
+> budget remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
 

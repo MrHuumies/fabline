@@ -24,8 +24,9 @@
   leak-free noise sweep (0204) + leak-free threshold sweep and calibration
   audit (0205) + validation-size and full-cutoff calibration (0206) +
   crossing-swap separation task (0207) + learned separation baseline (0208) +
-  geometry-shift robustness (0209) + geometry-coverage DAgger recovery (0210);
-  no benchmark; renderer pending
+  geometry-shift robustness (0209) + geometry-coverage DAgger recovery (0210) +
+  factored local-observation separation policy (0211); no benchmark; renderer
+  pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -279,6 +280,11 @@ gates pass; replay exact. The 0210 geometry-coverage DAgger trains across all
 six variants (48 teacher + 2 × 48 episodes; 90,360 rows) and reaches 1.00 task
 success / 0 violations on every variant (min sep 8.85–10.25, 299–323 steps),
 while coverage BC remains 0.10–0.35. All ten 0210 gates pass; replay exact.
+The 0211 factored local-observation policy uses 11 features per drone (own
+state, target relative, other relative masked outside 60 + flag) with shared
+per-drone MLP: local BC 0.65 success / 0.35 violations / min sep 1.50; local
+DAgger round 1 0.95, round 2 0.90 / 0 violations / min sep 9.77 / score 9.4460
+vs teacher 1.00 / 0 / 9.94 / 10.4491. All eleven 0211 gates pass; replay exact.
 See [`tasks/drone-crossing-swap.md`](../tasks/drone-crossing-swap.md).
 
 ## CLI
@@ -331,6 +337,7 @@ See [`tasks/drone-crossing-swap.md`](../tasks/drone-crossing-swap.md).
 .venv/bin/python -m fabline drone-crossing-swap-bc --out results/drone-crossing-swap-bc
 .venv/bin/python -m fabline drone-crossing-swap-robustness --out results/drone-crossing-swap-robustness
 .venv/bin/python -m fabline drone-crossing-swap-coverage --out results/drone-crossing-swap-coverage
+.venv/bin/python -m fabline drone-crossing-swap-local-bc --out results/drone-crossing-swap-local-bc
 ```
 
 ## Planned tasks
@@ -379,10 +386,11 @@ See [`tasks/drone-crossing-swap.md`](../tasks/drone-crossing-swap.md).
 42. learned separation baseline — BC 0.10 → DAgger 0.95, 0 violations, min sep 9.90 (0208);
 43. geometry-shift robustness — DAgger interior 0.90, boundary lanes 0.55/0.40, 0 violations (0209);
 44. geometry-coverage DAgger recovery — 1.00/0 violations on all six variants; coverage BC 0.10–0.35 (0210);
-45. separation-threshold/corridor/formation variant, factored/local policies, or canonical collision physics with RFC;
-46. actuator-delay task, sensor-noise contract;
-47. offline flight-log control;
-48. next-state/world model.
+45. factored local-observation separation policy — local BC 0.65 → DAgger 0.90/0 violations/min sep 9.77 (0211);
+46. local-policy geometry robustness, separation-threshold/corridor/formation variant, or canonical collision physics with RFC;
+47. actuator-delay task, sensor-noise contract;
+48. offline flight-log control;
+49. next-state/world model.
 
 ## Non-goals
 
@@ -484,6 +492,8 @@ See [`tasks/drone-crossing-swap.md`](../tasks/drone-crossing-swap.md).
   0.55/0.40 (still 0 violations, min sep ≥9.15); teacher remains 1.00.
   Geometry-coverage DAgger (0210) trains across all six variants and reaches
   1.00 task success / 0 violations everywhere (min sep ≥8.85); coverage BC
-  stays 0.10–0.35.
+  stays 0.10–0.35. The 0211 factored local-observation policy (11 features per
+  drone, other masked outside 60) reaches local BC 0.65 success / 0.35
+  violations and local DAgger 0.90 / 0 violations / min sep 9.77.
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

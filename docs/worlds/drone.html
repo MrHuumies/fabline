@@ -425,6 +425,11 @@
                 <td>Does geometry-coverage DAgger recover boundary lanes?</td>
                 <td><span class="good">1.00 / 0 violations on all six variants</span>; min sep 8.85–10.25; coverage BC 0.10–0.35.</td>
               </tr>
+              <tr>
+                <td><strong>Factored local policy</strong></td>
+                <td>Can a shared per-drone local-view policy separate?</td>
+                <td>Local BC 0.65 / 0.35 violations; <span class="good">DAgger 0.90 / 0 violations</span>, min sep 9.77; teacher 1.00.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -601,7 +606,9 @@
               still 0 violations); the scripted teacher is 1.00 everywhere.
               Geometry-coverage DAgger recovers all six variants to 1.00 /
               0 violations (min sep 8.85–10.25), while coverage BC remains
-              0.10–0.35. Probability-calibrated policies, history-based
+              0.10–0.35. A shared per-drone local-observation policy (other
+              masked outside 60) gets 0.65 BC and 0.90 DAgger with 0 violations
+              and min sep 9.77. Probability-calibrated policies, history-based
               reporters, phase-aware observation, assignment, and canonical
               collision physics remain open.
             </p>
