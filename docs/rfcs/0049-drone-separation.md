@@ -70,6 +70,9 @@ before any learned policy or canonical collision mechanic is considered.
 - Range-augmented local DAgger 0214: one policy trained across masks 20–100
   reaches 1.00 / 0 violations at every mask; range-60 control transfers poorly
   (0.00 at 20, 0.20 at 80/100).
+- Separation-threshold sweep 0215: threshold 8 gives teacher 1.00 / local
+  DAgger 0.85 with ~1.6–1.8 margin; threshold 10 0.85/0.65; threshold 12
+  0.20/0.00; independent fails all thresholds.
 - If the scripted audit fails, do not add a learned baseline to it.
 
 ## Kill or rescope if

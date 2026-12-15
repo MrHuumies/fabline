@@ -58,7 +58,8 @@ robustness audit (0209, ADR 0087), the geometry-coverage DAgger recovery
 (0210, ADR 0088), the factored local-observation separation policy (0211, ADR
 0089), its geometry-shift robustness audit (0212, ADR 0090), the local
 sensor-range sweep/transfer audit (0213, ADR 0091), and the range-augmented
-local DAgger training (0214, ADR 0092). A renderer is not part of this ADR.
+local DAgger training (0214, ADR 0092), and the separation-threshold
+safety-margin sweep (0215, ADR 0093). A renderer is not part of this ADR.
 
 ## Consequences
 

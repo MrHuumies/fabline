@@ -67,7 +67,7 @@ Architecture decision records. New behavior or scope changes need an ADR.
 - [0064 — Local-view shared repair bay Phase 2a](0064-shared-local-views.md) — accepted; 0159 audit positive; no freeze.
 - [0065 — Per-crew report channel Phase 2c](0065-shared-report-channel.md) — accepted; 0163 audit positive; no freeze.
 - [0066 — Close the shared-bay method line](0066-close-shared-bay-line.md) — accepted; diagnostic; no freeze; no further head variants.
-- [0067 — Accept the 2D drone world MVP](0067-drone-world-mvp.md) — accepted; deterministic core + first tasks (0165–0214); no benchmark freeze.
+- [0067 — Accept the 2D drone world MVP](0067-drone-world-mvp.md) — accepted; deterministic core + first tasks (0165–0215); no benchmark freeze.
 - [0068 — Add the blocked-waypoint drone task](0068-drone-blocked-waypoint.md) — accepted; sensing-dependent layout (0168); BC/DAgger saturated (0169); no benchmark freeze.
 - [0069 — Add the offset-gap drone task](0069-drone-gap-waypoint.md) — accepted; spatial task (0170); limited-data BC 0.60 → DAgger 1.00 (0171); no benchmark freeze.
 - [0070 — Add the target-search drone task](0070-drone-target-search.md) — accepted; target hidden beyond 30 units (0172); no benchmark freeze.
@@ -93,3 +93,4 @@ Architecture decision records. New behavior or scope changes need an ADR.
 - [0090 — Audit geometry-shift robustness of the factored local separation policy](0090-drone-crossing-swap-local-robustness.md) — accepted; local DAgger 0.85–1.00 across six variants with 0 violations, no coverage training; centralized control 0.55/0.40 edges; all gates pass (0212); no benchmark freeze.
 - [0091 — Sweep local sensor range and audit transfer](0091-drone-crossing-swap-sensor-sweep.md) — accepted; retrained local DAgger 0.95–1.00 / 0 violations at ranges 20–100; range-60 transfer 0.00/1.00 violations at range 20, 0.35 at 80/100; all gates pass (0213); no benchmark freeze.
 - [0092 — Use range augmentation for local separation training](0092-drone-crossing-swap-range-augmented.md) — accepted; one range-augmented local DAgger 1.00 / 0 violations at every mask 20–100; range-60 control 0.00 at 20 and 0.20 at 80/100; all gates pass (0214); no benchmark freeze.
+- [0093 — Sweep separation thresholds for the crossing-swap task](0093-drone-crossing-swap-threshold-sweep.md) — accepted; threshold 8 teacher 1.00/local 0.85 (~1.6–1.8 margin); threshold 10 0.85/0.65; threshold 12 0.20/0.00; independent fails all; all gates pass (0215); no benchmark freeze.

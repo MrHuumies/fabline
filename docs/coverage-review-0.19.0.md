@@ -138,10 +138,13 @@
 > 20–100 succeeds (0.95–1.00 / 0 violations), but the range-60 policy does not
 > transfer (0.00 at 20 with 1.00 violations; 0.35 at 80/100) (0213). One
 > range-augmented local DAgger policy trained across masks 20–100 reaches 1.00
-> success / 0 violations at every mask (0214). There is no learned assignment.
-> Probability-calibrated policies, history-based reporters, phase-aware
-> observation, or turning-point sweeps are next before a benchmark. A proper
-> actor-critic at a much larger budget remains a separate decision.
+> success / 0 violations at every mask (0214). The separation-threshold sweep
+> (0215) finds ~1.6–1.8 margin over separation 8 (teacher 1.00, local 0.85);
+> threshold 10 drops to 0.85/0.65, threshold 12 to 0.20/0.00; independent
+> fails all thresholds. There is no learned assignment. Probability-calibrated
+> policies, history-based reporters, phase-aware observation, or turning-point
+> sweeps are next before a benchmark. A proper actor-critic at a much larger
+> budget remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
 

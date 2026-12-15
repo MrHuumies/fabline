@@ -1,18 +1,19 @@
 # Task card — drone crossing-swap separation
 
 - **Task ID:** `world.drone.crossing-swap.v1`
-- **Version:** 0.1.7
+- **Version:** 0.1.8
 - **Status:** task audit positive (0207); scripted and learned DAgger baselines
   positive (0208); geometry-shift robustness mixed (0209); coverage DAgger
   recovers all variants (0210); factored local policy generalizes across
   geometries (0211–0212); sensor-range sweep shows retraining works but
   transfer fails (0213); range-augmented local DAgger 1.00 across all masks
-  (0214); no benchmark freeze
+  (0214); separation threshold margin mapped (0215); no benchmark freeze
 - **World:** `drone` world #2 (2D point-mass, 2 drones)
 - **Owner:** FABLINE
 - **Date:** 2026-12-15
 - **RFC:** [`0049-drone-separation.md`](../rfcs/0049-drone-separation.md)
-- **ADR:** [`0092-drone-crossing-swap-range-augmented.md`](../decisions/0092-drone-crossing-swap-range-augmented.md),
+- **ADR:** [`0093-drone-crossing-swap-threshold-sweep.md`](../decisions/0093-drone-crossing-swap-threshold-sweep.md),
+  [`0092-drone-crossing-swap-range-augmented.md`](../decisions/0092-drone-crossing-swap-range-augmented.md),
   [`0091-drone-crossing-swap-sensor-sweep.md`](../decisions/0091-drone-crossing-swap-sensor-sweep.md),
   [`0090-drone-crossing-swap-local-robustness.md`](../decisions/0090-drone-crossing-swap-local-robustness.md),
   [`0089-drone-crossing-swap-local-bc.md`](../decisions/0089-drone-crossing-swap-local-bc.md),
@@ -148,6 +149,14 @@ control transfers poorly (0.00 / 1.00 violations at 20; 0.95 / 0.05 at 40;
 0.75 at 60; 0.20 at 80/100). Augmented BC mean 0.17. All nine 0214 gates pass;
 replay exact; no benchmark freeze.
 
+## Separation-threshold sweep — 0215
+
+At threshold 8 teacher is 1.00 (min sep 9.80) and local DAgger 0.85 (0
+violations, min sep 9.64); thresholds 2–6 preserve that. Threshold 10 drops to
+0.85/0.65; threshold 12 drops to 0.20/0.00 (violations 0.80/0.85). Independent
+fails every threshold (0.00 / 1.00 violations); local BC is 0.50 / 0.50
+violations at 8. All nine 0215 gates pass; replay exact; no benchmark freeze.
+
 ## Known pitfalls
 
 - **Task-layer separation only.** The canonical world still has no collision
@@ -172,19 +181,20 @@ replay exact; no benchmark freeze.
   Retrained at any range 20–100, local DAgger succeeds (0.95–1.00);
   transferring the range-60 policy fails at range 20 and slows at 80/100.
   Range-augmented training yields one policy at 1.00 across all five masks.
+- **Separation threshold 8 has ~1.6–1.8 margin.** Threshold 10 drops teacher
+  to 0.85 and local DAgger to 0.65; threshold 12 breaks both (0.20/0.00).
 - **DAgger round-2 local default is 0.90** (round 1 was 0.95); no test tuning.
 - Not a benchmark; do not mix with factory scores.
-- Do not tune sensor masks, control range, separation_min, lane/ranges,
-  controller gains, avoid radius, side gain, seeds, model/DAgger budgets,
-  episode budgets, or task on test.
+- Do not tune thresholds, sensor masks, control range, separation_min,
+  lane/ranges, controller gains, avoid radius, side gain, seeds, model/DAgger
+  budgets, episode budgets, or task on test.
 
 ## Next
 
-1. Combined geometry + range augmentation, unseen masks, or
-   separation-threshold sweep.
-2. Corridor/formation variant.
-3. Canonical collision/damage physics only with a separate RFC/ADR.
+1. Canonical collision/formation physics only with a separate RFC/ADR.
+2. Combined geometry × range augmentation or corridor/formation task variant
+   under RFC 0049.
 
 ## Version
 
-`world.drone.crossing-swap.v1` / 0.1.7. Not a frozen benchmark.
+`world.drone.crossing-swap.v1` / 0.1.8. Not a frozen benchmark.

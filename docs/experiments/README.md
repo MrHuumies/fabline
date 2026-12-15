@@ -391,5 +391,7 @@ The current frozen benchmark is documented separately in
 
 - [0214 — Range-augmented local separation training](0214-drone-crossing-swap-range-augmented/summary.md) — one augmented local DAgger 1.00 / 0 violations at every mask 20–100 vs range-60 control 0.00 at 20 and 0.20 at 80/100; all gates pass; no freeze.
 
+- [0215 — Separation-threshold safety-margin sweep](0215-drone-crossing-swap-threshold-sweep/summary.md) — threshold 8 teacher 1.00/local 0.85; threshold 10 0.85/0.65; threshold 12 0.20/0.00; independent fails all; all gates pass; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
