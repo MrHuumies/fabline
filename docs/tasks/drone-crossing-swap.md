@@ -1,15 +1,18 @@
 # Task card — drone crossing-swap separation
 
 - **Task ID:** `world.drone.crossing-swap.v1`
-- **Version:** 0.1.1
+- **Version:** 0.1.2
 - **Status:** task audit positive (0207); separation-aware scripted policy
   succeeds, independent fails separation; learned BC weak (0.10) but DAgger
-  recovers 0.95 success / 0 violations (0208); no benchmark freeze
+  recovers 0.95 success / 0 violations (0208); geometry-shift robustness
+  mixed: interior 0.90, boundary lanes 0.55/0.40 with 0 violations (0209); no
+  benchmark freeze
 - **World:** `drone` world #2 (2D point-mass, 2 drones)
 - **Owner:** FABLINE
 - **Date:** 2026-12-15
 - **RFC:** [`0049-drone-separation.md`](../rfcs/0049-drone-separation.md)
-- **ADR:** [`0086-drone-crossing-swap-bc.md`](../decisions/0086-drone-crossing-swap-bc.md),
+- **ADR:** [`0087-drone-crossing-swap-robustness.md`](../decisions/0087-drone-crossing-swap-robustness.md),
+  [`0086-drone-crossing-swap-bc.md`](../decisions/0086-drone-crossing-swap-bc.md),
   [`0085-drone-crossing-swap.md`](../decisions/0085-drone-crossing-swap.md),
   [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **World card:** [`drone.md`](../worlds/drone.md)
@@ -80,6 +83,16 @@ score 9.9476, 368.8 steps; teacher is 1.00 / 0.00 / 9.94 / 10.4491 / 291.3.
 Round 1 is 0.25 success / 0 violations / min sep 8.37. All nine 0208 gates
 pass; replay exact; no benchmark freeze.
 
+## Geometry-shift robustness — 0209
+
+The 0208 DAgger policy evaluated on fresh seeds 130150–130169 generalizes to
+interior shifts (default/narrow_lane/wide_x/far_start: 0.90 success, 0.00
+violations) but degrades near boundary lanes (edge_lane_low 0.55,
+edge_lane_high 0.40, mean steps 854/1039) while keeping 0 violations and min
+sep ≥9.15. The scripted teacher is 1.00 everywhere; independent fails 0.00 /
+1.00 violations; BC is 0.00–0.30. All nine 0209 gates pass; replay exact; no
+benchmark freeze.
+
 ## Known pitfalls
 
 - **Task-layer separation only.** The canonical world still has no collision
@@ -95,16 +108,20 @@ pass; replay exact; no benchmark freeze.
 - **Learned policy is centralized and global-view.** No factored/local-observation
   separation policy yet; residual gap 0.05 success / 0.50 score / +78 steps vs
   teacher.
+- **Boundary-lane geometry degrades completion.** Edge lanes fall to 0.40–0.55
+  task success with longer episodes while preserving 0 violations; interior
+  shifts stay at 0.90.
 - Not a benchmark; do not mix with factory scores.
 - Do not tune separation_min, lane/ranges, controller gains, avoid radius,
   side gain, seeds, model/DAgger budgets, or task on test.
 
 ## Next
 
-1. A separation-threshold sweep or corridor/formation variant.
-2. Robustness across lane/separation ranges or factored local-observation policies.
+1. Edge-lane recovery via lane-coverage/curriculum retraining or a
+   separation-threshold/corridor/formation variant.
+2. Factored or local-observation separation policies.
 3. Canonical collision/damage physics only with a separate RFC/ADR.
 
 ## Version
 
-`world.drone.crossing-swap.v1` / 0.1.1. Not a frozen benchmark.
+`world.drone.crossing-swap.v1` / 0.1.2. Not a frozen benchmark.

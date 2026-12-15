@@ -124,10 +124,13 @@
 > 0.00 / violations 1.00 / min sep 0.005; no canonical collision physics yet.
 > The 0208 learned separation baseline shows BC fails (0.10 success, 0.55
 > violations) while two DAgger rounds reach 0.95 success / 0 violations / min
-> sep 9.90 / score 9.9476 vs teacher 1.00 / 0.00 / 9.94 / 10.4491. There is no
-> learned assignment. Probability-calibrated policies, history-based reporters,
-> phase-aware observation, or turning-point sweeps are next before a benchmark.
-> A proper actor-critic at a much larger budget remains a separate decision.
+> sep 9.90 / score 9.9476 vs teacher 1.00 / 0.00 / 9.94 / 10.4491. The 0209
+> geometry audit shows interior shifts hold at 0.90 success / 0 violations,
+> while boundary lanes degrade to 0.55/0.40 (still 0 violations); the teacher
+> is 1.00 everywhere. There is no learned assignment. Probability-calibrated
+> policies, history-based reporters, phase-aware observation, or turning-point
+> sweeps are next before a benchmark. A proper actor-critic at a much larger
+> budget remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
 

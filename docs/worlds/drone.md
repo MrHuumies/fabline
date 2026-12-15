@@ -23,8 +23,8 @@
   noisy partial-observation report precision (0203) + geometry-leak audit and
   leak-free noise sweep (0204) + leak-free threshold sweep and calibration
   audit (0205) + validation-size and full-cutoff calibration (0206) +
-  crossing-swap separation task (0207) + learned separation baseline (0208);
-  no benchmark; renderer pending
+  crossing-swap separation task (0207) + learned separation baseline (0208) +
+  geometry-shift robustness (0209); no benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -269,7 +269,12 @@ collision physics. The 0208 learned baseline clones the separation-aware
 teacher with a centralized MLP: BC is weak (task success 0.10, violations
 0.55, min sep 0.01), while two DAgger rounds reach 0.95 task success, 0.00
 violations, min sep 9.90, score 9.9476, 368.8 steps (teacher 1.00 / 0.00 /
-9.94 / 10.4491 / 291.3). All nine 0208 gates pass; replay exact. See
+9.94 / 10.4491 / 291.3). All nine 0208 gates pass; replay exact. The 0209
+geometry-shift robustness audit evaluates the DAgger policy on fresh seeds
+130150–130169: interior shifts (default/narrow/wide/far) reach 0.90 success /
+0 violations, boundary lanes drop to 0.55/0.40 with 0 violations and longer
+episodes, teacher stays 1.00 throughout, and BC is 0.00–0.30. All nine 0209
+gates pass; replay exact. See
 [`tasks/drone-crossing-swap.md`](../tasks/drone-crossing-swap.md).
 
 ## CLI
@@ -320,6 +325,7 @@ violations, min sep 9.90, score 9.9476, 368.8 steps (teacher 1.00 / 0.00 /
 .venv/bin/python -m fabline drone-noisy-report-precision-validation-calibration --out results/drone-noisy-report-precision-validation-calibration
 .venv/bin/python -m fabline drone-crossing-swap --out results/drone-crossing-swap
 .venv/bin/python -m fabline drone-crossing-swap-bc --out results/drone-crossing-swap-bc
+.venv/bin/python -m fabline drone-crossing-swap-robustness --out results/drone-crossing-swap-robustness
 ```
 
 ## Planned tasks
@@ -366,10 +372,11 @@ violations, min sep 9.90, score 9.9476, 368.8 steps (teacher 1.00 / 0.00 /
 40. probability-calibrated / noise-conditioned policy, history-based reporter, phase-aware observation, or turning-point sweep;
 41. crossing-swap separation task — scripted separation-aware baseline positive; task-layer only (0207);
 42. learned separation baseline — BC 0.10 → DAgger 0.95, 0 violations, min sep 9.90 (0208);
-43. separation-threshold/corridor/formation variant, or canonical collision physics with RFC;
-44. actuator-delay task, sensor-noise contract;
-45. offline flight-log control;
-46. next-state/world model.
+43. geometry-shift robustness — DAgger interior 0.90, boundary lanes 0.55/0.40, 0 violations (0209);
+44. edge-lane recovery, separation-threshold/corridor/formation variant, or canonical collision physics with RFC;
+45. actuator-delay task, sensor-noise contract;
+46. offline flight-log control;
+47. next-state/world model.
 
 ## Non-goals
 
@@ -466,6 +473,8 @@ violations, min sep 9.90, score 9.9476, 368.8 steps (teacher 1.00 / 0.00 /
   canonical collision physics. The 0208 learned separation baseline shows BC
   fails (0.10 success, 0.55 violations) while two DAgger rounds recover 0.95
   success / 0.00 violations / min sep 9.90 / score 9.9476 vs teacher 1.00 /
-  0.00 / 9.94 / 10.4491.
+  0.00 / 9.94 / 10.4491. The 0209 geometry-shift audit shows interior shifts
+  stay at 0.90 success / 0 violations while boundary lanes degrade to
+  0.55/0.40 (still 0 violations, min sep ≥9.15); teacher remains 1.00.
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

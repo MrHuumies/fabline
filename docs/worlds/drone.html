@@ -415,6 +415,11 @@
                 <td>Can BC/DAgger learn separation-aware passing?</td>
                 <td>BC 0.10 / 0.55 violations; <span class="good">DAgger 0.95 / 0 violations</span>, min sep 9.90; teacher 1.00.</td>
               </tr>
+              <tr>
+                <td><strong>Separation robustness</strong></td>
+                <td>Does DAgger generalize across lane/start shifts?</td>
+                <td>Interior 0.90 / 0 violations; boundary lanes 0.55/0.40 with 0 violations; teacher 1.00 all.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -586,6 +591,9 @@
               (min sep 0.005); task-layer only. A centralized learned baseline
               fails with BC (0.10 success, 0.55 violations) but two DAgger
               rounds reach 0.95 success with 0 violations and min sep 9.90.
+              Its geometry-shift audit generalizes to interior shifts (0.90,
+              0 violations) but degrades near boundary lanes (0.55/0.40,
+              still 0 violations); the scripted teacher is 1.00 everywhere.
               Probability-calibrated policies, history-based reporters,
               phase-aware observation, assignment, and canonical collision
               physics remain open.

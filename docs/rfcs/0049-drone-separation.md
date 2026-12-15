@@ -52,6 +52,9 @@ before any learned policy or canonical collision mechanic is considered.
 - Learned baseline 0208: centralized BC from separation-aware teacher fails
   (0.10 success, 0.55 violations); two DAgger rounds recover 0.95 success,
   0.00 violations, min sep 9.90; replay exact.
+- Geometry-shift robustness 0209: DAgger generalizes to interior shifts
+  (0.90 success, 0 violations) but drops to 0.55/0.40 on boundary lanes while
+  preserving safety; teacher 1.00 on all variants.
 - If the scripted audit fails, do not add a learned baseline to it.
 
 ## Kill or rescope if
