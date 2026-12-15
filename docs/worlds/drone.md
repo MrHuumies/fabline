@@ -22,7 +22,8 @@
   bouncing delay × speed grid (0201) + cost-aware report precision (0202) +
   noisy partial-observation report precision (0203) + geometry-leak audit and
   leak-free noise sweep (0204) + leak-free threshold sweep and calibration
-  audit (0205); no benchmark; renderer pending
+  audit (0205) + validation-size and full-cutoff calibration (0206); no
+  benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -248,7 +249,11 @@ sweep finds no single threshold spans noise: at noise 0 threshold 0.3 matches
 oracle 8.4126 / success 1.00 while 0.05 is 7.9126; at noise 12 threshold 0.05
 is 7.5121 / success 0.95 while 0.3 is 7.0112. Validation calibration on 16
 seeds helps high noise (+0.40/+0.60 over fixed 0.20) but loses 0.70 net at
-noise 1–2; all twelve 0205 gates pass. See
+noise 1–2; all twelve 0205 gates pass. The 0206 validation calibration on fresh
+test seeds shows N=256 full-cutoff never regresses vs fixed 0.20, matches
+oracle at noise 0 (8.4059), gains +0.40/+0.80 at noise 10/12, and averages
+8.0345 vs 7.8342; worst-noise net is 7.9059 vs 7.1048 for N=16. All twelve
+0206 gates pass. See
 [`tasks/drone-noisy-report-precision.md`](../tasks/drone-noisy-report-precision.md).
 
 ## CLI
@@ -296,6 +301,7 @@ noise 1–2; all twelve 0205 gates pass. See
 .venv/bin/python -m fabline drone-noisy-report-precision --out results/drone-noisy-report-precision
 .venv/bin/python -m fabline drone-noisy-report-precision-sweep --out results/drone-noisy-report-precision-sweep
 .venv/bin/python -m fabline drone-noisy-report-precision-threshold-sweep --out results/drone-noisy-report-precision-threshold-sweep
+.venv/bin/python -m fabline drone-noisy-report-precision-validation-calibration --out results/drone-noisy-report-precision-validation-calibration
 ```
 
 ## Planned tasks
@@ -338,11 +344,12 @@ noise 1–2; all twelve 0205 gates pass. See
 36. noisy partial-observation report precision — learned net 8.3126 vs always-state 7.4126 (0203);
 37. geometry-leak audit + leak-free noise sweep — full view leaks via scout state; leak-free advantage lost at noise 10 (0204);
 38. leak-free threshold sweep + calibration — no single threshold spans noise; 16-seed calibration mixed (0205);
-39. noise-conditioned threshold, calibrated probabilities, history-based reporter, phase-aware observation, or turning-point sweep;
-40. drone-drone collision or formation with RFC;
-41. actuator-delay task, sensor-noise contract;
-42. offline flight-log control;
-43. next-state/world model.
+39. validation-size + full-cutoff calibration — N=256 never regresses, gains +0.40/+0.80 high noise (0206);
+40. probability-calibrated / noise-conditioned policy, history-based reporter, phase-aware observation, or turning-point sweep;
+41. drone-drone collision or formation with RFC;
+42. actuator-delay task, sensor-noise contract;
+43. offline flight-log control;
+44. next-state/world model.
 
 ## Non-goals
 
@@ -430,6 +437,9 @@ noise 1–2; all twelve 0205 gates pass. See
   (below always-state 7.4126) and 6.9112 at noise 12.0. The 0205 threshold
   sweep finds no single threshold spans noise (t=0.3 matches oracle at noise 0;
   t=0.05 beats always-state at noise 10–12) and 16-seed validation calibration
-  is mixed (helps high noise, loses 0.70 net at noise 1–2).
+  is mixed (helps high noise, loses 0.70 net at noise 1–2). The 0206 validation
+  calibration shows N=256 full-cutoff never regresses vs fixed 0.20, matches
+  oracle at noise 0, gains +0.40/+0.80 at noise 10/12, averages 8.0345 vs
+  7.8342, and raises worst-noise net by +0.80 over N=16.
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

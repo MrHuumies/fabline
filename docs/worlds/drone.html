@@ -400,6 +400,11 @@
                 <td>Does one threshold span all noise levels?</td>
                 <td><strong>No</strong>: t=0.3 matches oracle at noise 0; t=0.05 beats always-state at noise 10–12; 16-seed calibration mixed.</td>
               </tr>
+              <tr>
+                <td><strong>Validation calibration</strong></td>
+                <td>Does a larger validation block fix cutoff selection?</td>
+                <td><span class="good">N=256 full-cutoff</span>: never below fixed 0.20; +0.40/+0.80 at noise 10/12; oracle at noise 0.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -562,8 +567,12 @@
               noise 1.0 to 7.1115 at noise 10.0 (below always-state 7.4126). The
               0205 threshold sweep finds no single threshold spans noise; 16-seed
               validation calibration helps high noise but loses 0.70 net at noise
-              1–2. A noise-conditioned threshold, history-based reporter,
-              phase-aware observation, assignment, and collision are still open.
+              1–2. The 0206 calibration uses 256 validation seeds and full-cutoff
+              selection: it never regresses vs fixed 0.20, matches oracle at noise
+              0, gains +0.40/+0.80 at noise 10/12, and raises worst-noise net by
+              +0.80 over N=16. Probability-calibrated policies, history-based
+              reporters, phase-aware observation, assignment, and collision
+              remain open.
             </p>
           </div>
         </div>

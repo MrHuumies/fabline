@@ -115,11 +115,14 @@
 > (below always-state 7.4126) and 6.9112 at noise 12.0. The 0205 threshold
 > sweep finds no single threshold spans noise: t=0.3 matches oracle at noise 0,
 > while t=0.05 beats always-state at noise 10–12; 16-seed validation
-> calibration helps high noise but loses 0.70 net at noise 1–2. There is no
-> learned assignment or collision. A noise-conditioned threshold, history-based
-> reporter, phase-aware observation, or turning-point sweep is the next step
-> before a benchmark. A proper actor-critic at a much larger budget remains a
-> separate decision.
+> calibration helps high noise but loses 0.70 net at noise 1–2. The 0206
+> validation-size calibration uses 256 seeds and full cutoffs: it never
+> regresses vs fixed 0.20, matches oracle at noise 0, gains +0.40/+0.80 at
+> noise 10/12, and raises worst-noise net by +0.80 over N=16. There is no
+> learned assignment or collision. Probability-calibrated policies,
+> history-based reporters, phase-aware observation, or turning-point sweeps
+> are next before a benchmark. A proper actor-critic at a much larger budget
+> remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
 

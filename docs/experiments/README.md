@@ -373,5 +373,7 @@ The current frozen benchmark is documented separately in
 
 - [0205 — Leak-free report-precision threshold sweep and calibration](0205-drone-leak-free-threshold-sweep/summary.md) — no single threshold spans noise; validation calibration helps high noise but loses 0.70 net at noise 1–2; all gates pass; no freeze.
 
+- [0206 — Validation-size scaling and cutoff calibration](0206-drone-validation-calibration/summary.md) — 256-seed full-cutoff calibration never loses to fixed 0.20, gains +0.40/+0.80 at noise 10/12, matches oracle at noise 0; all gates pass; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

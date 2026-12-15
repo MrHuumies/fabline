@@ -1,16 +1,18 @@
 # Task card — drone noisy partial-observation report precision
 
 - **Task ID:** `world.drone.noisy-report-precision.v1`
-- **Version:** 0.1.2
+- **Version:** 0.1.3
 - **Status:** task audit positive (0203) with geometry-leak caveat (0204);
   leak-free threshold tradeoff + mixed 16-seed validation calibration (0205);
-  no benchmark freeze
+  N=256 full-cutoff calibration stable and beats fixed 0.20 (0206); no
+  benchmark freeze
 - **World:** `drone` world #2 (2D point-mass, bouncing target)
 - **Owner:** FABLINE
 - **Date:** 2026-12-15
 - **RFC:** [`0047-drone-report-channel.md`](../rfcs/0047-drone-report-channel.md),
   [`0048-drone-moving-targets.md`](../rfcs/0048-drone-moving-targets.md)
-- **ADR:** [`0083-drone-leak-free-threshold-sweep.md`](../decisions/0083-drone-leak-free-threshold-sweep.md),
+- **ADR:** [`0084-drone-validation-calibration.md`](../decisions/0084-drone-validation-calibration.md),
+  [`0083-drone-leak-free-threshold-sweep.md`](../decisions/0083-drone-leak-free-threshold-sweep.md),
   [`0082-drone-noisy-report-leak-sweep.md`](../decisions/0082-drone-noisy-report-leak-sweep.md),
   [`0081-drone-noisy-report-precision.md`](../decisions/0081-drone-noisy-report-precision.md),
   [`0080-drone-report-precision.md`](../decisions/0080-drone-report-precision.md)
@@ -103,6 +105,15 @@ is mixed: it picks 0.7 at noise 0 (oracle) and 0.05 at noise 10–12 (beats
 fixed 0.20 by +0.40/+0.60), but loses 0.70 net at noise 1–2 and drops to 6.8111
 at noise 5. All twelve 0205 gates pass; no benchmark freeze.
 
+## Validation-size + cutoff calibration — 0206
+
+On fresh test seeds 120150–120169, a 256-seed validation block with full-cutoff
+selection never scores below fixed threshold 0.20, matches oracle at noise 0
+(8.4059), gains +0.40/+0.80 at noise 10/12, and raises average net from 7.8342
+to 8.0345. Worst-noise net is 7.9059 vs 7.1048 for N=16. Coarse-grid N=256 caps
+at 7.5054 at noise 12 vs full cutoff 7.9059. Mid-noise cost remains 2.3–2.5 vs
+oracle 2.0. All twelve 0206 gates pass; no benchmark freeze.
+
 ## Known pitfalls
 
 - **The 0203 full view has a geometry leak.** Scout own position + tick
@@ -111,6 +122,9 @@ at noise 5. All twelve 0205 gates pass; no benchmark freeze.
 - **No single decision threshold spans noise.** High thresholds waste cost at
   low noise; low thresholds miss post-bounce episodes at high noise. A 16-seed
   validation split is too unstable to calibrate thresholds reliably.
+- **Calibration needs size and cutoff resolution.** N=64 still dips at noise 7;
+  coarse grids cap high-noise performance. N=256 full-cutoff is stable but
+  still over-cautious at mid noise (cost 2.3–2.5 vs oracle 2.0).
 - **Noise affects only the decision view.** Payloads use canonical state; this
   isolates reporter decisions from controller noise.
 - **Decision threshold is cost-sensitive.** Argmax threshold 0.5 can miss a
@@ -129,12 +143,12 @@ at noise 5. All twelve 0205 gates pass; no benchmark freeze.
 
 ## Next
 
-1. Noise-conditioned threshold or calibrated probability policy with a larger
-   validation block.
+1. Probability calibration or cost-aware posterior decision to close the
+   mid-noise cost gap.
 2. History-based reporter (frame stack / GRU) or cost-ratio sweep on the
    leak-free view.
 3. Phase-aware observation or turning-point sweep.
 
 ## Version
 
-`world.drone.noisy-report-precision.v1` / 0.1.2. Not a frozen benchmark.
+`world.drone.noisy-report-precision.v1` / 0.1.3. Not a frozen benchmark.

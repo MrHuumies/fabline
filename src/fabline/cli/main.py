@@ -436,6 +436,11 @@ from fabline.harness.drone_report_precision_threshold_sweep import (
     run_drone_report_precision_threshold_sweep,
     write_drone_report_precision_threshold_sweep_report,
 )
+from fabline.harness.drone_report_precision_validation_calibration import (
+    DroneReportPrecisionValidationConfig,
+    run_drone_report_precision_validation_calibration,
+    write_drone_report_precision_validation_report,
+)
 from fabline.harness.drone_search import (
     DroneSearchConfig,
     run_drone_search,
@@ -2131,6 +2136,117 @@ def cmd_drone_noisy_report_precision_threshold_sweep(
                         "success": cell["calibration"]["test"][
                             "success_rate"
                         ],
+                    }
+                    for cell in report["sweep"]
+                ],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_noisy_report_precision_validation(
+    args: argparse.Namespace,
+) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    validation_seeds = tuple(
+        int(value) for value in args.validation_seeds.split(",")
+    )
+    starts = tuple(
+        float(value) for value in args.starts.split(",")
+    )
+    noise_bounds = tuple(
+        float(value) for value in args.noise_bounds.split(",")
+    )
+    threshold_grid = tuple(
+        float(value) for value in args.threshold_grid.split(",")
+    )
+    validation_sizes = tuple(
+        int(value) for value in args.validation_sizes.split(",")
+    )
+    selection_modes = tuple(
+        value.strip()
+        for value in args.selection_modes.split(",")
+        if value.strip()
+    )
+    high_noise_references = tuple(
+        float(value)
+        for value in args.high_noise_references.split(",")
+    )
+    cfg = DroneReportPrecisionValidationConfig(
+        seeds=seeds,
+        validation_seeds=validation_seeds,
+        starts=starts,
+        noise_bounds=noise_bounds,
+        threshold_grid=threshold_grid,
+        fixed_threshold=args.fixed_threshold,
+        validation_sizes=validation_sizes,
+        small_validation_size=args.small_validation_size,
+        large_validation_size=args.large_validation_size,
+        selection_modes=selection_modes,
+        low_noise_reference=args.low_noise_reference,
+        high_noise_references=high_noise_references,
+        train_episodes=args.train_episodes,
+        train_seed_start=args.train_seed_start,
+        hidden=args.hidden,
+        max_iter=args.max_iter,
+        speed=args.speed,
+        report_delay=args.report_delay,
+        max_steps=args.max_steps,
+        kp=args.kp,
+    )
+    report = run_drone_report_precision_validation_calibration(
+        cfg
+    )
+    path = write_drone_report_precision_validation_report(
+        args.out, report
+    )
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "baselines": {
+                    name: {
+                        "score": row["mean_score"],
+                        "success": row["success_rate"],
+                        "cost": row["report_cost"],
+                    }
+                    for name, row in report["baselines"].items()
+                },
+                "large_full_cutoff": [
+                    {
+                        "noise": cell["noise"],
+                        "threshold": next(
+                            item["threshold"]
+                            for item in cell["selections"]
+                            if item["mode"] == "full_cutoff"
+                            and item["validation_size"]
+                            == report["config"][
+                                "large_validation_size"
+                            ]
+                        ),
+                        "score": next(
+                            item["test"]["mean_score"]
+                            for item in cell["selections"]
+                            if item["mode"] == "full_cutoff"
+                            and item["validation_size"]
+                            == report["config"][
+                                "large_validation_size"
+                            ]
+                        ),
+                        "success": next(
+                            item["test"]["success_rate"]
+                            for item in cell["selections"]
+                            if item["mode"] == "full_cutoff"
+                            and item["validation_size"]
+                            == report["config"][
+                                "large_validation_size"
+                            ]
+                        ),
                     }
                     for cell in report["sweep"]
                 ],
@@ -9644,6 +9760,100 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_noisy_report_precision_threshold_sweep.set_defaults(
         func=cmd_drone_noisy_report_precision_threshold_sweep
+    )
+
+    drone_noisy_report_precision_validation = (
+        subparsers.add_parser(
+            "drone-noisy-report-precision-validation-calibration",
+            help=(
+                "run leak-free validation-size and cutoff "
+                "calibration"
+            ),
+        )
+    )
+    drone_noisy_report_precision_validation.add_argument(
+        "--out",
+        type=str,
+        default="results/drone-noisy-report-precision-validation-calibration",
+    )
+    drone_noisy_report_precision_validation.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(120150, 120170)),
+    )
+    drone_noisy_report_precision_validation.add_argument(
+        "--validation-seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(32000, 32256)),
+    )
+    drone_noisy_report_precision_validation.add_argument(
+        "--starts",
+        type=str,
+        default="60,96,98,99",
+    )
+    drone_noisy_report_precision_validation.add_argument(
+        "--noise-bounds",
+        type=str,
+        default="0,1,2,5,7,10,12",
+    )
+    drone_noisy_report_precision_validation.add_argument(
+        "--threshold-grid",
+        type=str,
+        default="0.05,0.1,0.2,0.3,0.5,0.7",
+    )
+    drone_noisy_report_precision_validation.add_argument(
+        "--fixed-threshold", type=float, default=0.20
+    )
+    drone_noisy_report_precision_validation.add_argument(
+        "--validation-sizes",
+        type=str,
+        default="16,64,256",
+    )
+    drone_noisy_report_precision_validation.add_argument(
+        "--small-validation-size", type=int, default=16
+    )
+    drone_noisy_report_precision_validation.add_argument(
+        "--large-validation-size", type=int, default=256
+    )
+    drone_noisy_report_precision_validation.add_argument(
+        "--selection-modes",
+        type=str,
+        default="grid,full_cutoff",
+    )
+    drone_noisy_report_precision_validation.add_argument(
+        "--low-noise-reference", type=float, default=0.0
+    )
+    drone_noisy_report_precision_validation.add_argument(
+        "--high-noise-references",
+        type=str,
+        default="10,12",
+    )
+    drone_noisy_report_precision_validation.add_argument(
+        "--train-episodes", type=int, default=40
+    )
+    drone_noisy_report_precision_validation.add_argument(
+        "--train-seed-start", type=int, default=31_000
+    )
+    drone_noisy_report_precision_validation.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_noisy_report_precision_validation.add_argument(
+        "--max-iter", type=int, default=300
+    )
+    drone_noisy_report_precision_validation.add_argument(
+        "--speed", type=float, default=0.6
+    )
+    drone_noisy_report_precision_validation.add_argument(
+        "--report-delay", type=int, default=30
+    )
+    drone_noisy_report_precision_validation.add_argument(
+        "--max-steps", type=int, default=800
+    )
+    drone_noisy_report_precision_validation.add_argument(
+        "--kp", type=float, default=1.0
+    )
+    drone_noisy_report_precision_validation.set_defaults(
+        func=cmd_drone_noisy_report_precision_validation
     )
 
     drone_noisy_partial_report = subparsers.add_parser(

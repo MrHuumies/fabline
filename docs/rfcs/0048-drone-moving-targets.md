@@ -81,3 +81,6 @@ motion-model receiver intercepts.
 - Leak-free threshold sweep + calibration audit 0205: no single threshold spans
   noise; t=0.3 matches oracle at noise 0, t=0.05 beats always-state at noise
   10–12; 16-seed validation calibration mixed; all gates pass.
+- Validation-size + full-cutoff calibration 0206: N=256 never regresses vs
+  fixed 0.20, matches oracle at noise 0, gains +0.40/+0.80 at noise 10/12;
+  all gates pass.

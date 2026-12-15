@@ -125,10 +125,10 @@ Rows: 40 teacher samples (20 state labels, 20 position labels), 7 noise models,
 
 ## Next
 
-1. Noise-conditioned threshold or probability-calibrated cost-aware reporter
-   with a larger validation block.
-2. History-based reporter (frame stack / GRU) or cost-ratio sweep on the
-   leak-free view.
+1. Validation-size scaling + full-cutoff calibration is 0206: N=256 never
+   loses to fixed 0.20, gains +0.40/+0.80 at noise 10/12, and averages 8.0345.
+2. Probability calibration / cost-aware posterior decision to close the
+   mid-noise cost gap; history-based reporter or cost-ratio sweep.
 3. Phase-aware observation or turning-point sweep.
 4. Do not tune thresholds, noise bounds, validation seeds, tie-break, costs,
    starts, speed, delay, classifier size, teacher episodes, observation view,

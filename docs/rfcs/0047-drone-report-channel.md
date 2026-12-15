@@ -82,6 +82,9 @@ state, and not a general communication model.
     matches oracle at noise 0, t=0.05 beats always-state at noise 10–12;
     16-seed validation calibration helps high noise but loses 0.70 net at
     noise 1–2.
+  - Validation-size scaling + full-cutoff calibration (0206): N=256 never
+    regresses vs fixed 0.20, matches oracle at noise 0, gains +0.40/+0.80 at
+    noise 10/12, and averages 8.0345 vs 7.8342.
   - Delay is now tested with motion; a static delayed exact x is still exact.
 
 Kill or rescope if:
