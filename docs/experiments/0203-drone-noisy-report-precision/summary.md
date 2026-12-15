@@ -84,9 +84,9 @@ Mean learned state probability: 0.514.
 - **Partial noisy observation does not break the cost-aware decision.** The
   learned reporter still saves 0.90 net score over always-state and lands
   within 0.10 of oracle.
-- **Thresholding matters more than argmax.** At p ≥ 0.25 the pilot missed a
-  post-bounce episode (success 0.95); the payoff-derived 0.20 threshold catches
-  it and costs one extra state report.
+- **Thresholding matters more than argmax.** At p ≥ 0.40 the pilot missed a
+  post-bounce episode (success 0.95); thresholds 0.20–0.30 all reach success
+  1.00, and the payoff-derived 0.20 threshold is pre-registered.
 - **The learned reporter spends 2.10 on average, not 2.00.** It sends one extra
   state report on a pre-bounce episode, a small cost-aware ambiguity penalty.
 - **Noise only corrupts the decision stream.** The selected report payload uses

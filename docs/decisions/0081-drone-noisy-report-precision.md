@@ -46,7 +46,7 @@ cost are task-layer.
 - The learned reporter saves +0.90 net over always-state and lands 0.10 below
   oracle with noisy position-only observation.
 - The payoff-derived 0.20 threshold matters: argmax-style thresholds can miss
-  a post-bounce episode (pilot 0.95 success at 0.25).
+  a post-bounce episode (pilot 0.95 success at 0.40).
 - Noise affects only the decision stream; selected report payloads use
   canonical state.
 - One start set, noise bound, threshold, speed, delay, and cost pair: not a
