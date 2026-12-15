@@ -355,6 +355,11 @@
                 <td>Can a policy learn the delayed turn?</td>
                 <td>BC 1.00, slightly faster than teacher; <span class="good">saturated</span>.</td>
               </tr>
+              <tr>
+                <td><strong>Bouncing speed sweep</strong></td>
+                <td>When does reported velocity become necessary?</td>
+                <td>Stale works ≤0.4, 0.35 at 0.5, 0.00 at ≥0.6; lead 1.00 throughout.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -501,7 +506,8 @@
               its pre-registered H1 was mis-specified. A bouncing-target report
               includes velocity, and the lead succeeds 1.00 while a stale-velocity
               receiver fails 0.00; the learned bouncing receiver saturates at BC
-              1.00. Learned reporters, a harder turning-point variant, assignment,
+              1.00. The speed sweep shows reported velocity becomes necessary at
+              0.6+. Learned reporters, a harder turning-point variant, assignment,
               and collision are still open.
             </p>
           </div>

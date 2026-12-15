@@ -96,13 +96,31 @@ Rows: 7,264 teacher / 21,560 after two DAgger rounds; 27.5 s.
 
 BC saturates; this is a positive baseline, not a challenge.
 
+## Speed sweep — 0197
+
+| Speed | Lead | Stale | Naive | No report |
+|---:|---:|---:|---:|---:|
+| 0.2 | 1.00 | 1.00 | 0.95 | 0.00 |
+| 0.4 | 1.00 | 1.00 | 0.00 | 0.00 |
+| 0.5 | 1.00 | 0.35 | 0.00 | 0.00 |
+| 0.6 | 1.00 | 0.00 | 0.00 | 0.00 |
+| 0.8 | 1.00 | 0.00 | 0.00 | 0.35 |
+| 1.0 | 1.00 | 0.00 | 0.00 | 0.00 |
+
+The reported velocity becomes necessary above speed 0.5. The no-report 0.35
+at speed 0.8 is an accidental crossing by the sweeping blind, not a
+communication success.
+
 ## Known pitfalls
 
 - **No obstacles.** This isolates the turn; it is not a wall-navigation task.
 - **Controller normalization matters.** The task uses a thrust-normalized
   controller with `kp=1.0`; the static potential controller lags.
 - **Stale still gets close** (final distance 1.57), but outside the 1.0 radius.
-- **One speed, one bounce, one delay.** Not a general turning-point benchmark.
+- **The speed boundary is real.** Stale-velocity works at 0.2/0.4, drops to 0.35
+  at 0.5, and fails at 0.6+. No-report succeeds 0.35 at 0.8 by accidental
+  crossing.
+- **One bounce, one delay.** Not a general turning-point benchmark.
 - **The receiver is scripted in 0195; the learned receiver saturates.** BC 1.00
   and slightly faster than the teacher; DAgger adds nothing.
 - **Report velocity is task-layer.** Replay reconstructs it from state/actions.
@@ -112,7 +130,7 @@ BC saturates; this is a positive baseline, not a challenge.
 
 ## Next
 
-1. A turning-point or target-speed sweep, under a new pre-registration.
+1. A learned receiver at failing speeds or a delay × speed grid.
 2. A learned receiver without the reported-velocity feature, using history.
 3. Learned reporter with a report cost.
 

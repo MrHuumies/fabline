@@ -276,6 +276,11 @@ from fabline.harness.drone_bouncing_report_bc import (
     run_drone_bouncing_report_bc,
     write_drone_bouncing_report_bc_report,
 )
+from fabline.harness.drone_bouncing_speed_sweep import (
+    DroneBouncingSpeedSweepConfig,
+    run_drone_bouncing_speed_sweep,
+    write_drone_bouncing_speed_sweep_report,
+)
 from fabline.harness.drone_gap import (
     DroneGapConfig,
     run_drone_gap,
@@ -1636,6 +1641,42 @@ def cmd_drone_bouncing_report_bc(args: argparse.Namespace) -> int:
                     }
                     for name, row in report["results"].items()
                 },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_bouncing_speed_sweep(args: argparse.Namespace) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    speeds = tuple(float(value) for value in args.speeds.split(","))
+    cfg = DroneBouncingSpeedSweepConfig(
+        speeds=speeds,
+        seeds=seeds,
+        target=(args.target_x, args.target_y),
+        report_delay=args.report_delay,
+        max_steps=args.max_steps,
+        kp=args.kp,
+    )
+    report = run_drone_bouncing_speed_sweep(cfg)
+    path = write_drone_bouncing_speed_sweep_report(args.out, report)
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": [
+                    {
+                        "speed": row["speed"],
+                        "lead": row["lead"]["success_rate"],
+                        "stale": row["stale"]["success_rate"],
+                        "naive": row["naive"]["success_rate"],
+                    }
+                    for row in report["results"]
+                ],
             },
             indent=2,
             sort_keys=True,
@@ -8720,6 +8761,40 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_bouncing_report_bc.set_defaults(
         func=cmd_drone_bouncing_report_bc
+    )
+
+    drone_bouncing_speed_sweep = subparsers.add_parser(
+        "drone-bouncing-speed-sweep",
+        help="run the bouncing-target speed sweep",
+    )
+    drone_bouncing_speed_sweep.add_argument(
+        "--out", type=str, default="results/drone-bouncing-speed-sweep"
+    )
+    drone_bouncing_speed_sweep.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(110150, 110170)),
+    )
+    drone_bouncing_speed_sweep.add_argument(
+        "--speeds", type=str, default="0.2,0.4,0.5,0.6,0.8,1.0"
+    )
+    drone_bouncing_speed_sweep.add_argument(
+        "--target-x", type=float, default=98.0
+    )
+    drone_bouncing_speed_sweep.add_argument(
+        "--target-y", type=float, default=50.0
+    )
+    drone_bouncing_speed_sweep.add_argument(
+        "--report-delay", type=int, default=30
+    )
+    drone_bouncing_speed_sweep.add_argument(
+        "--max-steps", type=int, default=800
+    )
+    drone_bouncing_speed_sweep.add_argument(
+        "--kp", type=float, default=1.0
+    )
+    drone_bouncing_speed_sweep.set_defaults(
+        func=cmd_drone_bouncing_speed_sweep
     )
 
     drone_noisy_partial_report = subparsers.add_parser(

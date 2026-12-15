@@ -81,8 +81,9 @@ Rows: 7,264 teacher / 21,560 after two DAgger rounds. Training and evaluation:
 
 ## Next
 
-1. A turning-point or target-speed sweep, under a new pre-registration.
-2. A learned receiver without the reported-velocity feature, using history.
+1. Speed sweep is 0197: stale velocity works at 0.2/0.4, fails at 0.6+; lead
+   1.00 throughout.
+2. A learned receiver at failing speeds or a delay × speed grid.
 3. A learned reporter with a report cost.
 4. Do not tune MLP size, DAgger budget, observation features, target velocity,
    delay, controller gains, seeds, or task on test.

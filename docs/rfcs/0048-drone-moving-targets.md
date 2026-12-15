@@ -60,3 +60,5 @@ motion-model receiver intercepts.
   turn.
 - Learned bouncing receiver 0196: BC 1.00, slightly faster than the teacher;
   saturated baseline.
+- Bouncing speed sweep 0197: speed 0.2/0.4 stale works; 0.5 stale 0.35; 0.6+
+  stale 0.00; lead 1.00 throughout.

@@ -16,8 +16,8 @@
   positive (0189) + moving-target delayed report (0190) + learned moving-target
   receiver saturated (0191) + flat delay sweep (0192) + fast delay-sensitive
   regime (0193) + learned long-delay receiver mixed (0194) + bouncing-target
-  delayed report (0195) + learned bouncing receiver saturated (0196); no
-  benchmark; renderer pending
+  delayed report (0195) + learned bouncing receiver saturated (0196) + bouncing
+  speed sweep (0197); no benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -205,7 +205,9 @@ velocity**. Lead 1.00 / 10.4666 / 351.6; a stale receiver that assumes the
 initial velocity fails (0.00 / 1.57 final distance), as do naive and no report.
 No obstacles; controller normalized with `kp=1.0`. A feed-forward receiver
 trained on the 31-feature observation reaches BC 1.00, slightly faster than the
-teacher (343.3 vs 351.6 steps); BC saturates (0196). See
+teacher (343.3 vs 351.6 steps); BC saturates (0196). A speed sweep (0.2–1.0)
+shows stale velocity works at 0.2/0.4, drops to 0.35 at 0.5, and fails at 0.6+;
+lead stays 1.00 throughout (0197). See
 [`tasks/drone-bouncing-report.md`](../tasks/drone-bouncing-report.md).
 
 ## CLI
@@ -244,6 +246,7 @@ teacher (343.3 vs 351.6 steps); BC saturates (0196). See
 .venv/bin/python -m fabline drone-moving-delay-bc --out results/drone-moving-delay-bc
 .venv/bin/python -m fabline drone-bouncing-report --out results/drone-bouncing-report
 .venv/bin/python -m fabline drone-bouncing-report-bc --out results/drone-bouncing-report-bc
+.venv/bin/python -m fabline drone-bouncing-speed-sweep --out results/drone-bouncing-speed-sweep
 ```
 
 ## Planned tasks
@@ -277,11 +280,12 @@ teacher (343.3 vs 351.6 steps); BC saturates (0196). See
 27. learned long-delay receiver — DAgger 0.80/0.50 vs lead 0.60/0.45; H1 mis-specified (0194);
 28. bouncing-target delayed report — lead 1.00 vs stale 0.00/naive 0.00 (0195);
 29. learned bouncing receiver — BC 1.00, saturated, slightly faster than teacher (0196);
-30. turning-point/target-speed sweep, no-velocity history receiver, or learned reporter;
-31. drone-drone collision or formation with RFC;
-32. actuator-delay task, sensor-noise contract;
-33. offline flight-log control;
-34. next-state/world model.
+30. bouncing speed sweep — velocity report needed ≥0.6; lead 1.00 throughout (0197);
+31. learned receiver at failing speeds, delay × speed grid, or learned reporter;
+32. drone-drone collision or formation with RFC;
+33. actuator-delay task, sensor-noise contract;
+34. offline flight-log control;
+35. next-state/world model.
 
 ## Non-goals
 
@@ -350,6 +354,7 @@ teacher (343.3 vs 351.6 steps); BC saturates (0196). See
 - Bouncing-target delayed report (0195) uses a no-obstacle target that bounces
   at the boundary; the report includes velocity. Lead 1.00 vs stale 0.00/naive
   0.00; reported velocity is necessary after the turn. The learned receiver
-  (0196) saturates at BC 1.00 and is slightly faster than the teacher.
+  (0196) saturates at BC 1.00 and is slightly faster than the teacher. The speed
+  sweep (0197) makes stale velocity fail at 0.6+ while lead stays 1.00.
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.
