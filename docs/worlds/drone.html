@@ -450,6 +450,11 @@
                 <td>How much margin is there above separation 8?</td>
                 <td>At 8: teacher 1.00 / local 0.85 (min sep 9.80/9.64); at 10: 0.85/0.65; at 12: 0.20/0.00; independent fails all.</td>
               </tr>
+              <tr>
+                <td><strong>Canonical collision</strong></td>
+                <td>Can opt-in collision make head-on crossing fail canonically?</td>
+                <td><span class="good">Independent collides 1.00 / dies</span>; separation-aware 1.00 / 0 collisions / min sep 9.94; default radius 0 unchanged.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -638,9 +643,12 @@
               0 violations across every mask 20–100 (min sep 9.87–10.16).
               Separation-threshold sweep: 8 gives teacher 1.00 / local 0.85,
               10 gives 0.85/0.65, 12 gives 0.20/0.00; independent fails all.
-              Probability-calibrated policies, history-based reporters,
-              phase-aware observation, assignment, and canonical collision
-              physics remain open.
+              Opt-in canonical collision radius 1 makes independent PD collide
+              and die (task 0.00, collisions 1.00, min sep 0.18) while
+              separation-aware PD succeeds 1.00 / 0 collisions / min sep 9.94;
+              default radius 0 unchanged. Probability-calibrated policies,
+              history-based reporters, phase-aware observation, assignment, and
+              formation physics remain open.
             </p>
           </div>
         </div>

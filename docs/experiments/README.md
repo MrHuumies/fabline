@@ -393,5 +393,7 @@ The current frozen benchmark is documented separately in
 
 - [0215 — Separation-threshold safety-margin sweep](0215-drone-crossing-swap-threshold-sweep/summary.md) — threshold 8 teacher 1.00/local 0.85; threshold 10 0.85/0.65; threshold 12 0.20/0.00; independent fails all; all gates pass; no freeze.
 
+- [0216 — Canonical collision-swap task audit](0216-drone-collision-swap/summary.md) — opt-in canonical collision radius 1; independent collides 1.00 and dies; separation-aware 1.00/0 collisions/min sep 9.94; all gates pass; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

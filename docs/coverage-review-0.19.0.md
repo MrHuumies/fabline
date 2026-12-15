@@ -141,10 +141,14 @@
 > success / 0 violations at every mask (0214). The separation-threshold sweep
 > (0215) finds ~1.6–1.8 margin over separation 8 (teacher 1.00, local 0.85);
 > threshold 10 drops to 0.85/0.65, threshold 12 to 0.20/0.00; independent
-> fails all thresholds. There is no learned assignment. Probability-calibrated
-> policies, history-based reporters, phase-aware observation, or turning-point
-> sweeps are next before a benchmark. A proper actor-critic at a much larger
-> budget remains a separate decision.
+> fails all thresholds. Opt-in canonical collision (0216, radius 1) makes
+> independent head-on PD collide and die (task 0.00, collisions 1.00, min sep
+> 0.18) while separation-aware PD succeeds 1.00 / 0 collisions / min sep 9.94;
+> default radius 0 leaves existing behavior/hashes unchanged. There is no
+> learned assignment. Probability-calibrated policies, history-based
+> reporters, phase-aware observation, or turning-point sweeps are next before
+> a benchmark. A proper actor-critic at a much larger budget remains a
+> separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
 

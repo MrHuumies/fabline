@@ -1,7 +1,7 @@
 # RFC 0049 — Drone separation and crossing-swap contract
 
-- **Status:** accepted; task-layer separation contract; no canonical collision
-  physics
+- **Status:** accepted; task-layer separation contract; canonical opt-in
+  collision defined separately in RFC 0050 / experiment 0216
 - **Date:** 2026-12-15
 - **Related:** RFC 0046, RFC 0047, RFC 0048, ADR 0067, ADR 0085,
   [world card](../worlds/drone.md),

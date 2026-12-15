@@ -1,0 +1,60 @@
+# RFC 0050 — Opt-in canonical drone–drone collision contract
+
+- **Status:** accepted; opt-in canonical collision physics; 0216 task audit
+  positive (independent dies 1.00 collisions, separation-aware 1.00 success /
+  0 collisions / min sep 9.94); no benchmark freeze
+- **Date:** 2026-12-16
+- **Related:** RFC 0046, RFC 0049, ADR 0067, ADR 0094,
+  [world card](../worlds/drone.md),
+  [task card](../tasks/drone-collision-swap.md), experiment 0216
+
+## Summary
+
+Add an opt-in canonical drone–drone collision radius to the 2D drone world.
+When `drone_collision_radius > 0.0`, pairs of alive drones whose center
+distance is at most the radius collide after movement; both are marked dead
+with zero velocity. The default radius is `0.0`, which preserves all existing
+world behavior and hashes. The first task using the mechanic is a canonical
+collision-swap audit.
+
+## Motivation
+
+RFC 0049 opened task-layer pairwise separation. A task-layer check can fail a
+trajectory after the fact, but the canonical world itself has no collision
+outcome. Canonical collision physics is needed for future tasks where contact
+changes state (death/failure) and must be visible to replay and state hashes.
+The mechanic is opt-in so existing frozen/frozen-ladder-adjacent tasks and
+frozen factory benchmarks are untouched.
+
+## Contract
+
+- `DroneConfig.drone_collision_radius: float = 0.0`; must be non-negative.
+  `0.0` disables collision exactly as before.
+- In `DroneWorld.step`, after movement/obstacle checks, when radius > 0:
+  alive drone pairs with center distance `<= drone_collision_radius` both
+  become `alive=False`, `vx=vy=0`, battery non-negative; no new state field is
+  needed because `DroneBody.alive` is already canonical.
+- Collision occurs in the same fixed step as movement and before success/done
+  computation; all-dead sets `done=True`, success requires both alive.
+- Deterministic and replayable: canonical state hash and `DroneReplay` actions
+  reproduce collision outcomes.
+- Task-layer interpretation (e.g., `world.drone.collision-swap.v1`) is a
+  separate task card; this RFC only defines the canonical collision behavior.
+
+## Test plan
+
+- Unit tests: negative collision radius rejected; default `0.0` keeps
+  overlapping drones alive; enabled radius marks both drones dead and ends the
+  episode.
+- Existing drone-world tests and state-hash/replay tests remain green.
+- 0216 collision-swap audit: independent PD collides/dies (task 0.00,
+  collision 1.00); separation-aware PD succeeds 1.00 / 0 collisions / min sep
+  9.94; hover/random fail; replay exact.
+
+## Kill or rescope if
+
+- default-config behavior or state hashes change;
+- collision resolution is nondeterministic or order-dependent;
+- the mechanic requires new canonical state fields beyond `alive`;
+- a learned baseline or benchmark freeze is implied without a separate
+  decision.

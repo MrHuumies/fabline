@@ -214,6 +214,38 @@ class DroneWorld:
             next_drones.append(body)
             tx, ty = next_targets[index]
             after_distance += float(np.hypot(x - tx, y - ty))
+        if cfg.drone_collision_radius > 0.0 and len(next_drones) > 1:
+            collided: set[int] = set()
+            for first in range(len(next_drones)):
+                if not next_drones[first].alive:
+                    continue
+                for second in range(first + 1, len(next_drones)):
+                    if not next_drones[second].alive:
+                        continue
+                    if (
+                        np.hypot(
+                            next_drones[first].x - next_drones[second].x,
+                            next_drones[first].y - next_drones[second].y,
+                        )
+                        <= cfg.drone_collision_radius
+                    ):
+                        collided.add(first)
+                        collided.add(second)
+            if collided:
+                next_drones = [
+                    DroneBody(
+                        id=body.id,
+                        x=body.x,
+                        y=body.y,
+                        vx=0.0,
+                        vy=0.0,
+                        battery=max(0.0, body.battery),
+                        alive=False,
+                    )
+                    if index in collided
+                    else body
+                    for index, body in enumerate(next_drones)
+                ]
         tick = state.tick + 1
         success = all(
             drone.alive

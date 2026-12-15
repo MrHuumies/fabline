@@ -28,7 +28,8 @@
   factored local-observation separation policy (0211) + local-policy geometry
   robustness (0212) + local sensor-range sweep and transfer (0213) +
   range-augmented local DAgger (0214) + separation-threshold margin sweep
-  (0215); no benchmark; renderer pending
+  (0215) + opt-in canonical collision-swap task (0216); no benchmark; renderer
+  pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -64,6 +65,9 @@ offline data. It is a parallel world, not a factory benchmark.
   normalized range rays; adapter only, not canonical state.
 - **Obstacles:** circular; spawn `obstacle_clearance` keeps them away from
   drones and targets.
+- **Collision (opt-in, 0216):** `DroneConfig.drone_collision_radius > 0`
+  marks colliding alive drone pairs dead (`alive=False`, zero velocity) after
+  movement; default `0.0` preserves existing behavior/hashes.
 - **Success:** every live drone within the target radius.
 - **Reward:** distance improvement plus a success bonus.
 
@@ -304,6 +308,16 @@ threshold 10 drops to 0.85/0.65, threshold 12 to 0.20/0.00; independent fails
 every threshold. All nine 0215 gates pass; replay exact. See
 [`tasks/drone-crossing-swap.md`](../tasks/drone-crossing-swap.md).
 
+## Sixteenth task — canonical collision-swap (0216)
+
+Adds opt-in canonical drone–drone collision (`DroneConfig.drone_collision_radius`,
+default 0.0). With radius 1.0, independent head-on PD collides in 1.00 of
+episodes and dies (task 0.00, world 0.00, min sep 0.18); separation-aware PD
+reaches 1.00 task success / 0 collisions / min sep 9.94 / 291.3 steps; hover
+and random fail. All seven 0216 gates pass; replay exact; default-config
+behavior and hashes unchanged. See
+[`tasks/drone-collision-swap.md`](../tasks/drone-collision-swap.md).
+
 ## CLI
 
 ```bash
@@ -359,6 +373,7 @@ every threshold. All nine 0215 gates pass; replay exact. See
 .venv/bin/python -m fabline drone-crossing-swap-sensor-sweep --out results/drone-crossing-swap-sensor-sweep
 .venv/bin/python -m fabline drone-crossing-swap-range-augmented --out results/drone-crossing-swap-range-augmented
 .venv/bin/python -m fabline drone-crossing-swap-threshold-sweep --out results/drone-crossing-swap-threshold-sweep
+.venv/bin/python -m fabline drone-collision-swap --out results/drone-collision-swap
 ```
 
 ## Planned tasks
@@ -412,10 +427,11 @@ every threshold. All nine 0215 gates pass; replay exact. See
 47. sensor-range sweep/transfer — retrained 0.95–1.00 at 20–100; range-60 transfer fails at 20 and slows at 80/100 (0213);
 48. range-augmented local DAgger — one policy 1.00/0 violations at all masks 20–100 (0214);
 49. separation-threshold margin sweep — sep8 teacher 1.00/local 0.85, sep10 0.85/0.65, sep12 0.20/0.00 (0215);
-50. combined geometry+range augmentation, corridor/formation variant, or canonical collision physics with RFC;
-51. actuator-delay task, sensor-noise contract;
-52. offline flight-log control;
-53. next-state/world model.
+50. canonical collision-swap task — opt-in radius 1; independent collides 1.00/dies, sep-aware 1.00/0 collisions/min sep 9.94 (0216);
+51. learned collision baseline, collision-radius sweep, or corridor/formation collision variant under RFC 0050;
+52. combined geometry+range augmentation; actuator-delay task, sensor-noise contract;
+53. offline flight-log control;
+54. next-state/world model.
 
 ## Non-goals
 
@@ -453,7 +469,9 @@ every threshold. All nine 0215 gates pass; replay exact. See
   tune this line.
 - Two-target search (0181) is a multi-agent task audit; the scripted policy is
   independent per drone. The learned baseline (0182) is a centralized joint MLP,
-  not communication/assignment/decentralized control. No collision mechanic.
+  not communication/assignment/decentralized control. Opt-in canonical
+  collision was added later (0216); no formation physics or learned collision
+  baseline yet.
 - Scout/follower report (0183) is one message, one direction, one target, with no
   delay/noise/bandwidth. The learned receiver (0184) is saturated at 1.00; there
   is no learned reporter yet.
@@ -528,6 +546,10 @@ every threshold. All nine 0215 gates pass; replay exact. See
   trains one policy across masks 20–100 and reaches 1.00 / 0 violations at
   every mask (min sep 9.87–10.16). Threshold sweep (0215) shows separation 8
   gives teacher 1.00 / local DAgger 0.85 (min sep 9.80/9.64), 10 gives
-  0.85/0.65, and 12 gives 0.20/0.00; independent fails all thresholds.
+  0.85/0.65, and 12 gives 0.20/0.00; independent fails all thresholds. The
+  0216 opt-in canonical collision mechanic (`drone_collision_radius=1.0`) makes
+  independent PD collide/die (task 0.00, collisions 1.00, min sep 0.18) while
+  separation-aware PD succeeds 1.00 / 0 collisions / min sep 9.94; default
+  radius 0.0 leaves existing behavior/hashes unchanged.
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

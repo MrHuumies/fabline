@@ -22,6 +22,7 @@ class DroneConfig:
     obstacle_radius: float = 2.0
     obstacle_clearance: float = 0.0
     drone_radius: float = 0.5
+    drone_collision_radius: float = 0.0
     success_bonus: float = 10.0
     target_velocities: tuple[tuple[float, float], ...] = ()
 
@@ -42,6 +43,10 @@ class DroneConfig:
             raise ValueError("obstacle_count must be non-negative")
         if self.obstacle_clearance < 0:
             raise ValueError("obstacle_clearance must be non-negative")
+        if self.drone_collision_radius < 0:
+            raise ValueError(
+                "drone_collision_radius must be non-negative"
+            )
         if self.target_velocities and (
             len(self.target_velocities) != self.n_drones
         ):

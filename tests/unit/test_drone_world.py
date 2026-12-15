@@ -25,6 +25,8 @@ def test_drone_config_validation() -> None:
         DroneConfig(obstacle_count=-1)
     with pytest.raises(ValueError, match="obstacle_clearance"):
         DroneConfig(obstacle_clearance=-1)
+    with pytest.raises(ValueError, match="drone_collision_radius"):
+        DroneConfig(drone_collision_radius=-1)
     with pytest.raises(ValueError, match="target_velocities"):
         DroneConfig(n_drones=2, target_velocities=((1.0, 0.0),))
 
@@ -205,3 +207,61 @@ def test_battery_exhaustion_terminates() -> None:
     assert done is True
     assert info["success"] is False
     assert info["drones"][0]["alive"] is False
+
+
+def test_drone_collision_opt_in_marks_both_dead() -> None:
+    from fabline.worlds.drone import DroneBody, DroneState
+
+    config = DroneConfig(
+        n_drones=2,
+        max_steps=100,
+        target_radius=1.0,
+        drone_collision_radius=2.0,
+    )
+    world = DroneWorld(config)
+    state = DroneState(
+        seed=1,
+        tick=0,
+        width=100.0,
+        height=100.0,
+        drones=(
+            DroneBody(0, 50.0, 50.0, 0.0, 0.0, 100.0),
+            DroneBody(1, 50.0, 51.0, 0.0, 0.0, 100.0),
+        ),
+        targets=((90.0, 90.0), (10.0, 10.0)),
+        obstacles=(),
+        wind=(0.0, 0.0),
+    )
+    world.state = state
+    _, _, done, _, info = world.step([[0.0, 0.0], [0.0, 0.0]])
+    after = world.state
+    assert after is not None
+    assert all(not drone.alive for drone in after.drones)
+    assert done is True
+    assert info["success"] is False
+
+
+def test_drone_collision_default_off_keeps_overlap_alive() -> None:
+    from fabline.worlds.drone import DroneBody, DroneState
+
+    config = DroneConfig(
+        n_drones=2, max_steps=100, target_radius=1.0
+    )
+    world = DroneWorld(config)
+    world.state = DroneState(
+        seed=1,
+        tick=0,
+        width=100.0,
+        height=100.0,
+        drones=(
+            DroneBody(0, 50.0, 50.0, 0.0, 0.0, 100.0),
+            DroneBody(1, 50.0, 50.5, 0.0, 0.0, 100.0),
+        ),
+        targets=((90.0, 90.0), (10.0, 10.0)),
+        obstacles=(),
+        wind=(0.0, 0.0),
+    )
+    world.step([[0.0, 0.0], [0.0, 0.0]])
+    after = world.state
+    assert after is not None
+    assert all(drone.alive for drone in after.drones)
