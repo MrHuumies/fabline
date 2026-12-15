@@ -68,3 +68,5 @@ motion-model receiver intercepts.
   1.00, held-out 0.3 0.00; cross mean 0.889.
 - Dense-speed learned bouncing receiver 0200: DAgger 1.00 at all 17 eval speeds
   on fresh seeds; BC 0.90–1.00; all gates pass.
+- Delay × speed grid 0201: lead 1.00 in 24/25 cells, 0.85 at speed 1.0/delay 60;
+  stale 1.00 at 0.2/0.4 and 0.00 at 0.6+.

@@ -88,10 +88,10 @@ Rows: 32,101 teacher / 102,374 after two DAgger rounds; 172.2 s. Replay: seed
 
 ## Next
 
-1. A delay × speed grid.
-2. A learned reporter with a report cost.
-3. A phase-aware observation or a turning-point sweep.
-4. Do not tune MLP size, DAgger budget, train/eval speeds, observation features,
+1. Delay × speed grid is 0201: lead 1.00 in 24/25 cells, 0.85 at speed 1.0/delay
+   60; stale 1.00 at 0.2/0.4 and 0.00 at 0.6+.
+2. A phase-aware observation, turning-point sweep, or learned reporter with cost.
+3. Do not tune MLP size, DAgger budget, train/eval speeds, observation features,
    controller gains, seeds, or task on test.
 
 ## Artifacts

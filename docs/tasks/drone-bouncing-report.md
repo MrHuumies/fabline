@@ -5,7 +5,7 @@
 - **Status:** task audit positive (0195); learned receiver positive and saturated
   (0196); speed sweep positive (0197); cross-speed learned receiver negative
   (0198); multi-speed training mixed (0199); dense-speed training positive
-  (0200); no benchmark freeze
+  (0200); delay × speed grid positive (0201); no benchmark freeze
 - **World:** `drone` world #2 (2D point-mass, optional moving targets)
 - **Owner:** FABLINE
 - **Date:** 2026-12-14
@@ -133,6 +133,13 @@ Training on a 0.1 grid (0.2–1.0) and evaluating on fresh seeds 140150–140169
 17 speeds closes the pocket: DAgger is **1.00 at every speed** (including
 midpoints 0.25–0.95), BC 0.90–1.00, teacher 0.95–1.00. All seven gates pass.
 
+## Delay × speed grid — 0201
+
+Across speeds 0.2–1.0 and delays 0–60, lead is 1.00 in 24/25 cells and 0.85 at
+speed 1.0/delay 60. Stale is 1.00 at 0.2/0.4 for all delays and 0.00 at 0.6+.
+Naive at speed 0.2 falls 1.00 → 0.70 as delay grows from 0 to 60; from speed 0.4
+up it is 0.00.
+
 ## Known pitfalls
 
 - **No obstacles.** This isolates the turn; it is not a wall-navigation task.
@@ -146,6 +153,9 @@ midpoints 0.25–0.95), BC 0.90–1.00, teacher 0.95–1.00. All seven gates pas
   but 0.00–0.20 elsewhere; multi-speed training reaches 1.00 at all train speeds
   and 0.7/0.9 but fails at held-out 0.3. Dense 0.1-grid training reaches 1.00 at
   all 17 eval speeds on fresh seeds.
+- **Delay mostly does not matter in the grid.** Lead is 1.00 in 24/25 cells;
+  only the speed 1.0/delay 60 corner drops to 0.85. Slow naive degrades with
+  delay at speed 0.2 (1.00 → 0.70).
 - **One bounce, one delay.** Not a general turning-point benchmark.
 - **The receiver is scripted in 0195; the learned receiver saturates.** BC 1.00
   and slightly faster than the teacher; DAgger adds nothing.
@@ -156,9 +166,8 @@ midpoints 0.25–0.95), BC 0.90–1.00, teacher 0.95–1.00. All seven gates pas
 
 ## Next
 
-1. A delay × speed grid.
+1. A phase-aware observation or turning-point sweep.
 2. A learned reporter with a report cost.
-3. A phase-aware observation or turning-point sweep.
 
 ## Version
 

@@ -363,5 +363,7 @@ The current frozen benchmark is documented separately in
 
 - [0200 — Dense-speed learned bouncing receiver](0200-drone-bouncing-dense-bc/summary.md) — DAgger 1.00 at all 17 speeds on fresh seeds; all gates pass; no freeze.
 
+- [0201 — Bouncing-target delay × speed grid](0201-drone-bouncing-delay-speed-grid/summary.md) — lead 1.00 in 24/25 cells; only 0.85 at speed 1.0/delay 60; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

@@ -18,8 +18,8 @@
   regime (0193) + learned long-delay receiver mixed (0194) + bouncing-target
   delayed report (0195) + learned bouncing receiver saturated (0196) + bouncing
   speed sweep (0197) + cross-speed learned receiver negative (0198) + multi-speed
-  learned receiver mixed (0199) + dense-speed learned receiver positive (0200);
-  no benchmark; renderer pending
+  learned receiver mixed (0199) + dense-speed learned receiver positive (0200) +
+  bouncing delay × speed grid (0201); no benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -213,7 +213,10 @@ lead stays 1.00 throughout (0197). A receiver trained at 0.6 gets 1.00 there
 but 0.00–0.20 at other speeds; cross-speed generalization fails (0198).
 Multi-speed training reaches 1.00 at all train speeds and 0.7/0.9 but fails at
 held-out 0.3 (0199). Dense 0.1-grid training reaches DAgger 1.00 at all 17 eval
-speeds on fresh seeds; BC 0.90–1.00; all gates pass (0200). See
+speeds on fresh seeds; BC 0.90–1.00; all gates pass (0200). The delay × speed
+grid (0.2–1.0 × 0–60) is lead 1.00 in 24/25 cells, with 0.85 only at speed
+1.0/delay 60; stale is 1.00 at 0.2/0.4 and 0.00 at 0.6+; naive degrades at
+speed 0.2 with delay (1.00→0.70) (0201). See
 [`tasks/drone-bouncing-report.md`](../tasks/drone-bouncing-report.md).
 
 ## CLI
@@ -256,6 +259,7 @@ speeds on fresh seeds; BC 0.90–1.00; all gates pass (0200). See
 .venv/bin/python -m fabline drone-bouncing-speed-bc --out results/drone-bouncing-speed-bc
 .venv/bin/python -m fabline drone-bouncing-multispeed-bc --out results/drone-bouncing-multispeed-bc
 .venv/bin/python -m fabline drone-bouncing-dense-bc --out results/drone-bouncing-dense-bc
+.venv/bin/python -m fabline drone-bouncing-delay-speed-grid --out results/drone-bouncing-delay-speed-grid
 ```
 
 ## Planned tasks
@@ -293,11 +297,12 @@ speeds on fresh seeds; BC 0.90–1.00; all gates pass (0200). See
 31. cross-speed learned receiver — in-distribution 1.00, cross-speed mean 0.01; negative (0198);
 32. multi-speed learned receiver — train speeds 1.00, held-out 0.3 fails; mixed (0199);
 33. dense-speed learned receiver — DAgger 1.00 at all 17 speeds; positive (0200);
-34. delay × speed grid, phase-aware observation, or learned reporter;
-35. drone-drone collision or formation with RFC;
-36. actuator-delay task, sensor-noise contract;
-37. offline flight-log control;
-38. next-state/world model.
+34. delay × speed grid — lead 1.00 24/25 cells; 0.85 at 1.0/60 (0201);
+35. phase-aware observation, turning-point sweep, or learned reporter;
+36. drone-drone collision or formation with RFC;
+37. actuator-delay task, sensor-noise contract;
+38. offline flight-log control;
+39. next-state/world model.
 
 ## Non-goals
 
@@ -371,6 +376,9 @@ speeds on fresh seeds; BC 0.90–1.00; all gates pass (0200). See
   receiver trained at speed 0.6 fails cross-speed generalization (0.00–0.20
   elsewhere; 0198). Multi-speed training reaches 1.00 at all train speeds and
   0.7/0.9 but fails at held-out 0.3 (0199). Dense 0.1-grid training reaches
-  DAgger 1.00 at all 17 eval speeds on fresh seeds (0200).
+  DAgger 1.00 at all 17 eval speeds on fresh seeds (0200). The delay × speed
+  grid leaves lead at 1.00 in 24/25 cells and 0.85 at speed 1.0/delay 60;
+  stale is 1.00 at 0.2/0.4 and 0.00 at 0.6+; naive degrades at speed 0.2 with
+  delay (1.00→0.70) (0201).
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

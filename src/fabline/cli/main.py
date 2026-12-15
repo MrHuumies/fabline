@@ -266,6 +266,11 @@ from fabline.harness.drone_block_bc import (
     run_drone_block_bc,
     write_drone_block_bc_report,
 )
+from fabline.harness.drone_bouncing_delay_speed_grid import (
+    DroneBouncingDelaySpeedGridConfig,
+    run_drone_bouncing_delay_speed_grid,
+    write_drone_bouncing_delay_speed_grid_report,
+)
 from fabline.harness.drone_bouncing_dense_bc import (
     DroneBouncingDenseBCConfig,
     run_drone_bouncing_dense_bc,
@@ -1822,6 +1827,48 @@ def cmd_drone_bouncing_dense_bc(args: argparse.Namespace) -> int:
                         ],
                     }
                     for row in report["results"]
+                ],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_bouncing_delay_speed_grid(
+    args: argparse.Namespace,
+) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    speeds = tuple(float(value) for value in args.speeds.split(","))
+    delays = tuple(int(value) for value in args.delays.split(","))
+    cfg = DroneBouncingDelaySpeedGridConfig(
+        speeds=speeds,
+        delays=delays,
+        seeds=seeds,
+        target=(args.target_x, args.target_y),
+        max_steps=args.max_steps,
+        kp=args.kp,
+    )
+    report = run_drone_bouncing_delay_speed_grid(cfg)
+    path = write_drone_bouncing_delay_speed_grid_report(
+        args.out, report
+    )
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "cells": [
+                    {
+                        "speed": cell["speed"],
+                        "delay": cell["delay"],
+                        "lead": cell["lead"]["success_rate"],
+                        "stale": cell["stale"]["success_rate"],
+                        "naive": cell["naive"]["success_rate"],
+                    }
+                    for cell in report["results"]
                 ],
             },
             indent=2,
@@ -9054,6 +9101,42 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_bouncing_dense_bc.set_defaults(
         func=cmd_drone_bouncing_dense_bc
+    )
+
+    drone_bouncing_delay_speed_grid = subparsers.add_parser(
+        "drone-bouncing-delay-speed-grid",
+        help="run the bouncing-target delay x speed grid",
+    )
+    drone_bouncing_delay_speed_grid.add_argument(
+        "--out",
+        type=str,
+        default="results/drone-bouncing-delay-speed-grid",
+    )
+    drone_bouncing_delay_speed_grid.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(110150, 110170)),
+    )
+    drone_bouncing_delay_speed_grid.add_argument(
+        "--speeds", type=str, default="0.2,0.4,0.6,0.8,1.0"
+    )
+    drone_bouncing_delay_speed_grid.add_argument(
+        "--delays", type=str, default="0,15,30,45,60"
+    )
+    drone_bouncing_delay_speed_grid.add_argument(
+        "--target-x", type=float, default=98.0
+    )
+    drone_bouncing_delay_speed_grid.add_argument(
+        "--target-y", type=float, default=50.0
+    )
+    drone_bouncing_delay_speed_grid.add_argument(
+        "--max-steps", type=int, default=800
+    )
+    drone_bouncing_delay_speed_grid.add_argument(
+        "--kp", type=float, default=1.0
+    )
+    drone_bouncing_delay_speed_grid.set_defaults(
+        func=cmd_drone_bouncing_delay_speed_grid
     )
 
     drone_noisy_partial_report = subparsers.add_parser(

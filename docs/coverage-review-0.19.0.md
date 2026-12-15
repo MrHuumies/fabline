@@ -102,10 +102,12 @@
 > generalization fails (mean 0.01). Multi-speed training (0199) reaches 1.00 at
 > all train speeds and held-out 0.7/0.9, but 0.00 at held-out 0.3; cross mean
 > 0.889. Dense 0.1-grid training (0200) reaches DAgger 1.00 at all 17 speeds on
-> fresh seeds; the reporter remains scripted. There is no learned reporter,
-> assignment, or collision. A delay × speed grid, phase-aware observation, or a
-> learned reporter with cost is the next step before a benchmark. A proper
-> actor-critic at a much larger budget remains a separate decision.
+> fresh seeds; the reporter remains scripted. The delay × speed grid (0201) keeps
+> lead at 1.00 in 24/25 cells, with 0.85 only at speed 1.0/delay 60. There is no
+> learned reporter, assignment, or collision. A phase-aware observation, a
+> turning-point sweep, or a learned reporter with cost is the next step before a
+> benchmark. A proper actor-critic at a much larger budget remains a separate
+> decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
 
