@@ -67,8 +67,9 @@ shared local-view BC/DAgger baseline (0219, ADR 0097). RFC 0051 / ADR 0098
 scope the first drone benchmark `drone-v0.1`, packaged in ADR 0101, revised
 with task-validity gates/fresh test seeds in ADR 0102, and frozen in ADR 0103
 after explicit owner approval. The later four-drone corridor-swap task audit
-(0220, ADR 0104) and shared local-view BC/DAgger baseline (0221, ADR 0105) do
-not change the frozen benchmark. A minimal read-only viewer/replay player and
+(0220, ADR 0104), shared local-view BC/DAgger baseline (0221, ADR 0105), and
+geometry-shift robustness audit (0222, ADR 0106) do not change the frozen
+benchmark. A minimal read-only viewer/replay player and
 human play recorder are added later in ADR 0099/ADR 0100; they are not part of
 this ADR.
 

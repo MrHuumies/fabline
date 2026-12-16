@@ -337,6 +337,11 @@ from fabline.harness.drone_corridor_swap_local_bc import (
     run_drone_corridor_swap_local_bc,
     write_drone_corridor_swap_local_bc_report,
 )
+from fabline.harness.drone_corridor_swap_robustness import (
+    DroneCorridorSwapRobustnessConfig,
+    run_drone_corridor_swap_robustness,
+    write_drone_corridor_swap_robustness_report,
+)
 from fabline.harness.drone_crossing_swap import (
     DroneCrossingSwapConfig,
     run_drone_crossing_swap,
@@ -3369,6 +3374,61 @@ def cmd_drone_corridor_swap_local_bc(
                         "score": row["mean_score"],
                     }
                     for name, row in report["results"].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_corridor_swap_robustness(
+    args: argparse.Namespace,
+) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    cfg = DroneCorridorSwapRobustnessConfig(
+        eval_seeds=seeds,
+        train_episodes=args.train_episodes,
+        dagger_rounds=args.dagger_rounds,
+        dagger_episodes=args.dagger_episodes,
+        train_seed_start=args.train_seed_start,
+        hidden=args.hidden,
+        max_iter=args.max_iter,
+        sensor_range=args.sensor_range,
+        teacher_settle_radius=args.teacher_settle_radius,
+    )
+    report = run_drone_corridor_swap_robustness(cfg)
+    path = write_drone_corridor_swap_robustness_report(
+        args.out, report
+    )
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "rows": report["rows"],
+                "summary": report["summary"],
+                "variants": {
+                    item["name"]: {
+                        "teacher": item["results"]["teacher"][
+                            "success_rate"
+                        ],
+                        "local_bc": item["results"]["local_bc"][
+                            "success_rate"
+                        ],
+                        "local_dagger": item["results"][
+                            "local_dagger"
+                        ]["success_rate"],
+                        "dagger_collisions": item["results"][
+                            "local_dagger"
+                        ]["collision_rate"],
+                        "dagger_min_sep": item["results"][
+                            "local_dagger"
+                        ]["min_min_separation"],
+                    }
+                    for item in report["variants"]
                 },
             },
             indent=2,
@@ -11401,6 +11461,51 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_corridor_swap_local_bc.set_defaults(
         func=cmd_drone_corridor_swap_local_bc
+    )
+
+    drone_corridor_swap_robustness = subparsers.add_parser(
+        "drone-corridor-swap-robustness",
+        help=(
+            "run geometry-shift robustness for the corridor "
+            "local policy"
+        ),
+    )
+    drone_corridor_swap_robustness.add_argument(
+        "--out",
+        type=str,
+        default="results/drone-corridor-swap-robustness",
+    )
+    drone_corridor_swap_robustness.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(290150, 290170)),
+    )
+    drone_corridor_swap_robustness.add_argument(
+        "--train-episodes", type=int, default=20
+    )
+    drone_corridor_swap_robustness.add_argument(
+        "--train-seed-start", type=int, default=31_000
+    )
+    drone_corridor_swap_robustness.add_argument(
+        "--dagger-rounds", type=int, default=2
+    )
+    drone_corridor_swap_robustness.add_argument(
+        "--dagger-episodes", type=int, default=20
+    )
+    drone_corridor_swap_robustness.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_corridor_swap_robustness.add_argument(
+        "--max-iter", type=int, default=300
+    )
+    drone_corridor_swap_robustness.add_argument(
+        "--sensor-range", type=float, default=60.0
+    )
+    drone_corridor_swap_robustness.add_argument(
+        "--teacher-settle-radius", type=float, default=7.0
+    )
+    drone_corridor_swap_robustness.set_defaults(
+        func=cmd_drone_corridor_swap_robustness
     )
 
     drone_collision_crossing_local_bc = subparsers.add_parser(

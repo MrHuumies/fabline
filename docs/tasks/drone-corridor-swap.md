@@ -1,18 +1,21 @@
 # Task card — drone four-drone corridor swap
 
 - **Task ID:** `world.drone.corridor-swap.v1`
-- **Version:** 0.1.1
+- **Version:** 0.1.2
 - **Status:** task audit positive (0220); independent PD collides/dies,
   settle-aware separation-aware PD succeeds; shared local-view BC/DAgger
   positive with robust settle-aware teacher (0221: DAgger 1.00 success / 0
-  collisions / min sep 6.97; BC fails); no benchmark freeze; frozen
-  `drone-v0.1` untouched
+  collisions / min sep 6.97; BC fails); geometry robustness mixed (0222:
+  interior and edge_lane_low 1.00, edge_lane_high 0.85, zero collisions/min sep
+  ≥4.57 all variants; H5 boundary-degradation gate fails, 8/9 gates pass); no
+  benchmark freeze; frozen `drone-v0.1` untouched
 - **World:** `drone` world #2 (2D point-mass, 4 drones, opt-in collision)
 - **Owner:** FABLINE
 - **Date:** 2026-12-16
 - **RFC:** [`0050-drone-collision.md`](../rfcs/0050-drone-collision.md),
   [`0049-drone-separation.md`](../rfcs/0049-drone-separation.md)
-- **ADR:** [`0105-drone-corridor-swap-local-bc.md`](../decisions/0105-drone-corridor-swap-local-bc.md),
+- **ADR:** [`0106-drone-corridor-swap-robustness.md`](../decisions/0106-drone-corridor-swap-robustness.md),
+  [`0105-drone-corridor-swap-local-bc.md`](../decisions/0105-drone-corridor-swap-local-bc.md),
   [`0104-drone-corridor-swap.md`](../decisions/0104-drone-corridor-swap.md),
   [`0103-drone-v01-freeze.md`](../decisions/0103-drone-v01-freeze.md),
   [`0096-drone-collision-crossing.md`](../decisions/0096-drone-collision-crossing.md),
@@ -105,16 +108,43 @@ exact: seed 270150, 430 actions, hash
 `6361ea5d3b49547f93c3faa872084fbdcf67d999803381ac85b3d29ba5a0ba30`. All 11
 0221 gates pass; no benchmark freeze.
 
+## Geometry robustness — 0222 (mixed)
+
+One local DAgger policy trained only on default geometry was evaluated on six
+fixed variants over fresh seeds 290150–290169:
+
+| Variant | Teacher | Local BC | Local DAgger | DAgger coll | DAgger min sep |
+|---|---:|---:|---:|---:|---:|
+| default | 1.00 | 0.05 | 1.00 | 0.00 | 7.23 |
+| narrow_lane | 1.00 | 0.00 | 1.00 | 0.00 | 7.24 |
+| edge_lane_low | 1.00 | 0.00 | 1.00 | 0.00 | 4.57 |
+| edge_lane_high | 1.00 | 0.00 | 0.85 | 0.00 | 6.79 |
+| wide_x | 1.00 | 0.00 | 1.00 | 0.00 | 6.77 |
+| far_start | 1.00 | 0.00 | 1.00 | 0.00 | 7.36 |
+
+Interior shifts generalize and safety holds (0 collisions, min sep ≥4.57) on
+all six variants, but H5 fails: mean edge success 0.925 vs interior 1.00 (gap
+0.075) misses `mean edge ≤0.90` and `≥ +0.10`. Independent PD fails all
+variants (0.00 / collisions 1.00); local BC mean success 0.0083. 8/9 gates
+pass; `positive = false`; mixed result, no tuning on formal seeds. Replay exact:
+default variant seed 290150, 472 actions, hash
+`bb54d97e7be0e5911640ee2a1fb12947302e5ee5fdda619e4a6205cb3f4cca74`.
+Training/eval 364.9 s; rows 34,316 → 189,592. No benchmark freeze.
+
 ## Known pitfalls
 
 - **Settle-aware teacher is task-specific.** Avoiding other drones is disabled
   near a drone's own target; moving drones still avoid settled neighbors. The
-  0220 audit used settle radius 5; 0221 uses settle radius 7 after validation
-  found a rare settle-5 deadlock. Geometry/canonical state are unchanged and
-  0218/0219 tasks are untouched.
+  0220 audit used settle radius 5; 0221/0222 use settle radius 7 after
+  validation found a rare settle-5 deadlock. Geometry/canonical state are
+  unchanged and 0218/0219 tasks are untouched.
 - **BC fails; DAgger is required for the corridor baseline.** Local BC collides
-  1.00 and has 0.00 success; two DAgger rounds reach teacher parity.
-- **One collinear corridor geometry, one collision radius.**
+  0.95–1.00 across variants and has mean success 0.0083; two DAgger rounds
+  reach teacher parity on the default geometry.
+- **Geometry robustness is mixed.** Interior shifts stay 1.00 and safety holds
+  everywhere, but `edge_lane_high` drops to 0.85 and H5 fails; do not lower the
+  gate or retune on formal seeds.
+- **One collision radius, six geometry variants.**
 - **Frozen `drone-v0.1` is untouched.** This task is outside the frozen
   benchmark and requires a future benchmark version for inclusion.
 - Not a benchmark; do not mix with factory scores.
@@ -123,11 +153,13 @@ exact: seed 270150, 430 actions, hash
 
 ## Next
 
-1. Corridor collision-radius or geometry sweep if warranted.
-2. Future benchmark version (`drone-v0.2`) if promoted; do not modify frozen
+1. Report the mixed 0222 boundary result; do not retune it.
+2. Boundary-aware training or a collision-radius sweep only with a new
+   pre-registration on fresh seeds.
+3. Future benchmark version (`drone-v0.2`) if promoted; do not modify frozen
    `drone-v0.1`.
-3. Formation/corridor progression only with a new pre-registration.
+4. Formation/corridor progression only with a new pre-registration.
 
 ## Version
 
-`world.drone.corridor-swap.v1` / 0.1.1. Not a frozen benchmark.
+`world.drone.corridor-swap.v1` / 0.1.2. Not a frozen benchmark.

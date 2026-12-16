@@ -174,7 +174,12 @@
 > frozen `drone-v0.1`. A shared local-view BC/DAgger corridor baseline (0221,
 > ADR 0105) with a robust settle-7 teacher reaches teacher parity: teacher and
 > DAgger both 1.00 success / 0 collisions / min sep 6.97 (DAgger score 10.4181
-> vs teacher 10.4183); local BC fails (0.00 success / 1.00 collisions).
+> vs teacher 10.4183); local BC fails (0.00 success / 1.00 collisions). A
+> geometry-shift robustness audit (0222, ADR 0106) is **mixed**: interior
+> shifts and edge_lane_low stay 1.00, edge_lane_high drops to 0.85, safety
+> holds everywhere (0 collisions, min sep ≥4.57), but H5 fails because mean
+> edge 0.925 vs interior 1.00 misses the pre-registered degradation threshold
+> (8/9 gates pass).
 > There is no learned assignment. Probability-calibrated policies,
 > history-based reporters, phase-aware observation, or turning-point sweeps are
 > next before a benchmark. A proper actor-critic at a much larger budget remains a

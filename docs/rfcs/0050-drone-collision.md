@@ -5,8 +5,10 @@
   break at 12; 0218 four-drone all-pairs crossing task audit positive; 0219
   shared local-view BC/DAgger mixed/negative (DAgger 0.75 success / 0
   collisions, 3 gates fail); 0220 settle-aware four-drone corridor-swap audit
-  positive; 0221 robust settle-7 teacher + local BC/DAgger positive; frozen
-  `drone-v0.1` untouched; no benchmark freeze
+  positive; 0221 robust settle-7 teacher + local BC/DAgger positive; 0222
+  corridor geometry-shift robustness mixed (interior 1.00, edge_lane_high
+  0.85, safety preserved, H5 fails); frozen `drone-v0.1` untouched; no
+  benchmark freeze
 - **Date:** 2026-12-16
 - **Related:** RFC 0046, RFC 0049, ADR 0067, ADR 0094,
   [world card](../worlds/drone.md),
@@ -74,6 +76,11 @@ frozen factory benchmarks are untouched.
   6.97, DAgger score 10.4181 matches teacher 10.4183; local BC fails (0.00
   success / 1.00 collisions); 11 gates pass; frozen `drone-v0.1` untouched;
   no benchmark freeze.
+- 0222 corridor geometry robustness: one default-geometry local DAgger policy
+  on six fixed variants; interior and edge_lane_low 1.00, edge_lane_high 0.85,
+  zero collisions/min sep ≥4.57 everywhere; H5 boundary-degradation gate fails
+  (edge mean 0.925 vs interior 1.00, gap 0.075), 8/9 gates pass; mixed; no
+  benchmark freeze.
 
 ## Kill or rescope if
 

@@ -405,5 +405,7 @@ The current frozen benchmark is documented separately in
 
 - [0221 — Shared local-view BC/DAgger on four-drone corridor swap](0221-drone-corridor-swap-local-bc/summary.md) — positive: robust settle-7 teacher both 1.00/0 collisions/min sep 6.97; local BC 0.00 success/1.00 collisions; DAgger 1.00 success/score 10.4181 matches teacher; 11 gates pass; no freeze.
 
+- [0222 — Geometry-shift robustness of the corridor local policy](0222-drone-corridor-swap-robustness/summary.md) — **mixed**: interior and edge_lane_low 1.00, edge_lane_high 0.85, zero collisions/min sep ≥4.57 on all six variants; H5 boundary-degradation gate fails (edge mean 0.925, gap 0.075); 8/9 gates pass; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

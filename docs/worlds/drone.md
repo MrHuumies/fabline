@@ -33,7 +33,8 @@
   (0218) + mixed/negative shared local BC/DAgger on four-drone crossing
   (0219) + settle-aware four-drone corridor-swap canonical collision task
   (0220) + shared local BC/DAgger corridor baseline with robust settle-7
-  teacher (0221) + first-benchmark scope `drone-v0.1` (RFC 0051/ADR 0098) + benchmark
+  teacher (0221) + mixed corridor geometry robustness (0222) +
+  first-benchmark scope `drone-v0.1` (RFC 0051/ADR 0098) + benchmark
   package/runner/expected summary (ADR 0101; revised task-validity gates and
   fresh test seeds ADR 0102; **frozen 2026-12-16 ADR 0103**) + minimal
   read-only viewer/replay player (ADR 0099) + human play recorder (ADR 0100);
@@ -48,7 +49,8 @@
   [`0102-drone-v01-revision.md`](../decisions/0102-drone-v01-revision.md),
   [`0103-drone-v01-freeze.md`](../decisions/0103-drone-v01-freeze.md),
   [`0104-drone-corridor-swap.md`](../decisions/0104-drone-corridor-swap.md),
-  [`0105-drone-corridor-swap-local-bc.md`](../decisions/0105-drone-corridor-swap-local-bc.md)
+  [`0105-drone-corridor-swap-local-bc.md`](../decisions/0105-drone-corridor-swap-local-bc.md),
+  [`0106-drone-corridor-swap-robustness.md`](../decisions/0106-drone-corridor-swap-robustness.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
   [HTML overview](drone.html)
 
@@ -396,6 +398,18 @@ min separation 6.97 / score 10.4181–10.4183 (DAgger 440.0 steps vs teacher
 eleven 0221 gates pass; replay exact; frozen `drone-v0.1` remains untouched;
 no benchmark freeze.
 
+0222 tests that default-geometry local DAgger policy on six fixed geometry
+variants over fresh seeds 290150–290169. Interior shifts (`narrow_lane`,
+`wide_x`, `far_start`) and `default` / `edge_lane_low` are 1.00 success with
+zero collisions; `edge_lane_high` drops to 0.85 (0 collisions, min sep 6.79,
+625.7 steps). Safety holds on every variant (0 collisions, min sep ≥4.57) and
+independent PD fails all (0.00 / collisions 1.00); local BC mean success
+0.0083. However, H5 fails: mean edge success 0.925 vs interior 1.00 (gap
+0.075) misses `mean edge ≤0.90` and `≥ +0.10`. Eight of nine gates pass;
+`positive = false`; mixed result, not retuned on formal seeds; replay exact
+(seed 290150, 472 actions). Frozen `drone-v0.1` remains untouched; no
+benchmark freeze.
+
 ## First benchmark — `drone-v0.1` frozen (RFC 0051 / ADR 0098 / ADR 0101 / ADR 0102 / ADR 0103)
 
 The first drone benchmark is **frozen as `drone-v0.1`** on 2026-12-16 after
@@ -496,6 +510,7 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
 .venv/bin/python -m fabline drone-collision-crossing-local-bc --out results/drone-collision-crossing-local-bc
 .venv/bin/python -m fabline drone-corridor-swap --out results/drone-corridor-swap
 .venv/bin/python -m fabline drone-corridor-swap-local-bc --out results/drone-corridor-swap-local-bc
+.venv/bin/python -m fabline drone-corridor-swap-robustness --out results/drone-corridor-swap-robustness
 .venv/bin/python -m fabline drone-render --seed 7
 .venv/bin/python -m fabline drone-render --seed 7 --screenshot docs/drone-view.png --ticks 40
 .venv/bin/python -m fabline drone-play --out datasets/drone-human-v0.1 --seed 7
@@ -558,7 +573,7 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
 51. collision-radius safety-margin sweep — independent collides 1.00 at radii ≥0.5; teacher/local DAgger 1.00/0.90 through 8, break at 12 (0217);
 52. four-drone canonical collision crossing — antipodal 4-drone crossing; independent collides 1.00/dies, all-pairs sep-aware 1.00/0 collisions/min sep 7.81 (0218);
 53. learned local BC/DAgger on four-drone crossing — shared 17-feature policy; DAgger 0.75 success/0 collisions/min sep 5.96 vs teacher 0.95/9.85; BC 0.15/0.15 collisions; mixed/negative, 3 gates fail (0219);
-54. do not retune 0219; future pre-registration for teacher settling or formation/corridor collision variant under RFC 0050;
+54. do not retune 0219/0222; future pre-registration for boundary-aware training or formation/corridor collision variant under RFC 0050;
 55. combined geometry+range augmentation; actuator-delay task, sensor-noise contract;
 56. offline flight-log control;
 57. next-state/world model.
@@ -701,7 +716,9 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
 - The 0220 corridor-swap task resolves the 0218/0219 parked-neighbor settling
   artifact with a settle-aware teacher; 0221 adds a robust settle-7 local
   BC/DAgger baseline (DAgger 1.00 success / 0 collisions / min sep 6.97; BC
-  fails). Both are outside frozen `drone-v0.1`.
+  fails); 0222 geometry robustness is mixed (interior/edge_lane_low 1.00,
+  edge_lane_high 0.85, zero collisions/min sep ≥4.57, H5 boundary-degradation
+  gate fails). All three are outside frozen `drone-v0.1`.
 - Minimal read-only viewer/`DroneReplay` playback and human play recording are
   implemented (ADR 0099/ADR 0100); human play currently covers single-drone
   waypoint only.

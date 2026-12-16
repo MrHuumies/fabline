@@ -473,7 +473,7 @@
               <tr>
                 <td><strong>Corridor collision swap</strong></td>
                 <td>Can four drones swap through a single-lane corridor cleanly?</td>
-                <td><span class="good">Settle-aware teacher + local DAgger</span>: independent collides 1.00/dies; teacher/local DAgger 1.00 / 0 collisions / min sep 6.97; local BC fails (0.00 success / 1.00 collisions); robust settle-7 teacher; frozen `drone-v0.1` untouched (0220/0221).</td>
+                <td><span class="good">Settle-aware teacher + local DAgger</span>: independent collides 1.00/dies; teacher/local DAgger 1.00 / 0 collisions / min sep 6.97; local BC fails (0.00 success / 1.00 collisions); robust settle-7 teacher; geometry robustness <span class="warn">mixed</span>: interior/edge_lane_low 1.00, edge_lane_high 0.85, zero collisions/min sep ≥4.57, H5 boundary-degradation gate fails (8/9 gates); frozen `drone-v0.1` untouched (0220–0222).</td>
               </tr>
               <tr>
                 <td><strong>Frozen benchmark</strong></td>
@@ -711,7 +711,11 @@
               baseline (0221) with a robust settle-7 teacher reaches 1.00
               success / 0 collisions / min sep 6.97, matching teacher score
               10.4181 vs 10.4183; local BC fails (0.00 success / 1.00
-              collisions). Probability-calibrated policies, history-based
+              collisions). Geometry-shift robustness of that policy (0222) is
+              mixed: interior shifts and edge_lane_low stay 1.00, edge_lane_high
+              drops to 0.85, safety holds everywhere (0 collisions, min sep
+              ≥4.57), and H5 fails because mean edge 0.925 vs interior 1.00
+              misses the pre-registered degradation threshold. Probability-calibrated policies, history-based
               reporters, phase-aware observation, assignment, recovery, and
               formation physics remain open.
             </p>
