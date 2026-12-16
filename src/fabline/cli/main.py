@@ -867,6 +867,7 @@ from fabline.record.writer import write_dataset
 from fabline.tasks.meta import manifest_meta
 from fabline.tasks.throughput import ThroughputConfig, ThroughputTask
 from fabline.worlds.drone.config import DroneConfig
+from fabline.worlds.drone.replay import DroneReplay
 from fabline.worlds.drone.world import DroneWorld
 from fabline.worlds.factory.config import FactoryConfig, load_config
 from fabline.worlds.factory.faults import FaultConfig
@@ -3533,6 +3534,46 @@ def cmd_render(args: argparse.Namespace) -> int:
             ticks_per_second=args.tps,
             faults=faults,
             power=power,
+        )
+    return 0
+
+
+def cmd_drone_render(args: argparse.Namespace) -> int:
+    try:
+        from fabline.render.drone_app import (
+            run_drone_replay_viewer,
+            run_drone_viewer,
+        )
+    except ImportError:
+        print(
+            "pygame is not installed; run "
+            "`.venv/bin/pip install -e '.[render]'` or `make render-install`.",
+            file=sys.stderr,
+        )
+        return 2
+
+    if args.replay:
+        replay = DroneReplay.from_json(args.replay)
+        title = f"FABLINE — drone replay {Path(args.replay).name}"
+        run_drone_replay_viewer(
+            replay,
+            None,
+            ticks_per_second=args.tps,
+            screenshot=args.screenshot,
+            screenshot_ticks=args.ticks,
+            title=title,
+        )
+    else:
+        config = DroneConfig(
+            n_drones=args.drones,
+            max_steps=args.max_steps,
+        )
+        run_drone_viewer(
+            config,
+            seed=args.seed,
+            ticks_per_second=args.tps,
+            screenshot=args.screenshot,
+            screenshot_ticks=args.ticks,
         )
     return 0
 
@@ -11400,6 +11441,19 @@ def build_parser() -> argparse.ArgumentParser:
     render.add_argument("--faults", action="store_true")
     render.add_argument("--power", action="store_true")
     render.set_defaults(func=cmd_render)
+
+    drone_render = subparsers.add_parser(
+        "drone-render",
+        help="watch or replay a 2D drone episode",
+    )
+    drone_render.add_argument("--seed", type=int, default=7)
+    drone_render.add_argument("--replay", type=str, default=None)
+    drone_render.add_argument("--drones", type=int, default=1)
+    drone_render.add_argument("--max-steps", type=int, default=1000)
+    drone_render.add_argument("--screenshot", type=str, default=None)
+    drone_render.add_argument("--ticks", type=int, default=200)
+    drone_render.add_argument("--tps", type=float, default=20.0)
+    drone_render.set_defaults(func=cmd_drone_render)
 
     play = subparsers.add_parser("play", help="play the control task and save demos")
     play.add_argument("--config", type=str, default=None)

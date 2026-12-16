@@ -1,7 +1,8 @@
 # RFC 0046 — Minimal 2D drone world (world #2)
 
 - **Status:** accepted; MVP core and first task/scaffold diagnostics implemented;
-  no benchmark freeze
+  minimal read-only viewer/replay player implemented (ADR 0099); human recorder
+  pending; no benchmark freeze
 - **Author:** FABLINE
 - **Date:** 2026-12-04
 - **Related:** ADR 0067, world card
@@ -137,6 +138,9 @@ factory content.
   one-shot scout/follower report channel (0183, RFC 0047/ADR 0075) is positive:
   report 1.00 vs no-report 0.00 with one message. There is no learned reporter,
   delay/noise, assignment, or drone-drone collision.
+- Phase 4 (viewer/replay): a minimal optional read-only Pygame viewer and
+  `DroneReplay` playback player are implemented (`fabline drone-render`,
+  ADR 0099), with headless screenshot mode. Human play recording remains open.
 - No benchmark freeze.
 
 Kill or rescope if:

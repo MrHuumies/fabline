@@ -31,12 +31,14 @@
   (0215) + opt-in canonical collision-swap task (0216) + collision-radius
   safety-margin sweep (0217) + four-drone canonical collision crossing task
   (0218) + mixed/negative shared local BC/DAgger on four-drone crossing
-  (0219) + draft first-benchmark scope `drone-v0.1` (RFC 0051/ADR 0098); no
-  frozen benchmark; renderer pending
+  (0219) + draft first-benchmark scope `drone-v0.1` (RFC 0051/ADR 0098) +
+  minimal read-only viewer/replay player (ADR 0099); human recorder pending;
+  no frozen benchmark
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md),
   [`0051-drone-benchmark-v0.1.md`](../rfcs/0051-drone-benchmark-v0.1.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md),
-  [`0098-drone-benchmark-scope.md`](../decisions/0098-drone-benchmark-scope.md)
+  [`0098-drone-benchmark-scope.md`](../decisions/0098-drone-benchmark-scope.md),
+  [`0099-drone-renderer.md`](../decisions/0099-drone-renderer.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
   [HTML overview](drone.html)
 
@@ -90,12 +92,16 @@ offline data. It is a parallel world, not a factory benchmark.
 
 - world/version, seed;
 - per-step joint thrust actions;
-- metadata (source, operator, notes).
+- metadata (source, operator, policy, notes; optional `world_config` for the
+  generic replay viewer).
 
-A future human-play recorder writes the same format; the renderer reads
-`render_state()` and never mutates state. Task layouts are task-layer content;
-0168 stores its layout in replay metadata. The replay format is the contract for
-human demonstrations.
+A minimal read-only Pygame viewer and `DroneReplay` playback player are
+implemented (`fabline drone-render`, ADR 0099). The viewer reads
+`render_state()` and never mutates state; replay playback reconstructs its own
+`DroneWorld` from seed/config/actions. Human play recording remains pending and
+will write the same format. Task layouts are task-layer content; 0168 stores its
+layout in replay metadata. The replay format is the contract for human
+demonstrations.
 
 ## First task — global waypoint (0165)
 
@@ -438,6 +444,8 @@ explicit owner approval. No benchmark freeze is implied.
 .venv/bin/python -m fabline drone-collision-swap-radius-sweep --out results/drone-collision-swap-radius-sweep
 .venv/bin/python -m fabline drone-collision-crossing --out results/drone-collision-crossing
 .venv/bin/python -m fabline drone-collision-crossing-local-bc --out results/drone-collision-crossing-local-bc
+.venv/bin/python -m fabline drone-render --seed 7
+.venv/bin/python -m fabline drone-render --seed 7 --screenshot docs/drone-view.png --ticks 40
 ```
 
 ## Planned tasks
@@ -632,4 +640,5 @@ explicit owner approval. No benchmark freeze is implied.
 - **No frozen benchmark yet.** The draft `drone-v0.1` scope selects four tasks
   (RFC 0051/ADR 0098), but fresh seed ranges, budgets, runner, expected summary,
   and freeze audit are still pending.
-- Renderer/human recording is planned, not implemented.
+- Minimal read-only viewer/`DroneReplay` playback is implemented (ADR 0099);
+  human play recording is not implemented yet.

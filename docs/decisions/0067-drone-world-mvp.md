@@ -64,8 +64,9 @@ mechanic + collision-swap task audit (0216, RFC 0050, ADR 0094), and the
 collision-radius safety-margin sweep (0217, ADR 0095), and the four-drone
 canonical collision crossing task audit (0218, ADR 0096), and the mixed
 shared local-view BC/DAgger baseline (0219, ADR 0097). RFC 0051 / ADR 0098
-scope the draft first drone benchmark `drone-v0.1` (not frozen). A renderer is
-not part of this ADR.
+scope the draft first drone benchmark `drone-v0.1` (not frozen). A minimal
+read-only viewer/replay player is added later in ADR 0099; it is not part of
+this ADR.
 
 ## Consequences
 
