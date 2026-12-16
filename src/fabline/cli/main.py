@@ -256,6 +256,12 @@ from fabline.harness.drone_bc import (
     run_drone_bc,
     write_drone_bc_report,
 )
+from fabline.harness.drone_benchmark import (
+    build_drone_v01_expected_summary,
+    compare_drone_expected_summary,
+    run_drone_v01,
+    write_drone_v01_report,
+)
 from fabline.harness.drone_block import (
     DroneBlockConfig,
     run_drone_block,
@@ -4729,6 +4735,61 @@ def cmd_junction_route(args: argparse.Namespace) -> int:
             sort_keys=True,
         )
     )
+    return 0
+
+
+def cmd_benchmark_drone_v01(
+    args: argparse.Namespace,
+) -> int:
+    result = run_drone_v01(args.out)
+    path = write_drone_v01_report(args.out, result)
+    summary = build_drone_v01_expected_summary(result)
+    payload: dict[str, object] = {
+        "report": str(path),
+        "out": str(args.out),
+        "draft": True,
+        "frozen": False,
+        "status": result["status"],
+        "split_digest": result["splits"]["digest"],
+        "gates": result["gates"],
+        "gates_passed": result["gates_passed"],
+        "test_success": {
+            name: {
+                method: row["success_rate"]
+                for method, row in block["test"].items()
+            }
+            for name, block in result["tasks"].items()
+        },
+    }
+    if args.check_expected:
+        try:
+            expected = json.loads(
+                Path(args.check_expected).read_text(
+                    encoding="utf-8"
+                )
+            )
+        except (OSError, json.JSONDecodeError) as exc:
+            print(
+                f"error: could not read expected summary "
+                f"{args.check_expected}: {exc}",
+                file=sys.stderr,
+            )
+            return 2
+        mismatches = compare_drone_expected_summary(
+            expected, summary
+        )
+        payload["check"] = {
+            "ok": not mismatches,
+            "mismatches": mismatches[:50],
+            "mismatch_count": len(mismatches),
+        }
+        print(
+            json.dumps(
+                payload, indent=2, sort_keys=True
+            )
+        )
+        return 0 if not mismatches else 1
+    print(json.dumps(payload, indent=2, sort_keys=True))
     return 0
 
 
@@ -12415,6 +12476,20 @@ def build_parser() -> argparse.ArgumentParser:
     )
     benchmark_v19.add_argument("--check-expected", type=str, default=None)
     benchmark_v19.set_defaults(func=cmd_benchmark_v19)
+
+    benchmark_drone_v01 = subparsers.add_parser(
+        "benchmark-drone-v01",
+        help="run the draft drone-v0.1 benchmark",
+    )
+    benchmark_drone_v01.add_argument(
+        "--out", type=str, default="results/drone-v0.1"
+    )
+    benchmark_drone_v01.add_argument(
+        "--check-expected", type=str, default=None
+    )
+    benchmark_drone_v01.set_defaults(
+        func=cmd_benchmark_drone_v01
+    )
 
     stochastic_fault = subparsers.add_parser(
         "stochastic-fault",

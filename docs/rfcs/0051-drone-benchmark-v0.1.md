@@ -1,6 +1,8 @@
 # RFC 0051 — First drone benchmark scope (`drone-v0.1`)
 
-- **Status:** accepted scope; draft benchmark; **not frozen**
+- **Status:** accepted scope; draft benchmark packaged (ADR 0101); **not
+  frozen**; freeze **blocked by H6** (noisy-partial-report DAgger draft test
+  0.70 < 0.80; validation 1.00)
 - **Date:** 2026-12-16
 - **Related:** RFC 0046, RFC 0047, RFC 0049, RFC 0050, ADR 0067, ADR 0098,
   [world card](../worlds/drone.md),
@@ -42,9 +44,11 @@ spec:
 
 - trivial floors: hover and seeded-random per-drone thrust;
 - scripted reference: the task's scripted teacher/controller;
-- imitation baselines: behavior cloning and DAgger as implemented in the task
-  experiments, with feedforward and fixed-window GRU variants where history is
-  required (`random-search`, `noisy-partial-report`);
+- imitation baselines: compact feedforward BC/DAgger MLPs as standard
+  dependency-free benchmarks; fixed-window GRU variants where history is
+  required (`random-search`, `noisy-partial-report`) are optional `[train]`
+  Torch diagnostics documented by experiments 0176/0189, not required by the
+  dev-only expected-summary check;
 - for `collision-swap`, the scripted separation-aware teacher plus the local
   BC/DAgger reference from the 0211/0217 pipeline evaluated with canonical
   collision radius 1.0.
@@ -109,6 +113,23 @@ distinct axes. The following are **deliberately outside `drone-v0.1`**:
   3D/contact/manipulation**: missing mechanics or method lines remain open;
   adding them now would be content drift.
 
+## Packaging status (2026-12-16 draft)
+
+ADR 0101 packages the draft: splits are train `[300000, 304000)`, validation
+`310000–310009`, test `311000–311009`; compact learned budgets are gap
+5 + 2×5, random-search 20 + 1×10, noisy-partial-report 5 + 1×5, and
+collision-swap 20 + 2×20 local BC/DAgger. Runner:
+`python -m fabline benchmark-drone-v01`; expected summary:
+`benchmarks/drone-v0.1/expected/summary.json`; artifacts are under
+`benchmarks/drone-v0.1/`.
+
+The formal draft test block passes 9 of 10 reference gates and all four replay
+hashes, but **H6 fails**: noisy-partial-report DAgger success is 0.70 (<0.80)
+on test despite 1.00 on validation. No gate was lowered and no test tuning was
+performed. The draft is **not freeze-ready**; test seeds 311000–311009 were
+inspected during the draft run, so any H6 resolution/change requires a new
+pre-registration and fresh test seeds before a final freeze.
+
 ## What is still required before a freeze
 
 This RFC fixes scope only. A later benchmark spec/freeze review must add:
@@ -125,16 +146,21 @@ This RFC fixes scope only. A later benchmark spec/freeze review must add:
 6. explicit owner approval before tagging/freezing. None of those are implied
    by this scope decision.
 
-## Open questions to settle in the benchmark spec
+## Resolved in draft packaging / remaining before freeze
 
-- Exact fresh seed ranges for train/validation/test and a private/public test
-  split policy.
-- Exact pre-registered episode/row/compute budgets for BC/DAgger and GRU
-  baselines (reuse existing preregistered settings; no tuning on test).
-- Whether to include a small PPO/SAC baseline in `drone-v0.1` or explicitly
-  defer it to v0.2.
-- Whether `gap-waypoint` standard baseline uses the 5-episode data-efficiency
-  budget (0171) or full-data BC as the standard reference.
+Resolved for the draft package: seed ranges are pinned above; compact
+feedforward budgets use validation-selected settings; `gap-waypoint` uses the
+5-episode BC/DAgger budget (0171); PPO/SAC is explicitly deferred to v0.2 and
+noted in the card. Remaining before any freeze:
+
+- Resolve the H6 noisy-partial-report learned-baseline failure without test
+  tuning, or make an explicit owner scope decision (GRU dependency choice,
+  task replacement, or accepting a documented mixed baseline under a new
+  pre-registration and fresh test seeds).
+- Re-run the freeze audit on a fresh test seed range after any change; the
+  current 311000–311009 test seeds have been inspected.
+- Obtain explicit owner approval before changing status from `draft` to
+  `frozen` or tagging.
 
 ## Non-goals and guardrails
 

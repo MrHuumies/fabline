@@ -1,0 +1,106 @@
+# drone-v0.1 benchmark specification.
+# Status is draft: this file is NOT a frozen benchmark until explicit owner
+# approval and a separate freeze update.
+
+[benchmark]
+name = "drone-v0.1"
+status = "draft"
+world = "drone"
+world_version = "0.1.0"
+tier = "control-partial-observability-multi-agent"
+version = "0.1.0"
+date = "2026-12-16"
+plan = "drone-control-v0.1"
+command = ".venv/bin/python -m fabline benchmark-drone-v01 --out results/drone-v0.1"
+expected = "benchmarks/drone-v0.1/expected/summary.json"
+check = ".venv/bin/python -m fabline benchmark-drone-v01 --out results/drone-v0.1 --check-expected benchmarks/drone-v0.1/expected/summary.json"
+
+[splits]
+train_range = [300000, 304000]
+val_range = [310000, 310010]
+test_range = [311000, 311010]
+policy = "episode-seed ranges; half-open [start,end); disjoint; no frame splits"
+
+[baselines]
+gap_waypoint = [
+  "hover",
+  "random",
+  "pd",
+  "local_potential",
+  "bc",
+  "dagger",
+]
+random_search = [
+  "hover",
+  "random",
+  "pd_privileged",
+  "sweep",
+  "bc",
+  "dagger",
+]
+noisy_partial_report = [
+  "hover",
+  "random",
+  "band_noisy",
+  "no_report",
+  "bc",
+  "dagger",
+]
+collision_swap = [
+  "independent",
+  "separation_aware",
+  "hover",
+  "random",
+  "local_bc",
+  "local_dagger",
+]
+
+[task.gap-waypoint]
+id = "world.drone.gap-waypoint.v1"
+version = "0.1.0"
+max_steps = 2500
+train_episodes = 5
+dagger_rounds = 2
+dagger_episodes = 5
+model = "StandardScaler+MLP(64,64,max_iter=300,random_state=0)"
+metrics = ["mean_score", "success_rate", "collision_rate", "mean_steps", "mean_final_distance"]
+gates = ["H1_gap_teacher", "H2_gap_dagger", "H9_replay_exact", "H10_splits_valid"]
+
+[task.random-search]
+id = "world.drone.random-search.v1"
+version = "0.1.0"
+max_steps = 2500
+train_episodes = 20
+dagger_rounds = 1
+dagger_episodes = 10
+model = "StandardScaler+MLP(64,64,max_iter=300,random_state=0)"
+metrics = ["mean_score", "success_rate", "collision_rate", "mean_steps", "mean_final_distance", "target_hidden_at_reset"]
+gates = ["H3_random_teacher", "H4_random_dagger", "H9_replay_exact", "H10_splits_valid"]
+
+[task.noisy-partial-report]
+id = "world.drone.noisy-partial-report.v1"
+version = "0.1.0"
+max_steps = 6000
+train_episodes = 5
+dagger_rounds = 1
+dagger_episodes = 5
+model = "StandardScaler+MLP(64,64,max_iter=300,random_state=0)"
+metrics = ["mean_score", "success_rate", "collision_rate", "mean_steps", "mean_final_distance", "report_count", "target_hidden_at_reset"]
+gates = ["H5_noisy_band", "H6_noisy_dagger", "H9_replay_exact", "H10_splits_valid"]
+
+[task.collision-swap]
+id = "world.drone.collision-swap.v1"
+version = "0.1.1"
+max_steps = 1500
+collision_radius = 1.0
+sensor_range = 60.0
+train_episodes = 20
+dagger_rounds = 2
+dagger_episodes = 20
+model = "StandardScaler+MLP(64,64,max_iter=300,random_state=0)"
+metrics = ["mean_score", "success_rate", "collision_rate", "mean_steps", "mean_final_distance", "mean_min_separation", "min_min_separation"]
+gates = ["H7_collision_teacher", "H8_collision_dagger", "H9_replay_exact", "H10_splits_valid"]
+
+[expected]
+rtol = 0.03
+atol = 0.02

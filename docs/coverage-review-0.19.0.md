@@ -157,9 +157,13 @@
 > the 0.80 success and near-teacher gates (H3/H4/H7). Do not retune 0219 at
 > this budget. The first drone benchmark scope is drafted as `drone-v0.1`
 > (gap-waypoint, random-search, noisy-partial-report, collision-swap) under
-> RFC 0051/ADR 0098; a minimal read-only viewer/replay player (ADR 0099) and
-> single-drone human play recorder (ADR 0100) are implemented. It is not frozen
-> and has no runner/expected summary yet. There is no learned assignment. Probability-calibrated policies,
+> RFC 0051/ADR 0098 and packaged as a draft with runner/splits/expected
+> summary/freeze review (ADR 0101); the formal draft run passes 9/10 gates and
+> all replay checks but **H6 fails** (noisy-partial-report DAgger test 0.70 <
+> 0.80; validation 1.00), so it is **not frozen** and freeze is blocked. A
+> minimal read-only viewer/replay player (ADR 0099) and single-drone human play
+> recorder (ADR 0100) are implemented. There is no learned assignment.
+> Probability-calibrated policies,
 > history-based reporters, phase-aware observation, or turning-point sweeps are
 > next before a benchmark. A proper actor-critic at a much larger budget remains a
 > separate decision.

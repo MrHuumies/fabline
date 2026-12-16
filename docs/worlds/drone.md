@@ -32,14 +32,16 @@
   safety-margin sweep (0217) + four-drone canonical collision crossing task
   (0218) + mixed/negative shared local BC/DAgger on four-drone crossing
   (0219) + draft first-benchmark scope `drone-v0.1` (RFC 0051/ADR 0098) +
-  minimal read-only viewer/replay player (ADR 0099) + human play recorder
-  (ADR 0100); no frozen benchmark
+  draft benchmark package/runner/expected summary (ADR 0101; H6 fails, freeze
+  blocked) + minimal read-only viewer/replay player (ADR 0099) + human play
+  recorder (ADR 0100); no frozen benchmark
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md),
   [`0051-drone-benchmark-v0.1.md`](../rfcs/0051-drone-benchmark-v0.1.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md),
   [`0098-drone-benchmark-scope.md`](../decisions/0098-drone-benchmark-scope.md),
   [`0099-drone-renderer.md`](../decisions/0099-drone-renderer.md),
-  [`0100-drone-human-recorder.md`](../decisions/0100-drone-human-recorder.md)
+  [`0100-drone-human-recorder.md`](../decisions/0100-drone-human-recorder.md),
+  [`0101-drone-benchmark-package.md`](../decisions/0101-drone-benchmark-package.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
   [HTML overview](drone.html)
 
@@ -363,9 +365,9 @@ final distance 1.1521 without colliding). H3 (BC collisions), H4 (DAgger
 success 0.75 < 0.80), and H7 (score < 0.85×teacher) fail; 8 of 11 gates pass.
 Replay exact; no gates lowered; no retuning; no benchmark freeze.
 
-## First benchmark scope — `drone-v0.1` draft (RFC 0051 / ADR 0098)
+## First benchmark package — `drone-v0.1` draft (RFC 0051 / ADR 0098 / ADR 0101)
 
-The first drone benchmark is scoped but **not frozen**. `drone-v0.1` (draft)
+The first drone benchmark is **packaged as a draft but not frozen**. `drone-v0.1`
 selects four existing task contracts spanning the cleanest current axes:
 
 1. `world.drone.gap-waypoint.v1` — local sensing / spatial control;
@@ -375,18 +377,24 @@ selects four existing task contracts spanning the cleanest current axes:
    history;
 4. `world.drone.collision-swap.v1` — multi-agent / canonical collision.
 
-The scope fixes fixed per-task budgets, trivial/scripted/BC/DAgger/GRU
-baselines, success/score/collision/steps metrics, 95% confidence intervals over
-at least 10 seeds, exact replay checks, fresh disjoint episode-seed splits, and
-compute/data accounting. It excludes the four-drone collision crossing
-(0218/0219), delay/bouncing/cost-aware precision suites, geometry/range/wind
-sweeps, blocked-waypoint/local-waypoint scaffolds, and
-multi-target/assignment/formation/3D scope.
+Splits are disjoint episode-seed ranges: train `[300000, 304000)`, validation
+`310000–310009`, test `311000–311009`. Compact feedforward MLP budgets were
+selected on validation; standard baselines are trivial hover/random,
+task-specific scripted controllers, and BC/DAgger (fixed-window GRU diagnostics
+remain optional `[train]` experiments). The draft runner is
+`python -m fabline benchmark-drone-v01 --out results/drone-v0.1`; artifacts
+live in `benchmarks/drone-v0.1/` (`benchmark.toml`, `spec.md`, `card.md`,
+`freeze-review.md`, `expected/summary.json`).
 
-Still required before freeze: exact fresh seed ranges and budgets in a
-benchmark spec, a standardized runner and `expected/summary.json` check,
-benchmark card/freeze review, task-card split alignment, freeze audit, and
-explicit owner approval. No benchmark freeze is implied.
+The formal draft test block passes **9 of 10 reference gates** and all four
+replay checks, but **H6 fails**: noisy-partial-report DAgger test success is
+0.70 (<0.80; validation was 1.00). No gate was lowered and no test tuning was
+performed, so **freeze is blocked**; test seeds 311000–311009 were inspected
+and any H6 resolution/change requires a new pre-registration and fresh test
+seeds plus explicit owner approval. The scope excludes the four-drone collision
+crossing (0218/0219), delay/bouncing/cost-aware precision suites,
+geometry/range/wind sweeps, blocked/local scaffolds, and
+multi-target/assignment/formation/3D scope.
 
 ## CLI
 
@@ -450,6 +458,8 @@ explicit owner approval. No benchmark freeze is implied.
 .venv/bin/python -m fabline drone-render --seed 7
 .venv/bin/python -m fabline drone-render --seed 7 --screenshot docs/drone-view.png --ticks 40
 .venv/bin/python -m fabline drone-play --out datasets/drone-human-v0.1 --seed 7
+.venv/bin/python -m fabline benchmark-drone-v01 --out results/drone-v0.1
+.venv/bin/python -m fabline benchmark-drone-v01 --out results/drone-v0.1 --check-expected benchmarks/drone-v0.1/expected/summary.json
 ```
 
 ## Planned tasks
@@ -641,9 +651,11 @@ explicit owner approval. No benchmark freeze is implied.
   is mixed/negative: DAgger 0.75 success / 0 collisions / min sep 5.96 / score
   7.8423 vs teacher 0.95 / 9.8477; local BC 0.15 success / 0.15 collisions;
   H3/H4/H7 fail; do not retune at this budget.
-- **No frozen benchmark yet.** The draft `drone-v0.1` scope selects four tasks
-  (RFC 0051/ADR 0098), but fresh seed ranges, budgets, runner, expected summary,
-  and freeze audit are still pending.
+- **No frozen benchmark yet.** Draft `drone-v0.1` is packaged with runner,
+  splits, expected summary, and freeze review (ADR 0101), but **freeze is
+  blocked by H6** (noisy-partial-report DAgger test 0.70 < 0.80; validation
+  1.00). No gate lowered/tuned; test seeds 311000–311009 were inspected and any
+  change requires fresh test seeds and owner approval.
 - Minimal read-only viewer/`DroneReplay` playback and human play recording are
   implemented (ADR 0099/ADR 0100); human play currently covers single-drone
   waypoint only.

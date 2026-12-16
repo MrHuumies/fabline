@@ -471,9 +471,9 @@
                 <td><span class="warn">Mixed/negative</span>: DAgger 0.75 success / 0 collisions / min sep 5.96 vs teacher 0.95 / 9.85; BC 0.15 / 0.15 collisions; 3 gates fail.</td>
               </tr>
               <tr>
-                <td><strong>First benchmark scope</strong></td>
+                <td><strong>First benchmark package</strong></td>
                 <td>What belongs in the first drone benchmark?</td>
-                <td>Draft <code>drone-v0.1</code> (RFC 0051/ADR 0098): gap-waypoint, random-search, noisy-partial-report, collision-swap. Not frozen; runner/expected summary pending.</td>
+                <td>Draft <code>drone-v0.1</code> (RFC 0051/ADR 0098/0101): gap-waypoint, random-search, noisy-partial-report, collision-swap; runner + expected summary + freeze review. 9/10 gates pass; <span class="warn">H6 fails (noisy DAgger 0.70 &lt; 0.80)</span>; not frozen, freeze blocked.</td>
               </tr>
               <tr>
                 <td><strong>Viewer / replay / human data</strong></td>
@@ -684,13 +684,18 @@
               0.15 success / 0.15 collisions; 3 gates fail. The first benchmark
               scope is drafted as <code>drone-v0.1</code> (gap-waypoint,
               random-search, noisy-partial-report, collision-swap) under
-              RFC 0051/ADR 0098; it is not frozen yet. A minimal read-only
-              Pygame viewer and DroneReplay playback player are implemented
-              (<code>drone-render</code>, ADR 0099), and <code>drone-play</code>
-              records single-drone human waypoint replays with manifest/card
-              (ADR 0100). Probability-calibrated policies, history-based
-              reporters, phase-aware observation, assignment, recovery, and
-              formation physics remain open.
+              RFC 0051/ADR 0098 and packaged as a draft with runner, expected
+              summary, and freeze review (ADR 0101). The formal draft run passes
+              9/10 gates and all replay checks, but <strong>H6 fails</strong>
+              (noisy-partial-report DAgger test 0.70 &lt; 0.80; validation 1.00);
+              it is <strong>not frozen</strong> and freeze is blocked without
+              test tuning. A minimal read-only Pygame viewer and DroneReplay
+              playback player are implemented (<code>drone-render</code>, ADR
+              0099), and <code>drone-play</code> records single-drone human
+              waypoint replays with manifest/card (ADR 0100). Probability-
+              calibrated policies, history-based reporters, phase-aware
+              observation, assignment, recovery, and formation physics remain
+              open.
             </p>
           </div>
         </div>

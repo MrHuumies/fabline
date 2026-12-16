@@ -4,6 +4,17 @@ Frozen benchmark releases live here as versioned specs and expected results.
 **Current benchmark:** [`factory-v0.19`](factory-v0.19/card.md) (hidden-node
 identity, standard).
 
+## Drone benchmark (draft, not frozen)
+
+[`drone-v0.1`](drone-v0.1/card.md) is the first **draft** drone benchmark:
+four tasks (gap-waypoint, random-search, noisy-partial-report, collision-swap),
+fresh episode-seed splits, compact feedforward baselines, runner
+`benchmark-drone-v01`, expected summary, and freeze review. The formal draft
+run passes 9 of 10 reference gates and all replay checks, but **H6 fails**
+(noisy-partial-report DAgger test 0.70 < 0.80). It is **not frozen**; freeze is
+blocked pending resolution and explicit owner approval. Drone scores never mix
+with the factory ladder.
+
 ## Rules
 
 - A frozen benchmark is immutable. Changes require a new version.
@@ -51,4 +62,10 @@ benchmarks/
     spec.md               # contract and expected result
     freeze-review.md      # release evidence and risks
     expected/summary.json # reference result and tolerance
+  drone-v0.1/             # draft; not frozen
+    benchmark.toml
+    card.md
+    spec.md
+    freeze-review.md
+    expected/summary.json
 ```

@@ -32,6 +32,22 @@ contract: frozen tasks, frozen splits, fixed budgets, standard reports.
 result for each release is its `expected/summary.json`; the card explains scope
 and caveats. Do not copy benchmark numbers into new protocol docs.
 
+## Draft drone benchmark
+
+[`drone-v0.1`](../benchmarks/drone-v0.1/card.md) is the isolated world #2
+first-benchmark **draft** (not frozen; never mixed with the factory ladder).
+It packages four tasks (gap-waypoint, random-search, noisy-partial-report,
+canonical collision-swap) with fresh episode-seed splits and compact
+feedforward baselines. The formal draft run passes 9 of 10 reference gates and
+all replay checks, but **H6 fails** (noisy-partial-report DAgger test 0.70 <
+0.80); freeze is blocked pending resolution and owner approval.
+
+```bash
+.venv/bin/python -m fabline benchmark-drone-v01 --out results/drone-v0.1
+.venv/bin/python -m fabline benchmark-drone-v01 --out results/drone-v0.1 \
+  --check-expected benchmarks/drone-v0.1/expected/summary.json
+```
+
 ## Goals
 
 - Compare methods fairly on the same world and tasks.

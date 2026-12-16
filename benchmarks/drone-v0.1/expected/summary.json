@@ -1,0 +1,353 @@
+{
+  "benchmark": "drone-v0.1",
+  "config": {
+    "collision_dagger_episodes": 20,
+    "collision_dagger_rounds": 2,
+    "collision_train_episodes": 20,
+    "gap_dagger_episodes": 5,
+    "gap_dagger_rounds": 2,
+    "gap_train_episodes": 5,
+    "hidden": 64,
+    "max_iter": 300,
+    "noisy_dagger_episodes": 5,
+    "noisy_dagger_rounds": 1,
+    "noisy_train_episodes": 5,
+    "random_dagger_episodes": 10,
+    "random_dagger_rounds": 1,
+    "random_train_episodes": 20,
+    "test_seed_range": [
+      311000,
+      311010
+    ],
+    "train_seed_range": [
+      300000,
+      304000
+    ],
+    "train_seed_start": 300000,
+    "val_seed_range": [
+      310000,
+      310010
+    ]
+  },
+  "date": "2026-12-16",
+  "gates": {
+    "H10_splits_valid": true,
+    "H1_gap_teacher": true,
+    "H2_gap_dagger": true,
+    "H3_random_teacher": true,
+    "H4_random_dagger": true,
+    "H5_noisy_band": true,
+    "H6_noisy_dagger": false,
+    "H7_collision_teacher": true,
+    "H8_collision_dagger": true,
+    "H9_replay_exact": true
+  },
+  "plan": "drone-control-v0.1",
+  "splits": {
+    "digest": "337d074b2b6eca4b0dbf9fbc1735e4f819c19f19d5dce0cf44f704448be72c49",
+    "test_seeds": [
+      311000,
+      311001,
+      311002,
+      311003,
+      311004,
+      311005,
+      311006,
+      311007,
+      311008,
+      311009
+    ],
+    "train_range": [
+      300000,
+      304000
+    ],
+    "val_seeds": [
+      310000,
+      310001,
+      310002,
+      310003,
+      310004,
+      310005,
+      310006,
+      310007,
+      310008,
+      310009
+    ]
+  },
+  "status": "draft",
+  "tasks": {
+    "collision-swap": {
+      "data": {
+        "dagger_rows": 75190,
+        "teacher_rows": 11662
+      },
+      "replay": {
+        "actions": 304,
+        "exact": true,
+        "original_hash": "5361d25c5ce5aba9b01de3be0e0f318a30576e026f91553442cdeec2699aa499",
+        "policy": "local_dagger",
+        "seed": 311000,
+        "state_hash": "5361d25c5ce5aba9b01de3be0e0f318a30576e026f91553442cdeec2699aa499"
+      },
+      "task": "world.drone.collision-swap.v1",
+      "test": {
+        "hover": {
+          "collision_rate": 0.0,
+          "mean_final_distance": 65.35340765238831,
+          "mean_min_separation": 65.35340765238831,
+          "mean_score": 0.0,
+          "mean_steps": 1500.0,
+          "min_min_separation": 54.95449898923519,
+          "success_rate": 0.0,
+          "world_success_rate": 0.0
+        },
+        "independent": {
+          "collision_rate": 1.0,
+          "mean_final_distance": 32.94012861131547,
+          "mean_min_separation": 0.5268495702426172,
+          "mean_score": 0.229196494104344,
+          "mean_steps": 125.0,
+          "min_min_separation": 0.19695534270186954,
+          "success_rate": 0.0,
+          "world_success_rate": 0.0
+        },
+        "local_bc": {
+          "collision_rate": 0.0,
+          "mean_final_distance": 22.30047115555416,
+          "mean_min_separation": 12.026618132317143,
+          "mean_score": 2.3044302334690525,
+          "mean_steps": 1287.0,
+          "min_min_separation": 8.987708793531995,
+          "success_rate": 0.2,
+          "world_success_rate": 0.2
+        },
+        "local_dagger": {
+          "collision_rate": 0.0,
+          "mean_final_distance": 0.9043972882760476,
+          "mean_min_separation": 11.230572664168617,
+          "mean_score": 10.45572332269226,
+          "mean_steps": 299.3,
+          "min_min_separation": 10.03405708227392,
+          "success_rate": 1.0,
+          "world_success_rate": 1.0
+        },
+        "random": {
+          "collision_rate": 0.0,
+          "mean_final_distance": 62.779594147435546,
+          "mean_min_separation": 50.889192732220806,
+          "mean_score": 0.018199609828616174,
+          "mean_steps": 1500.0,
+          "min_min_separation": 14.461821849873521,
+          "success_rate": 0.0,
+          "world_success_rate": 0.0
+        },
+        "separation_aware": {
+          "collision_rate": 0.0,
+          "mean_final_distance": 0.992509429881913,
+          "mean_min_separation": 11.09883161420888,
+          "mean_score": 10.455100275763915,
+          "mean_steps": 291.6,
+          "min_min_separation": 9.980458845252238,
+          "success_rate": 1.0,
+          "world_success_rate": 1.0
+        }
+      },
+      "version": "0.1.1"
+    },
+    "gap-waypoint": {
+      "data": {
+        "dagger_rows": 5896,
+        "teacher_rows": 2143
+      },
+      "replay": {
+        "actions": 409,
+        "exact": true,
+        "original_hash": "474581e07003f18b725862cbf6ab7df0248b0f837ce589901e4ee8cfdad7a522",
+        "policy": "dagger",
+        "seed": 311000,
+        "state_hash": "474581e07003f18b725862cbf6ab7df0248b0f837ce589901e4ee8cfdad7a522"
+      },
+      "task": "world.drone.gap-waypoint.v1",
+      "test": {
+        "bc": {
+          "collision_rate": 0.1,
+          "mean_final_distance": 15.522128390596578,
+          "mean_score": 7.260037474404174,
+          "mean_steps": 831.3,
+          "success_rate": 0.7
+        },
+        "dagger": {
+          "collision_rate": 0.0,
+          "mean_final_distance": 0.9899441492772499,
+          "mean_score": 10.362795534629065,
+          "mean_steps": 416.8,
+          "success_rate": 1.0
+        },
+        "hover": {
+          "collision_rate": 0.0,
+          "mean_final_distance": 52.296980693359515,
+          "mean_score": 0.0,
+          "mean_steps": 2500.0,
+          "success_rate": 0.0
+        },
+        "local_potential": {
+          "collision_rate": 0.0,
+          "mean_final_distance": 0.9944171743110166,
+          "mean_score": 10.362763905565728,
+          "mean_steps": 418.2,
+          "success_rate": 1.0
+        },
+        "pd": {
+          "collision_rate": 0.9,
+          "mean_final_distance": 39.50280397605345,
+          "mean_score": 1.0904684911650615,
+          "mean_steps": 84.6,
+          "success_rate": 0.1
+        },
+        "random": {
+          "collision_rate": 0.5,
+          "mean_final_distance": 57.91681352967697,
+          "mean_score": -0.03973821907694921,
+          "mean_steps": 1666.4,
+          "success_rate": 0.0
+        }
+      },
+      "version": "0.1.0"
+    },
+    "noisy-partial-report": {
+      "data": {
+        "dagger_rows": 35245,
+        "teacher_rows": 5245
+      },
+      "replay": {
+        "actions": 773,
+        "exact": true,
+        "original_hash": "75f9baa9cb51bcd40fa5f96941aaa26c33ba12bfab2d58fc65eb69bb7c7da31f",
+        "policy": "scripted_band",
+        "seed": 311000,
+        "state_hash": "75f9baa9cb51bcd40fa5f96941aaa26c33ba12bfab2d58fc65eb69bb7c7da31f"
+      },
+      "target_hidden_at_reset": 1.0,
+      "task": "world.drone.noisy-partial-report.v1",
+      "test": {
+        "band_noisy": {
+          "collision_rate": 0.0,
+          "mean_final_distance": 0.3905792961424157,
+          "mean_score": 10.36174098715487,
+          "mean_steps": 1128.3,
+          "report_count": 1.0,
+          "success_rate": 1.0
+        },
+        "bc": {
+          "collision_rate": 0.3,
+          "mean_final_distance": 31.565155729464255,
+          "mean_score": 2.141303443188666,
+          "mean_steps": 5020.1,
+          "report_count": 1.0,
+          "success_rate": 0.2
+        },
+        "dagger": {
+          "collision_rate": 0.0,
+          "mean_final_distance": 6.1228115855671525,
+          "mean_score": 7.32120798392298,
+          "mean_steps": 2445.4,
+          "report_count": 1.0,
+          "success_rate": 0.7
+        },
+        "hover": {
+          "collision_rate": 0.0,
+          "mean_final_distance": 51.54848030620694,
+          "mean_score": 0.0,
+          "mean_steps": 6000.0,
+          "report_count": 0.0,
+          "success_rate": 0.0
+        },
+        "no_report": {
+          "collision_rate": 0.0,
+          "mean_final_distance": 7.071067811866048,
+          "mean_score": 0.3145027998437958,
+          "mean_steps": 6000.0,
+          "report_count": 0.0,
+          "success_rate": 0.0
+        },
+        "random": {
+          "collision_rate": 0.9,
+          "mean_final_distance": 53.403960934562335,
+          "mean_score": -0.013120229346703708,
+          "mean_steps": 3748.9,
+          "report_count": 0.0,
+          "success_rate": 0.0
+        }
+      },
+      "version": "0.1.0"
+    },
+    "random-search": {
+      "data": {
+        "dagger_rows": 21845,
+        "teacher_rows": 10208
+      },
+      "replay": {
+        "actions": 488,
+        "exact": true,
+        "original_hash": "4053ba427bcd33207abbe4dc0199af1da8a4b894e47082164c378481efaede55",
+        "policy": "dagger",
+        "seed": 311000,
+        "state_hash": "4053ba427bcd33207abbe4dc0199af1da8a4b894e47082164c378481efaede55"
+      },
+      "target_hidden_at_reset": 1.0,
+      "task": "world.drone.random-search.v1",
+      "test": {
+        "bc": {
+          "collision_rate": 0.7,
+          "mean_final_distance": 47.88232798092009,
+          "mean_score": 2.034196947231725,
+          "mean_steps": 1270.2,
+          "success_rate": 0.2
+        },
+        "dagger": {
+          "collision_rate": 0.0,
+          "mean_final_distance": 0.9945259191342128,
+          "mean_score": 10.365743775159938,
+          "mean_steps": 488.0,
+          "success_rate": 1.0
+        },
+        "hover": {
+          "collision_rate": 0.0,
+          "mean_final_distance": 52.71850663760635,
+          "mean_score": 0.0,
+          "mean_steps": 2500.0,
+          "success_rate": 0.0
+        },
+        "pd_privileged": {
+          "collision_rate": 0.8,
+          "mean_final_distance": 34.52518977968433,
+          "mean_score": 2.128646177225122,
+          "mean_steps": 121.5,
+          "success_rate": 0.2
+        },
+        "random": {
+          "collision_rate": 0.5,
+          "mean_final_distance": 58.017873011819326,
+          "mean_score": -0.037472178991979535,
+          "mean_steps": 1666.4,
+          "success_rate": 0.0
+        },
+        "sweep": {
+          "collision_rate": 0.0,
+          "mean_final_distance": 0.9941084105620476,
+          "mean_score": 10.365746727391365,
+          "mean_steps": 462.9,
+          "success_rate": 1.0
+        }
+      },
+      "version": "0.1.0"
+    }
+  },
+  "tolerance": {
+    "atol": 0.02,
+    "rtol": 0.03
+  },
+  "version": "0.1.0",
+  "world": "drone",
+  "world_version": "0.1.0"
+}
