@@ -31,9 +31,12 @@
   (0215) + opt-in canonical collision-swap task (0216) + collision-radius
   safety-margin sweep (0217) + four-drone canonical collision crossing task
   (0218) + mixed/negative shared local BC/DAgger on four-drone crossing
-  (0219); no benchmark; renderer pending
-- **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
-- **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
+  (0219) + draft first-benchmark scope `drone-v0.1` (RFC 0051/ADR 0098); no
+  frozen benchmark; renderer pending
+- **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md),
+  [`0051-drone-benchmark-v0.1.md`](../rfcs/0051-drone-benchmark-v0.1.md)
+- **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md),
+  [`0098-drone-benchmark-scope.md`](../decisions/0098-drone-benchmark-scope.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
   [HTML overview](drone.html)
 
@@ -351,6 +354,31 @@ final distance 1.1521 without colliding). H3 (BC collisions), H4 (DAgger
 success 0.75 < 0.80), and H7 (score < 0.85×teacher) fail; 8 of 11 gates pass.
 Replay exact; no gates lowered; no retuning; no benchmark freeze.
 
+## First benchmark scope — `drone-v0.1` draft (RFC 0051 / ADR 0098)
+
+The first drone benchmark is scoped but **not frozen**. `drone-v0.1` (draft)
+selects four existing task contracts spanning the cleanest current axes:
+
+1. `world.drone.gap-waypoint.v1` — local sensing / spatial control;
+2. `world.drone.random-search.v1` — partial observability / search / temporal
+   memory;
+3. `world.drone.noisy-partial-report.v1` — communication / bounded noise /
+   history;
+4. `world.drone.collision-swap.v1` — multi-agent / canonical collision.
+
+The scope fixes fixed per-task budgets, trivial/scripted/BC/DAgger/GRU
+baselines, success/score/collision/steps metrics, 95% confidence intervals over
+at least 10 seeds, exact replay checks, fresh disjoint episode-seed splits, and
+compute/data accounting. It excludes the four-drone collision crossing
+(0218/0219), delay/bouncing/cost-aware precision suites, geometry/range/wind
+sweeps, blocked-waypoint/local-waypoint scaffolds, and
+multi-target/assignment/formation/3D scope.
+
+Still required before freeze: exact fresh seed ranges and budgets in a
+benchmark spec, a standardized runner and `expected/summary.json` check,
+benchmark card/freeze review, task-card split alignment, freeze audit, and
+explicit owner approval. No benchmark freeze is implied.
+
 ## CLI
 
 ```bash
@@ -601,5 +629,7 @@ Replay exact; no gates lowered; no retuning; no benchmark freeze.
   is mixed/negative: DAgger 0.75 success / 0 collisions / min sep 5.96 / score
   7.8423 vs teacher 0.95 / 9.8477; local BC 0.15 success / 0.15 collisions;
   H3/H4/H7 fail; do not retune at this budget.
-- No benchmark yet.
+- **No frozen benchmark yet.** The draft `drone-v0.1` scope selects four tasks
+  (RFC 0051/ADR 0098), but fresh seed ranges, budgets, runner, expected summary,
+  and freeze audit are still pending.
 - Renderer/human recording is planned, not implemented.

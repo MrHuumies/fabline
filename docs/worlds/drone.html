@@ -470,6 +470,11 @@
                 <td>Can shared local BC/DAgger learn four-drone avoidance?</td>
                 <td><span class="warn">Mixed/negative</span>: DAgger 0.75 success / 0 collisions / min sep 5.96 vs teacher 0.95 / 9.85; BC 0.15 / 0.15 collisions; 3 gates fail.</td>
               </tr>
+              <tr>
+                <td><strong>First benchmark scope</strong></td>
+                <td>What belongs in the first drone benchmark?</td>
+                <td>Draft <code>drone-v0.1</code> (RFC 0051/ADR 0098): gap-waypoint, random-search, noisy-partial-report, collision-swap. Not frozen; runner/expected summary pending.</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -671,10 +676,12 @@
               collisions / min sep 7.81; hover/random fail. A shared local
               BC/DAgger baseline (0219) is mixed/negative: DAgger 0.75 success
               / 0 collisions / min sep 5.96 vs teacher 0.95 / 9.85; local BC
-              0.15 success / 0.15 collisions; 3 gates fail. Probability-
-              calibrated policies, history-based reporters, phase-aware
-              observation, assignment, recovery, and formation physics remain
-              open.
+              0.15 success / 0.15 collisions; 3 gates fail. The first benchmark
+              scope is drafted as <code>drone-v0.1</code> (gap-waypoint,
+              random-search, noisy-partial-report, collision-swap) under
+              RFC 0051/ADR 0098; it is not frozen yet. Probability-calibrated
+              policies, history-based reporters, phase-aware observation,
+              assignment, recovery, and formation physics remain open.
             </p>
           </div>
         </div>

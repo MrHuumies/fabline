@@ -7,12 +7,14 @@
   GRU DAgger 1.00 (0176); wind shift nominal BC 0.15 → wind DAgger 1.00 (0177);
   multi-wind held-out x-axis BC 0.925, DAgger 1.00 (0178); multi-direction BC
   0.60 x-axis / 0.475 diagonal, DAgger 1.00 both (0179); true online GRU
-  negative at matched budget (0180); no benchmark freeze
+  negative at matched budget (0180); selected for draft `drone-v0.1` scope
+  (RFC 0051/ADR 0098); no benchmark freeze
 - **World:** `drone` world #2 (2D point-mass)
 - **Owner:** FABLINE
 - **Date:** 2026-12-05
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
-- **ADR:** [`0070-drone-target-search.md`](../decisions/0070-drone-target-search.md),
+- **ADR:** [`0098-drone-benchmark-scope.md`](../decisions/0098-drone-benchmark-scope.md),
+  [`0070-drone-target-search.md`](../decisions/0070-drone-target-search.md),
   [`0071-drone-random-search.md`](../decisions/0071-drone-random-search.md)
 - **World card:** [`drone.md`](../worlds/drone.md)
 

@@ -3,14 +3,16 @@
 - **Task ID:** `world.drone.collision-swap.v1`
 - **Version:** 0.1.1
 - **Status:** task audit positive (0216); independent PD collides/dies,
-  separation-aware PD succeeds; collision-radius margin mapped (0217); no
-  learned collision-specific baseline; no benchmark freeze
+  separation-aware PD succeeds; collision-radius margin mapped (0217); selected
+  for draft `drone-v0.1` scope (RFC 0051/ADR 0098); no learned collision-specific
+  baseline; no benchmark freeze
 - **World:** `drone` world #2 (2D point-mass, 2 drones, opt-in collision)
 - **Owner:** FABLINE
 - **Date:** 2026-12-16
 - **RFC:** [`0050-drone-collision.md`](../rfcs/0050-drone-collision.md),
   [`0049-drone-separation.md`](../rfcs/0049-drone-separation.md)
-- **ADR:** [`0095-drone-collision-swap-radius-sweep.md`](../decisions/0095-drone-collision-swap-radius-sweep.md),
+- **ADR:** [`0098-drone-benchmark-scope.md`](../decisions/0098-drone-benchmark-scope.md),
+  [`0095-drone-collision-swap-radius-sweep.md`](../decisions/0095-drone-collision-swap-radius-sweep.md),
   [`0094-drone-collision-swap.md`](../decisions/0094-drone-collision-swap.md),
   [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **World card:** [`drone.md`](../worlds/drone.md)

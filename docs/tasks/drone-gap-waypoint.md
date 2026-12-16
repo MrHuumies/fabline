@@ -3,12 +3,14 @@
 - **Task ID:** `world.drone.gap-waypoint.v1`
 - **Version:** 0.1.0
 - **Status:** spatial task audit positive (0170); limited-data BC 0.60 → DAgger
-  1.00 (0171); no benchmark freeze
+  1.00 (0171); selected for draft `drone-v0.1` scope (RFC 0051/ADR 0098); no
+  benchmark freeze
 - **World:** `drone` world #2 (2D point-mass)
 - **Owner:** FABLINE
 - **Date:** 2026-12-04
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
-- **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md),
+- **ADR:** [`0098-drone-benchmark-scope.md`](../decisions/0098-drone-benchmark-scope.md),
+  [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md),
   [`0068-drone-blocked-waypoint.md`](../decisions/0068-drone-blocked-waypoint.md),
   [`0069-drone-gap-waypoint.md`](../decisions/0069-drone-gap-waypoint.md)
 - **World card:** [`drone.md`](../worlds/drone.md)

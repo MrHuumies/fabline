@@ -112,10 +112,12 @@ training (0214), the separation-threshold safety-margin sweep (0215), the
 opt-in canonical collision-swap task (0216), the collision-radius
 safety-margin sweep (0217), the four-drone canonical collision crossing task
 (0218), and the mixed/negative shared local BC/DAgger baseline (0219) are
-implemented; there is **no benchmark** yet. See
+implemented. The draft first-benchmark scope `drone-v0.1` selects four tasks
+(gap-waypoint, random-search, noisy-partial-report, collision-swap) under
+RFC 0051/ADR 0098; there is **no frozen benchmark or runner** yet. See
 [`worlds/drone.md`](worlds/drone.md), the
-[user-facing HTML overview](worlds/drone.html), RFC 0046/0047/0048/0049/0050,
-ADR 0067–0097.
+[user-facing HTML overview](worlds/drone.html),
+RFC 0046/0047/0048/0049/0050/0051, ADR 0067–0098.
 
 | Axis | Target |
 |---|---|

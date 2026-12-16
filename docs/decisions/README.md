@@ -67,7 +67,7 @@ Architecture decision records. New behavior or scope changes need an ADR.
 - [0064 — Local-view shared repair bay Phase 2a](0064-shared-local-views.md) — accepted; 0159 audit positive; no freeze.
 - [0065 — Per-crew report channel Phase 2c](0065-shared-report-channel.md) — accepted; 0163 audit positive; no freeze.
 - [0066 — Close the shared-bay method line](0066-close-shared-bay-line.md) — accepted; diagnostic; no freeze; no further head variants.
-- [0067 — Accept the 2D drone world MVP](0067-drone-world-mvp.md) — accepted; deterministic core + first tasks (0165–0219); no benchmark freeze.
+- [0067 — Accept the 2D drone world MVP](0067-drone-world-mvp.md) — accepted; deterministic core + first tasks (0165–0219); draft first-benchmark scope `drone-v0.1` (RFC 0051/ADR 0098); no benchmark freeze.
 - [0068 — Add the blocked-waypoint drone task](0068-drone-blocked-waypoint.md) — accepted; sensing-dependent layout (0168); BC/DAgger saturated (0169); no benchmark freeze.
 - [0069 — Add the offset-gap drone task](0069-drone-gap-waypoint.md) — accepted; spatial task (0170); limited-data BC 0.60 → DAgger 1.00 (0171); no benchmark freeze.
 - [0070 — Add the target-search drone task](0070-drone-target-search.md) — accepted; target hidden beyond 30 units (0172); no benchmark freeze.
@@ -98,3 +98,4 @@ Architecture decision records. New behavior or scope changes need an ADR.
 - [0095 — Sweep canonical collision radii on the collision-swap task](0095-drone-collision-swap-radius-sweep.md) — accepted; independent collides 1.00 at radii ≥0.5; teacher/local DAgger 1.00/0.90 through radius 8 (min sep 9.93/9.74), 0.95/0.80 at 10, break at 12; all gates pass (0217); no benchmark freeze.
 - [0096 — Add a four-drone canonical collision crossing task](0096-drone-collision-crossing.md) — accepted; 4-drone antipodal crossing; independent collision 1.00/task 0.00; all-pairs separation-aware 1.00/0 collisions/min sep 7.81; all gates pass (0218); no benchmark freeze.
 - [0097 — Test shared local-view BC/DAgger on four-drone collision crossing](0097-drone-collision-crossing-local-bc.md) — accepted; **mixed/negative**: DAgger 0.75 success / 0 collisions / min sep 5.96 vs teacher 0.95 / 9.8477; BC 0.15 / 0.15 collisions; H3/H4/H7 fail (0219); no benchmark freeze.
+- [0098 — Scope the first drone benchmark (`drone-v0.1`, draft)](0098-drone-benchmark-scope.md) — accepted; scope only, not frozen; four tasks: gap-waypoint, random-search, noisy-partial-report, collision-swap; excludes 4-drone crossing and robustness sweeps; runner/expected summary/freeze pending.

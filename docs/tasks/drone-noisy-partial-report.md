@@ -4,12 +4,14 @@
 - **Version:** 0.1.0
 - **Status:** task audit positive (0187); feed-forward learned receiver mixed
   (0188); fixed-window GRU receiver positive (0189: BC 0.20 → DAgger 1.00); no
-  benchmark freeze
+  selected for draft `drone-v0.1` scope (RFC 0051/ADR 0098); no benchmark
+  freeze
 - **World:** `drone` world #2 (2D point-mass)
 - **Owner:** FABLINE
 - **Date:** 2026-12-11
 - **RFC:** [`0047-drone-report-channel.md`](../rfcs/0047-drone-report-channel.md)
-- **ADR:** [`0076-drone-partial-report.md`](../decisions/0076-drone-partial-report.md),
+- **ADR:** [`0098-drone-benchmark-scope.md`](../decisions/0098-drone-benchmark-scope.md),
+  [`0076-drone-partial-report.md`](../decisions/0076-drone-partial-report.md),
   [`0077-drone-noisy-partial-report.md`](../decisions/0077-drone-noisy-partial-report.md)
 - **World card:** [`drone.md`](../worlds/drone.md)
 

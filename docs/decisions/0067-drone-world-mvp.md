@@ -63,8 +63,9 @@ safety-margin sweep (0215, ADR 0093), and the opt-in canonical collision
 mechanic + collision-swap task audit (0216, RFC 0050, ADR 0094), and the
 collision-radius safety-margin sweep (0217, ADR 0095), and the four-drone
 canonical collision crossing task audit (0218, ADR 0096), and the mixed
-shared local-view BC/DAgger baseline (0219, ADR 0097). A renderer is not part
-of this ADR.
+shared local-view BC/DAgger baseline (0219, ADR 0097). RFC 0051 / ADR 0098
+scope the draft first drone benchmark `drone-v0.1` (not frozen). A renderer is
+not part of this ADR.
 
 ## Consequences
 
@@ -72,8 +73,8 @@ of this ADR.
 - The drone world is experimental until a task and baselines pass their gates.
 - Human play data can be recorded with the same replay format; the renderer is a
   client, not the state owner.
-- A drone benchmark, renderer, or 3D/contact expansion requires a separate
-  decision.
+- A frozen drone benchmark, renderer, or 3D/contact expansion requires a
+  separate decision; `drone-v0.1` is scope-only and not frozen.
 
 ## Alternatives
 
