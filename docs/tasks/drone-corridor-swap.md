@@ -1,20 +1,24 @@
 # Task card — drone four-drone corridor swap
 
 - **Task ID:** `world.drone.corridor-swap.v1`
-- **Version:** 0.1.2
+- **Version:** 0.1.3
 - **Status:** task audit positive (0220); independent PD collides/dies,
   settle-aware separation-aware PD succeeds; shared local-view BC/DAgger
   positive with robust settle-aware teacher (0221: DAgger 1.00 success / 0
   collisions / min sep 6.97; BC fails); geometry robustness mixed (0222:
   interior and edge_lane_low 1.00, edge_lane_high 0.85, zero collisions/min sep
-  ≥4.57 all variants; H5 boundary-degradation gate fails, 8/9 gates pass); no
-  benchmark freeze; frozen `drone-v0.1` untouched
+  ≥4.57 all variants; H5 boundary-degradation gate fails, 8/9 gates pass);
+  geometry-coverage DAgger mixed (0223: training variants + lane held-outs
+  1.00, edge_high 0.60 → 1.00, zero collisions/min sep ≥6.51, heldout_compact_x
+  0.30 vs control 0.90, H6 transfer fails, 9/10 gates pass); no benchmark
+  freeze; frozen `drone-v0.1` untouched
 - **World:** `drone` world #2 (2D point-mass, 4 drones, opt-in collision)
 - **Owner:** FABLINE
 - **Date:** 2026-12-16
 - **RFC:** [`0050-drone-collision.md`](../rfcs/0050-drone-collision.md),
   [`0049-drone-separation.md`](../rfcs/0049-drone-separation.md)
-- **ADR:** [`0106-drone-corridor-swap-robustness.md`](../decisions/0106-drone-corridor-swap-robustness.md),
+- **ADR:** [`0107-drone-corridor-swap-coverage.md`](../decisions/0107-drone-corridor-swap-coverage.md),
+  [`0106-drone-corridor-swap-robustness.md`](../decisions/0106-drone-corridor-swap-robustness.md),
   [`0105-drone-corridor-swap-local-bc.md`](../decisions/0105-drone-corridor-swap-local-bc.md),
   [`0104-drone-corridor-swap.md`](../decisions/0104-drone-corridor-swap.md),
   [`0103-drone-v01-freeze.md`](../decisions/0103-drone-v01-freeze.md),
@@ -131,6 +135,40 @@ default variant seed 290150, 472 actions, hash
 `bb54d97e7be0e5911640ee2a1fb12947302e5ee5fdda619e4a6205cb3f4cca74`.
 Training/eval 364.9 s; rows 34,316 → 189,592. No benchmark freeze.
 
+## Geometry-coverage DAgger — 0223 (mixed)
+
+Control policy trained on default geometry only (20 teacher + 2 × 20 DAgger
+episodes seeds 31000/32000/33000; rows 34,316 → 189,592). Coverage policy
+trained across the six 0222 training variants (48 teacher + 2 × 48 DAgger
+episodes; rows 82,872 → 387,404), same 17-feature local view, sensor range 60,
+teacher settle radius 7, collision radius 1. Evaluated on fresh seeds
+310150–310169 across the six training variants plus three held-out shifts
+(`heldout_lane_low` lane y 24–36, `heldout_lane_high` lane y 64–76,
+`heldout_compact_x` default lane with x ranges 12–20 / 28–36 / 64–72 / 80–88):
+
+| Variant | Split | Control DAgger | Coverage BC | Coverage DAgger | Coverage coll | Coverage min sep | Coverage steps |
+|---|---|---:|---:|---:|---:|---:|---:|
+| default | train | 1.00 | 0.45 | **1.00** | 0.00 | 7.24 | 442.6 |
+| narrow_lane | train | 1.00 | 0.45 | **1.00** | 0.00 | 7.27 | 442.5 |
+| edge_lane_low | train | 1.00 | 0.40 | **1.00** | 0.00 | 7.62 | 441.3 |
+| edge_lane_high | train | 0.60 | 0.15 | **1.00** | 0.00 | 7.89 | 442.8 |
+| wide_x | train | 0.95 | 0.40 | **1.00** | 0.00 | 6.51 | 439.6 |
+| far_start | train | 0.95 | 0.10 | **1.00** | 0.00 | 6.58 | 442.1 |
+| heldout_lane_low | heldout | 1.00 | 0.55 | **1.00** | 0.00 | 7.45 | 442.0 |
+| heldout_lane_high | heldout | 1.00 | 0.25 | **1.00** | 0.00 | 7.06 | 443.8 |
+| heldout_compact_x | heldout | 0.90 | 0.00 | **0.30** | 0.00 | 7.41 | 1194.3 |
+
+Coverage DAgger reaches 1.00 on all six training variants and both lane
+held-outs; `edge_lane_high` rises 0.60 → 1.00 and edge mean 0.80 → 1.00 (+0.20,
+H5 pass). On `heldout_compact_x` it drops to 0.30 vs control 0.90, so H6
+held-out transfer fails; 9/10 gates pass (`positive = false`). Safety holds
+everywhere (0 collisions, min sep ≥6.51); coverage BC mean 0.3056; teacher
+1.00 / 0 collisions on every variant; independent PD 0.00 / collisions 1.00.
+Training/eval 744.4 s; 6 training + 3 held-out variants × 20 seeds; replay
+exact: default seed 310150, 443 actions, hash
+`64ba045d296d1803fc921742cd322182dd238b1b3594aeace2d83bfb78f4a7e1`. Mixed
+result, no tuning on formal seeds; no benchmark freeze.
+
 ## Known pitfalls
 
 - **Settle-aware teacher is task-specific.** Avoiding other drones is disabled
@@ -144,7 +182,14 @@ Training/eval 364.9 s; rows 34,316 → 189,592. No benchmark freeze.
 - **Geometry robustness is mixed.** Interior shifts stay 1.00 and safety holds
   everywhere, but `edge_lane_high` drops to 0.85 and H5 fails; do not lower the
   gate or retune on formal seeds.
-- **One collision radius, six geometry variants.**
+- **Geometry-coverage training fixes the training variants but not held-out
+  shape transfer.** Coverage DAgger reaches 1.00 on all six training variants
+  and lane shifts, yet drops to 0.30 on `heldout_compact_x` (control 0.90),
+  failing H6; safety holds with zero collisions and min sep ≥6.51. Do not
+  retune 0223 on formal seeds or add `compact_x` to training and rerun it.
+- **BC remains weak/unsafe even with coverage.** Coverage BC mean success
+  0.3056 with collisions 0.35–0.90; DAgger is still required.
+- **One collision radius, six training variants plus three held-out shifts.**
 - **Frozen `drone-v0.1` is untouched.** This task is outside the frozen
   benchmark and requires a future benchmark version for inclusion.
 - Not a benchmark; do not mix with factory scores.
@@ -153,13 +198,14 @@ Training/eval 364.9 s; rows 34,316 → 189,592. No benchmark freeze.
 
 ## Next
 
-1. Report the mixed 0222 boundary result; do not retune it.
-2. Boundary-aware training or a collision-radius sweep only with a new
-   pre-registration on fresh seeds.
+1. Report the mixed 0222 boundary and 0223 held-out transfer results; do not
+   retune either.
+2. A held-out-aware/shape-parameterized curriculum or collision-radius sweep
+   only with a new pre-registration on fresh seeds.
 3. Future benchmark version (`drone-v0.2`) if promoted; do not modify frozen
    `drone-v0.1`.
 4. Formation/corridor progression only with a new pre-registration.
 
 ## Version
 
-`world.drone.corridor-swap.v1` / 0.1.2. Not a frozen benchmark.
+`world.drone.corridor-swap.v1` / 0.1.3. Not a frozen benchmark.

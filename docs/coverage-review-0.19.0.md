@@ -179,7 +179,11 @@
 > shifts and edge_lane_low stay 1.00, edge_lane_high drops to 0.85, safety
 > holds everywhere (0 collisions, min sep ≥4.57), but H5 fails because mean
 > edge 0.925 vs interior 1.00 misses the pre-registered degradation threshold
-> (8/9 gates pass).
+> (8/9 gates pass). Geometry-coverage DAgger (0223, ADR 0107) is also
+> **mixed**: coverage reaches 1.00 on all six training variants and both lane
+> held-outs (edge_lane_high 0.60 → 1.00, edge mean 0.80 → 1.00) with zero
+> collisions and min sep ≥6.51, but falls to 0.30 on held-out compact_x vs
+> control 0.90, so H6 transfer fails (9/10 gates pass).
 > There is no learned assignment. Probability-calibrated policies,
 > history-based reporters, phase-aware observation, or turning-point sweeps are
 > next before a benchmark. A proper actor-critic at a much larger budget remains a

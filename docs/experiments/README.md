@@ -407,5 +407,7 @@ The current frozen benchmark is documented separately in
 
 - [0222 — Geometry-shift robustness of the corridor local policy](0222-drone-corridor-swap-robustness/summary.md) — **mixed**: interior and edge_lane_low 1.00, edge_lane_high 0.85, zero collisions/min sep ≥4.57 on all six variants; H5 boundary-degradation gate fails (edge mean 0.925, gap 0.075); 8/9 gates pass; no freeze.
 
+- [0223 — Geometry-coverage DAgger for the corridor local policy](0223-drone-corridor-swap-coverage/summary.md) — **mixed**: coverage DAgger 1.00 on all six training variants + lane held-outs (edge_high 0.60 → 1.00, edge mean 0.80 → 1.00) with zero collisions/min sep ≥6.51; heldout_compact_x 0.30 vs control 0.90; H6 held-out transfer fails (9/10 gates); no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

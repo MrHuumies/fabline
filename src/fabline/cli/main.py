@@ -332,6 +332,11 @@ from fabline.harness.drone_corridor_swap import (
     run_drone_corridor_swap,
     write_drone_corridor_swap_report,
 )
+from fabline.harness.drone_corridor_swap_coverage import (
+    DroneCorridorSwapCoverageConfig,
+    run_drone_corridor_swap_coverage,
+    write_drone_corridor_swap_coverage_report,
+)
 from fabline.harness.drone_corridor_swap_local_bc import (
     DroneCorridorSwapLocalBCConfig,
     run_drone_corridor_swap_local_bc,
@@ -3426,6 +3431,62 @@ def cmd_drone_corridor_swap_robustness(
                         ]["collision_rate"],
                         "dagger_min_sep": item["results"][
                             "local_dagger"
+                        ]["min_min_separation"],
+                    }
+                    for item in report["variants"]
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_corridor_swap_coverage(
+    args: argparse.Namespace,
+) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    cfg = DroneCorridorSwapCoverageConfig(
+        eval_seeds=seeds,
+        control_episodes=args.control_episodes,
+        coverage_episodes=args.coverage_episodes,
+        train_seed_start=args.train_seed_start,
+        dagger_rounds=args.dagger_rounds,
+        hidden=args.hidden,
+        max_iter=args.max_iter,
+        sensor_range=args.sensor_range,
+        teacher_settle_radius=args.teacher_settle_radius,
+    )
+    report = run_drone_corridor_swap_coverage(cfg)
+    path = write_drone_corridor_swap_coverage_report(
+        args.out, report
+    )
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "rows": report["rows"],
+                "summary": report["summary"],
+                "variants": {
+                    item["name"]: {
+                        "split": item["split"],
+                        "control_dagger": item["results"][
+                            "control_dagger"
+                        ]["success_rate"],
+                        "coverage_bc": item["results"][
+                            "coverage_bc"
+                        ]["success_rate"],
+                        "coverage_dagger": item["results"][
+                            "coverage_dagger"
+                        ]["success_rate"],
+                        "coverage_collisions": item["results"][
+                            "coverage_dagger"
+                        ]["collision_rate"],
+                        "coverage_min_sep": item["results"][
+                            "coverage_dagger"
                         ]["min_min_separation"],
                     }
                     for item in report["variants"]
@@ -11506,6 +11567,53 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_corridor_swap_robustness.set_defaults(
         func=cmd_drone_corridor_swap_robustness
+    )
+
+    drone_corridor_swap_coverage = subparsers.add_parser(
+        "drone-corridor-swap-coverage",
+        help=(
+            "run geometry-coverage DAgger for the corridor "
+            "local policy"
+        ),
+    )
+    drone_corridor_swap_coverage.add_argument(
+        "--out",
+        type=str,
+        default="results/drone-corridor-swap-coverage",
+    )
+    drone_corridor_swap_coverage.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(
+            str(seed) for seed in range(310150, 310170)
+        ),
+    )
+    drone_corridor_swap_coverage.add_argument(
+        "--control-episodes", type=int, default=20
+    )
+    drone_corridor_swap_coverage.add_argument(
+        "--coverage-episodes", type=int, default=48
+    )
+    drone_corridor_swap_coverage.add_argument(
+        "--train-seed-start", type=int, default=31_000
+    )
+    drone_corridor_swap_coverage.add_argument(
+        "--dagger-rounds", type=int, default=2
+    )
+    drone_corridor_swap_coverage.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_corridor_swap_coverage.add_argument(
+        "--max-iter", type=int, default=300
+    )
+    drone_corridor_swap_coverage.add_argument(
+        "--sensor-range", type=float, default=60.0
+    )
+    drone_corridor_swap_coverage.add_argument(
+        "--teacher-settle-radius", type=float, default=7.0
+    )
+    drone_corridor_swap_coverage.set_defaults(
+        func=cmd_drone_corridor_swap_coverage
     )
 
     drone_collision_crossing_local_bc = subparsers.add_parser(

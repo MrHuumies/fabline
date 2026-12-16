@@ -7,8 +7,9 @@
   collisions, 3 gates fail); 0220 settle-aware four-drone corridor-swap audit
   positive; 0221 robust settle-7 teacher + local BC/DAgger positive; 0222
   corridor geometry-shift robustness mixed (interior 1.00, edge_lane_high
-  0.85, safety preserved, H5 fails); frozen `drone-v0.1` untouched; no
-  benchmark freeze
+  0.85, safety preserved, H5 fails); 0223 corridor geometry-coverage DAgger
+  mixed (training variants + lane held-outs 1.00, heldout_compact_x 0.30,
+  H6 fails); frozen `drone-v0.1` untouched; no benchmark freeze
 - **Date:** 2026-12-16
 - **Related:** RFC 0046, RFC 0049, ADR 0067, ADR 0094,
   [world card](../worlds/drone.md),
@@ -81,6 +82,11 @@ frozen factory benchmarks are untouched.
   zero collisions/min sep ≥4.57 everywhere; H5 boundary-degradation gate fails
   (edge mean 0.925 vs interior 1.00, gap 0.075), 8/9 gates pass; mixed; no
   benchmark freeze.
+- 0223 corridor geometry-coverage DAgger: coverage policy 1.00 on all six
+  training variants and both lane held-outs (edge_lane_high control 0.60 →
+  1.00, edge mean 0.80 → 1.00 +0.20), zero collisions/min sep ≥6.51
+  everywhere, but heldout_compact_x 0.30 vs control 0.90; H6 held-out transfer
+  fails (9/10 gates); coverage BC mean 0.3056; mixed; no benchmark freeze.
 
 ## Kill or rescope if
 

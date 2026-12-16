@@ -473,7 +473,7 @@
               <tr>
                 <td><strong>Corridor collision swap</strong></td>
                 <td>Can four drones swap through a single-lane corridor cleanly?</td>
-                <td><span class="good">Settle-aware teacher + local DAgger</span>: independent collides 1.00/dies; teacher/local DAgger 1.00 / 0 collisions / min sep 6.97; local BC fails (0.00 success / 1.00 collisions); robust settle-7 teacher; geometry robustness <span class="warn">mixed</span>: interior/edge_lane_low 1.00, edge_lane_high 0.85, zero collisions/min sep ≥4.57, H5 boundary-degradation gate fails (8/9 gates); frozen `drone-v0.1` untouched (0220–0222).</td>
+                <td><span class="good">Settle-aware teacher + local DAgger</span>: independent collides 1.00/dies; teacher/local DAgger 1.00 / 0 collisions / min sep 6.97; local BC fails (0.00 success / 1.00 collisions); robust settle-7 teacher; geometry robustness <span class="warn">mixed</span>: interior/edge_lane_low 1.00, edge_lane_high 0.85, zero collisions/min sep ≥4.57, H5 fails (8/9 gates); geometry-coverage DAgger <span class="warn">mixed</span>: training variants + lane held-outs 1.00 (edge_high 0.60 → 1.00, edge mean 0.80 → 1.00), zero collisions/min sep ≥6.51, heldout_compact_x 0.30 vs control 0.90, H6 transfer fails (9/10 gates); frozen `drone-v0.1` untouched (0220–0223).</td>
               </tr>
               <tr>
                 <td><strong>Frozen benchmark</strong></td>
@@ -715,7 +715,13 @@
               mixed: interior shifts and edge_lane_low stay 1.00, edge_lane_high
               drops to 0.85, safety holds everywhere (0 collisions, min sep
               ≥4.57), and H5 fails because mean edge 0.925 vs interior 1.00
-              misses the pre-registered degradation threshold. Probability-calibrated policies, history-based
+              misses the pre-registered degradation threshold. Geometry-coverage
+              DAgger (0223) is also mixed: training across the six variants
+              lifts edge_lane_high 0.60 → 1.00 and edge mean 0.80 → 1.00, and
+              all training variants plus both lane held-outs reach 1.00 with
+              zero collisions and min sep ≥6.51, but heldout_compact_x falls
+              to 0.30 vs control 0.90, so H6 held-out transfer fails (9/10
+              gates pass). Probability-calibrated policies, history-based
               reporters, phase-aware observation, assignment, recovery, and
               formation physics remain open.
             </p>
