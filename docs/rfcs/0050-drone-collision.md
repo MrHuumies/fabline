@@ -4,7 +4,8 @@
   task audit positive; 0217 radius sweep maps wide margin through radius 8 and
   break at 12; 0218 four-drone all-pairs crossing task audit positive; 0219
   shared local-view BC/DAgger mixed/negative (DAgger 0.75 success / 0
-  collisions, 3 gates fail); no benchmark freeze
+  collisions, 3 gates fail); 0220 settle-aware four-drone corridor-swap audit
+  positive; frozen `drone-v0.1` untouched; no benchmark freeze
 - **Date:** 2026-12-16
 - **Related:** RFC 0046, RFC 0049, ADR 0067, ADR 0094,
   [world card](../worlds/drone.md),
@@ -62,6 +63,11 @@ frozen factory benchmarks are untouched.
   collision; local DAgger 0.75 success / 0 collisions / min sep 5.96 vs
   teacher 0.95 / 9.8477; local BC 0.15 / 0.15 collisions; 3 gates fail
   (mixed/negative); no benchmark freeze.
+- 0220 corridor-swap task audit: four drones on one seeded lane swap across
+  a corridor; settle-aware all-pairs teacher (`settle_radius=5`) resolves
+  parked-neighbor settling; independent collides 1.00 (task 0.00, min sep
+  0.003); teacher 1.00 / 0 collisions / min sep 7.62; hover/random fail;
+  replay exact; frozen `drone-v0.1` untouched; no benchmark freeze.
 
 ## Kill or rescope if
 

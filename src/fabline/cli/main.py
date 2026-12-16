@@ -327,6 +327,11 @@ from fabline.harness.drone_collision_swap_radius_sweep import (
     run_drone_collision_swap_radius_sweep,
     write_drone_collision_swap_radius_sweep_report,
 )
+from fabline.harness.drone_corridor_swap import (
+    DroneCorridorSwapConfig,
+    run_drone_corridor_swap,
+    write_drone_corridor_swap_report,
+)
 from fabline.harness.drone_crossing_swap import (
     DroneCrossingSwapConfig,
     run_drone_crossing_swap,
@@ -3243,6 +3248,53 @@ def cmd_drone_collision_crossing(
     )
     report = run_drone_collision_crossing(cfg)
     path = write_drone_collision_crossing_report(
+        args.out, report
+    )
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": {
+                    name: {
+                        "success": row["success_rate"],
+                        "world_success": row[
+                            "world_success_rate"
+                        ],
+                        "collisions": row["collision_rate"],
+                        "min_separation": row[
+                            "min_min_separation"
+                        ],
+                        "score": row["mean_score"],
+                    }
+                    for name, row in report["results"].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_corridor_swap(
+    args: argparse.Namespace,
+) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    cfg = DroneCorridorSwapConfig(
+        seeds=seeds,
+        max_steps=args.max_steps,
+        collision_radius=args.collision_radius,
+        kp=args.kp,
+        kd=args.kd,
+        avoid_radius=args.avoid_radius,
+        repulsion=args.repulsion,
+        side_gain=args.side_gain,
+        settle_radius=args.settle_radius,
+    )
+    report = run_drone_corridor_swap(cfg)
+    path = write_drone_corridor_swap_report(
         args.out, report
     )
     print(
@@ -11209,6 +11261,48 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_collision_crossing.set_defaults(
         func=cmd_drone_collision_crossing
+    )
+
+    drone_corridor_swap = subparsers.add_parser(
+        "drone-corridor-swap",
+        help="run the four-drone corridor-swap collision task",
+    )
+    drone_corridor_swap.add_argument(
+        "--out",
+        type=str,
+        default="results/drone-corridor-swap",
+    )
+    drone_corridor_swap.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(str(seed) for seed in range(250150, 250170)),
+    )
+    drone_corridor_swap.add_argument(
+        "--max-steps", type=int, default=1500
+    )
+    drone_corridor_swap.add_argument(
+        "--collision-radius", type=float, default=1.0
+    )
+    drone_corridor_swap.add_argument(
+        "--kp", type=float, default=0.2
+    )
+    drone_corridor_swap.add_argument(
+        "--kd", type=float, default=0.5
+    )
+    drone_corridor_swap.add_argument(
+        "--avoid-radius", type=float, default=25.0
+    )
+    drone_corridor_swap.add_argument(
+        "--repulsion", type=float, default=4.0
+    )
+    drone_corridor_swap.add_argument(
+        "--side-gain", type=float, default=4.0
+    )
+    drone_corridor_swap.add_argument(
+        "--settle-radius", type=float, default=5.0
+    )
+    drone_corridor_swap.set_defaults(
+        func=cmd_drone_corridor_swap
     )
 
     drone_collision_crossing_local_bc = subparsers.add_parser(

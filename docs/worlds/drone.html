@@ -471,6 +471,11 @@
                 <td><span class="warn">Mixed/negative</span>: DAgger 0.75 success / 0 collisions / min sep 5.96 vs teacher 0.95 / 9.85; BC 0.15 / 0.15 collisions; 3 gates fail.</td>
               </tr>
               <tr>
+                <td><strong>Corridor collision swap</strong></td>
+                <td>Can four drones swap through a single-lane corridor cleanly?</td>
+                <td><span class="good">Settle-aware teacher</span> resolves parked-neighbor settling: independent collides 1.00/dies; teacher 1.00 / 0 collisions / min sep 7.62; hover/random fail; no learned baseline yet (0220).</td>
+              </tr>
+              <tr>
                 <td><strong>Frozen benchmark</strong></td>
                 <td>What is the first frozen drone benchmark?</td>
                 <td><span class="good">Frozen <code>drone-v0.1</code></span> (2026-12-16; ADR 0103; RFC 0051/ADR 0098/0101/0102): gap-waypoint, random-search, noisy-partial-report, collision-swap; runner + immutable expected summary + freeze review. Initial draft failed old learned gate H6 on retired test seeds; ADR 0102 uses task-validity/scripted/trivial gates and fresh test seeds 312000–312009, reporting learned baselines as reference results. <span class="good">Frozen test block passes all nine gates, all replay checks, and 0-mismatch expected check</span>; changes require a new benchmark version.</td>
@@ -698,9 +703,13 @@
               Pygame viewer and DroneReplay playback player are implemented
               (<code>drone-render</code>, ADR 0099), and <code>drone-play</code>
               records single-drone human waypoint replays with manifest/card
-              (ADR 0100). Probability-calibrated policies, history-based
-              reporters, phase-aware observation, assignment, recovery, and
-              formation physics remain open.
+              (ADR 0100). A four-drone single-lane corridor-swap audit (0220)
+              adds a settle-aware all-pairs teacher resolving parked-neighbor
+              settling: independent collides 1.00 and dies, teacher succeeds
+              1.00 with 0 collisions and min sep 7.62; frozen
+              <code>drone-v0.1</code> is untouched. Probability-calibrated
+              policies, history-based reporters, phase-aware observation,
+              assignment, recovery, and formation physics remain open.
             </p>
           </div>
         </div>

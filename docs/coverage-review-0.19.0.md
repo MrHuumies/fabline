@@ -168,7 +168,10 @@
 > **frozen on 2026-12-16** after owner approval (ADR 0103; tag `drone-v0.1`)
 > and is separate from the factory ladder. A minimal read-only viewer/replay
 > player (ADR 0099) and single-drone human play recorder (ADR 0100) are
-> implemented.
+> implemented. A four-drone corridor-swap audit (0220, ADR 0104) adds a
+> settle-aware all-pairs teacher (independent collides 1.00/dies; teacher 1.00
+> / 0 collisions / min sep 7.62), resolving parked-neighbor settling outside
+> frozen `drone-v0.1`; no learned corridor baseline yet.
 > There is no learned assignment. Probability-calibrated policies,
 > history-based reporters, phase-aware observation, or turning-point sweeps are
 > next before a benchmark. A proper actor-critic at a much larger budget remains a
