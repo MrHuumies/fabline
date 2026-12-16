@@ -1,16 +1,19 @@
 # Task card — drone four-drone corridor swap
 
 - **Task ID:** `world.drone.corridor-swap.v1`
-- **Version:** 0.1.0
+- **Version:** 0.1.1
 - **Status:** task audit positive (0220); independent PD collides/dies,
-  settle-aware separation-aware PD succeeds; no learned baseline yet; no
-  benchmark freeze; `drone-v0.1` untouched
+  settle-aware separation-aware PD succeeds; shared local-view BC/DAgger
+  positive with robust settle-aware teacher (0221: DAgger 1.00 success / 0
+  collisions / min sep 6.97; BC fails); no benchmark freeze; frozen
+  `drone-v0.1` untouched
 - **World:** `drone` world #2 (2D point-mass, 4 drones, opt-in collision)
 - **Owner:** FABLINE
 - **Date:** 2026-12-16
 - **RFC:** [`0050-drone-collision.md`](../rfcs/0050-drone-collision.md),
   [`0049-drone-separation.md`](../rfcs/0049-drone-separation.md)
-- **ADR:** [`0104-drone-corridor-swap.md`](../decisions/0104-drone-corridor-swap.md),
+- **ADR:** [`0105-drone-corridor-swap-local-bc.md`](../decisions/0105-drone-corridor-swap-local-bc.md),
+  [`0104-drone-corridor-swap.md`](../decisions/0104-drone-corridor-swap.md),
   [`0103-drone-v01-freeze.md`](../decisions/0103-drone-v01-freeze.md),
   [`0096-drone-collision-crossing.md`](../decisions/0096-drone-collision-crossing.md),
   [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
@@ -81,14 +84,37 @@ exact: seed 250150, 447 actions, hash
 | H6 replay/hash | exact | pass |
 | H7 cost | rows/params reported | pass |
 
+## Learned local baseline — 0221
+
+Shared 17-feature local-view policy (own state/target + 3 other drones within
+sensor range 60), trained/evaluated under collision radius 1 on fresh seeds
+270150–270169. Teacher uses robust `teacher_settle_radius=7.0` (validation
+seed 260165 exposed a rare settle-radius-5 deadlock; a 200-seed validation
+sweep gave teacher 0.99 at settle 5 and 1.00 with zero collisions at settle
+6–10; geometry/canonical state unchanged).
+
+| Policy (270150–270169) | Score | Task success | World success | Collisions | Mean min sep | Min min sep | Steps |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| teacher | 10.4183 | 1.00 | 1.00 | 0.00 | 9.47 | 6.97 | 436.0 |
+| local BC | 0.2558 | 0.00 | 0.00 | 1.00 | 0.91 | 0.086 | 1488.0 |
+| local DAgger | 10.4181 | **1.00** | 1.00 | 0.00 | 9.59 | 6.97 | 440.0 |
+
+Round 1 is 0.95 success / 0 collisions / min sep 4.62; round 2 is 1.00 /
+0 collisions / min sep 6.97. Rows 34,316 → 154,316 → 189,592; 186.1 s; replay
+exact: seed 270150, 430 actions, hash
+`6361ea5d3b49547f93c3faa872084fbdcf67d999803381ac85b3d29ba5a0ba30`. All 11
+0221 gates pass; no benchmark freeze.
+
 ## Known pitfalls
 
 - **Settle-aware teacher is task-specific.** Avoiding other drones is disabled
-  within 5 units of a drone's own target; moving drones still avoid settled
-  neighbors. This resolves the 0218/0219 parked-neighbor settling artifact and
-  is not a change to `CorridorSwapPD` defaults or existing tasks.
-- **No learned corridor baseline yet.** Shared local-view BC/DAgger is next.
-- **One collinear corridor geometry, one collision radius, four policies.**
+  near a drone's own target; moving drones still avoid settled neighbors. The
+  0220 audit used settle radius 5; 0221 uses settle radius 7 after validation
+  found a rare settle-5 deadlock. Geometry/canonical state are unchanged and
+  0218/0219 tasks are untouched.
+- **BC fails; DAgger is required for the corridor baseline.** Local BC collides
+  1.00 and has 0.00 success; two DAgger rounds reach teacher parity.
+- **One collinear corridor geometry, one collision radius.**
 - **Frozen `drone-v0.1` is untouched.** This task is outside the frozen
   benchmark and requires a future benchmark version for inclusion.
 - Not a benchmark; do not mix with factory scores.
@@ -97,10 +123,11 @@ exact: seed 250150, 447 actions, hash
 
 ## Next
 
-1. Shared local-view BC/DAgger baseline on corridor-swap (0221).
-2. Corridor collision-radius or geometry sweep if warranted.
+1. Corridor collision-radius or geometry sweep if warranted.
+2. Future benchmark version (`drone-v0.2`) if promoted; do not modify frozen
+   `drone-v0.1`.
 3. Formation/corridor progression only with a new pre-registration.
 
 ## Version
 
-`world.drone.corridor-swap.v1` / 0.1.0. Not a frozen benchmark.
+`world.drone.corridor-swap.v1` / 0.1.1. Not a frozen benchmark.

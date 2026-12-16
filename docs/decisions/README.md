@@ -67,7 +67,7 @@ Architecture decision records. New behavior or scope changes need an ADR.
 - [0064 — Local-view shared repair bay Phase 2a](0064-shared-local-views.md) — accepted; 0159 audit positive; no freeze.
 - [0065 — Per-crew report channel Phase 2c](0065-shared-report-channel.md) — accepted; 0163 audit positive; no freeze.
 - [0066 — Close the shared-bay method line](0066-close-shared-bay-line.md) — accepted; diagnostic; no freeze; no further head variants.
-- [0067 — Accept the 2D drone world MVP](0067-drone-world-mvp.md) — accepted; deterministic core + tasks (0165–0220); `drone-v0.1` benchmark frozen 2026-12-16 (RFC 0051/ADR 0098/0101/0102/0103), separate from factory ladder.
+- [0067 — Accept the 2D drone world MVP](0067-drone-world-mvp.md) — accepted; deterministic core + tasks (0165–0221); `drone-v0.1` benchmark frozen 2026-12-16 (RFC 0051/ADR 0098/0101/0102/0103), separate from factory ladder.
 - [0068 — Add the blocked-waypoint drone task](0068-drone-blocked-waypoint.md) — accepted; sensing-dependent layout (0168); BC/DAgger saturated (0169); no benchmark freeze.
 - [0069 — Add the offset-gap drone task](0069-drone-gap-waypoint.md) — accepted; spatial task (0170); limited-data BC 0.60 → DAgger 1.00 (0171); no benchmark freeze.
 - [0070 — Add the target-search drone task](0070-drone-target-search.md) — accepted; target hidden beyond 30 units (0172); no benchmark freeze.
@@ -105,3 +105,4 @@ Architecture decision records. New behavior or scope changes need an ADR.
 - [0102 — Revise `drone-v0.1` reference gates and use fresh test seeds](0102-drone-v01-revision.md) — accepted; pre-registered task-validity gates (learned baselines reported, not gated) and fresh test seeds 312000–312009; old test split 311000–311009 retired; revised draft passes all nine gates/replay checks; **frozen** by ADR 0103 after owner approval.
 - [0103 — Freeze `drone-v0.1` benchmark](0103-drone-v01-freeze.md) — accepted; **frozen 2026-12-16** after explicit owner approval; four tasks, fresh splits, 9/9 task-validity gates, expected-summary check 0 mismatches; tag `drone-v0.1`; separate from factory ladder.
 - [0104 — Add a four-drone corridor-swap canonical collision task](0104-drone-corridor-swap.md) — accepted; settle-aware teacher resolves parked-neighbor settling; independent collides 1.00/dies; teacher 1.00/0 collisions/min sep 7.62; all gates pass (0220); frozen `drone-v0.1` untouched; no benchmark freeze.
+- [0105 — Test shared local-view BC/DAgger on four-drone corridor swap](0105-drone-corridor-swap-local-bc.md) — accepted; robust settle-7 teacher and local DAgger both 1.00 success/0 collisions/min sep 6.97; local BC fails (0.00 success/1.00 collisions); DAgger score 10.4181 matches teacher; 11 gates pass (0221); no benchmark freeze.

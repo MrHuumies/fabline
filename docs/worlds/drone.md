@@ -32,7 +32,8 @@
   safety-margin sweep (0217) + four-drone canonical collision crossing task
   (0218) + mixed/negative shared local BC/DAgger on four-drone crossing
   (0219) + settle-aware four-drone corridor-swap canonical collision task
-  (0220) + first-benchmark scope `drone-v0.1` (RFC 0051/ADR 0098) + benchmark
+  (0220) + shared local BC/DAgger corridor baseline with robust settle-7
+  teacher (0221) + first-benchmark scope `drone-v0.1` (RFC 0051/ADR 0098) + benchmark
   package/runner/expected summary (ADR 0101; revised task-validity gates and
   fresh test seeds ADR 0102; **frozen 2026-12-16 ADR 0103**) + minimal
   read-only viewer/replay player (ADR 0099) + human play recorder (ADR 0100);
@@ -46,7 +47,8 @@
   [`0101-drone-benchmark-package.md`](../decisions/0101-drone-benchmark-package.md),
   [`0102-drone-v01-revision.md`](../decisions/0102-drone-v01-revision.md),
   [`0103-drone-v01-freeze.md`](../decisions/0103-drone-v01-freeze.md),
-  [`0104-drone-corridor-swap.md`](../decisions/0104-drone-corridor-swap.md)
+  [`0104-drone-corridor-swap.md`](../decisions/0104-drone-corridor-swap.md),
+  [`0105-drone-corridor-swap-local-bc.md`](../decisions/0105-drone-corridor-swap-local-bc.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
   [HTML overview](drone.html)
 
@@ -382,8 +384,17 @@ success / 0 collisions / min sep 7.62 / mean min sep 9.33 / 486.1 steps /
 radius disables mutual avoidance within 5 units of own target while moving
 drones still avoid settled drones, resolving the 0218/0219 parked-neighbor
 settling artifact. All seven 0220 gates pass; replay exact; frozen `drone-v0.1`
-is untouched; no learned corridor baseline yet; no benchmark freeze. See
+is untouched; no benchmark freeze. See
 [`tasks/drone-corridor-swap.md`](../tasks/drone-corridor-swap.md).
+
+0221 tests shared 17-feature local-view BC/DAgger on a fresh formal seed block
+270150–270169 with a robust settle-7 teacher (validation seed 260165 exposed a
+rare settle-5 deadlock; settle 6–10 was robust over 200 validation seeds).
+Teacher and local DAgger both reach 1.00 task/world success / 0 collisions /
+min separation 6.97 / score 10.4181–10.4183 (DAgger 440.0 steps vs teacher
+436.0); local BC fails (0.00 success / 1.00 collisions / min sep 0.086). All
+eleven 0221 gates pass; replay exact; frozen `drone-v0.1` remains untouched;
+no benchmark freeze.
 
 ## First benchmark — `drone-v0.1` frozen (RFC 0051 / ADR 0098 / ADR 0101 / ADR 0102 / ADR 0103)
 
@@ -484,6 +495,7 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
 .venv/bin/python -m fabline drone-collision-crossing --out results/drone-collision-crossing
 .venv/bin/python -m fabline drone-collision-crossing-local-bc --out results/drone-collision-crossing-local-bc
 .venv/bin/python -m fabline drone-corridor-swap --out results/drone-corridor-swap
+.venv/bin/python -m fabline drone-corridor-swap-local-bc --out results/drone-corridor-swap-local-bc
 .venv/bin/python -m fabline drone-render --seed 7
 .venv/bin/python -m fabline drone-render --seed 7 --screenshot docs/drone-view.png --ticks 40
 .venv/bin/python -m fabline drone-play --out datasets/drone-human-v0.1 --seed 7
@@ -687,8 +699,9 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
   H6 failure on retired test seeds `311000–311009` remains historical evidence;
   the frozen benchmark is immutable and changes require a new version.
 - The 0220 corridor-swap task resolves the 0218/0219 parked-neighbor settling
-  artifact with a settle-aware teacher; it has no learned baseline yet and is
-  outside frozen `drone-v0.1`.
+  artifact with a settle-aware teacher; 0221 adds a robust settle-7 local
+  BC/DAgger baseline (DAgger 1.00 success / 0 collisions / min sep 6.97; BC
+  fails). Both are outside frozen `drone-v0.1`.
 - Minimal read-only viewer/`DroneReplay` playback and human play recording are
   implemented (ADR 0099/ADR 0100); human play currently covers single-drone
   waypoint only.

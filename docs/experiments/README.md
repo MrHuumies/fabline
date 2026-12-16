@@ -403,5 +403,7 @@ The current frozen benchmark is documented separately in
 
 - [0220 — Four-drone corridor-swap canonical collision task audit](0220-drone-corridor-swap/summary.md) — settle-aware teacher resolves parked-neighbor settling; independent collides 1.00/dies; teacher 1.00/0 collisions/min sep 7.62; hover/random fail; all gates pass; frozen `drone-v0.1` untouched; no freeze.
 
+- [0221 — Shared local-view BC/DAgger on four-drone corridor swap](0221-drone-corridor-swap-local-bc/summary.md) — positive: robust settle-7 teacher both 1.00/0 collisions/min sep 6.97; local BC 0.00 success/1.00 collisions; DAgger 1.00 success/score 10.4181 matches teacher; 11 gates pass; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

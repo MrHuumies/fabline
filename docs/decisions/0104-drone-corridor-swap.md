@@ -1,7 +1,9 @@
 # ADR 0104 — Add a four-drone corridor-swap canonical collision task
 
 - **Status:** accepted; scripted multi-drone corridor task audit positive
-  (0220); all gates pass; frozen `drone-v0.1` unchanged; no benchmark freeze
+  (0220); learned local baseline subsequently positive with robust settle-7
+  teacher in ADR 0105 (0221); all gates pass; frozen `drone-v0.1` unchanged;
+  no benchmark freeze
 - **Date:** 2026-12-16
 - **Related:** RFC 0050, ADR 0067, ADR 0094, ADR 0096, ADR 0103,
   [world card](../worlds/drone.md),

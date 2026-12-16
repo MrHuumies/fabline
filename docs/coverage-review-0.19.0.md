@@ -171,7 +171,10 @@
 > implemented. A four-drone corridor-swap audit (0220, ADR 0104) adds a
 > settle-aware all-pairs teacher (independent collides 1.00/dies; teacher 1.00
 > / 0 collisions / min sep 7.62), resolving parked-neighbor settling outside
-> frozen `drone-v0.1`; no learned corridor baseline yet.
+> frozen `drone-v0.1`. A shared local-view BC/DAgger corridor baseline (0221,
+> ADR 0105) with a robust settle-7 teacher reaches teacher parity: teacher and
+> DAgger both 1.00 success / 0 collisions / min sep 6.97 (DAgger score 10.4181
+> vs teacher 10.4183); local BC fails (0.00 success / 1.00 collisions).
 > There is no learned assignment. Probability-calibrated policies,
 > history-based reporters, phase-aware observation, or turning-point sweeps are
 > next before a benchmark. A proper actor-critic at a much larger budget remains a

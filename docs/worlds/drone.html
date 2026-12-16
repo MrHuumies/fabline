@@ -473,7 +473,7 @@
               <tr>
                 <td><strong>Corridor collision swap</strong></td>
                 <td>Can four drones swap through a single-lane corridor cleanly?</td>
-                <td><span class="good">Settle-aware teacher</span> resolves parked-neighbor settling: independent collides 1.00/dies; teacher 1.00 / 0 collisions / min sep 7.62; hover/random fail; no learned baseline yet (0220).</td>
+                <td><span class="good">Settle-aware teacher + local DAgger</span>: independent collides 1.00/dies; teacher/local DAgger 1.00 / 0 collisions / min sep 6.97; local BC fails (0.00 success / 1.00 collisions); robust settle-7 teacher; frozen `drone-v0.1` untouched (0220/0221).</td>
               </tr>
               <tr>
                 <td><strong>Frozen benchmark</strong></td>
@@ -707,9 +707,13 @@
               adds a settle-aware all-pairs teacher resolving parked-neighbor
               settling: independent collides 1.00 and dies, teacher succeeds
               1.00 with 0 collisions and min sep 7.62; frozen
-              <code>drone-v0.1</code> is untouched. Probability-calibrated
-              policies, history-based reporters, phase-aware observation,
-              assignment, recovery, and formation physics remain open.
+              <code>drone-v0.1</code> is untouched. A shared local BC/DAgger
+              baseline (0221) with a robust settle-7 teacher reaches 1.00
+              success / 0 collisions / min sep 6.97, matching teacher score
+              10.4181 vs 10.4183; local BC fails (0.00 success / 1.00
+              collisions). Probability-calibrated policies, history-based
+              reporters, phase-aware observation, assignment, recovery, and
+              formation physics remain open.
             </p>
           </div>
         </div>
