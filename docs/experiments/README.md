@@ -399,5 +399,7 @@ The current frozen benchmark is documented separately in
 
 - [0218 — Four-drone canonical collision crossing task audit](0218-drone-collision-crossing/summary.md) — 4-drone antipodal crossing; independent collides 1.00/dies; all-pairs separation-aware 1.00/0 collisions/min sep 7.81; all gates pass; no freeze.
 
+- [0219 — Shared local-view BC/DAgger on four-drone collision crossing](0219-drone-collision-crossing-local-bc/summary.md) — **mixed/negative**: local DAgger 0.75 success / 0 collisions / min sep 5.96 vs teacher 0.95 / 9.85; local BC 0.15 success / 0.15 collisions; 3 gates fail; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

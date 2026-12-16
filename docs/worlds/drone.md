@@ -30,7 +30,8 @@
   range-augmented local DAgger (0214) + separation-threshold margin sweep
   (0215) + opt-in canonical collision-swap task (0216) + collision-radius
   safety-margin sweep (0217) + four-drone canonical collision crossing task
-  (0218); no benchmark; renderer pending
+  (0218) + mixed/negative shared local BC/DAgger on four-drone crossing
+  (0219); no benchmark; renderer pending
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
@@ -340,6 +341,16 @@ of episodes). Fresh formal seeds 200150–200169; all seven 0218 gates pass;
 replay exact; no benchmark freeze. See
 [`tasks/drone-collision-crossing.md`](../tasks/drone-collision-crossing.md).
 
+A shared 17-feature local-view learner on the four-drone crossing (0219) is
+**mixed/negative**: under canonical collision training/evaluation on fresh
+seeds 220150–220169, local BC reaches 0.15 task success with 0.15 collisions
+(min sep 0.76, score 1.5550), while two DAgger rounds reach 0.75 task success
+/ 0.00 collisions / min sep 5.96 / score 7.8423 / 655.4 steps; teacher is 0.95
+success / 0 collisions / min sep 7.79 / score 9.8477 (seed 220162 ends at mean
+final distance 1.1521 without colliding). H3 (BC collisions), H4 (DAgger
+success 0.75 < 0.80), and H7 (score < 0.85×teacher) fail; 8 of 11 gates pass.
+Replay exact; no gates lowered; no retuning; no benchmark freeze.
+
 ## CLI
 
 ```bash
@@ -398,6 +409,7 @@ replay exact; no benchmark freeze. See
 .venv/bin/python -m fabline drone-collision-swap --out results/drone-collision-swap
 .venv/bin/python -m fabline drone-collision-swap-radius-sweep --out results/drone-collision-swap-radius-sweep
 .venv/bin/python -m fabline drone-collision-crossing --out results/drone-collision-crossing
+.venv/bin/python -m fabline drone-collision-crossing-local-bc --out results/drone-collision-crossing-local-bc
 ```
 
 ## Planned tasks
@@ -454,10 +466,11 @@ replay exact; no benchmark freeze. See
 50. canonical collision-swap task — opt-in radius 1; independent collides 1.00/dies, sep-aware 1.00/0 collisions/min sep 9.94 (0216);
 51. collision-radius safety-margin sweep — independent collides 1.00 at radii ≥0.5; teacher/local DAgger 1.00/0.90 through 8, break at 12 (0217);
 52. four-drone canonical collision crossing — antipodal 4-drone crossing; independent collides 1.00/dies, all-pairs sep-aware 1.00/0 collisions/min sep 7.81 (0218);
-53. learned multi-drone collision baseline, recovery-after-collision, or formation/corridor collision variant under RFC 0050;
-54. combined geometry+range augmentation; actuator-delay task, sensor-noise contract;
-55. offline flight-log control;
-56. next-state/world model.
+53. learned local BC/DAgger on four-drone crossing — shared 17-feature policy; DAgger 0.75 success/0 collisions/min sep 5.96 vs teacher 0.95/9.85; BC 0.15/0.15 collisions; mixed/negative, 3 gates fail (0219);
+54. do not retune 0219; future pre-registration for teacher settling or formation/corridor collision variant under RFC 0050;
+55. combined geometry+range augmentation; actuator-delay task, sensor-noise contract;
+56. offline flight-log control;
+57. next-state/world model.
 
 ## Non-goals
 
@@ -584,6 +597,9 @@ replay exact; no benchmark freeze. See
   antipodal collision crossing makes independent PD collide and die in 1.00 of
   episodes (task/world 0.00, min sep 0.31) while an all-pairs separation-aware
   policy succeeds 1.00 / 0 collisions / min sep 7.81; hover and random fail
-  (random collisions 0.05).
+  (random collisions 0.05). The 0219 shared 17-feature local BC/DAgger baseline
+  is mixed/negative: DAgger 0.75 success / 0 collisions / min sep 5.96 / score
+  7.8423 vs teacher 0.95 / 9.8477; local BC 0.15 success / 0.15 collisions;
+  H3/H4/H7 fail; do not retune at this budget.
 - No benchmark yet.
 - Renderer/human recording is planned, not implemented.

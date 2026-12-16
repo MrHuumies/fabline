@@ -151,7 +151,11 @@
 > collisions). A fresh-seed four-drone antipodal collision crossing (0218)
 > makes independent PD collide and die 1.00 (task 0.00, min sep 0.31) while
 > all-pairs separation-aware PD succeeds 1.00 / 0 collisions / min sep 7.81;
-> hover and random fail. There is no learned assignment. Probability-calibrated
+> hover and random fail. A shared 17-feature local BC/DAgger baseline (0219)
+> is **mixed/negative**: local BC 0.15 success / 0.15 collisions; local DAgger
+> 0.75 success / 0 collisions / min sep 5.96 vs teacher 0.95 / 9.8477, failing
+> the 0.80 success and near-teacher gates (H3/H4/H7). Do not retune 0219 at
+> this budget. There is no learned assignment. Probability-calibrated
 > policies, history-based reporters, phase-aware observation, or turning-point
 > sweeps are next before a benchmark. A proper actor-critic at a much larger budget remains a
 > separate decision.

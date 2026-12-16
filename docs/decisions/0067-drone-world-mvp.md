@@ -62,8 +62,9 @@ local DAgger training (0214, ADR 0092), and the separation-threshold
 safety-margin sweep (0215, ADR 0093), and the opt-in canonical collision
 mechanic + collision-swap task audit (0216, RFC 0050, ADR 0094), and the
 collision-radius safety-margin sweep (0217, ADR 0095), and the four-drone
-canonical collision crossing task audit (0218, ADR 0096). A renderer is not
-part of this ADR.
+canonical collision crossing task audit (0218, ADR 0096), and the mixed
+shared local-view BC/DAgger baseline (0219, ADR 0097). A renderer is not part
+of this ADR.
 
 ## Consequences
 

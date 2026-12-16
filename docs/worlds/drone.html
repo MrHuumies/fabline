@@ -463,7 +463,12 @@
               <tr>
                 <td><strong>Four-drone collision crossing</strong></td>
                 <td>Does canonical collision handle four-drone crossings?</td>
-                <td><span class="good">Independent collides 1.00 / dies</span>; all-pairs separation-aware 1.00 / 0 collisions / min sep 7.81; no learned baseline.</td>
+                <td><span class="good">Independent collides 1.00 / dies</span>; all-pairs separation-aware 1.00 / 0 collisions / min sep 7.81.</td>
+              </tr>
+              <tr>
+                <td><strong>Learned 4-drone local policy</strong></td>
+                <td>Can shared local BC/DAgger learn four-drone avoidance?</td>
+                <td><span class="warn">Mixed/negative</span>: DAgger 0.75 success / 0 collisions / min sep 5.96 vs teacher 0.95 / 9.85; BC 0.15 / 0.15 collisions; 3 gates fail.</td>
               </tr>
             </tbody>
           </table>
@@ -663,10 +668,13 @@
               collisions). A four-drone antipodal collision crossing (0218)
               makes independent PD collide and die 1.00 (task 0.00, min sep
               0.31) while all-pairs separation-aware PD succeeds 1.00 / 0
-              collisions / min sep 7.81; hover/random fail. Probability-
+              collisions / min sep 7.81; hover/random fail. A shared local
+              BC/DAgger baseline (0219) is mixed/negative: DAgger 0.75 success
+              / 0 collisions / min sep 5.96 vs teacher 0.95 / 9.85; local BC
+              0.15 success / 0.15 collisions; 3 gates fail. Probability-
               calibrated policies, history-based reporters, phase-aware
-              observation, assignment, recovery, learned multi-drone control,
-              and formation physics remain open.
+              observation, assignment, recovery, and formation physics remain
+              open.
             </p>
           </div>
         </div>

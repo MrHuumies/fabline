@@ -2,8 +2,9 @@
 
 - **Status:** accepted; opt-in canonical collision physics; 0216 two-drone
   task audit positive; 0217 radius sweep maps wide margin through radius 8 and
-  break at 12; 0218 four-drone all-pairs crossing task audit positive; no
-  benchmark freeze
+  break at 12; 0218 four-drone all-pairs crossing task audit positive; 0219
+  shared local-view BC/DAgger mixed/negative (DAgger 0.75 success / 0
+  collisions, 3 gates fail); no benchmark freeze
 - **Date:** 2026-12-16
 - **Related:** RFC 0046, RFC 0049, ADR 0067, ADR 0094,
   [world card](../worlds/drone.md),
@@ -57,6 +58,10 @@ frozen factory benchmarks are untouched.
 - 0218 four-drone collision-crossing audit: independent PD collides 1.00
   (task 0.00, min sep 0.31); all-pairs separation-aware PD succeeds 1.00 /
   0 collisions / min sep 7.81; hover/random fail; replay exact.
+- 0219 learned local baseline: shared 17-feature BC/DAgger under canonical
+  collision; local DAgger 0.75 success / 0 collisions / min sep 5.96 vs
+  teacher 0.95 / 9.8477; local BC 0.15 / 0.15 collisions; 3 gates fail
+  (mixed/negative); no benchmark freeze.
 
 ## Kill or rescope if
 

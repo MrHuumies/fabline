@@ -1,16 +1,18 @@
 # Task card — drone four-drone canonical collision crossing
 
 - **Task ID:** `world.drone.collision-crossing.v1`
-- **Version:** 0.1.0
+- **Version:** 0.1.1
 - **Status:** task audit positive (0218); independent PD collides/dies,
-  all-pairs separation-aware PD succeeds; no learned baseline; no benchmark
+  all-pairs separation-aware PD succeeds; shared local BC/DAgger mixed/negative
+  (0219: DAgger 0.75 success / 0 collisions, 3 gates fail); no benchmark
   freeze
 - **World:** `drone` world #2 (2D point-mass, 4 drones, opt-in collision)
 - **Owner:** FABLINE
 - **Date:** 2026-12-16
 - **RFC:** [`0050-drone-collision.md`](../rfcs/0050-drone-collision.md),
   [`0049-drone-separation.md`](../rfcs/0049-drone-separation.md)
-- **ADR:** [`0096-drone-collision-crossing.md`](../decisions/0096-drone-collision-crossing.md),
+- **ADR:** [`0097-drone-collision-crossing-local-bc.md`](../decisions/0097-drone-collision-crossing-local-bc.md),
+  [`0096-drone-collision-crossing.md`](../decisions/0096-drone-collision-crossing.md),
   [`0094-drone-collision-swap.md`](../decisions/0094-drone-collision-swap.md),
   [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **World card:** [`drone.md`](../worlds/drone.md)
@@ -76,6 +78,20 @@ replay exact: seed 200150, 322 actions, hash
 | H6 replay/hash | exact | pass |
 | H7 cost | rows/params reported | pass |
 
+## Learned local baseline — 0219
+
+Shared 17-feature local-view policy (own state/target + 3 other drones within
+sensor range 60), trained/evaluated under collision radius 1 on fresh seeds
+220150–220169. Local BC: 0.15 task success, 0.15 collisions, min sep 0.76,
+score 1.5550. Local DAgger (20 teacher + 2 ×20 DAgger episodes): 0.75 task
+success, 0.00 collisions, min sep 5.96, score 7.8423, 655.4 steps; teacher
+0.95 success, 0.00 collisions, min sep 7.79, score 9.8477. Round 1 was 0.60
+success, round 2 0.75. H3 (BC collisions >0.10), H4 (DAgger 0.75 <0.80), and
+H7 (score <0.85×teacher) fail; the other 8 gates pass. **Mixed/negative**; do
+not retune 0219 budgets on these seeds. Teacher misses seed 220162 with mean
+final distance 1.1521 without colliding (likely parked neighbors inside avoid
+radius 35). No benchmark freeze.
+
 ## Known pitfalls
 
 - **All-pairs policy gains differ from the two-drone task.** The 0207
@@ -87,16 +103,18 @@ replay exact: seed 200150, 322 actions, hash
 - **Random can collide.** Random task success is 0.00 with one collision in 20
   episodes (collision rate 0.05).
 - **One symmetric four-way geometry, one collision radius, four policies.**
+- **0219 learned baseline is mixed/negative.** DAgger removes collisions but
+  misses success/near-teacher gates; BC collides 0.15. Do not retune.
 - Not a benchmark; do not mix with factory scores.
 - Do not tune gains, geometry, formal seeds, task, or world defaults on test.
 
 ## Next
 
-1. Learned multi-drone local-view baseline.
-2. Collision-radius sweep or larger-n crossing variant under RFC 0050.
-3. Formation/corridor collision variant if a learned baseline shows a real
-   multi-agent gap.
+1. Do not retune 0219 on formal seeds.
+2. A future pre-registration could address teacher settling or test a
+   collision-radius sweep / formation variant under RFC 0050.
+3. No benchmark freeze.
 
 ## Version
 
-`world.drone.collision-crossing.v1` / 0.1.0. Not a frozen benchmark.
+`world.drone.collision-crossing.v1` / 0.1.1. Not a frozen benchmark.
