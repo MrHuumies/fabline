@@ -1,7 +1,7 @@
 # ADR 0098 — Scope the first drone benchmark (`drone-v0.1`, draft)
 
-- **Status:** accepted; scope decision only; **not frozen**; no runner or
-  expected-summary surface yet
+- **Status:** accepted; scope decision later packaged/revised (ADR 0101/0102)
+  and **frozen as `drone-v0.1`** in ADR 0103 (owner approval, 2026-12-16)
 - **Date:** 2026-12-16
 - **Related:** RFC 0051, RFC 0046, RFC 0047, RFC 0049, RFC 0050, ADR 0067,
   [world card](../worlds/drone.md),
@@ -57,8 +57,8 @@ decision; it does not freeze a benchmark.
 - The 0218/0219 four-drone line is explicitly excluded until a new
   pre-registration addresses teacher settling and/or a learned baseline; the
   mixed 0219 result is not retuned.
-- Task cards for the four selected tasks are marked as selected for the draft
-  scope, not frozen.
+- Task cards for the four selected tasks were selected for the draft scope and
+  are now included in the frozen `drone-v0.1` release (ADR 0103).
 
 ## Alternatives
 

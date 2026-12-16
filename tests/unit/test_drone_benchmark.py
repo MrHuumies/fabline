@@ -90,7 +90,7 @@ def test_split_manifest_is_disjoint_and_deterministic() -> None:
 def test_committed_expected_summary_shape() -> None:
     summary = _load_expected()
     assert summary["benchmark"] == "drone-v0.1"
-    assert summary["status"] == "draft"
+    assert summary["status"] == "frozen"
     assert summary["version"] == "0.1.0"
     assert summary["world"] == "drone"
     assert summary["world_version"] == "0.1.0"
@@ -167,7 +167,7 @@ def test_expected_summary_round_trip_and_compare() -> None:
         for item in mismatches
     )
     ignored = copy.deepcopy(summary)
-    ignored["status"] = "frozen"
+    ignored["status"] = "draft"
     ignored["date"] = "2099-01-01"
     ignored["version"] = "9.9.9"
     ignored["freeze_note"] = "ignored"
@@ -186,6 +186,7 @@ def test_expected_summary_and_report_writers(
     assert json.loads(path.read_text(encoding="utf-8")) == summary
     report = write_drone_v01_report(tmp_path, summary)
     text = report.read_text(encoding="utf-8")
-    assert "drone-v0.1 (draft)" in text
+    assert "drone-v0.1 (frozen)" in text
+    assert "**Status:** frozen" in text
     assert "H9_splits_valid | pass" in text
     assert "H1_gap_teacher | pass" in text

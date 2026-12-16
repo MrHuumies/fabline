@@ -1,16 +1,16 @@
 # RFC 0051 — First drone benchmark scope (`drone-v0.1`)
 
-- **Status:** accepted scope; draft benchmark packaged (ADR 0101); reference
-  gates/fresh test split revised in ADR 0102 (old draft H6 failure preserved
-  as history); revised draft passes all nine task-validity gates on test seeds
-  `312000–312009`; **not frozen**; final owner approval required before freeze
+- **Status:** accepted scope; **`drone-v0.1` frozen** on 2026-12-16 after
+  explicit owner approval (ADR 0103); packaged in ADR 0101, reference gates and
+  fresh test split revised in ADR 0102; all nine task-validity gates pass on
+  test seeds `312000–312009`; old draft H6 failure preserved as history
 - **Date:** 2026-12-16
 - **Related:** RFC 0046, RFC 0047, RFC 0049, RFC 0050, ADR 0067, ADR 0098,
   [world card](../worlds/drone.md),
   [benchmark protocol](../benchmark.md),
   [coverage map](../coverage-map.md)
-- **Benchmark ID:** `drone-v0.1` (draft; no tag, runner, or expected summary
-  yet)
+- **Benchmark ID:** `drone-v0.1` (frozen 2026-12-16; tag `drone-v0.1`; runner
+  and expected summary in `benchmarks/drone-v0.1/`)
 - **World:** `drone` world #2, world version `0.1.0`
 - **Isolation:** parallel to the frozen factory ladder; never mixed with
   `factory-v0.19` scores
@@ -19,9 +19,10 @@
 
 Fix the **scope** of the first drone benchmark: four existing task contracts
 spanning local spatial control, partial-observability search,
-communication/history, and canonical multi-agent collision. This RFC decides
-what belongs in `drone-v0.1`; it does not freeze the benchmark, pin splits, or
-create an expected-summary surface. Those remain separate freeze work.
+communication/history, and canonical multi-agent collision. This RFC decided
+what belongs in `drone-v0.1`; packaging, reference-gate revision, expected
+summary, reach audit, and freeze followed in ADR 0101/0102/0103. `drone-v0.1`
+was frozen on 2026-12-16 after explicit owner approval.
 
 The first benchmark is deliberately small. World #2 has 55 experiments
 (0165–0219) and many diagnostics; `drone-v0.1` selects only tasks that (a) are
@@ -114,7 +115,7 @@ distinct axes. The following are **deliberately outside `drone-v0.1`**:
   3D/contact/manipulation**: missing mechanics or method lines remain open;
   adding them now would be content drift.
 
-## Packaging status (2026-12-16 draft)
+## Packaging and freeze status (2026-12-16 frozen)
 
 ADR 0101 packaged the draft: train `[300000, 304000)`, validation
 `310000–310009`, compact learned budgets gap 5 + 2×5, random-search 20 + 1×10,
@@ -137,39 +138,37 @@ Runner: `python -m fabline benchmark-drone-v01`; expected summary:
 `1649ab71489ede98f76916ccd6aa320c462622ba5d615dba85ace0913aa0c599`)
 passes **all nine task-validity gates** and all four exact replay checks;
 learned noisy feedforward BC 0.00 / DAgger 0.80 remain reported reference
-results, not gates. Revised run evidence and audit outcomes are in `spec.md`,
-`card.md`, and `freeze-review.md`; the draft is not frozen pending final owner
-approval.
+results, not gates. Final run evidence and audit outcomes are in `spec.md`,
+`card.md`, and `freeze-review.md`. The benchmark was **frozen as `drone-v0.1`
+on 2026-12-16** after explicit owner approval (ADR 0103); status and tag are
+recorded, the expected summary is immutable, and changes require a new version.
 
-## What is still required before a freeze
+## Freeze completion
 
-This RFC fixes scope only. A later benchmark spec/freeze review must add:
+The packaged release contains:
 
 1. `benchmarks/drone-v0.1/benchmark.toml` with pinned task versions, fresh
    train/val/test seed ranges, per-task budgets, metric names, and baselines;
-2. a benchmark card (`card.md`), spec (`spec.md`), and freeze review;
-3. a standardized runner and `expected/summary.json` check command analogous
-   to `benchmark-v19`, covering all four tasks and exact replay hashes;
-4. task-card split/baseline sections aligned with the pinned spec;
-5. a freeze audit proving frozen factory artifacts untouched, no test-seed
-   tuning, expected-summary check zero mismatches, public export scrub clean,
+2. benchmark `card.md`, `spec.md`, and `freeze-review.md`;
+3. standardized `benchmark-drone-v01` runner and `expected/summary.json`
+   check command covering all four tasks and exact replay hashes;
+4. task cards aligned with pinned task versions/budgets and draft history;
+5. freeze audit proving frozen factory artifacts untouched, no test-seed
+   tuning, expected-summary check 0 mismatches, public export scrub clean,
    and headless tests passing;
-6. explicit owner approval before tagging/freezing. None of those are implied
-   by this scope decision.
+6. explicit owner approval recorded in ADR 0103 and tag `drone-v0.1`.
 
-## Resolved in draft packaging / remaining before freeze
+## Frozen decisions
 
-Resolved for the draft package: seed ranges are pinned above; compact
-feedforward budgets use validation-selected settings; `gap-waypoint` uses the
-5-episode BC/DAgger budget (0171); PPO/SAC is explicitly deferred to v0.2 and
-noted in the card; ADR 0102 replaces method-specific learned gates with
-task-validity reference gates and pins fresh test seeds `312000–312009`.
-The revised freeze audit and expected-summary check on fresh test seeds
-`312000–312009` are complete (0 mismatches; all nine gates pass; evidence in
-the benchmark freeze review). Remaining before any freeze:
-
-- Obtain explicit owner approval before changing status from `draft` to
-  `frozen` or tagging.
+Seed ranges are pinned above; compact feedforward budgets use
+validation-selected settings; `gap-waypoint` uses the 5-episode BC/DAgger
+budget (0171); PPO/SAC is explicitly deferred to v0.2 and noted in the card;
+ADR 0102 replaces method-specific learned gates with task-validity reference
+gates and pins fresh test seeds `312000–312009`. The final freeze audit and
+expected-summary check are complete (0 mismatches; all nine gates pass;
+evidence in the benchmark freeze review). `drone-v0.1` was frozen on 2026-12-16
+after explicit owner approval (ADR 0103); changes require a new benchmark
+version.
 
 ## Non-goals and guardrails
 

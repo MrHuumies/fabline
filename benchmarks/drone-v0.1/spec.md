@@ -1,15 +1,16 @@
 # drone-v0.1 benchmark specification
 
-- **Status:** **draft; not frozen** (revised task-validity gates and fresh
-  test seeds per ADR 0102; final owner approval required before freeze)
-- **Version:** 0.1.0
+- **Status:** **frozen** — owner approved 2026-12-16 (ADR 0103); revised
+  task-validity gates and fresh test seeds per ADR 0102; immutable release
+- **Version:** 0.1.0 (frozen 2026-12-16; tag `drone-v0.1`)
 - **Date:** 2026-12-16
 - **World:** `drone` world #2, world version `0.1.0`
 - **Plan:** `drone-control-v0.1`
 - **Scope RFC:** [RFC 0051](../../docs/rfcs/0051-drone-benchmark-v0.1.md)
 - **Scope ADR:** [ADR 0098](../../docs/decisions/0098-drone-benchmark-scope.md)
-- **Package/revision ADRs:** [ADR 0101](../../docs/decisions/0101-drone-benchmark-package.md),
-  [ADR 0102](../../docs/decisions/0102-drone-v01-revision.md)
+- **Package/revision/freeze ADRs:** [ADR 0101](../../docs/decisions/0101-drone-benchmark-package.md),
+  [ADR 0102](../../docs/decisions/0102-drone-v01-revision.md),
+  [ADR 0103](../../docs/decisions/0103-drone-v01-freeze.md)
 - **Runner:** `python -m fabline benchmark-drone-v01 --out results/drone-v0.1`
 - **Expected summary:** [`expected/summary.json`](expected/summary.json)
 - **Check:** `python -m fabline benchmark-drone-v01 --out results/drone-v0.1 --check-expected benchmarks/drone-v0.1/expected/summary.json`
@@ -17,7 +18,7 @@
 
 ## Purpose
 
-`drone-v0.1` is the first draft benchmark for the isolated 2D drone world. It
+`drone-v0.1` is the first frozen benchmark for the isolated 2D drone world. It
 packages four existing task contracts spanning local spatial control,
 partial-observability search, noisy communication/history, and canonical
 multi-agent collision. It is a control/imitation suite; it is not mixed with
@@ -100,13 +101,14 @@ BC/DAgger results are reference evidence and are not freeze gates.
 
 ## Expected result
 
-Revised draft formal test block on fresh seeds 312000–312009 (10 seeds/task;
-split digest
+Frozen formal test block on fresh seeds 312000–312009 (10 seeds/task; split
+digest
 `1649ab71489ede98f76916ccd6aa320c462622ba5d615dba85ace0913aa0c599`).
 **All nine task-validity gates pass** and all four replays are exact. Full
 machine-readable reference values and replay hashes are in
-[`expected/summary.json`](expected/summary.json). The benchmark remains
-**draft / not frozen** pending final owner approval.
+[`expected/summary.json`](expected/summary.json). The benchmark was frozen on
+2026-12-16 after explicit owner approval (ADR 0103); the expected summary is
+immutable and changes require a new version.
 
 | Task | Method | Score | Success | Collision/violation | Steps |
 |---|---|---:|---:|---:|---:|
@@ -139,8 +141,9 @@ results, including noisy feedforward BC 0.00 / DAgger 0.80, not freeze gates.
 
 ## Scope cuts
 
-- **Draft, not frozen:** no tag, public leaderboard, or immutable status; test
-  seeds and expected summary are draft reference evidence pending owner approval.
+- **Frozen:** immutable benchmark release version 0.1.0 with tag `drone-v0.1`;
+  the expected summary is authoritative frozen reference evidence; changes
+  require a new benchmark version; no public leaderboard is implied.
 - **Validation metrics are not in expected summary:** validation seeds are
   reserved for budget selection/disjointness; expected summary reports the fixed
   test split.
@@ -164,5 +167,6 @@ reason learned baselines are reported rather than gated in ADR 0102.
   check, and freeze-review evidence; **not frozen**.
 - 2026-12-16 — ADR 0102 revision: task-validity reference gates, learned
   baselines reported not gated, fresh held-out test seeds `312000–312009`;
-  retired `311000–311009`; revised draft passes all nine gates; **not frozen**
-  pending owner approval.
+  retired `311000–311009`; revised draft passes all nine gates.
+- 2026-12-16 — **frozen as `drone-v0.1`** after explicit owner approval
+  (ADR 0103); immutable release with tag `drone-v0.1`.

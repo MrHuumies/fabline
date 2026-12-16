@@ -50,7 +50,7 @@ from fabline.harness.drone_waypoint import (
 BENCHMARK_ID = "drone-v0.1"
 BENCHMARK_VERSION = "0.1.0"
 BENCHMARK_DATE = "2026-12-16"
-BENCHMARK_STATUS = "draft"
+BENCHMARK_STATUS = "frozen"
 DRONE_WORLD_VERSION = "0.1.0"
 BENCHMARK_PLAN = "drone-control-v0.1"
 EXPECTED_TOLERANCE = {"rtol": 0.03, "atol": 0.02}
@@ -1057,10 +1057,11 @@ def write_drone_v01_report(
 ) -> Path:
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
+    status = str(report.get("status", BENCHMARK_STATUS))
     lines = [
-        "# Drone benchmark report — drone-v0.1 (draft)",
+        f"# Drone benchmark report — drone-v0.1 ({status})",
         "",
-        "- **Status:** draft; not frozen",
+        f"- **Status:** {status}",
         f"- **World:** drone {report['world_version']}",
         f"- **Split digest:** `{report['splits']['digest']}`",
         f"- **Gates passed:** "

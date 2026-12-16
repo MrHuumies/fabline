@@ -3,8 +3,11 @@
 This document defines how methods are compared on FABLINE. The benchmark is a
 contract: frozen tasks, frozen splits, fixed budgets, standard reports.
 
-**Current benchmark:** [`factory-v0.19`](../benchmarks/factory-v0.19/card.md)
-(hidden-node identity, standard under the 0135 count-aware decoder). Run it with:
+**Current factory benchmark:** [`factory-v0.19`](../benchmarks/factory-v0.19/card.md)
+(hidden-node identity, standard under the 0135 count-aware decoder).
+**Current drone benchmark:** [`drone-v0.1`](../benchmarks/drone-v0.1/card.md)
+(world #2; frozen 2026-12-16; separate and never mixed with factory scores).
+Run the factory benchmark with:
 
 ```bash
 .venv/bin/python -m fabline benchmark-v19 --out results/factory-v0.19
@@ -32,18 +35,20 @@ contract: frozen tasks, frozen splits, fixed budgets, standard reports.
 result for each release is its `expected/summary.json`; the card explains scope
 and caveats. Do not copy benchmark numbers into new protocol docs.
 
-## Draft drone benchmark
+## Drone benchmark (frozen)
 
-[`drone-v0.1`](../benchmarks/drone-v0.1/card.md) is the isolated world #2
-first-benchmark **draft** (not frozen; never mixed with the factory ladder).
-It packages four tasks (gap-waypoint, random-search, noisy-partial-report,
-canonical collision-swap) with fresh episode-seed splits and compact
-feedforward baselines. Its initial draft run exposed a method-specific
-learned-baseline gate failure (H6); ADR 0102 replaces learned-baseline gates
-with task-validity/scripted/trivial reference gates and pins fresh test seeds
-`312000–312009`. Learned baselines remain reported reference results; the
-revised draft test block passes all nine task-validity gates and all four
-replay checks; final owner approval is required before freeze.
+[`drone-v0.1`](../benchmarks/drone-v0.1/card.md) is the first **frozen**
+isolated world #2 benchmark (2026-12-16; tag `drone-v0.1`; never mixed with the
+factory ladder). It packages four tasks (gap-waypoint, random-search,
+noisy-partial-report, canonical collision-swap) with fresh episode-seed splits
+and compact feedforward reference baselines. Initial draft runs on retired test
+seeds exposed a method-specific learned-baseline gate failure (H6); ADR 0102
+replaced learned-baseline gates with task-validity/scripted/trivial reference
+gates and pinned fresh test seeds `312000–312009`. Learned baselines remain
+reported reference results; the frozen test block passes all nine
+task-validity gates, all four replay checks, and the expected-summary check
+(0 mismatches). Frozen by ADR 0103 after explicit owner approval; changes
+require a new benchmark version.
 
 ```bash
 .venv/bin/python -m fabline benchmark-drone-v01 --out results/drone-v0.1

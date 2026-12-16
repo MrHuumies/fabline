@@ -163,9 +163,12 @@
 > DAgger 0.70 < 0.80; validation 1.00); ADR 0102 replaces learned-baseline
 > gates with task-validity/scripted/trivial reference gates and uses fresh test
 > seeds `312000–312009`, reporting learned baselines as reference evidence.
-> The revised draft test block passes all nine task-validity gates and all four
-> replay checks; it is **not frozen** pending owner approval. A minimal read-only viewer/replay player
-> (ADR 0099) and single-drone human play recorder (ADR 0100) are implemented.
+> The frozen test block passes all nine task-validity gates, all four replay
+> checks, and the expected-summary check (0 mismatches); `drone-v0.1` was
+> **frozen on 2026-12-16** after owner approval (ADR 0103; tag `drone-v0.1`)
+> and is separate from the factory ladder. A minimal read-only viewer/replay
+> player (ADR 0099) and single-drone human play recorder (ADR 0100) are
+> implemented.
 > There is no learned assignment. Probability-calibrated policies,
 > history-based reporters, phase-aware observation, or turning-point sweeps are
 > next before a benchmark. A proper actor-critic at a much larger budget remains a

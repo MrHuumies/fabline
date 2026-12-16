@@ -471,9 +471,9 @@
                 <td><span class="warn">Mixed/negative</span>: DAgger 0.75 success / 0 collisions / min sep 5.96 vs teacher 0.95 / 9.85; BC 0.15 / 0.15 collisions; 3 gates fail.</td>
               </tr>
               <tr>
-                <td><strong>First benchmark package</strong></td>
-                <td>What belongs in the first drone benchmark?</td>
-                <td>Draft <code>drone-v0.1</code> (RFC 0051/ADR 0098/0101/0102): gap-waypoint, random-search, noisy-partial-report, collision-swap; runner + expected summary + freeze review. Initial draft failed old learned gate H6 on retired test seeds; ADR 0102 uses task-validity/scripted/trivial gates and fresh test seeds 312000–312009, reporting learned baselines as reference results. <span class="good">Revised draft passes all nine gates and replay checks</span>; not frozen pending owner approval.</td>
+                <td><strong>Frozen benchmark</strong></td>
+                <td>What is the first frozen drone benchmark?</td>
+                <td><span class="good">Frozen <code>drone-v0.1</code></span> (2026-12-16; ADR 0103; RFC 0051/ADR 0098/0101/0102): gap-waypoint, random-search, noisy-partial-report, collision-swap; runner + immutable expected summary + freeze review. Initial draft failed old learned gate H6 on retired test seeds; ADR 0102 uses task-validity/scripted/trivial gates and fresh test seeds 312000–312009, reporting learned baselines as reference results. <span class="good">Frozen test block passes all nine gates, all replay checks, and 0-mismatch expected check</span>; changes require a new benchmark version.</td>
               </tr>
               <tr>
                 <td><strong>Viewer / replay / human data</strong></td>
@@ -690,15 +690,17 @@
               &lt; 0.80) on retired test seeds; ADR 0102 replaces learned-
               baseline gates with task-validity/scripted/trivial reference
               gates and pins fresh test seeds 312000–312009, reporting learned
-              baselines as reference results. The revised draft test block
-              passes all nine task-validity gates and all four replay checks;
-              it is <strong>not frozen</strong> pending final owner approval.
-              A minimal read-only Pygame viewer and DroneReplay playback player
-              are implemented (<code>drone-render</code>, ADR 0099), and
-              <code>drone-play</code> records single-drone human waypoint
-              replays with manifest/card (ADR 0100). Probability-calibrated
-              policies, history-based reporters, phase-aware observation,
-              assignment, recovery, and formation physics remain open.
+              baselines as reference results. The frozen test block passes all
+              nine task-validity gates, all four replay checks, and the
+              expected-summary check (0 mismatches); it was <strong>frozen on
+              2026-12-16</strong> after explicit owner approval (ADR 0103; tag
+              <code>drone-v0.1</code>) and is immutable. A minimal read-only
+              Pygame viewer and DroneReplay playback player are implemented
+              (<code>drone-render</code>, ADR 0099), and <code>drone-play</code>
+              records single-drone human waypoint replays with manifest/card
+              (ADR 0100). Probability-calibrated policies, history-based
+              reporters, phase-aware observation, assignment, recovery, and
+              formation physics remain open.
             </p>
           </div>
         </div>

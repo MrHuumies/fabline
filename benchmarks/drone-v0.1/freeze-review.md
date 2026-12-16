@@ -1,27 +1,31 @@
-# drone-v0.1 draft freeze review
+# drone-v0.1 freeze review
 
-- **Status:** **draft; revised freeze audit passed all nine task-validity
-  gates; not frozen** — final explicit owner approval required before freeze
-- **Version:** 0.1.0 (draft)
+- **Status:** **frozen** — owner approved 2026-12-16; revised freeze audit
+  passed all nine task-validity gates; expected-summary check 0 mismatches;
+  tag `drone-v0.1`
+- **Version:** 0.1.0 (frozen 2026-12-16)
 - **Date:** 2026-12-16
 - **World:** `drone` world #2, version `0.1.0`
 - **Scope:** [RFC 0051](../../docs/rfcs/0051-drone-benchmark-v0.1.md),
   [ADR 0098](../../docs/decisions/0098-drone-benchmark-scope.md),
   [ADR 0101](../../docs/decisions/0101-drone-benchmark-package.md),
-  [ADR 0102](../../docs/decisions/0102-drone-v01-revision.md)
+  [ADR 0102](../../docs/decisions/0102-drone-v01-revision.md),
+  [ADR 0103](../../docs/decisions/0103-drone-v01-freeze.md)
 - **Card/spec:** [card.md](card.md), [spec.md](spec.md)
 - **Expected summary:** [`expected/summary.json`](expected/summary.json)
 - **Predecessor/factory ladder:** untouched; `factory-v0.19` remains current
 
 ## Decision summary
 
-The revised draft package is **ready for explicit owner approval** but is
-**not frozen**. ADR 0102 replaced method-specific learned-baseline gates with
-task-validity/scripted/trivial reference gates and pinned fresh held-out test
-seeds `312000–312009`. The revised formal draft test block passes **all nine
-reference gates** and all four exact replay checks. Learned BC/DAgger values
-remain reported reference results, including negative/mixed values, rather
-than freeze gates.
+**`drone-v0.1` is frozen** as version `0.1.0` on 2026-12-16 after explicit
+owner approval (ADR 0103), with tag `drone-v0.1`. ADR 0102 replaced
+method-specific learned-baseline gates with task-validity/scripted/trivial
+reference gates and pinned fresh held-out test seeds `312000–312009`. The
+frozen formal test block passes **all nine reference gates** and all four exact
+replay checks. Learned BC/DAgger values remain reported reference results,
+including negative/mixed values, rather than freeze gates. The frozen expected
+summary and all task/split/budget/gate definitions are immutable; changes
+require a new benchmark version.
 
 Historical draft record: the initial draft run on retired test seeds
 `311000–311009` passed 9/10 old gates but failed the old learned gate H6
@@ -31,7 +35,7 @@ the gate design and uses fresh test seeds.
 
 ## Evidence
 
-Revised draft runner:
+Frozen benchmark runner:
 
 ```bash
 .venv/bin/python -m fabline benchmark-drone-v01 \
@@ -59,7 +63,7 @@ Expected-summary verification (draft reference):
 - Expected-summary check outcome: **pass, 0 mismatches**; check command exited
   0 and reproduced all metrics, gate values, and replay hashes exactly.
 
-## Revised draft test results
+## Frozen test results
 
 | Task | Scripted teacher success | BC success | DAgger success | Replay exact |
 |---|---:|---:|---:|---|
@@ -106,12 +110,14 @@ report. Trivial hover/random floors have 0.00 success across all four tasks.
       not mix with the factory ladder.
 - [x] Expected-summary check exits 0 with 0 mismatches.
 - [x] Public export scrub gate clean on final package export.
-- [ ] Explicit owner approval — **not frozen; no tag yet**.
+- [x] Explicit owner approval recorded — **frozen 2026-12-16 (ADR 0103)**.
+- [x] Status flipped to frozen and tag `drone-v0.1` created in both repos.
 
 ## Risks
 
-- The expected summary is draft reference evidence until owner approval; rerun
-  with `--check-expected` before any freeze/tag.
+- The expected summary is frozen reference evidence; do not edit it or
+  benchmark tasks/splits/gates without a new benchmark version and
+  pre-registration.
 - Learned feedforward noisy-partial-report BC is 0.00 and DAgger 0.80 on test;
   these are reference results, not freeze gates, and do not establish a
   general communication method.
@@ -124,14 +130,16 @@ report. Trivial hover/random floors have 0.00 success across all four tasks.
 
 ## Audit status
 
-- Revised formal draft runner: complete; 9/9 revised task-validity gates pass;
-  all four replays exact; old draft H6 failure preserved as history.
+- Frozen formal runner: complete; 9/9 task-validity gates pass; all four
+  replays exact; old draft H6 failure preserved as history.
 - Expected-summary check: **pass, 0 mismatches** (`--check-expected` exit 0);
-  all metrics and replay hashes reproduced.
+  post-freeze rerun reports `status=frozen`, `draft=false`, `frozen=true`, and
+  reproduces all metrics and replay hashes exactly.
 - Local verification: full pytest suite passed with `-n 2`; ruff and mypy
   passed; link check found 0 broken links; headless smoke passed.
-- Public export/scrub gate: clean on final revised package export.
+- Public export/scrub gate: clean on final frozen package export.
 - Frozen factory artifacts and `factory-v0.19` untouched; drone/factory scores
   separate.
-- Freeze decision: **not frozen / freeze-ready pending explicit owner approval**;
-  no tag or status change without approval.
+- Freeze decision: **frozen 2026-12-16 (ADR 0103)** after explicit owner
+  approval; status is frozen and tag `drone-v0.1` is created in private and
+  public repos.

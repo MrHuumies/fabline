@@ -51,6 +51,9 @@ historical research record.
 | [`factory-v0.8`](benchmarks/factory-v0.8/card.md) | fault | detection standard; POMDP challenge |
 | [`factory-v0.7`](benchmarks/factory-v0.7/card.md) | spatial | path-shift standard; merge-topology challenge |
 
+Separate isolated world #2: [`drone-v0.1`](benchmarks/drone-v0.1/card.md)
+(frozen 2026-12-16; four tasks; never mixed with factory ladder scores).
+
 `factory-v0.1`–`factory-v0.6` remain frozen for provenance. See
 [`benchmarks/README.md`](benchmarks/README.md) for the full ladder and
 [`docs/coverage-map.md`](docs/coverage-map.md) for current gaps.

@@ -1,8 +1,8 @@
-# Benchmark card — drone-v0.1 (draft)
+# Benchmark card — drone-v0.1
 
-- **Status:** **draft; not frozen** — revised task-validity gates and fresh
-  test seeds per ADR 0102; final owner approval required before freeze
-- **Version:** 0.1.0
+- **Status:** **frozen** — owner approved 2026-12-16 (ADR 0103); revised
+  task-validity gates and fresh test seeds per ADR 0102; all nine gates pass
+- **Version:** 0.1.0 (frozen 2026-12-16; tag `drone-v0.1`)
 - **Date:** 2026-12-16
 - **World:** `drone` world #2, world version `0.1.0`
 - **Tier:** control / partial observability / communication / multi-agent collision
@@ -10,6 +10,7 @@
 - **Spec:** [`spec.md`](spec.md)
 - **Spec TOML:** [`benchmark.toml`](benchmark.toml)
 - **Revision ADR:** [ADR 0102](../../docs/decisions/0102-drone-v01-revision.md)
+- **Freeze ADR:** [ADR 0103](../../docs/decisions/0103-drone-v01-freeze.md)
 - **Freeze review:** [`freeze-review.md`](freeze-review.md)
 - **Expected summary:** [`expected/summary.json`](expected/summary.json)
 - **Runner:** `python -m fabline benchmark-drone-v01 --out results/drone-v0.1`
@@ -32,13 +33,14 @@ ranges; the split manifest and digest are written by the runner. The retired
 initial draft test range `311000–311009` is preserved in draft history
 (ADR 0101/0102).
 
-## Formal draft result
+## Formal frozen result
 
-Revised draft run on fresh held-out test seeds 312000–312009 (10 seeds/task;
+Frozen formal run on fresh held-out test seeds 312000–312009 (10 seeds/task;
 split digest
 `1649ab71489ede98f76916ccd6aa320c462622ba5d615dba85ace0913aa0c599`). **All
 nine task-validity reference gates pass** and all four replay checks are exact.
-The benchmark is **draft / not frozen** pending final owner approval.
+The benchmark was frozen on 2026-12-16 after explicit owner approval (ADR
+0103); the expected summary is immutable and changes require a new version.
 
 | Task | Scripted teacher success | BC success | DAgger success | Replay exact |
 |---|---:|---:|---:|---|
@@ -64,10 +66,10 @@ check.
 
 ## Caveats
 
-- **Draft status:** all nine revised task-validity gates pass and expected
-  summary is draft reference evidence; status flips to frozen only with
-  explicit owner approval. The retired initial-draft test split
-  `311000–311009` and old H6 failure remain in ADR 0101/0102 history.
+- **Frozen status:** all nine revised task-validity gates pass; the expected
+  summary is frozen reference evidence and immutable; changes require a new
+  benchmark version. The retired initial-draft test split `311000–311009` and
+  old H6 failure remain in ADR 0101/0102 history.
 - **Learned baseline is compact reference evidence:** feedforward MLP budgets
   were selected on validation seeds and are not freeze gates (noisy
   feedforward BC 0.00 / DAgger 0.80 on test); the fixed-window GRU diagnostic
@@ -94,5 +96,6 @@ check.
   frozen**.
 - 2026-12-16 — ADR 0102 revision: task-validity gates, learned baselines
   reported not gated, fresh test seeds `312000–312009`; revised draft passes
-  all nine gates; old draft H6 failure preserved; **not frozen pending owner
-  approval**.
+  all nine gates; old draft H6 failure preserved.
+- 2026-12-16 — **frozen as `drone-v0.1`** after explicit owner approval
+  (ADR 0103); status, expected summary, and tag `drone-v0.1` recorded.

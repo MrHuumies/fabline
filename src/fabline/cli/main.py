@@ -4747,8 +4747,8 @@ def cmd_benchmark_drone_v01(
     payload: dict[str, object] = {
         "report": str(path),
         "out": str(args.out),
-        "draft": True,
-        "frozen": False,
+        "draft": result["status"] == "draft",
+        "frozen": result["status"] == "frozen",
         "status": result["status"],
         "split_digest": result["splits"]["digest"],
         "gates": result["gates"],

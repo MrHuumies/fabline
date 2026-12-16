@@ -1,22 +1,24 @@
 # Benchmarks
 
 Frozen benchmark releases live here as versioned specs and expected results.
-**Current benchmark:** [`factory-v0.19`](factory-v0.19/card.md) (hidden-node
-identity, standard).
+**Current factory benchmark:** [`factory-v0.19`](factory-v0.19/card.md)
+(hidden-node identity, standard).
+**Current drone benchmark:** [`drone-v0.1`](drone-v0.1/card.md) (world #2;
+frozen 2026-12-16; separate, never mixed with the factory ladder).
 
-## Drone benchmark (draft, not frozen)
+## Drone benchmark (frozen)
 
-[`drone-v0.1`](drone-v0.1/card.md) is the first **draft** drone benchmark:
+[`drone-v0.1`](drone-v0.1/card.md) is the first **frozen** drone benchmark:
 four tasks (gap-waypoint, random-search, noisy-partial-report, collision-swap),
-fresh episode-seed splits, compact feedforward baselines, runner
-`benchmark-drone-v01`, expected summary, and freeze review. The initial draft
-run on retired test seeds `311000–311009` failed the old method-specific gate
-H6 (noisy feedforward DAgger 0.70 < 0.80); ADR 0102 replaces learned-baseline
-gates with task-validity/scripted/trivial reference gates and pins fresh test
-seeds `312000–312009`. Learned baselines remain reported reference results.
-The revised draft test block passes all nine task-validity gates and all four
-replay checks. It is **not frozen**; final owner approval is required. Drone
-scores never mix with the factory ladder.
+fresh episode-seed splits, compact feedforward reference baselines, runner
+`benchmark-drone-v01`, immutable expected summary, and freeze review. Initial
+draft runs on retired test seeds `311000–311009` failed the old method-specific
+gate H6; ADR 0102 replaced learned-baseline gates with task-validity/scripted/
+trivial reference gates and pinned fresh test seeds `312000–312009`. The final
+frozen test block passes all nine task-validity gates and all four replay
+checks; ADR 0103 records owner approval and freeze (tag `drone-v0.1`). Learned
+baselines remain reported reference results. Drone scores never mix with the
+factory ladder.
 
 ## Rules
 
@@ -65,7 +67,7 @@ benchmarks/
     spec.md               # contract and expected result
     freeze-review.md      # release evidence and risks
     expected/summary.json # reference result and tolerance
-  drone-v0.1/             # draft; not frozen
+  drone-v0.1/             # frozen 2026-12-16
     benchmark.toml
     card.md
     spec.md

@@ -2,7 +2,8 @@
 
 - **Status:** accepted; revision pre-registered before running fresh test seeds
   `312000–312009`; revised draft passes all nine task-validity gates and all
-  replay checks; benchmark remains **draft** pending owner approval
+  replay checks; benchmark subsequently **frozen as `drone-v0.1`** by ADR 0103
+  after owner approval
 - **Date:** 2026-12-16
 - **Related:** RFC 0051, ADR 0067, ADR 0098, ADR 0101,
   [benchmark card](../../benchmarks/drone-v0.1/card.md),
@@ -55,6 +56,7 @@ Keep all four `drone-v0.1` tasks and keep the benchmark **draft**:
 4. **No freeze in this decision.** Run the revised fresh test block, verify
    `--check-expected`, complete freeze-review evidence, and request explicit
    owner approval before changing status from draft to frozen or tagging.
+   (Completed and frozen by ADR 0103.)
 
 ## Consequences
 
@@ -64,8 +66,8 @@ Keep all four `drone-v0.1` tasks and keep the benchmark **draft**:
   learned noisy-partial-report feedforward BC 0.00 / DAgger 0.80 are reported
   reference results, not gates. Full tables/hashes are in `spec.md`/`card.md`.
 - Expected-summary verification and freeze-review evidence are recorded in
-  `benchmarks/drone-v0.1/freeze-review.md`; the benchmark stays **draft**
-  pending explicit owner approval before any freeze/tag.
+  `benchmarks/drone-v0.1/freeze-review.md`; ADR 0103 records the subsequent
+  freeze of `drone-v0.1` after explicit owner approval.
 - Old draft result (H6 0.70 < 0.80 on retired `311000–311009`) remains
   documented as draft history; no gate was lowered or tuned on the inspected
   split.
