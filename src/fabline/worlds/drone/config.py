@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
+from typing import Any
 
 
 @dataclass(frozen=True)
@@ -53,3 +54,26 @@ class DroneConfig:
             raise ValueError(
                 "target_velocities must be empty or match n_drones"
             )
+
+    def as_dict(self) -> dict[str, Any]:
+        return dict(asdict(self))
+
+    @classmethod
+    def from_dict(
+        cls, data: dict[str, Any]
+    ) -> DroneConfig:
+        raw = dict(data)
+        if "wind" in raw and isinstance(
+            raw["wind"], (list, tuple)
+        ):
+            wind = raw["wind"]
+            raw["wind"] = (
+                float(wind[0]),
+                float(wind[1]),
+            )
+        if "target_velocities" in raw:
+            raw["target_velocities"] = tuple(
+                (float(pair[0]), float(pair[1]))
+                for pair in raw["target_velocities"]
+            )
+        return cls(**raw)

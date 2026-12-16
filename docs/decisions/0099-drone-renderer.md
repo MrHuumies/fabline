@@ -1,10 +1,10 @@
 # ADR 0099 — Add a minimal read-only drone viewer and replay player
 
 - **Status:** accepted; optional Pygame viewer and `DroneReplay` playback
-  implemented; human demonstration recorder not yet implemented; no benchmark
-  freeze
+  implemented; human demonstration recorder added separately in ADR 0100; no
+  benchmark freeze
 - **Date:** 2026-12-16
-- **Related:** RFC 0046, RFC 0051, ADR 0067, ADR 0098,
+- **Related:** RFC 0046, RFC 0051, ADR 0067, ADR 0098, ADR 0100,
   [world card](../worlds/drone.md),
   [render guide](../render.md),
   [coverage map](../coverage-map.md)
@@ -48,9 +48,8 @@ Add a separate optional Pygame drone renderer and replay player:
 - Renderer tests check that `DroneView.render()` leaves `DroneWorld` state hash
   and `render_state()` unchanged, that replay playback reconstructs the same
   final hash, and that screenshot mode writes a PNG.
-- Human play/recording remains a separate follow-up; it will write the same
-  `DroneReplay` format with `world_config` metadata and validate exact replay
-  hashes.
+- Human play/recording is added in ADR 0100 using the same `DroneReplay`
+  format with `world_config` metadata and exact replay hash validation.
 - No world mechanics, task contracts, benchmark freeze, or frozen factory
   artifacts change.
 

@@ -364,21 +364,24 @@ class DroneView:
                 message, x, y, color=TARGET
             ) + 4
         self._draw_wind_arrow(wind)
-        footer_y = self.height - 62
-        self._text(
-            "Space pause · N step · +/- speed",
-            x,
-            footer_y,
-            color=MUTED,
-            font=self.tiny,
+        controls = list(
+            info.get("controls")
+            or (
+                "Space pause · N step · +/- speed",
+                "R reset · Esc quit",
+            )
         )
-        self._text(
-            "R reset · Esc quit",
-            x,
-            footer_y + 18,
-            color=MUTED,
-            font=self.tiny,
+        footer_y = (
+            self.height - 18 * len(controls) - 14
         )
+        for offset, line in enumerate(controls):
+            self._text(
+                str(line),
+                x,
+                footer_y + offset * 18,
+                color=MUTED,
+                font=self.tiny,
+            )
 
     def _draw_wind_arrow(self, wind: list[float] | tuple[float, float]) -> None:
         wx = float(wind[0])

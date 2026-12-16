@@ -101,6 +101,29 @@ Replay playback constructs its own `DroneWorld` from the replay seed, optional
 viewer reads `world.render_state()` and never calls `step` or `reset` on the
 source world.
 
+## Play and record drone human demos
+
+Fly a single-drone waypoint episode and save exact `DroneReplay` human demos:
+
+```bash
+.venv/bin/python -m fabline drone-play \
+  --out datasets/drone-human-v0.1 --seed 7 --operator human
+```
+
+Controls:
+
+- arrow keys — normalized thrust in `[-1, 1]^2`
+- `S` — save the current replay and start the next seed
+- `R` — retry the current seed
+- `Esc` — quit without saving
+
+Each save writes `replays/<demo_id>.json` using the existing `DroneReplay`
+format (seed, per-step joint thrust actions, metadata including `world_config`,
+operator, steps, success, score, final state hash), plus a `manifest.json` and
+`dataset_card.md`. Saved replays can be played back with
+`fabline drone-render --replay <path>` and reproduce the recorded final state
+hash. Human recording currently supports one drone on the waypoint task.
+
 ## Play the control task
 
 ```bash
@@ -151,7 +174,11 @@ The scripted demos are a pipeline check, not a human-data claim. Use
 - `tests/unit/test_render.py` checks that rendering leaves the state hash
   unchanged and that screenshot mode writes a file.
 - `tests/unit/test_drone_render.py` checks drone read-only rendering, replay
-  hash preservation, config metadata round-trip, and screenshot mode.
+  hash preservation, config metadata round-trip, screenshot mode, and the
+  headless event-injected play/save flow.
+- `tests/unit/test_drone_human.py` checks config round-trip, human replay
+  recording/hash validation, dataset manifest/card writing, and rejection
+  rules.
 - `tests/unit/test_human_demos.py` checks demo round-trips, replay validation,
   and behavior cloning.
 - `tests/integration/test_cli_m4.py` runs the demo and human-BC commands.

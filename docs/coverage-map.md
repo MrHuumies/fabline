@@ -114,12 +114,13 @@ safety-margin sweep (0217), the four-drone canonical collision crossing task
 (0218), and the mixed/negative shared local BC/DAgger baseline (0219) are
 implemented. The draft first-benchmark scope `drone-v0.1` selects four tasks
 (gap-waypoint, random-search, noisy-partial-report, collision-swap) under
-RFC 0051/ADR 0098; a minimal read-only viewer/`DroneReplay` playback player is
-implemented (`drone-render`, ADR 0099); human play recording is pending; there
-is **no frozen benchmark or runner** yet. See
+RFC 0051/ADR 0098; a minimal read-only viewer/`DroneReplay` playback player
+(`drone-render`, ADR 0099) and single-drone human play recorder
+(`drone-play`, ADR 0100) are implemented; there is **no frozen benchmark or
+runner** yet. See
 [`worlds/drone.md`](worlds/drone.md), the
 [user-facing HTML overview](worlds/drone.html),
-RFC 0046/0047/0048/0049/0050/0051, ADR 0067–0098.
+RFC 0046/0047/0048/0049/0050/0051, ADR 0067–0100.
 
 | Axis | Target |
 |---|---|

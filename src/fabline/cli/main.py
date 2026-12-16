@@ -3578,6 +3578,30 @@ def cmd_drone_render(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_drone_play(args: argparse.Namespace) -> int:
+    try:
+        from fabline.render.drone_app import run_drone_play
+    except ImportError:
+        print(
+            "pygame is not installed; run "
+            "`.venv/bin/pip install -e '.[render]'` or `make render-install`.",
+            file=sys.stderr,
+        )
+        return 2
+
+    config = DroneConfig(
+        n_drones=1, max_steps=args.max_steps
+    )
+    run_drone_play(
+        config,
+        args.out,
+        seed=args.seed,
+        operator=args.operator,
+        notes=args.notes,
+    )
+    return 0
+
+
 def _control_setup(
     args: argparse.Namespace,
 ) -> tuple[FactoryConfig, ControlConfig]:
@@ -11454,6 +11478,21 @@ def build_parser() -> argparse.ArgumentParser:
     drone_render.add_argument("--ticks", type=int, default=200)
     drone_render.add_argument("--tps", type=float, default=20.0)
     drone_render.set_defaults(func=cmd_drone_render)
+
+    drone_play = subparsers.add_parser(
+        "drone-play",
+        help="fly a single drone and save human DroneReplay demos",
+    )
+    drone_play.add_argument(
+        "--out",
+        type=str,
+        default="datasets/drone-human-v0.1",
+    )
+    drone_play.add_argument("--seed", type=int, default=7)
+    drone_play.add_argument("--max-steps", type=int, default=1000)
+    drone_play.add_argument("--operator", type=str, default="human")
+    drone_play.add_argument("--notes", type=str, default="")
+    drone_play.set_defaults(func=cmd_drone_play)
 
     play = subparsers.add_parser("play", help="play the control task and save demos")
     play.add_argument("--config", type=str, default=None)

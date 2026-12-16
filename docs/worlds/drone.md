@@ -32,13 +32,14 @@
   safety-margin sweep (0217) + four-drone canonical collision crossing task
   (0218) + mixed/negative shared local BC/DAgger on four-drone crossing
   (0219) + draft first-benchmark scope `drone-v0.1` (RFC 0051/ADR 0098) +
-  minimal read-only viewer/replay player (ADR 0099); human recorder pending;
-  no frozen benchmark
+  minimal read-only viewer/replay player (ADR 0099) + human play recorder
+  (ADR 0100); no frozen benchmark
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md),
   [`0051-drone-benchmark-v0.1.md`](../rfcs/0051-drone-benchmark-v0.1.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md),
   [`0098-drone-benchmark-scope.md`](../decisions/0098-drone-benchmark-scope.md),
-  [`0099-drone-renderer.md`](../decisions/0099-drone-renderer.md)
+  [`0099-drone-renderer.md`](../decisions/0099-drone-renderer.md),
+  [`0100-drone-human-recorder.md`](../decisions/0100-drone-human-recorder.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
   [HTML overview](drone.html)
 
@@ -98,10 +99,12 @@ offline data. It is a parallel world, not a factory benchmark.
 A minimal read-only Pygame viewer and `DroneReplay` playback player are
 implemented (`fabline drone-render`, ADR 0099). The viewer reads
 `render_state()` and never mutates state; replay playback reconstructs its own
-`DroneWorld` from seed/config/actions. Human play recording remains pending and
-will write the same format. Task layouts are task-layer content; 0168 stores its
-layout in replay metadata. The replay format is the contract for human
-demonstrations.
+`DroneWorld` from seed/config/actions. `fabline drone-play` records
+single-drone arrow-key waypoint human replays as `DroneReplay` JSON plus
+`manifest.json` and `dataset_card.md` (ADR 0100), validating the final state
+hash and storing `world_config` in metadata. Task layouts are task-layer
+content; 0168 stores its layout in replay metadata. The replay format is the
+contract for human demonstrations.
 
 ## First task — global waypoint (0165)
 
@@ -446,6 +449,7 @@ explicit owner approval. No benchmark freeze is implied.
 .venv/bin/python -m fabline drone-collision-crossing-local-bc --out results/drone-collision-crossing-local-bc
 .venv/bin/python -m fabline drone-render --seed 7
 .venv/bin/python -m fabline drone-render --seed 7 --screenshot docs/drone-view.png --ticks 40
+.venv/bin/python -m fabline drone-play --out datasets/drone-human-v0.1 --seed 7
 ```
 
 ## Planned tasks
@@ -640,5 +644,6 @@ explicit owner approval. No benchmark freeze is implied.
 - **No frozen benchmark yet.** The draft `drone-v0.1` scope selects four tasks
   (RFC 0051/ADR 0098), but fresh seed ranges, budgets, runner, expected summary,
   and freeze audit are still pending.
-- Minimal read-only viewer/`DroneReplay` playback is implemented (ADR 0099);
-  human play recording is not implemented yet.
+- Minimal read-only viewer/`DroneReplay` playback and human play recording are
+  implemented (ADR 0099/ADR 0100); human play currently covers single-drone
+  waypoint only.

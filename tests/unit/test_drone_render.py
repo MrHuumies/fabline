@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import os
 
 import numpy as np
@@ -11,6 +12,7 @@ pygame = pytest.importorskip("pygame")
 from fabline.render.drone_app import (  # noqa: E402
     config_from_metadata,
     make_waypoint_replay,
+    run_drone_play,
     run_drone_replay_viewer,
     run_drone_viewer,
 )
@@ -90,3 +92,51 @@ def test_drone_replay_playback_screenshot(tmp_path) -> None:
     assert target.exists()
     assert target.stat().st_size > 0
     assert np.asarray(loaded.actions[0]).shape == (2, 2)
+
+
+def test_drone_play_records_and_saves_replay(
+    tmp_path, monkeypatch
+) -> None:
+    class Keys:
+        def __getitem__(self, key: int) -> bool:
+            return key == pygame.K_RIGHT
+
+    events = [
+        [],
+        [],
+        [pygame.event.Event(pygame.KEYDOWN, key=pygame.K_s)],
+        [pygame.event.Event(pygame.KEYDOWN, key=pygame.K_ESCAPE)],
+    ]
+
+    def fake_get() -> list:
+        return events.pop(0) if events else []
+
+    monkeypatch.setattr(pygame.event, "get", fake_get)
+    monkeypatch.setattr(
+        pygame.key, "get_pressed", lambda: Keys()
+    )
+    config = DroneConfig(n_drones=1, max_steps=100)
+    run_drone_play(
+        config,
+        tmp_path,
+        seed=7,
+        operator="tester",
+    )
+    stored = json.loads(
+        (tmp_path / "manifest.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert stored["replays"] == 1
+    assert stored["entries"][0]["operator"] == "tester"
+    assert stored["entries"][0]["actions"] == 2
+    replay = DroneReplay.from_json(
+        tmp_path / stored["entries"][0]["path"]
+    )
+    assert all(
+        step == ((1.0, 0.0),)
+        for step in replay.actions
+    )
+    assert replay.run(config).state_hash() == (
+        replay.metadata["state_hash"]
+    )

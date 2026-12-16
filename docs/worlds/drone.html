@@ -476,9 +476,9 @@
                 <td>Draft <code>drone-v0.1</code> (RFC 0051/ADR 0098): gap-waypoint, random-search, noisy-partial-report, collision-swap. Not frozen; runner/expected summary pending.</td>
               </tr>
               <tr>
-                <td><strong>Viewer / replay</strong></td>
-                <td>Can I watch or replay a drone episode?</td>
-                <td><span class="good">Minimal read-only viewer + DroneReplay playback implemented</span>; screenshot mode; human recorder pending (ADR 0099).</td>
+                <td><strong>Viewer / replay / human data</strong></td>
+                <td>Can I watch, replay, or record a drone episode?</td>
+                <td><span class="good">Minimal read-only viewer + DroneReplay playback + human play recorder implemented</span>; screenshot mode; single-drone waypoint human replays with manifest/card (ADR 0099/0100).</td>
               </tr>
             </tbody>
           </table>
@@ -686,10 +686,11 @@
               random-search, noisy-partial-report, collision-swap) under
               RFC 0051/ADR 0098; it is not frozen yet. A minimal read-only
               Pygame viewer and DroneReplay playback player are implemented
-              (<code>drone-render</code>, ADR 0099); human recording is pending.
-              Probability-calibrated policies, history-based reporters,
-              phase-aware observation, assignment, recovery, and formation
-              physics remain open.
+              (<code>drone-render</code>, ADR 0099), and <code>drone-play</code>
+              records single-drone human waypoint replays with manifest/card
+              (ADR 0100). Probability-calibrated policies, history-based
+              reporters, phase-aware observation, assignment, recovery, and
+              formation physics remain open.
             </p>
           </div>
         </div>

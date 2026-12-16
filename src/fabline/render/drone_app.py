@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import os
-from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
@@ -12,6 +11,10 @@ import numpy as np
 import pygame
 
 from fabline.harness.drone_waypoint import PDPolicy
+from fabline.record.drone_human import (
+    record_drone_human_replay,
+    write_drone_replay_dataset,
+)
 from fabline.render.drone_view import DroneView
 from fabline.worlds.drone import (
     DroneConfig,
@@ -32,7 +35,7 @@ def _init_pygame(screenshot: str | None) -> None:
 def config_to_dict(config: DroneConfig) -> dict[str, Any]:
     """Serialize a DroneConfig for replay metadata."""
 
-    return dict(asdict(config))
+    return config.as_dict()
 
 
 def config_from_metadata(
@@ -44,15 +47,7 @@ def config_from_metadata(
     raw = metadata.get("world_config") or metadata.get("config")
     if not raw:
         return fallback or DroneConfig()
-    data = dict(raw)
-    if "wind" in data and isinstance(data["wind"], list):
-        data["wind"] = tuple(float(value) for value in data["wind"])
-    if "target_velocities" in data:
-        data["target_velocities"] = tuple(
-            (float(pair[0]), float(pair[1]))
-            for pair in data["target_velocities"]
-        )
-    return DroneConfig(**data)
+    return DroneConfig.from_dict(dict(raw))
 
 
 def make_waypoint_replay(
@@ -85,7 +80,7 @@ def make_waypoint_replay(
             "task": DRONE_WAYPOINT_TASK_ID,
             "source": "scripted",
             "policy": "pd",
-            "world_config": config_to_dict(config),
+            "world_config": config.as_dict(),
         },
     )
     return replay, world.state_hash()
@@ -282,3 +277,128 @@ def run_drone_viewer(
         screenshot_ticks=screenshot_ticks,
         title="FABLINE — drone waypoint",
     )
+
+
+def run_drone_play(
+    config: DroneConfig,
+    out_dir: str | Path,
+    *,
+    seed: int = 0,
+    operator: str = "human",
+    notes: str = "",
+) -> None:
+    """Fly a single drone with arrow keys and save DroneReplay demos."""
+
+    if config.n_drones != 1:
+        raise ValueError(
+            "human play currently supports exactly one drone"
+        )
+    _init_pygame(None)
+    world = DroneWorld(config)
+    world.reset(seed)
+    view = DroneView(config.width, config.height)
+    screen = pygame.display.set_mode((view.width, view.height))
+    pygame.display.set_caption("FABLINE — drone play")
+    clock = pygame.time.Clock()
+    actions: list[tuple[tuple[float, float], ...]] = []
+    current_seed = seed
+    message = (
+        "Arrows thrust · S save + next · R retry · Esc quit"
+    )
+    running = True
+
+    while running:
+        clock.tick(30)
+        skip_step = False
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+            elif event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_ESCAPE:
+                    running = False
+                elif event.key == pygame.K_r:
+                    world.reset(current_seed)
+                    actions.clear()
+                    message = "reset"
+                    skip_step = True
+                elif event.key == pygame.K_s:
+                    if not actions:
+                        message = "nothing to save yet"
+                    else:
+                        replay, _ = (
+                            record_drone_human_replay(
+                                current_seed,
+                                actions,
+                                config,
+                                operator=operator,
+                                notes=notes,
+                            )
+                        )
+                        manifest = (
+                            write_drone_replay_dataset(
+                                out_dir, replay
+                            )
+                        )
+                        message = (
+                            f"saved replay "
+                            f"{manifest['replays']}"
+                        )
+                        current_seed += 1
+                        world.reset(current_seed)
+                        actions.clear()
+                        message += (
+                            f" — new episode seed "
+                            f"{current_seed}"
+                        )
+                    skip_step = True
+
+        if not running:
+            break
+        state = world.state
+        assert state is not None
+        if not state.done and not skip_step:
+            keys = pygame.key.get_pressed()
+            ax = (
+                (1.0 if keys[pygame.K_RIGHT] else 0.0)
+                - (1.0 if keys[pygame.K_LEFT] else 0.0)
+            )
+            ay = (
+                (1.0 if keys[pygame.K_UP] else 0.0)
+                - (1.0 if keys[pygame.K_DOWN] else 0.0)
+            )
+            magnitude = float(np.hypot(ax, ay))
+            if magnitude > 1e-9:
+                ax /= magnitude
+                ay /= magnitude
+            action = np.asarray(
+                [[ax, ay]], dtype=np.float64
+            )
+            actions.append(
+                ((float(ax), float(ay)),)
+            )
+            world.step(action)
+            state = world.state
+            assert state is not None
+        info = {
+            "mode": "human",
+            "label": f"seed {current_seed}",
+            "policy": "manual",
+            "tick": state.tick,
+            "paused": False,
+            "position": (
+                len(actions),
+                config.max_steps,
+            ),
+            "message": message,
+            "controls": (
+                "Arrows thrust · S save + next",
+                "R retry · Esc quit",
+            ),
+        }
+        screen.blit(
+            view.render(world.render_state(), info),
+            (0, 0),
+        )
+        pygame.display.flip()
+
+    pygame.quit()
