@@ -9,11 +9,14 @@ identity, standard).
 [`drone-v0.1`](drone-v0.1/card.md) is the first **draft** drone benchmark:
 four tasks (gap-waypoint, random-search, noisy-partial-report, collision-swap),
 fresh episode-seed splits, compact feedforward baselines, runner
-`benchmark-drone-v01`, expected summary, and freeze review. The formal draft
-run passes 9 of 10 reference gates and all replay checks, but **H6 fails**
-(noisy-partial-report DAgger test 0.70 < 0.80). It is **not frozen**; freeze is
-blocked pending resolution and explicit owner approval. Drone scores never mix
-with the factory ladder.
+`benchmark-drone-v01`, expected summary, and freeze review. The initial draft
+run on retired test seeds `311000–311009` failed the old method-specific gate
+H6 (noisy feedforward DAgger 0.70 < 0.80); ADR 0102 replaces learned-baseline
+gates with task-validity/scripted/trivial reference gates and pins fresh test
+seeds `312000–312009`. Learned baselines remain reported reference results.
+The revised draft test block passes all nine task-validity gates and all four
+replay checks. It is **not frozen**; final owner approval is required. Drone
+scores never mix with the factory ladder.
 
 ## Rules
 

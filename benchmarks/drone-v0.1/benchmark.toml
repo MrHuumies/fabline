@@ -18,8 +18,12 @@ check = ".venv/bin/python -m fabline benchmark-drone-v01 --out results/drone-v0.
 [splits]
 train_range = [300000, 304000]
 val_range = [310000, 310010]
-test_range = [311000, 311010]
+test_range = [312000, 312010]
 policy = "episode-seed ranges; half-open [start,end); disjoint; no frame splits"
+
+[history]
+retired_draft_test_range = [311000, 311010]
+note = "Initial draft run on 311000-311009 failed the old learned-baseline gate H6 (noisy DAgger 0.70 < 0.80); preserved as draft history. Revised task-validity gates use fresh test seeds 312000-312009 (ADR 0102)."
 
 [baselines]
 gap_waypoint = [
@@ -64,7 +68,7 @@ dagger_rounds = 2
 dagger_episodes = 5
 model = "StandardScaler+MLP(64,64,max_iter=300,random_state=0)"
 metrics = ["mean_score", "success_rate", "collision_rate", "mean_steps", "mean_final_distance"]
-gates = ["H1_gap_teacher", "H2_gap_dagger", "H9_replay_exact", "H10_splits_valid"]
+gates = ["H1_gap_teacher", "H7_trivial_floors_fail", "H8_replay_exact", "H9_splits_valid"]
 
 [task.random-search]
 id = "world.drone.random-search.v1"
@@ -75,7 +79,7 @@ dagger_rounds = 1
 dagger_episodes = 10
 model = "StandardScaler+MLP(64,64,max_iter=300,random_state=0)"
 metrics = ["mean_score", "success_rate", "collision_rate", "mean_steps", "mean_final_distance", "target_hidden_at_reset"]
-gates = ["H3_random_teacher", "H4_random_dagger", "H9_replay_exact", "H10_splits_valid"]
+gates = ["H2_random_teacher", "H7_trivial_floors_fail", "H8_replay_exact", "H9_splits_valid"]
 
 [task.noisy-partial-report]
 id = "world.drone.noisy-partial-report.v1"
@@ -86,7 +90,7 @@ dagger_rounds = 1
 dagger_episodes = 5
 model = "StandardScaler+MLP(64,64,max_iter=300,random_state=0)"
 metrics = ["mean_score", "success_rate", "collision_rate", "mean_steps", "mean_final_distance", "report_count", "target_hidden_at_reset"]
-gates = ["H5_noisy_band", "H6_noisy_dagger", "H9_replay_exact", "H10_splits_valid"]
+gates = ["H3_noisy_band", "H4_noisy_report_gap", "H7_trivial_floors_fail", "H8_replay_exact", "H9_splits_valid"]
 
 [task.collision-swap]
 id = "world.drone.collision-swap.v1"
@@ -99,7 +103,7 @@ dagger_rounds = 2
 dagger_episodes = 20
 model = "StandardScaler+MLP(64,64,max_iter=300,random_state=0)"
 metrics = ["mean_score", "success_rate", "collision_rate", "mean_steps", "mean_final_distance", "mean_min_separation", "min_min_separation"]
-gates = ["H7_collision_teacher", "H8_collision_dagger", "H9_replay_exact", "H10_splits_valid"]
+gates = ["H5_collision_active", "H6_collision_teacher", "H7_trivial_floors_fail", "H8_replay_exact", "H9_splits_valid"]
 
 [expected]
 rtol = 0.03

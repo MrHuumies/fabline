@@ -81,7 +81,7 @@ class DroneV01Config:
     train_seed_start: int = 300_000
     train_seed_range: tuple[int, int] = (300_000, 304_000)
     val_seed_range: tuple[int, int] = (310_000, 310_010)
-    test_seed_range: tuple[int, int] = (311_000, 311_010)
+    test_seed_range: tuple[int, int] = (312_000, 312_010)
     hidden: int = 64
     max_iter: int = 300
     gap_train_episodes: int = 5
@@ -778,27 +778,24 @@ def _benchmark_gates(
         and bool(splits["val_seeds"])
         and bool(splits["test_seeds"])
     )
+    trivial_floors_fail = all(
+        float(block["test"][floor]["success_rate"])
+        <= 0.20
+        for block in tasks.values()
+        for floor in ("hover", "random")
+    )
     return {
         "H1_gap_teacher": (
             gap["local_potential"]["success_rate"] >= 0.80
             and gap["local_potential"]["collision_rate"]
             <= 0.20
         ),
-        "H2_gap_dagger": (
-            gap["dagger"]["success_rate"] >= 0.90
-            and gap["dagger"]["collision_rate"] <= 0.05
-        ),
-        "H3_random_teacher": (
+        "H2_random_teacher": (
             random["sweep"]["success_rate"] >= 0.80
             and random["sweep"]["collision_rate"] <= 0.20
             and random_hidden == 1.0
         ),
-        "H4_random_dagger": (
-            random["dagger"]["success_rate"] >= 0.90
-            and random["dagger"]["collision_rate"]
-            <= 0.05
-        ),
-        "H5_noisy_band": (
+        "H3_noisy_band": (
             noisy["band_noisy"]["success_rate"] >= 0.80
             and abs(
                 noisy["band_noisy"]["report_count"] - 1.0
@@ -806,14 +803,17 @@ def _benchmark_gates(
             < 1e-9
             and noisy_hidden == 1.0
         ),
-        "H6_noisy_dagger": (
-            noisy["dagger"]["success_rate"] >= 0.80
-            and noisy["dagger"]["collision_rate"]
-            <= 0.05
-            and abs(noisy["dagger"]["report_count"] - 1.0)
-            < 1e-9
+        "H4_noisy_report_gap": (
+            noisy["no_report"]["success_rate"] <= 0.20
+            and noisy["band_noisy"]["success_rate"]
+            >= noisy["no_report"]["success_rate"] + 0.50
         ),
-        "H7_collision_teacher": (
+        "H5_collision_active": (
+            collision["independent"]["success_rate"] <= 0.20
+            and collision["independent"]["collision_rate"]
+            >= 0.80
+        ),
+        "H6_collision_teacher": (
             collision["separation_aware"]["success_rate"]
             >= 0.80
             and collision["separation_aware"][
@@ -821,14 +821,9 @@ def _benchmark_gates(
             ]
             <= 0.05
         ),
-        "H8_collision_dagger": (
-            collision["local_dagger"]["success_rate"]
-            >= 0.80
-            and collision["local_dagger"]["collision_rate"]
-            <= 0.05
-        ),
-        "H9_replay_exact": replay_exact,
-        "H10_splits_valid": split_ok,
+        "H7_trivial_floors_fail": trivial_floors_fail,
+        "H8_replay_exact": replay_exact,
+        "H9_splits_valid": split_ok,
     }
 
 

@@ -115,15 +115,18 @@ safety-margin sweep (0217), the four-drone canonical collision crossing task
 implemented. The first-benchmark scope `drone-v0.1` selects four tasks
 (gap-waypoint, random-search, noisy-partial-report, collision-swap) under
 RFC 0051/ADR 0098 and is packaged as a draft with runner/splits/expected
-summary/freeze review (ADR 0101). The formal draft run passes 9/10 gates and all replay
-checks, but **H6 fails** (noisy-partial-report DAgger test 0.70 < 0.80;
-validation 1.00); it is **not frozen** and freeze is blocked. A minimal
-read-only viewer/`DroneReplay` playback player (`drone-render`, ADR 0099) and
-single-drone human play recorder (`drone-play`, ADR 0100) are implemented;
-there is **no frozen drone benchmark** yet. See
-[`worlds/drone.md`](worlds/drone.md), the
+summary/freeze review (ADR 0101). The initial draft run on retired test seeds
+`311000–311009` failed the old learned-baseline gate H6 (noisy feedforward
+DAgger 0.70 < 0.80; validation 1.00); ADR 0102 replaces learned-baseline gates
+with task-validity/scripted/trivial reference gates and pins fresh test seeds
+`312000–312009`, reporting learned baselines as reference evidence. The
+revised draft test block passes all nine task-validity gates and all four
+replay checks; it is **not frozen** pending owner approval. A minimal read-only viewer/`DroneReplay` playback
+player (`drone-render`, ADR 0099) and single-drone human play recorder
+(`drone-play`, ADR 0100) are implemented; there is **no frozen drone
+benchmark** yet. See [`worlds/drone.md`](worlds/drone.md), the
 [user-facing HTML overview](worlds/drone.html),
-RFC 0046/0047/0048/0049/0050/0051, ADR 0067–0101.
+RFC 0046/0047/0048/0049/0050/0051, ADR 0067–0102.
 
 | Axis | Target |
 |---|---|

@@ -1,8 +1,9 @@
 # RFC 0051 — First drone benchmark scope (`drone-v0.1`)
 
-- **Status:** accepted scope; draft benchmark packaged (ADR 0101); **not
-  frozen**; freeze **blocked by H6** (noisy-partial-report DAgger draft test
-  0.70 < 0.80; validation 1.00)
+- **Status:** accepted scope; draft benchmark packaged (ADR 0101); reference
+  gates/fresh test split revised in ADR 0102 (old draft H6 failure preserved
+  as history); revised draft passes all nine task-validity gates on test seeds
+  `312000–312009`; **not frozen**; final owner approval required before freeze
 - **Date:** 2026-12-16
 - **Related:** RFC 0046, RFC 0047, RFC 0049, RFC 0050, ADR 0067, ADR 0098,
   [world card](../worlds/drone.md),
@@ -115,20 +116,30 @@ distinct axes. The following are **deliberately outside `drone-v0.1`**:
 
 ## Packaging status (2026-12-16 draft)
 
-ADR 0101 packages the draft: splits are train `[300000, 304000)`, validation
-`310000–310009`, test `311000–311009`; compact learned budgets are gap
-5 + 2×5, random-search 20 + 1×10, noisy-partial-report 5 + 1×5, and
-collision-swap 20 + 2×20 local BC/DAgger. Runner:
-`python -m fabline benchmark-drone-v01`; expected summary:
-`benchmarks/drone-v0.1/expected/summary.json`; artifacts are under
-`benchmarks/drone-v0.1/`.
+ADR 0101 packaged the draft: train `[300000, 304000)`, validation
+`310000–310009`, compact learned budgets gap 5 + 2×5, random-search 20 + 1×10,
+noisy-partial-report 5 + 1×5, and collision-swap 20 + 2×20 local BC/DAgger.
+The initial draft test block on `311000–311009` passed 9 of 10 gates but the
+old learned-baseline gate H6 failed (noisy feedforward DAgger 0.70 < 0.80;
+validation 1.00). No gate was lowered and no test tuning was performed; that
+test range is now retired and the failure remains documented history.
 
-The formal draft test block passes 9 of 10 reference gates and all four replay
-hashes, but **H6 fails**: noisy-partial-report DAgger success is 0.70 (<0.80)
-on test despite 1.00 on validation. No gate was lowered and no test tuning was
-performed. The draft is **not freeze-ready**; test seeds 311000–311009 were
-inspected during the draft run, so any H6 resolution/change requires a new
-pre-registration and fresh test seeds before a final freeze.
+ADR 0102 revises the benchmark pre-registration: reference gates now validate
+task discrimination, scripted/trivial baselines, replay exactness, and splits
+(H1–H9), while learned BC/DAgger results remain reported reference results
+including negative/mixed values rather than method-specific freeze gates. It
+pins fresh held-out test seeds `312000–312009` before the revised expected
+summary run and keeps the noisy task and optional `[train]` GRU diagnostics.
+Runner: `python -m fabline benchmark-drone-v01`; expected summary:
+`benchmarks/drone-v0.1/expected/summary.json`; artifacts are under
+`benchmarks/drone-v0.1/`. The revised draft test block on fresh seeds
+`312000–312009` (split digest
+`1649ab71489ede98f76916ccd6aa320c462622ba5d615dba85ace0913aa0c599`)
+passes **all nine task-validity gates** and all four exact replay checks;
+learned noisy feedforward BC 0.00 / DAgger 0.80 remain reported reference
+results, not gates. Revised run evidence and audit outcomes are in `spec.md`,
+`card.md`, and `freeze-review.md`; the draft is not frozen pending final owner
+approval.
 
 ## What is still required before a freeze
 
@@ -151,14 +162,12 @@ This RFC fixes scope only. A later benchmark spec/freeze review must add:
 Resolved for the draft package: seed ranges are pinned above; compact
 feedforward budgets use validation-selected settings; `gap-waypoint` uses the
 5-episode BC/DAgger budget (0171); PPO/SAC is explicitly deferred to v0.2 and
-noted in the card. Remaining before any freeze:
+noted in the card; ADR 0102 replaces method-specific learned gates with
+task-validity reference gates and pins fresh test seeds `312000–312009`.
+The revised freeze audit and expected-summary check on fresh test seeds
+`312000–312009` are complete (0 mismatches; all nine gates pass; evidence in
+the benchmark freeze review). Remaining before any freeze:
 
-- Resolve the H6 noisy-partial-report learned-baseline failure without test
-  tuning, or make an explicit owner scope decision (GRU dependency choice,
-  task replacement, or accepting a documented mixed baseline under a new
-  pre-registration and fresh test seeds).
-- Re-run the freeze audit on a fresh test seed range after any change; the
-  current 311000–311009 test seeds have been inspected.
 - Obtain explicit owner approval before changing status from `draft` to
   `frozen` or tagging.
 

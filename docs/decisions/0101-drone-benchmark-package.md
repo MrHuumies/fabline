@@ -1,10 +1,10 @@
 # ADR 0101 — Package draft `drone-v0.1` benchmark runner and freeze review
 
-- **Status:** accepted; draft benchmark package implemented; **not frozen**;
-  freeze **blocked by H6** (noisy-partial-report DAgger 0.70 < 0.80 on draft
-  test seeds)
+- **Status:** accepted; initial draft benchmark package implemented; gate
+  design and test split revised in ADR 0102; old draft run on 311000–311009
+  remains historical evidence (H6 failed); **not frozen**
 - **Date:** 2026-12-16
-- **Related:** RFC 0051, ADR 0067, ADR 0098, ADR 0099, ADR 0100,
+- **Related:** RFC 0051, ADR 0067, ADR 0098, ADR 0099, ADR 0100, ADR 0102,
   [benchmark card](../../benchmarks/drone-v0.1/card.md),
   [freeze review](../../benchmarks/drone-v0.1/freeze-review.md),
   [world card](../worlds/drone.md)

@@ -473,7 +473,7 @@
               <tr>
                 <td><strong>First benchmark package</strong></td>
                 <td>What belongs in the first drone benchmark?</td>
-                <td>Draft <code>drone-v0.1</code> (RFC 0051/ADR 0098/0101): gap-waypoint, random-search, noisy-partial-report, collision-swap; runner + expected summary + freeze review. 9/10 gates pass; <span class="warn">H6 fails (noisy DAgger 0.70 &lt; 0.80)</span>; not frozen, freeze blocked.</td>
+                <td>Draft <code>drone-v0.1</code> (RFC 0051/ADR 0098/0101/0102): gap-waypoint, random-search, noisy-partial-report, collision-swap; runner + expected summary + freeze review. Initial draft failed old learned gate H6 on retired test seeds; ADR 0102 uses task-validity/scripted/trivial gates and fresh test seeds 312000–312009, reporting learned baselines as reference results. <span class="good">Revised draft passes all nine gates and replay checks</span>; not frozen pending owner approval.</td>
               </tr>
               <tr>
                 <td><strong>Viewer / replay / human data</strong></td>
@@ -685,17 +685,20 @@
               scope is drafted as <code>drone-v0.1</code> (gap-waypoint,
               random-search, noisy-partial-report, collision-swap) under
               RFC 0051/ADR 0098 and packaged as a draft with runner, expected
-              summary, and freeze review (ADR 0101). The formal draft run passes
-              9/10 gates and all replay checks, but <strong>H6 fails</strong>
-              (noisy-partial-report DAgger test 0.70 &lt; 0.80; validation 1.00);
-              it is <strong>not frozen</strong> and freeze is blocked without
-              test tuning. A minimal read-only Pygame viewer and DroneReplay
-              playback player are implemented (<code>drone-render</code>, ADR
-              0099), and <code>drone-play</code> records single-drone human
-              waypoint replays with manifest/card (ADR 0100). Probability-
-              calibrated policies, history-based reporters, phase-aware
-              observation, assignment, recovery, and formation physics remain
-              open.
+              summary, and freeze review (ADR 0101). The initial draft failed
+              the old method-specific gate H6 (noisy feedforward DAgger 0.70
+              &lt; 0.80) on retired test seeds; ADR 0102 replaces learned-
+              baseline gates with task-validity/scripted/trivial reference
+              gates and pins fresh test seeds 312000–312009, reporting learned
+              baselines as reference results. The revised draft test block
+              passes all nine task-validity gates and all four replay checks;
+              it is <strong>not frozen</strong> pending final owner approval.
+              A minimal read-only Pygame viewer and DroneReplay playback player
+              are implemented (<code>drone-render</code>, ADR 0099), and
+              <code>drone-play</code> records single-drone human waypoint
+              replays with manifest/card (ADR 0100). Probability-calibrated
+              policies, history-based reporters, phase-aware observation,
+              assignment, recovery, and formation physics remain open.
             </p>
           </div>
         </div>

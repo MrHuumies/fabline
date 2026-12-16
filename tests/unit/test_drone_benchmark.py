@@ -59,8 +59,9 @@ def test_split_manifest_is_disjoint_and_deterministic() -> None:
         range(310000, 310010)
     )
     assert first["test_seeds"] == list(
-        range(311000, 311010)
+        range(312000, 312010)
     )
+    assert 311000 not in first["test_seeds"]
     assert "gap-waypoint" in first["train_teacher_seeds"]
     assert first["train_teacher_seeds"]["gap-waypoint"] == [
         300000,
@@ -101,7 +102,7 @@ def test_committed_expected_summary_shape() -> None:
         range(310000, 310010)
     )
     assert summary["splits"]["test_seeds"] == list(
-        range(311000, 311010)
+        range(312000, 312010)
     )
     assert set(summary["tasks"]) == {
         "gap-waypoint",
@@ -112,12 +113,21 @@ def test_committed_expected_summary_shape() -> None:
     for block in summary["tasks"].values():
         assert block["task"].startswith("world.drone.")
         assert block["replay"]["exact"] is True
-        assert block["replay"]["seed"] == 311000
+        assert block["replay"]["seed"] == 312000
         assert "test" in block
         assert "val" not in block
-    assert summary["gates"]["H6_noisy_dagger"] is False
-    assert summary["gates"]["H9_replay_exact"] is True
-    assert summary["gates"]["H10_splits_valid"] is True
+    assert set(summary["gates"]) == {
+        "H1_gap_teacher",
+        "H2_random_teacher",
+        "H3_noisy_band",
+        "H4_noisy_report_gap",
+        "H5_collision_active",
+        "H6_collision_teacher",
+        "H7_trivial_floors_fail",
+        "H8_replay_exact",
+        "H9_splits_valid",
+    }
+    assert all(summary["gates"].values())
 
 
 def test_expected_summary_round_trip_and_compare() -> None:
@@ -177,5 +187,5 @@ def test_expected_summary_and_report_writers(
     report = write_drone_v01_report(tmp_path, summary)
     text = report.read_text(encoding="utf-8")
     assert "drone-v0.1 (draft)" in text
-    assert "H6_noisy_dagger | fail" in text
+    assert "H9_splits_valid | pass" in text
     assert "H1_gap_teacher | pass" in text

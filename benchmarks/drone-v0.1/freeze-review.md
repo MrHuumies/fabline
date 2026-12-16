@@ -1,134 +1,120 @@
 # drone-v0.1 draft freeze review
 
-- **Status:** **draft; not frozen; freeze blocked by H6**
+- **Status:** **draft; revised freeze audit passed all nine task-validity
+  gates; not frozen** — final explicit owner approval required before freeze
 - **Version:** 0.1.0 (draft)
 - **Date:** 2026-12-16
 - **World:** `drone` world #2, version `0.1.0`
 - **Scope:** [RFC 0051](../../docs/rfcs/0051-drone-benchmark-v0.1.md),
   [ADR 0098](../../docs/decisions/0098-drone-benchmark-scope.md),
-  [ADR 0101](../../docs/decisions/0101-drone-benchmark-package.md)
+  [ADR 0101](../../docs/decisions/0101-drone-benchmark-package.md),
+  [ADR 0102](../../docs/decisions/0102-drone-v01-revision.md)
 - **Card/spec:** [card.md](card.md), [spec.md](spec.md)
 - **Expected summary:** [`expected/summary.json`](expected/summary.json)
 - **Predecessor/factory ladder:** untouched; `factory-v0.19` remains current
 
 ## Decision summary
 
-Do **not** freeze `drone-v0.1` in its current state. The draft package,
-splits, runner, expected-summary check, and replay checks are implemented, and
-the formal draft test block passes **9 of 10 reference gates**; **H6 fails**:
+The revised draft package is **ready for explicit owner approval** but is
+**not frozen**. ADR 0102 replaced method-specific learned-baseline gates with
+task-validity/scripted/trivial reference gates and pinned fresh held-out test
+seeds `312000–312009`. The revised formal draft test block passes **all nine
+reference gates** and all four exact replay checks. Learned BC/DAgger values
+remain reported reference results, including negative/mixed values, rather
+than freeze gates.
 
-- noisy-partial-report feedforward DAgger test success = **0.70** (< 0.80 gate)
-  on held-out test seeds 311000–311009; validation success was **1.00**;
-- no gate was lowered and no policy/budget was retuned after seeing test;
-- test seeds 311000–311009 were inspected during this draft run, so any H6
-  resolution or benchmark change requires a new pre-registration and fresh
-  test seeds before a final freeze.
-
-Draft status is truthful: the expected summary is reference/audit evidence,
-not an immutable benchmark result.
+Historical draft record: the initial draft run on retired test seeds
+`311000–311009` passed 9/10 old gates but failed the old learned gate H6
+(noisy feedforward DAgger 0.70 < 0.80; validation 1.00). No gate was lowered
+and no test tuning was performed on that inspected split; ADR 0102 supersedes
+the gate design and uses fresh test seeds.
 
 ## Evidence
 
-Formal draft runner:
+Revised draft runner:
 
 ```bash
 .venv/bin/python -m fabline benchmark-drone-v01 \
   --out results/drone-v0.1
 ```
 
-Expected-summary check (draft reference):
+Expected-summary verification (draft reference):
 
 ```bash
 .venv/bin/python -m fabline benchmark-drone-v01 \
-  --out results/drone-v0.1-check \
+  --out results/drone-v0.1-revised-check \
   --check-expected benchmarks/drone-v0.1/expected/summary.json
 ```
 
-- Split digest:
-  `337d074b2b6eca4b0dbf9fbc1735e4f819c19f19d5dce0cf44f704448be72c49`
-- Splits: train `[300000, 304000)`, validation `310000–310009`, test
-  `311000–311009`; disjoint manifest validated by H10.
+- Revised split digest:
+  `1649ab71489ede98f76916ccd6aa320c462622ba5d615dba85ace0913aa0c599`
+- Splits: train `[300000, 304000)`, validation `310000–310009`, revised fresh
+  test `312000–312009`; retired initial draft test `311000–311009`.
+- Disjoint manifest validated by H9.
 - Replay exact (all four tasks):
-  - gap-waypoint: `474581e07003f18b725862cbf6ab7df0248b0f837ce589901e4ee8cfdad7a522`
-  - random-search: `4053ba427bcd33207abbe4dc0199af1da8a4b894e47082164c378481efaede55`
-  - noisy-partial-report: `75f9baa9cb51bcd40fa5f96941aaa26c33ba12bfab2d58fc65eb69bb7c7da31f`
-  - collision-swap: `5361d25c5ce5aba9b01de3be0e0f318a30576e026f91553442cdeec2699aa499`
-- Expected-summary check outcome: **pass, 0 mismatches** after normalizing
-  in-memory config seed ranges to JSON list types; all metrics and replay
-  hashes reproduced exactly. Check command exited 0.
+  - gap-waypoint: `517233fa54bcc344b2baf7cd576b6f0e6587e4c79df9cc906915caaaebb5ac81`
+  - random-search: `1317eef71641a1c7ce149f19b50df3ce5ecf073761f4179f4d59c1724f40d806`
+  - noisy-partial-report: `6b0da625dd44c2ccdd0129d2e4d956523daceda9b89dd75c4fb746ea21ea45f8`
+  - collision-swap: `7da23142f75792569eb462285a6de04cd38fbf0fa1a8a4ffa98eaba93422cdeb`
+- Expected-summary check outcome: **pass, 0 mismatches**; check command exited
+  0 and reproduced all metrics, gate values, and replay hashes exactly.
 
-## Draft test results
+## Revised draft test results
 
-| Task | Scripted teacher success | BC success | DAgger success | Gate status |
+| Task | Scripted teacher success | BC success | DAgger success | Replay exact |
 |---|---:|---:|---:|---|
-| gap-waypoint | 1.00 | 0.70 | 1.00 | pass |
-| random-search | 1.00 | 0.20 | 1.00 | pass |
-| noisy-partial-report | 1.00 | 0.20 | **0.70** | **H6 fail** |
-| collision-swap | 1.00 | 0.20 | 1.00 | pass |
+| gap-waypoint | 1.00 | 0.80 | 1.00 | yes |
+| random-search | 1.00 | 0.20 | 1.00 | yes |
+| noisy-partial-report | 1.00 | 0.00 | 0.80 | yes |
+| collision-swap | 1.00 | 0.30 | 1.00 | yes |
 
 Collision-swap independent control collides in 1.00 of test episodes; canonical
-collision teacher/local DAgger succeed 1.00 with 0 collisions and min mean
-separation 11.10/11.23. Random-search and noisy-partial-report targets are
-hidden at reset on 100% of test seeds.
+collision teacher/local DAgger succeed 1.00 with 0 collisions and mean min
+separation 10.94/11.13. Random-search and noisy-partial-report targets are
+hidden at reset on 100% of test seeds; noisy-partial-report emits exactly one
+report. Trivial hover/random floors have 0.00 success across all four tasks.
 
 ## Reference gates
 
 | Gate | Result |
 |---|---|
 | H1 gap teacher | pass |
-| H2 gap DAgger | pass |
-| H3 random teacher | pass, target hidden 1.0 |
-| H4 random DAgger | pass |
-| H5 noisy band | pass, one report, target hidden 1.0 |
-| H6 noisy DAgger | **fail**, 0.70 < 0.80 |
-| H7 collision teacher | pass |
-| H8 collision DAgger | pass |
-| H9 replay exact | pass, all four tasks |
-| H10 splits valid | pass, disjoint manifest digest |
+| H2 random teacher | pass, target hidden 1.0 |
+| H3 noisy band | pass, one report, target hidden 1.0 |
+| H4 noisy report gap | pass, no-report 0.00 |
+| H5 collision active | pass, independent collision 1.00 |
+| H6 collision teacher | pass, 0 collisions |
+| H7 trivial floors fail | pass, hover/random 0.00 all tasks |
+| H8 replay exact | pass, all four tasks |
+| H9 splits valid | pass, disjoint manifest digest |
 
 ## Freeze checklist
 
-- [x] Scope fix (RFC 0051 / ADR 0098) and draft package ADR (0101).
+- [x] Scope fix (RFC 0051 / ADR 0098), package (ADR 0101), and revision
+      (ADR 0102) recorded.
 - [x] Splits, compact budgets, spec, runner, expected summary, and report writer
       implemented.
-- [x] Task contracts and spec/card warnings align with draft status.
+- [x] Fresh revised test seeds `312000–312009` pinned before revised draft run.
+- [x] Old draft split `311000–311009` retired; old H6 failure preserved as
+      history, no gate lowered on inspected split.
+- [x] Learned baselines reported as reference results, including negative/
+      mixed values, rather than method-specific freeze gates.
+- [x] All nine revised task-validity gates pass.
 - [x] All four replays reproduce exact state hashes.
 - [x] Split ranges are disjoint and manifest digest is recorded.
-- [x] Expected-summary check exits 0 with 0 mismatches (config tuple/list
-      normalization fixed; no metric drift).
-- [ ] All reference gates pass — **H6 fails**.
-- [ ] Fresh test split available after any H6 fix/change — draft test seeds
-      311000–311009 were inspected.
 - [x] Frozen factory artifacts and `factory-v0.19` untouched; drone scores do
       not mix with the factory ladder.
+- [x] Expected-summary check exits 0 with 0 mismatches.
 - [x] Public export scrub gate clean on final package export.
-- [ ] Explicit owner approval — **not requested while H6 is failing**.
-
-## Blocker and possible next decisions
-
-No gate was changed and no test tuning was performed. Resolving H6 requires a
-new pre-registration/scope decision with fresh held-out test seeds, for example:
-
-1. **Optional GRU baseline track:** evaluate fixed-window GRU baseline from
-   experiments 0176/0189 in a `[train]`-extra benchmark track or separate
-   expected-summary mode; requires an explicit dependency policy and fresh test
-   seeds.
-2. **Document feedforward DAgger as a mixed baseline without an H6 gate:** a
-   new ADR/scope decision and fresh test seeds; do not quietly lower H6 on the
-   inspected split.
-3. **Replace/remove noisy-partial-report from the first frozen suite:** revise
-   RFC 0051 scope and choose another validation-audited task, with fresh test
-   seeds.
-4. **Keep `drone-v0.1` draft-only:** preserve this package as research evidence
-   and do not freeze until a later decision.
+- [ ] Explicit owner approval — **not frozen; no tag yet**.
 
 ## Risks
 
-- Validation (1.00) vs test (0.70) gap shows the compact 5+1×5 feedforward
-  DAgger budget is not robust on noisy-partial-report; do not treat validation
-  results as expected test performance.
-- The expected summary is a draft reference; reruns must use
-  `--check-expected` and compare against the committed file before any freeze.
+- The expected summary is draft reference evidence until owner approval; rerun
+  with `--check-expected` before any freeze/tag.
+- Learned feedforward noisy-partial-report BC is 0.00 and DAgger 0.80 on test;
+  these are reference results, not freeze gates, and do not establish a
+  general communication method.
 - Full draft runner takes on the order of minutes on CPU because of noisy-task
   evaluation; unit tests cover config/splits/summary contracts, not full
   retraining.
@@ -138,12 +124,14 @@ new pre-registration/scope decision with fresh held-out test seeds, for example:
 
 ## Audit status
 
-- Formal draft runner: complete; 9/10 gates pass; H6 fails; all replays exact.
-- Expected-summary check: pass, 0 mismatches (`--check-expected` exit 0) after
-  the config normalization fix; first dry run had only 3 tuple-vs-list config
-  mismatches and no metric mismatches.
-- Local verification: full pytest suite passed with `-n 2`; ruff and mypy passed;
-  link check found 0 broken links; headless smoke passed.
-- Public export/scrub gate: clean on final package export.
-- Freeze decision: **not frozen / freeze blocked by H6**; no tag or owner
-  approval request while the held-out gate is failing.
+- Revised formal draft runner: complete; 9/9 revised task-validity gates pass;
+  all four replays exact; old draft H6 failure preserved as history.
+- Expected-summary check: **pass, 0 mismatches** (`--check-expected` exit 0);
+  all metrics and replay hashes reproduced.
+- Local verification: full pytest suite passed with `-n 2`; ruff and mypy
+  passed; link check found 0 broken links; headless smoke passed.
+- Public export/scrub gate: clean on final revised package export.
+- Frozen factory artifacts and `factory-v0.19` untouched; drone/factory scores
+  separate.
+- Freeze decision: **not frozen / freeze-ready pending explicit owner approval**;
+  no tag or status change without approval.

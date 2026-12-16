@@ -32,16 +32,18 @@
   safety-margin sweep (0217) + four-drone canonical collision crossing task
   (0218) + mixed/negative shared local BC/DAgger on four-drone crossing
   (0219) + draft first-benchmark scope `drone-v0.1` (RFC 0051/ADR 0098) +
-  draft benchmark package/runner/expected summary (ADR 0101; H6 fails, freeze
-  blocked) + minimal read-only viewer/replay player (ADR 0099) + human play
-  recorder (ADR 0100); no frozen benchmark
+  draft benchmark package/runner/expected summary (ADR 0101; revised
+  task-validity gates and fresh test seeds, ADR 0102) + minimal read-only
+  viewer/replay player (ADR 0099) + human play recorder (ADR 0100); no frozen
+  benchmark
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md),
   [`0051-drone-benchmark-v0.1.md`](../rfcs/0051-drone-benchmark-v0.1.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md),
   [`0098-drone-benchmark-scope.md`](../decisions/0098-drone-benchmark-scope.md),
   [`0099-drone-renderer.md`](../decisions/0099-drone-renderer.md),
   [`0100-drone-human-recorder.md`](../decisions/0100-drone-human-recorder.md),
-  [`0101-drone-benchmark-package.md`](../decisions/0101-drone-benchmark-package.md)
+  [`0101-drone-benchmark-package.md`](../decisions/0101-drone-benchmark-package.md),
+  [`0102-drone-v01-revision.md`](../decisions/0102-drone-v01-revision.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
   [HTML overview](drone.html)
 
@@ -365,7 +367,7 @@ final distance 1.1521 without colliding). H3 (BC collisions), H4 (DAgger
 success 0.75 < 0.80), and H7 (score < 0.85×teacher) fail; 8 of 11 gates pass.
 Replay exact; no gates lowered; no retuning; no benchmark freeze.
 
-## First benchmark package — `drone-v0.1` draft (RFC 0051 / ADR 0098 / ADR 0101)
+## First benchmark package — `drone-v0.1` draft (RFC 0051 / ADR 0098 / ADR 0101 / ADR 0102)
 
 The first drone benchmark is **packaged as a draft but not frozen**. `drone-v0.1`
 selects four existing task contracts spanning the cleanest current axes:
@@ -378,23 +380,29 @@ selects four existing task contracts spanning the cleanest current axes:
 4. `world.drone.collision-swap.v1` — multi-agent / canonical collision.
 
 Splits are disjoint episode-seed ranges: train `[300000, 304000)`, validation
-`310000–310009`, test `311000–311009`. Compact feedforward MLP budgets were
-selected on validation; standard baselines are trivial hover/random,
-task-specific scripted controllers, and BC/DAgger (fixed-window GRU diagnostics
-remain optional `[train]` experiments). The draft runner is
-`python -m fabline benchmark-drone-v01 --out results/drone-v0.1`; artifacts
-live in `benchmarks/drone-v0.1/` (`benchmark.toml`, `spec.md`, `card.md`,
-`freeze-review.md`, `expected/summary.json`).
+`310000–310009`, and revised fresh test seeds `312000–312009`. Compact
+feedforward MLP budgets were selected on validation; standard baselines are
+trivial hover/random, task-specific scripted controllers, and BC/DAgger
+(fixed-window GRU diagnostics remain optional `[train]` experiments). The draft
+runner is `python -m fabline benchmark-drone-v01 --out results/drone-v0.1`;
+artifacts live in `benchmarks/drone-v0.1/` (`benchmark.toml`, `spec.md`,
+`card.md`, `freeze-review.md`, `expected/summary.json`).
 
-The formal draft test block passes **9 of 10 reference gates** and all four
-replay checks, but **H6 fails**: noisy-partial-report DAgger test success is
-0.70 (<0.80; validation was 1.00). No gate was lowered and no test tuning was
-performed, so **freeze is blocked**; test seeds 311000–311009 were inspected
-and any H6 resolution/change requires a new pre-registration and fresh test
-seeds plus explicit owner approval. The scope excludes the four-drone collision
-crossing (0218/0219), delay/bouncing/cost-aware precision suites,
-geometry/range/wind sweeps, blocked/local scaffolds, and
-multi-target/assignment/formation/3D scope.
+The retired initial draft test block on `311000–311009` failed the old
+method-specific learned gate H6 (noisy feedforward DAgger 0.70 < 0.80;
+validation 1.00); no gate was lowered and no test tuning was performed. ADR
+0102 replaces learned-baseline freeze gates with uniform task-validity/
+scripted/trivial reference gates H1–H9, keeps learned BC/DAgger results as
+reported reference evidence (including negative/mixed), and pins fresh test
+seeds `312000–312009` (split digest
+`1649ab71489ede98f76916ccd6aa320c462622ba5d615dba85ace0913aa0c599`). The
+revised draft test block passes **all nine task-validity gates** and all four
+exact replay checks; learned noisy BC 0.00 / DAgger 0.80 are reference results,
+not gates. Revised audit evidence is in `benchmarks/drone-v0.1/card.md` and
+`freeze-review.md`; the benchmark is not frozen pending final owner approval.
+The scope excludes the four-drone collision crossing (0218/0219),
+delay/bouncing/cost-aware precision suites, geometry/range/wind sweeps,
+blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
 
 ## CLI
 
@@ -652,10 +660,13 @@ multi-target/assignment/formation/3D scope.
   7.8423 vs teacher 0.95 / 9.8477; local BC 0.15 success / 0.15 collisions;
   H3/H4/H7 fail; do not retune at this budget.
 - **No frozen benchmark yet.** Draft `drone-v0.1` is packaged with runner,
-  splits, expected summary, and freeze review (ADR 0101), but **freeze is
-  blocked by H6** (noisy-partial-report DAgger test 0.70 < 0.80; validation
-  1.00). No gate lowered/tuned; test seeds 311000–311009 were inspected and any
-  change requires fresh test seeds and owner approval.
+  splits, expected summary, and freeze review (ADR 0101). The initial draft
+  failed old method-specific gate H6 on retired test seeds `311000–311009`
+  (noisy feedforward DAgger 0.70 < 0.80; validation 1.00); ADR 0102 replaces
+  learned-baseline gates with task-validity/scripted/trivial gates and uses
+  fresh test seeds `312000–312009`, reporting learned baselines as reference
+  evidence. The revised test block passes all nine task-validity gates and all
+  replay checks; still draft pending final owner approval.
 - Minimal read-only viewer/`DroneReplay` playback and human play recording are
   implemented (ADR 0099/ADR 0100); human play currently covers single-drone
   waypoint only.
