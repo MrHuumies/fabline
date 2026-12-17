@@ -71,8 +71,8 @@ after explicit owner approval. The later four-drone corridor-swap task audit
 geometry-shift robustness audit (0222, ADR 0106), geometry-coverage DAgger
 audit (0223, ADR 0107), formation-convoy corridor task audit (0224, ADR 0108),
 shared local-view formation-convoy BC/DAgger baseline (0225, ADR 0109), and
-formation-convoy geometry robustness audit (0226, ADR 0110) do not change the
-frozen benchmark. A minimal read-only viewer/replay player and
+formation-convoy geometry robustness audit (0226, ADR 0110), and travel-span
+coverage DAgger audit (0227, ADR 0111) do not change the frozen benchmark. A minimal read-only viewer/replay player and
 human play recorder are added later in ADR 0099/ADR 0100; they are not part of
 this ADR.
 

@@ -397,6 +397,11 @@ from fabline.harness.drone_formation_convoy import (
     run_drone_formation_convoy,
     write_drone_formation_convoy_report,
 )
+from fabline.harness.drone_formation_convoy_coverage import (
+    DroneFormationConvoyCoverageConfig,
+    run_drone_formation_convoy_coverage,
+    write_drone_formation_convoy_coverage_report,
+)
 from fabline.harness.drone_formation_convoy_local_bc import (
     DroneFormationConvoyLocalBCConfig,
     run_drone_formation_convoy_local_bc,
@@ -3674,6 +3679,64 @@ def cmd_drone_formation_convoy_robustness(
                         ]["violation_rate"],
                         "dagger_min_sep": item["results"][
                             "local_dagger"
+                        ]["min_min_separation"],
+                    }
+                    for item in report["variants"]
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_formation_convoy_coverage(
+    args: argparse.Namespace,
+) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    cfg = DroneFormationConvoyCoverageConfig(
+        eval_seeds=seeds,
+        control_episodes=args.control_episodes,
+        coverage_episodes=args.coverage_episodes,
+        train_seed_start=args.train_seed_start,
+        dagger_rounds=args.dagger_rounds,
+        hidden=args.hidden,
+        max_iter=args.max_iter,
+        sensor_range=args.sensor_range,
+    )
+    report = run_drone_formation_convoy_coverage(cfg)
+    path = write_drone_formation_convoy_coverage_report(
+        args.out, report
+    )
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "rows": report["rows"],
+                "summary": report["summary"],
+                "variants": {
+                    item["name"]: {
+                        "split": item["split"],
+                        "control_dagger": item["results"][
+                            "control_dagger"
+                        ]["success_rate"],
+                        "coverage_bc": item["results"][
+                            "coverage_bc"
+                        ]["success_rate"],
+                        "coverage_dagger": item["results"][
+                            "coverage_dagger"
+                        ]["success_rate"],
+                        "coverage_collisions": item["results"][
+                            "coverage_dagger"
+                        ]["collision_rate"],
+                        "coverage_violations": item["results"][
+                            "coverage_dagger"
+                        ]["violation_rate"],
+                        "coverage_min_sep": item["results"][
+                            "coverage_dagger"
                         ]["min_min_separation"],
                     }
                     for item in report["variants"]
@@ -11955,6 +12018,52 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_formation_convoy_robustness.set_defaults(
         func=cmd_drone_formation_convoy_robustness
+    )
+
+    drone_formation_convoy_coverage = subparsers.add_parser(
+        "drone-formation-convoy-coverage",
+        help=(
+            "run travel-span coverage DAgger for the "
+            "formation convoy local policy"
+        ),
+    )
+    drone_formation_convoy_coverage.add_argument(
+        "--out",
+        type=str,
+        default=(
+            "results/drone-formation-convoy-coverage"
+        ),
+    )
+    drone_formation_convoy_coverage.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(
+            str(seed) for seed in range(400150, 400170)
+        ),
+    )
+    drone_formation_convoy_coverage.add_argument(
+        "--control-episodes", type=int, default=20
+    )
+    drone_formation_convoy_coverage.add_argument(
+        "--coverage-episodes", type=int, default=48
+    )
+    drone_formation_convoy_coverage.add_argument(
+        "--train-seed-start", type=int, default=31_000
+    )
+    drone_formation_convoy_coverage.add_argument(
+        "--dagger-rounds", type=int, default=2
+    )
+    drone_formation_convoy_coverage.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_formation_convoy_coverage.add_argument(
+        "--max-iter", type=int, default=300
+    )
+    drone_formation_convoy_coverage.add_argument(
+        "--sensor-range", type=float, default=60.0
+    )
+    drone_formation_convoy_coverage.set_defaults(
+        func=cmd_drone_formation_convoy_coverage
     )
 
     drone_collision_crossing_local_bc = subparsers.add_parser(

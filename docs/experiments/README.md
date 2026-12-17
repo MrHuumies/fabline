@@ -415,5 +415,7 @@ The current frozen benchmark is documented separately in
 
 - [0226 — Geometry-shift robustness of formation-convoy local policy](0226-drone-formation-convoy-robustness/summary.md) — **mixed**: lane/formation-radius shifts 0.90–1.00 success / 0 collisions / 0 violations; travel shifts keep zero collisions/min sep ≥5.60 but break formation constraint (wide_travel task 0.50, far_travel 0.00; peak 12.53/16.16); H6 fails (9/10 gates); no freeze.
 
+- [0227 — Travel-span coverage DAgger for formation-convoy policy](0227-drone-formation-convoy-coverage/summary.md) — positive: coverage DAgger 1.00 task/world / 0 collisions / 0 violations / min sep ≥7.82 on all four training travel variants + three held-out travel shapes; control travel mean 0.4833, coverage BC 0.00; all 10 gates pass; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

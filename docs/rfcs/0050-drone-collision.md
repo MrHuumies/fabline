@@ -15,8 +15,10 @@
   (17-feature local DAgger 1.00 task/world/0 collisions/0 violations; BC fails;
   phase ablation no benefit); 0226 formation geometry robustness mixed (lane
   and formation-radius shifts transfer, travel shifts break formation
-  constraint with zero collisions; H6 fails); frozen `drone-v0.1` untouched;
-  no benchmark freeze
+  constraint with zero collisions; H6 fails); 0227 travel-span coverage DAgger
+  positive (coverage 1.00/0 collisions/0 violations all training + held-out
+  travel shapes; control travel mean 0.4833; BC 0.00); frozen `drone-v0.1`
+  untouched; no benchmark freeze
 - **Date:** 2026-12-16
 - **Related:** RFC 0046, RFC 0049, ADR 0067, ADR 0094,
   [world card](../worlds/drone.md),
@@ -118,6 +120,12 @@ frozen factory benchmarks are untouched.
   zero collisions, formation violations 1.00, peak 16.16); safety preserved
   everywhere (min sep ≥5.60) but H6 constraints preserved fails (9/10 gates);
   mixed; no benchmark freeze.
+- 0227 travel-span coverage DAgger: control default-only vs coverage over four
+  travel spans (default 24/76, short 30/70, wide 18/82, far 14/86) with three
+  held-out travel shapes (span58 21/79, offset64 20/84, very_far 10/90);
+  coverage DAgger 1.00 task/world / 0 collisions / 0 violations / min sep ≥7.82
+  / peak formation radius ≤9.30 on all seven variants, control travel mean
+  0.4833, coverage BC mean 0.00; all 10 gates pass; no benchmark freeze.
 
 ## Kill or rescope if
 

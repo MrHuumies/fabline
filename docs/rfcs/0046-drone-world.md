@@ -162,6 +162,11 @@ factory content.
   ≥5.60) but break the formation-radius constraint (`wide_travel` task 0.50,
   `far_travel` 0.00, peaks 12.53/16.16); H6 fails (9/10 gates); frozen
   `drone-v0.1` untouched.
+- Travel-span coverage: coverage DAgger (0227, ADR 0111) over four travel
+  variants reaches 1.00 task/world success / 0 collisions / 0 violations / min
+  sep ≥7.82 on all training variants and three held-out travel shapes
+  (including extrapolated very-far); control travel mean 0.4833, coverage BC
+  0.00; all 10 gates pass; frozen `drone-v0.1` untouched.
 - No benchmark freeze.
 
 Kill or rescope if:

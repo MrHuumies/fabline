@@ -199,7 +199,11 @@
 > formation-radius shifts stay 0.90–1.00 with zero collisions/violations, while
 > travel-span shifts keep collision safety (zero collisions, min sep ≥5.60) but
 > break the formation-radius constraint (wide_travel task 0.50, far_travel 0.00;
-> peaks 12.53/16.16), so H6 fails (9/10 gates pass).
+> peaks 12.53/16.16), so H6 fails (9/10 gates pass). Travel-span coverage DAgger
+> (0227, ADR 0111) is **positive**: coverage reaches 1.00 task/world success / 0
+> collisions / 0 violations / min sep ≥7.82 on all four training travel
+> variants and three held-out travel shapes (span58, offset64, very-far); control
+> travel mean 0.4833, coverage BC 0.00; all 10 gates pass.
 > There is no learned assignment. Probability-calibrated policies,
 > history-based reporters, phase-aware observation, or turning-point sweeps are
 > next before a benchmark. A proper actor-critic at a much larger budget remains a
