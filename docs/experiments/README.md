@@ -411,5 +411,7 @@ The current frozen benchmark is documented separately in
 
 - [0224 — Four-drone formation-convoy corridor task audit](0224-drone-formation-convoy/summary.md) — positive: formation teacher 1.00 task/world success / 0 collisions / 0 formation/corridor violations / min sep 9.43 / peak formation radius 8.85; independent collides 1.00/dies; generic separation-aware avoidance fails formation task (0.00 task, violations 1.00); hover/random fail; all 9 gates pass; no learned baseline; no freeze.
 
+- [0225 — Shared local-view BC/DAgger on formation-convoy corridor](0225-drone-formation-convoy-local-bc/summary.md) — positive learned baseline + negative feature ablation: 17-feature local DAgger 1.00 task/world / 0 collisions / 0 violations / min sep 9.06 / score 10.3714 matches teacher; local BC fails 0.05 success/0.40 collisions; 20-feature phase-aware ablation also 1.00 but no benefit (min sep 8.59); 12/12 gates pass; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

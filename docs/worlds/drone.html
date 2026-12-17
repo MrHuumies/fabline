@@ -478,7 +478,7 @@
               <tr>
                 <td><strong>Formation convoy corridor</strong></td>
                 <td>Can four drones maintain formation while traversing a corridor and swapping slots?</td>
-                <td><span class="good">Task audit positive</span>: formation teacher 1.00 task/world success / 0 collisions / 0 formation+corridor violations / min sep 9.43 / peak formation radius 8.85 (limit 11); independent collides 1.00/dies; generic separation-aware avoidance 0.00 task / 1.00 violations (world 0.25); hover/random fail; all 9 gates pass; no learned baseline (0224).</td>
+                <td><span class="good">Task audit + local DAgger</span>: formation teacher 1.00 task/world success / 0 collisions / 0 formation+corridor violations / min sep 9.43 / peak formation radius 8.85 (limit 11); independent collides 1.00/dies; generic separation-aware avoidance 0.00 task / 1.00 violations (world 0.25); hover/random fail (9/9 gates); shared 17-feature local DAgger 1.00 task/world / 0 collisions / 0 violations / min sep 9.06 / score 10.3714 matches teacher, local BC fails 0.05 success/0.40 collisions, 20-feature phase-aware ablation also 1.00 but no benefit (min sep 8.59) (12/12 gates, 0224/0225).</td>
               </tr>
               <tr>
                 <td><strong>Frozen benchmark</strong></td>
@@ -732,10 +732,16 @@
               min sep 9.43, and peak formation radius 8.85; independent PD
               collides 1.00 and dies, generic separation-aware avoidance fails
               the formation task (0.00 task, 1.00 violations, world 0.25), and
-              hover/random fail. All nine 0224 gates pass; no learned formation
-              baseline yet. Probability-calibrated policies, history-based
-              reporters, phase-aware observation, assignment, recovery, and
-              formation physics remain open.
+              hover/random fail. All nine 0224 gates pass. A shared 17-feature
+              local-view BC/DAgger baseline (0225) reaches teacher parity: 1.00
+              task/world success / 0 collisions / 0 formation+corridor
+              violations / min sep 9.06 / score 10.3714, while local BC fails
+              (0.05 success / 0.40 collisions); a 20-feature phase-aware
+              ablation also reaches 1.00 but adds no benefit (min sep 8.59,
+              471.3 vs 467.3 steps), so the extra features are not claimed as
+              a gain. All twelve 0225 gates pass. Probability-calibrated
+              policies, history-based reporters, phase-aware observation,
+              assignment, recovery, and formation physics remain open.
             </p>
           </div>
         </div>

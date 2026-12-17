@@ -397,6 +397,11 @@ from fabline.harness.drone_formation_convoy import (
     run_drone_formation_convoy,
     write_drone_formation_convoy_report,
 )
+from fabline.harness.drone_formation_convoy_local_bc import (
+    DroneFormationConvoyLocalBCConfig,
+    run_drone_formation_convoy_local_bc,
+    write_drone_formation_convoy_local_bc_report,
+)
 from fabline.harness.drone_gap import (
     DroneGapConfig,
     run_drone_gap,
@@ -3532,6 +3537,61 @@ def cmd_drone_formation_convoy(
                 "report": str(path),
                 "gates": report["gates"],
                 "positive": report["positive"],
+                "results": {
+                    name: {
+                        "task_success": row["success_rate"],
+                        "world_success": row["world_success_rate"],
+                        "collisions": row["collision_rate"],
+                        "violations": row["violation_rate"],
+                        "formation_violations": row[
+                            "formation_violation_rate"
+                        ],
+                        "corridor_violations": row[
+                            "corridor_violation_rate"
+                        ],
+                        "min_separation": row[
+                            "min_min_separation"
+                        ],
+                        "peak_formation_radius": row[
+                            "peak_formation_radius"
+                        ],
+                        "score": row["mean_score"],
+                    }
+                    for name, row in report["results"].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_formation_convoy_local_bc(
+    args: argparse.Namespace,
+) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    cfg = DroneFormationConvoyLocalBCConfig(
+        eval_seeds=seeds,
+        train_episodes=args.train_episodes,
+        train_seed_start=args.train_seed_start,
+        dagger_rounds=args.dagger_rounds,
+        dagger_episodes=args.dagger_episodes,
+        hidden=args.hidden,
+        max_iter=args.max_iter,
+        sensor_range=args.sensor_range,
+    )
+    report = run_drone_formation_convoy_local_bc(cfg)
+    path = write_drone_formation_convoy_local_bc_report(
+        args.out, report
+    )
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "rows": report["rows"],
                 "results": {
                     name: {
                         "task_success": row["success_rate"],
@@ -11733,6 +11793,52 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_formation_convoy.set_defaults(
         func=cmd_drone_formation_convoy
+    )
+
+    drone_formation_convoy_local_bc = subparsers.add_parser(
+        "drone-formation-convoy-local-bc",
+        help=(
+            "run shared local-view BC/DAgger on the "
+            "formation convoy corridor task"
+        ),
+    )
+    drone_formation_convoy_local_bc.add_argument(
+        "--out",
+        type=str,
+        default=(
+            "results/drone-formation-convoy-local-bc"
+        ),
+    )
+    drone_formation_convoy_local_bc.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(
+            str(seed) for seed in range(360150, 360170)
+        ),
+    )
+    drone_formation_convoy_local_bc.add_argument(
+        "--train-episodes", type=int, default=20
+    )
+    drone_formation_convoy_local_bc.add_argument(
+        "--train-seed-start", type=int, default=31_000
+    )
+    drone_formation_convoy_local_bc.add_argument(
+        "--dagger-rounds", type=int, default=2
+    )
+    drone_formation_convoy_local_bc.add_argument(
+        "--dagger-episodes", type=int, default=20
+    )
+    drone_formation_convoy_local_bc.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_formation_convoy_local_bc.add_argument(
+        "--max-iter", type=int, default=300
+    )
+    drone_formation_convoy_local_bc.add_argument(
+        "--sensor-range", type=float, default=60.0
+    )
+    drone_formation_convoy_local_bc.set_defaults(
+        func=cmd_drone_formation_convoy_local_bc
     )
 
     drone_collision_crossing_local_bc = subparsers.add_parser(

@@ -1,18 +1,21 @@
 # Task card — drone four-drone formation-convoy corridor
 
 - **Task ID:** `world.drone.formation-convoy.v1`
-- **Version:** 0.1.0
+- **Version:** 0.1.1
 - **Status:** task audit positive (0224); formation-tracking teacher succeeds
   with zero collisions/violations; independent PD collides/dies; generic
   separation-aware policy fails formation/corridor constraints; hover/random
-  fail; no learned baseline yet; no benchmark freeze; frozen `drone-v0.1`
-  untouched
+  fail; shared 17-feature local-view BC/DAgger positive (0225: task/world 1.00
+  / 0 collisions / 0 violations / min sep 9.06; BC fails 0.05 success/0.40
+  collisions); phase-aware 20-feature ablation gives no benefit; no benchmark
+  freeze; frozen `drone-v0.1` untouched
 - **World:** `drone` world #2 (2D point-mass, 4 drones, opt-in collision)
 - **Owner:** FABLINE
 - **Date:** 2026-12-17
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md),
   [`0050-drone-collision.md`](../rfcs/0050-drone-collision.md)
-- **ADR:** [`0108-drone-formation-convoy.md`](../decisions/0108-drone-formation-convoy.md),
+- **ADR:** [`0109-drone-formation-convoy-local-bc.md`](../decisions/0109-drone-formation-convoy-local-bc.md),
+  [`0108-drone-formation-convoy.md`](../decisions/0108-drone-formation-convoy.md),
   [`0103-drone-v01-freeze.md`](../decisions/0103-drone-v01-freeze.md),
   [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
 - **World card:** [`drone.md`](../worlds/drone.md)
@@ -101,6 +104,35 @@ collisions 1.00; separation_aware task 0.00 / violations 1.00).
 | H8 cost | seeds/steps/radius/policies reported | pass |
 | H9 avoidance fails task | separation_aware task ≤0.20, violations ≥0.80 | pass, 0.00 / 1.00 |
 
+## Learned local baseline — 0225 (positive; phase ablation no gain)
+
+Shared 17-feature local-view BC/DAgger (own state/target + other three drones'
+relative positions/visibility within sensor range 60), trained under canonical
+collision on 20 teacher episodes seeds 31000–31019 + 2 × 20 DAgger episodes
+seeds 32000–32019 / 33000–33019; shared 64×64 MLP (StandardScaler, max_iter
+300, random_state 0). Phase-aware ablation uses 20 features (17 local +
+normalized `tick / max_steps` + target-center offset x/y) under the same
+budget/seeds. Formal fresh seeds 360150–360169:
+
+| Policy | Score | Task succ | World succ | Coll | Viol | Form viol | Corr viol | Min sep | Peak form rad | Steps |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| independent | 0.1143 | 0.00 | 0.00 | 1.00 | 0.50 | 0.50 | 0.00 | 0.34 | 17.38 | 104.7 |
+| teacher | 10.3711 | 1.00 | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 | 9.31 | 8.89 | 468.8 |
+| local BC | 0.6647 | 0.05 | 0.05 | 0.40 | 0.95 | 0.90 | 0.95 | 0.93 | 50.89 | 1448.8 |
+| local DAgger | **10.3714** | **1.00** | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 | 9.06 | 8.96 | 467.3 |
+| phase BC | 0.1378 | 0.00 | 0.00 | 0.90 | 1.00 | 1.00 | 1.00 | 0.012 | 60.20 | 1409.6 |
+| phase DAgger | 10.3711 | 1.00 | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 | 8.59 | 8.90 | 471.3 |
+
+Hover (0.00 score/success) and random (0.0082 / 0.00 task, collisions 0.35,
+violations 0.95) also fail. Local DAgger round 1 min sep 7.12 → round 2 9.06
+(rows 156,496 → 193,788); phase round 1 8.75 → round 2 8.59 (rows 155,488 →
+193,076). Rows: local teacher 37,492/final 193,788; phase teacher 37,492/final
+193,076; training/eval 272.5 s. Replay exact: local DAgger seed 360150, 468
+actions, hash
+`6b2ef666fc0aa3e52751300faef8838ff3d666826c1602aa4f983feb71d09a46`. All 12
+0225 gates pass; `positive = true`; phase-aware features give no benefit over
+local view; no benchmark freeze.
+
 ## Known pitfalls
 
 - **Formation constraint is task-layer, not canonical physics.** No new
@@ -110,25 +142,29 @@ collisions 1.00; separation_aware task 0.00 / violations 1.00).
   world success in 0.25 of formal episodes but violates formation radius and
   corridor band in 1.00 of episodes (peak formation radius 22.49); do not
   confuse collision avoidance with formation convoy control.
-- **No learned formation baseline yet.** The teacher action depends on progress
-  phase; a future shared local policy will need explicit progress/phase or
-  formation-slot features (or a centralized observation contract) and a new
-  pre-registration.
-- **One seed family, one geometry range, one collision radius.** Pilot and
-  formal seeds are documented; do not tune geometry, limits, gains, rotation
-  steps, or formal seeds on test.
+- **BC fails; DAgger is required for the formation baseline.** Local BC has
+  0.05 task success / 0.40 collisions / 0.95 violations; two DAgger rounds
+  reach teacher parity with zero collisions/violations and min sep 9.06.
+- **Phase-aware extra features give no benefit.** Adding normalized tick and
+  target-center offsets (20 features) also reaches 1.00 but is not better
+  (min sep 8.59, 471.3 steps, score 10.3711 vs local 9.06/467.3/10.3714);
+  keep the plain 17-feature local view as primary. Do not claim a feature gain.
+- **One seed family, one geometry range, one collision radius.** Pilot
+  (`350150–350169`) and formal (`360150–360169`) seeds are documented; do not
+  tune geometry, limits, gains, rotation steps, budgets, features, or formal
+  seeds on test.
 - **Frozen `drone-v0.1` is untouched.** This task is outside the frozen
   benchmark and requires a future benchmark version for inclusion.
 - Not a benchmark; do not mix with factory scores.
 
 ## Next
 
-1. Pre-register a learned formation-convoy baseline (shared local-view or
-   phase-aware BC/DAgger) on fresh seeds.
-2. Geometry/radius/rotation robustness sweep only with a new pre-registration.
+1. Report positive local-view baseline and neutral/negative phase-aware
+   ablation; do not retune 0225.
+2. Geometry/radius/moving-formation robustness only with a new pre-registration.
 3. Future benchmark version (`drone-v0.2`) if promoted; do not modify frozen
    `drone-v0.1`.
 
 ## Version
 
-`world.drone.formation-convoy.v1` / 0.1.0. Not a frozen benchmark.
+`world.drone.formation-convoy.v1` / 0.1.1. Not a frozen benchmark.

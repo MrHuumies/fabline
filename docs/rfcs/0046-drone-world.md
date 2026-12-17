@@ -150,6 +150,12 @@ factory content.
   separation-aware avoidance fails task (0.00 task, violations 1.00, world
   0.25); hover/random fail; all 9 gates pass; no learned baseline; frozen
   `drone-v0.1` untouched.
+- Learned formation baseline: shared 17-feature local-view BC/DAgger (0225,
+  ADR 0109) reaches 1.00 task/world success / 0 collisions / 0 formation and
+  corridor violations / min sep 9.06 / peak formation radius 8.96 / score
+  10.3714, matching teacher; local BC fails (0.05 task, 0.40 collisions); the
+  20-feature phase-aware ablation also reaches 1.00 but adds no benefit (min
+  sep 8.59); all 12 gates pass; frozen `drone-v0.1` untouched.
 - No benchmark freeze.
 
 Kill or rescope if:

@@ -189,7 +189,12 @@
 > corridor violations / min sep 9.43 / peak formation radius 8.85; independent
 > collides 1.00 and dies; generic separation-aware avoidance fails the formation
 > task (0.00 task, 1.00 violations, world 0.25); hover/random fail; all nine
-> gates pass; no learned formation baseline yet.
+> gates pass. A shared 17-feature local-view BC/DAgger baseline (0225, ADR
+> 0109) reaches teacher parity: 1.00 task/world success / 0 collisions / 0
+> formation and corridor violations / min sep 9.06 / score 10.3714, while local
+> BC fails (0.05 task, 0.40 collisions); a 20-feature phase-aware ablation also
+> reaches 1.00 but adds no benefit (min sep 8.59 / 471.3 vs 467.3 steps), so the
+> extra features are not claimed as a gain; all twelve gates pass.
 > There is no learned assignment. Probability-calibrated policies,
 > history-based reporters, phase-aware observation, or turning-point sweeps are
 > next before a benchmark. A proper actor-critic at a much larger budget remains a

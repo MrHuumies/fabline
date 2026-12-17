@@ -11,8 +11,10 @@
   mixed (training variants + lane held-outs 1.00, heldout_compact_x 0.30,
   H6 fails); 0224 formation-convoy corridor task audit positive (formation
   teacher 1.00/0 collisions/0 formation+corridor violations; independent
-  collides 1.00; avoidance task 0.00); frozen `drone-v0.1` untouched; no
-  benchmark freeze
+  collides 1.00; avoidance task 0.00); 0225 local-view BC/DAgger positive
+  (17-feature local DAgger 1.00 task/world/0 collisions/0 violations; BC fails;
+  phase ablation no benefit); frozen `drone-v0.1` untouched; no benchmark
+  freeze
 - **Date:** 2026-12-16
 - **Related:** RFC 0046, RFC 0049, ADR 0067, ADR 0094,
   [world card](../worlds/drone.md),
@@ -98,6 +100,14 @@ frozen factory benchmarks are untouched.
   separation-aware avoidance fails task (0.00 task, world 0.25, violations
   1.00, peak formation radius 22.49); hover/random fail; all 9 gates pass; no
   learned baseline; no benchmark freeze.
+- 0225 learned formation-convoy baseline: shared 17-feature local-view
+  BC/DAgger trained under canonical collision; local DAgger 1.00 task/world
+  success / 0 collisions / 0 formation+corridor violations / min sep 9.06 /
+  peak formation radius 8.96 / score 10.3714 matches teacher; local BC fails
+  (0.05 task, 0.40 collisions); 20-feature phase-aware ablation also reaches
+  1.00 with 0 violations but no benefit (min sep 8.59, 471.3 steps vs 9.06,
+  467.3), phase BC fails 0.00/0.90 collisions; all 12 gates pass; no benchmark
+  freeze.
 
 ## Kill or rescope if
 
