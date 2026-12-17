@@ -9,7 +9,10 @@
   corridor geometry-shift robustness mixed (interior 1.00, edge_lane_high
   0.85, safety preserved, H5 fails); 0223 corridor geometry-coverage DAgger
   mixed (training variants + lane held-outs 1.00, heldout_compact_x 0.30,
-  H6 fails); frozen `drone-v0.1` untouched; no benchmark freeze
+  H6 fails); 0224 formation-convoy corridor task audit positive (formation
+  teacher 1.00/0 collisions/0 formation+corridor violations; independent
+  collides 1.00; avoidance task 0.00); frozen `drone-v0.1` untouched; no
+  benchmark freeze
 - **Date:** 2026-12-16
 - **Related:** RFC 0046, RFC 0049, ADR 0067, ADR 0094,
   [world card](../worlds/drone.md),
@@ -87,6 +90,14 @@ frozen factory benchmarks are untouched.
   1.00, edge mean 0.80 → 1.00 +0.20), zero collisions/min sep ≥6.51
   everywhere, but heldout_compact_x 0.30 vs control 0.90; H6 held-out transfer
   fails (9/10 gates); coverage BC mean 0.3056; mixed; no benchmark freeze.
+- 0224 formation-convoy corridor task audit: four drones execute a rotating
+  formation translation across a corridor with task-layer formation-radius
+  ≤11 and corridor ±20 constraints under canonical collision; formation
+  teacher 1.00 task/world success / 0 collisions / 0 violations / min sep 9.43
+  / peak formation radius 8.85; independent collides 1.00/dies; generic
+  separation-aware avoidance fails task (0.00 task, world 0.25, violations
+  1.00, peak formation radius 22.49); hover/random fail; all 9 gates pass; no
+  learned baseline; no benchmark freeze.
 
 ## Kill or rescope if
 

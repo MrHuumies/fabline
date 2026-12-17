@@ -1,0 +1,134 @@
+# Task card — drone four-drone formation-convoy corridor
+
+- **Task ID:** `world.drone.formation-convoy.v1`
+- **Version:** 0.1.0
+- **Status:** task audit positive (0224); formation-tracking teacher succeeds
+  with zero collisions/violations; independent PD collides/dies; generic
+  separation-aware policy fails formation/corridor constraints; hover/random
+  fail; no learned baseline yet; no benchmark freeze; frozen `drone-v0.1`
+  untouched
+- **World:** `drone` world #2 (2D point-mass, 4 drones, opt-in collision)
+- **Owner:** FABLINE
+- **Date:** 2026-12-17
+- **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md),
+  [`0050-drone-collision.md`](../rfcs/0050-drone-collision.md)
+- **ADR:** [`0108-drone-formation-convoy.md`](../decisions/0108-drone-formation-convoy.md),
+  [`0103-drone-v01-freeze.md`](../decisions/0103-drone-v01-freeze.md),
+  [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
+- **World card:** [`drone.md`](../worlds/drone.md)
+
+## Phenomenon
+
+Four drones start in a seeded diamond/cross formation on the left side of a
+horizontal corridor and must translate to antipodal slots around a right-side
+target center while maintaining a bounded formation radius and staying inside
+the corridor band. Each drone's target is the opposite slot relative to the
+target center, so independent straight-line paths converge and cross at the
+midpoint; with opt-in canonical collision they collide and die. A slot-tracking
+formation teacher rotates and translates the formation smoothly, preserving
+the formation radius, corridor band, and separation margin with zero
+collisions. A generic separation-aware policy avoids some collisions but
+breaks the formation/corridor constraints.
+
+## Contract
+
+- 4 drones; 100×100 plane; no obstacles; max 1,500 steps; target radius 1.0;
+  canonical `drone_collision_radius=1.0`; no new canonical state fields;
+  default world behavior unchanged.
+- Seeded state: lane center `y ~ U(40,60)`; formation radius `~ U(7,9)`;
+  base angle in `{0, π/4}`; start center `(24, lane_y)`, target center
+  `(76, lane_y)`; drones ordered around the formation at 90° spacing; each
+  target is the antipodal slot around the target center; formal seeds
+  340150–340169.
+- Task-layer formation/corridor constraints checked every tick including
+  reset:
+  - formation radius (max distance of any drone to the formation centroid)
+    `<= 11.0`;
+  - every drone within corridor band `|y - lane_y| <= 20.0`.
+- Task success = world success (all four alive and within target radius) and
+  no formation/corridor violation; report separate formation/corridor
+  violation rates, min pairwise separation, peak formation radius, steps,
+  score, final distance.
+- Policies: independent PD, generic separation-aware PD (`kp=0.2`, `kd=0.5`,
+  avoid radius 25, repulsion 4.0, side gain 4.0, settle radius 5.0),
+  formation-tracking teacher (`FormationConvoyPD`, 420-step smoothstep rotation
+  and translation), hover, per-seed random.
+- Replay metadata records collision radius, formation radius range/max, corridor
+  half width, centers, gains, and rotation steps; canonical replay hash must
+  match.
+
+## Baselines
+
+| Policy | Rule |
+|---|---|
+| independent | PD (`kp=0.2`, `kd=0.5`) to own target; no mutual avoidance/formation tracking |
+| separation_aware | same PD + radial repulsion and right-hand side force within avoid radius 25, settle radius 5; no formation tracking |
+| formation_teacher | smoothstep-track rotating/translating formation slots: center moves start→target over 420 steps, relative slot vectors rotate by π; same PD gains |
+| hover | zero action |
+| random | per-seed uniform random actions in [-1, 1] |
+
+## Results — 0224
+
+| Policy | Score | Task success | World success | Collisions | Violations | Formation viol | Corridor viol | Min min sep | Peak form radius | Steps |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| independent | 0.1086 | 0.00 | 0.00 | 1.00 | 0.45 | 0.45 | 0.00 | 0.32 | 17.27 | 99.7 |
+| separation_aware | 2.8609 | 0.00 | 0.25 | 0.20 | 1.00 | 1.00 | 1.00 | 0.87 | 22.49 | 1358.3 |
+| formation_teacher | **10.3714** | **1.00** | **1.00** | **0.00** | **0.00** | **0.00** | **0.00** | 9.43 | 8.85 | 468.8 |
+| hover | 0.0000 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 10.09 | 8.85 | 1500.0 |
+| random | -0.0071 | 0.00 | 0.00 | 0.25 | 1.00 | 1.00 | 0.75 | 0.04 | 46.62 | 1500.0 |
+
+Formal fresh seeds 340150–340169; 100 episodes (20 seeds × 5 policies);
+formation teacher mean min separation 10.54 (min 9.43), mean max formation
+radius 7.98 (peak 8.85 vs limit 11.0), mean final distance 0.7211. Replay exact:
+seed 340150, 470 actions, hash
+`25c473f2ef062a16312c6f39d59a031f3544c7976a867fa91e73870265c910df`.
+
+Pilot validation seeds 330150–330169 and stability slice 335150–335169 gave
+the same pattern (teacher 1.00 / 0 collisions / 0 violations; independent
+collisions 1.00; separation_aware task 0.00 / violations 1.00).
+
+## Gates
+
+| Gate | Threshold | 0224 |
+|---|---|---|
+| H1 collision active | independent collisions ≥0.80, success ≤0.20 | pass, 1.00 / 0.00 |
+| H2 formation teacher success | task ≥0.80, world ≥0.80, collisions ≤0.05 | pass, 1.00 / 1.00 / 0.00 |
+| H3 formation constraint | teacher formation/corridor violations ≤0.05 | pass, 0.00 / 0.00 |
+| H4 formation gap | teacher ≥ independent +0.60 | pass, +1.00 |
+| H5 hover/random fail | both task success ≤0.20 | pass, 0.00 / 0.00 |
+| H6 teacher separation margin | min min sep ≥4 × collision radius | pass, 9.43 |
+| H7 replay/hash | exact | pass |
+| H8 cost | seeds/steps/radius/policies reported | pass |
+| H9 avoidance fails task | separation_aware task ≤0.20, violations ≥0.80 | pass, 0.00 / 1.00 |
+
+## Known pitfalls
+
+- **Formation constraint is task-layer, not canonical physics.** No new
+  canonical state or formation mechanic; formation radius and corridor band are
+  computed by the task-layer evaluator every tick including reset.
+- **Generic separation-aware avoidance fails the formation task.** It reaches
+  world success in 0.25 of formal episodes but violates formation radius and
+  corridor band in 1.00 of episodes (peak formation radius 22.49); do not
+  confuse collision avoidance with formation convoy control.
+- **No learned formation baseline yet.** The teacher action depends on progress
+  phase; a future shared local policy will need explicit progress/phase or
+  formation-slot features (or a centralized observation contract) and a new
+  pre-registration.
+- **One seed family, one geometry range, one collision radius.** Pilot and
+  formal seeds are documented; do not tune geometry, limits, gains, rotation
+  steps, or formal seeds on test.
+- **Frozen `drone-v0.1` is untouched.** This task is outside the frozen
+  benchmark and requires a future benchmark version for inclusion.
+- Not a benchmark; do not mix with factory scores.
+
+## Next
+
+1. Pre-register a learned formation-convoy baseline (shared local-view or
+   phase-aware BC/DAgger) on fresh seeds.
+2. Geometry/radius/rotation robustness sweep only with a new pre-registration.
+3. Future benchmark version (`drone-v0.2`) if promoted; do not modify frozen
+   `drone-v0.1`.
+
+## Version
+
+`world.drone.formation-convoy.v1` / 0.1.0. Not a frozen benchmark.

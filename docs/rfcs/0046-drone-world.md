@@ -142,6 +142,14 @@ factory content.
   `DroneReplay` playback player are implemented (`fabline drone-render`,
   ADR 0099), with headless screenshot mode. `fabline drone-play` records
   single-drone human waypoint replays plus manifest/dataset card (ADR 0100).
+- Formation convoy corridor: `world.drone.formation-convoy.v1` (0224,
+  ADR 0108) adds four-drone rotating formation translation with task-layer
+  formation-radius ≤11 and corridor ±20 constraints under canonical collision;
+  formation teacher 1.00 / 0 collisions / 0 violations / min sep 9.43 /
+  peak formation radius 8.85; independent collides 1.00/dies; generic
+  separation-aware avoidance fails task (0.00 task, violations 1.00, world
+  0.25); hover/random fail; all 9 gates pass; no learned baseline; frozen
+  `drone-v0.1` untouched.
 - No benchmark freeze.
 
 Kill or rescope if:

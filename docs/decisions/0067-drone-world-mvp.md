@@ -68,8 +68,9 @@ scope the first drone benchmark `drone-v0.1`, packaged in ADR 0101, revised
 with task-validity gates/fresh test seeds in ADR 0102, and frozen in ADR 0103
 after explicit owner approval. The later four-drone corridor-swap task audit
 (0220, ADR 0104), shared local-view BC/DAgger baseline (0221, ADR 0105),
-geometry-shift robustness audit (0222, ADR 0106), and geometry-coverage DAgger
-audit (0223, ADR 0107) do not change the frozen benchmark. A minimal read-only viewer/replay player and
+geometry-shift robustness audit (0222, ADR 0106), geometry-coverage DAgger
+audit (0223, ADR 0107), and formation-convoy corridor task audit (0224,
+ADR 0108) do not change the frozen benchmark. A minimal read-only viewer/replay player and
 human play recorder are added later in ADR 0099/ADR 0100; they are not part of
 this ADR.
 

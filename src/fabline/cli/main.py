@@ -392,6 +392,11 @@ from fabline.harness.drone_crossing_swap_threshold_sweep import (
     run_drone_crossing_swap_threshold_sweep,
     write_drone_crossing_swap_threshold_sweep_report,
 )
+from fabline.harness.drone_formation_convoy import (
+    DroneFormationConvoyConfig,
+    run_drone_formation_convoy,
+    write_drone_formation_convoy_report,
+)
 from fabline.harness.drone_gap import (
     DroneGapConfig,
     run_drone_gap,
@@ -3490,6 +3495,64 @@ def cmd_drone_corridor_swap_coverage(
                         ]["min_min_separation"],
                     }
                     for item in report["variants"]
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_formation_convoy(
+    args: argparse.Namespace,
+) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    cfg = DroneFormationConvoyConfig(
+        seeds=seeds,
+        max_steps=args.max_steps,
+        collision_radius=args.collision_radius,
+        formation_radius_max=args.formation_radius_max,
+        corridor_half_width=args.corridor_half_width,
+        kp=args.kp,
+        kd=args.kd,
+        rotation_steps=args.rotation_steps,
+        avoid_radius=args.avoid_radius,
+        repulsion=args.repulsion,
+        side_gain=args.side_gain,
+        settle_radius=args.settle_radius,
+    )
+    report = run_drone_formation_convoy(cfg)
+    path = write_drone_formation_convoy_report(
+        args.out, report
+    )
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": {
+                    name: {
+                        "task_success": row["success_rate"],
+                        "world_success": row["world_success_rate"],
+                        "collisions": row["collision_rate"],
+                        "violations": row["violation_rate"],
+                        "formation_violations": row[
+                            "formation_violation_rate"
+                        ],
+                        "corridor_violations": row[
+                            "corridor_violation_rate"
+                        ],
+                        "min_separation": row[
+                            "min_min_separation"
+                        ],
+                        "peak_formation_radius": row[
+                            "peak_formation_radius"
+                        ],
+                        "score": row["mean_score"],
+                    }
+                    for name, row in report["results"].items()
                 },
             },
             indent=2,
@@ -11614,6 +11677,62 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_corridor_swap_coverage.set_defaults(
         func=cmd_drone_corridor_swap_coverage
+    )
+
+    drone_formation_convoy = subparsers.add_parser(
+        "drone-formation-convoy",
+        help=(
+            "run four-drone formation convoy corridor "
+            "task audit"
+        ),
+    )
+    drone_formation_convoy.add_argument(
+        "--out",
+        type=str,
+        default="results/drone-formation-convoy",
+    )
+    drone_formation_convoy.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(
+            str(seed) for seed in range(340150, 340170)
+        ),
+    )
+    drone_formation_convoy.add_argument(
+        "--max-steps", type=int, default=1500
+    )
+    drone_formation_convoy.add_argument(
+        "--collision-radius", type=float, default=1.0
+    )
+    drone_formation_convoy.add_argument(
+        "--formation-radius-max", type=float, default=11.0
+    )
+    drone_formation_convoy.add_argument(
+        "--corridor-half-width", type=float, default=20.0
+    )
+    drone_formation_convoy.add_argument(
+        "--kp", type=float, default=0.2
+    )
+    drone_formation_convoy.add_argument(
+        "--kd", type=float, default=0.5
+    )
+    drone_formation_convoy.add_argument(
+        "--rotation-steps", type=int, default=420
+    )
+    drone_formation_convoy.add_argument(
+        "--avoid-radius", type=float, default=25.0
+    )
+    drone_formation_convoy.add_argument(
+        "--repulsion", type=float, default=4.0
+    )
+    drone_formation_convoy.add_argument(
+        "--side-gain", type=float, default=4.0
+    )
+    drone_formation_convoy.add_argument(
+        "--settle-radius", type=float, default=5.0
+    )
+    drone_formation_convoy.set_defaults(
+        func=cmd_drone_formation_convoy
     )
 
     drone_collision_crossing_local_bc = subparsers.add_parser(

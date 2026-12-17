@@ -183,7 +183,13 @@
 > **mixed**: coverage reaches 1.00 on all six training variants and both lane
 > held-outs (edge_lane_high 0.60 → 1.00, edge mean 0.80 → 1.00) with zero
 > collisions and min sep ≥6.51, but falls to 0.30 on held-out compact_x vs
-> control 0.90, so H6 transfer fails (9/10 gates pass).
+> control 0.90, so H6 transfer fails (9/10 gates pass). A four-drone
+> formation-convoy corridor task audit (0224, ADR 0108) is **positive**:
+> formation teacher 1.00 task/world success / 0 collisions / 0 formation and
+> corridor violations / min sep 9.43 / peak formation radius 8.85; independent
+> collides 1.00 and dies; generic separation-aware avoidance fails the formation
+> task (0.00 task, 1.00 violations, world 0.25); hover/random fail; all nine
+> gates pass; no learned formation baseline yet.
 > There is no learned assignment. Probability-calibrated policies,
 > history-based reporters, phase-aware observation, or turning-point sweeps are
 > next before a benchmark. A proper actor-critic at a much larger budget remains a

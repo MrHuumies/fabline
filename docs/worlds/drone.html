@@ -476,6 +476,11 @@
                 <td><span class="good">Settle-aware teacher + local DAgger</span>: independent collides 1.00/dies; teacher/local DAgger 1.00 / 0 collisions / min sep 6.97; local BC fails (0.00 success / 1.00 collisions); robust settle-7 teacher; geometry robustness <span class="warn">mixed</span>: interior/edge_lane_low 1.00, edge_lane_high 0.85, zero collisions/min sep ≥4.57, H5 fails (8/9 gates); geometry-coverage DAgger <span class="warn">mixed</span>: training variants + lane held-outs 1.00 (edge_high 0.60 → 1.00, edge mean 0.80 → 1.00), zero collisions/min sep ≥6.51, heldout_compact_x 0.30 vs control 0.90, H6 transfer fails (9/10 gates); frozen `drone-v0.1` untouched (0220–0223).</td>
               </tr>
               <tr>
+                <td><strong>Formation convoy corridor</strong></td>
+                <td>Can four drones maintain formation while traversing a corridor and swapping slots?</td>
+                <td><span class="good">Task audit positive</span>: formation teacher 1.00 task/world success / 0 collisions / 0 formation+corridor violations / min sep 9.43 / peak formation radius 8.85 (limit 11); independent collides 1.00/dies; generic separation-aware avoidance 0.00 task / 1.00 violations (world 0.25); hover/random fail; all 9 gates pass; no learned baseline (0224).</td>
+              </tr>
+              <tr>
                 <td><strong>Frozen benchmark</strong></td>
                 <td>What is the first frozen drone benchmark?</td>
                 <td><span class="good">Frozen <code>drone-v0.1</code></span> (2026-12-16; ADR 0103; RFC 0051/ADR 0098/0101/0102): gap-waypoint, random-search, noisy-partial-report, collision-swap; runner + immutable expected summary + freeze review. Initial draft failed old learned gate H6 on retired test seeds; ADR 0102 uses task-validity/scripted/trivial gates and fresh test seeds 312000–312009, reporting learned baselines as reference results. <span class="good">Frozen test block passes all nine gates, all replay checks, and 0-mismatch expected check</span>; changes require a new benchmark version.</td>
@@ -721,7 +726,14 @@
               all training variants plus both lane held-outs reach 1.00 with
               zero collisions and min sep ≥6.51, but heldout_compact_x falls
               to 0.30 vs control 0.90, so H6 held-out transfer fails (9/10
-              gates pass). Probability-calibrated policies, history-based
+              gates pass). A four-drone formation-convoy corridor task audit
+              (0224) is positive: the formation teacher reaches 1.00 task/world
+              success with 0 collisions, 0 formation/corridor violations,
+              min sep 9.43, and peak formation radius 8.85; independent PD
+              collides 1.00 and dies, generic separation-aware avoidance fails
+              the formation task (0.00 task, 1.00 violations, world 0.25), and
+              hover/random fail. All nine 0224 gates pass; no learned formation
+              baseline yet. Probability-calibrated policies, history-based
               reporters, phase-aware observation, assignment, recovery, and
               formation physics remain open.
             </p>
@@ -730,7 +742,7 @@
       </section>
 
       <div class="footer">
-        <span>FABLINE · World #2 · updated 2026-12-16</span>
+        <span>FABLINE · World #2 · updated 2026-12-17</span>
         <span>
           <a href="drone.md">World card</a> ·
           <a href="../coverage-map.md">Coverage map</a> ·

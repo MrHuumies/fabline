@@ -409,5 +409,7 @@ The current frozen benchmark is documented separately in
 
 - [0223 — Geometry-coverage DAgger for the corridor local policy](0223-drone-corridor-swap-coverage/summary.md) — **mixed**: coverage DAgger 1.00 on all six training variants + lane held-outs (edge_high 0.60 → 1.00, edge mean 0.80 → 1.00) with zero collisions/min sep ≥6.51; heldout_compact_x 0.30 vs control 0.90; H6 held-out transfer fails (9/10 gates); no freeze.
 
+- [0224 — Four-drone formation-convoy corridor task audit](0224-drone-formation-convoy/summary.md) — positive: formation teacher 1.00 task/world success / 0 collisions / 0 formation/corridor violations / min sep 9.43 / peak formation radius 8.85; independent collides 1.00/dies; generic separation-aware avoidance fails formation task (0.00 task, violations 1.00); hover/random fail; all 9 gates pass; no learned baseline; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
