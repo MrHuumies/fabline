@@ -156,6 +156,12 @@ factory content.
   10.3714, matching teacher; local BC fails (0.05 task, 0.40 collisions); the
   20-feature phase-aware ablation also reaches 1.00 but adds no benefit (min
   sep 8.59); all 12 gates pass; frozen `drone-v0.1` untouched.
+- Formation robustness: geometry-shift audit (0226, ADR 0110) is mixed; lane
+  and formation-radius shifts stay 0.90–1.00 with zero collisions/violations,
+  while travel-span shifts preserve collision safety (0 collisions, min sep
+  ≥5.60) but break the formation-radius constraint (`wide_travel` task 0.50,
+  `far_travel` 0.00, peaks 12.53/16.16); H6 fails (9/10 gates); frozen
+  `drone-v0.1` untouched.
 - No benchmark freeze.
 
 Kill or rescope if:

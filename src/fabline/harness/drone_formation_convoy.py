@@ -50,6 +50,7 @@ class DroneFormationConvoyConfig:
     repulsion: float = 4.0
     side_gain: float = 4.0
     settle_radius: float = 5.0
+    base_angles: tuple[float, ...] = (0.0, math.pi / 4.0)
 
     def __post_init__(self) -> None:
         if not self.seeds:
@@ -124,6 +125,8 @@ class DroneFormationConvoyConfig:
             )
         if self.settle_radius < 0.0:
             raise ValueError("settle_radius must be non-negative")
+        if not self.base_angles:
+            raise ValueError("base_angles must not be empty")
 
 
 def _world_config(
@@ -148,7 +151,7 @@ def make_formation_convoy_state(
     rng = random.Random(seed)
     lane_center = rng.uniform(*cfg.lane_y)
     radius = rng.uniform(*cfg.formation_radius_range)
-    base_angle = rng.choice([0.0, math.pi / 4.0])
+    base_angle = rng.choice(cfg.base_angles)
     drones: list[DroneBody] = []
     targets: list[tuple[float, float]] = []
     for index in range(4):
@@ -447,6 +450,7 @@ def _record_replay(
             "kp": cfg.kp,
             "kd": cfg.kd,
             "rotation_steps": cfg.rotation_steps,
+            "base_angles": list(cfg.base_angles),
         },
     )
     return replay, world.state_hash()
@@ -603,6 +607,7 @@ def run_drone_formation_convoy(
             "repulsion": cfg.repulsion,
             "side_gain": cfg.side_gain,
             "settle_radius": cfg.settle_radius,
+            "base_angles": list(cfg.base_angles),
         },
         "results": results,
         "replay": {

@@ -13,8 +13,10 @@
   teacher 1.00/0 collisions/0 formation+corridor violations; independent
   collides 1.00; avoidance task 0.00); 0225 local-view BC/DAgger positive
   (17-feature local DAgger 1.00 task/world/0 collisions/0 violations; BC fails;
-  phase ablation no benefit); frozen `drone-v0.1` untouched; no benchmark
-  freeze
+  phase ablation no benefit); 0226 formation geometry robustness mixed (lane
+  and formation-radius shifts transfer, travel shifts break formation
+  constraint with zero collisions; H6 fails); frozen `drone-v0.1` untouched;
+  no benchmark freeze
 - **Date:** 2026-12-16
 - **Related:** RFC 0046, RFC 0049, ADR 0067, ADR 0094,
   [world card](../worlds/drone.md),
@@ -108,6 +110,14 @@ frozen factory benchmarks are untouched.
   1.00 with 0 violations but no benefit (min sep 8.59, 471.3 steps vs 9.06,
   467.3), phase BC fails 0.00/0.90 collisions; all 12 gates pass; no benchmark
   freeze.
+- 0226 formation geometry robustness: one default-trained local DAgger policy
+  on seven variants; lane and formation-radius shifts reach 0.90–1.00 task
+  success / 0 collisions / 0 formation+corridor violations, while
+  `wide_travel` task 0.50 (world 1.00, zero collisions, formation violations
+  0.50, peak formation radius 12.53) and `far_travel` task 0.00 (world 0.60,
+  zero collisions, formation violations 1.00, peak 16.16); safety preserved
+  everywhere (min sep ≥5.60) but H6 constraints preserved fails (9/10 gates);
+  mixed; no benchmark freeze.
 
 ## Kill or rescope if
 

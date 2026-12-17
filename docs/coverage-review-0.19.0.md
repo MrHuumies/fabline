@@ -194,7 +194,12 @@
 > formation and corridor violations / min sep 9.06 / score 10.3714, while local
 > BC fails (0.05 task, 0.40 collisions); a 20-feature phase-aware ablation also
 > reaches 1.00 but adds no benefit (min sep 8.59 / 471.3 vs 467.3 steps), so the
-> extra features are not claimed as a gain; all twelve gates pass.
+> extra features are not claimed as a gain; all twelve gates pass. A geometry-
+> shift robustness audit (0226, ADR 0110) is **mixed**: lane and
+> formation-radius shifts stay 0.90–1.00 with zero collisions/violations, while
+> travel-span shifts keep collision safety (zero collisions, min sep ≥5.60) but
+> break the formation-radius constraint (wide_travel task 0.50, far_travel 0.00;
+> peaks 12.53/16.16), so H6 fails (9/10 gates pass).
 > There is no learned assignment. Probability-calibrated policies,
 > history-based reporters, phase-aware observation, or turning-point sweeps are
 > next before a benchmark. A proper actor-critic at a much larger budget remains a

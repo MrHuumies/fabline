@@ -1,20 +1,24 @@
 # Task card — drone four-drone formation-convoy corridor
 
 - **Task ID:** `world.drone.formation-convoy.v1`
-- **Version:** 0.1.1
+- **Version:** 0.1.2
 - **Status:** task audit positive (0224); formation-tracking teacher succeeds
   with zero collisions/violations; independent PD collides/dies; generic
   separation-aware policy fails formation/corridor constraints; hover/random
   fail; shared 17-feature local-view BC/DAgger positive (0225: task/world 1.00
   / 0 collisions / 0 violations / min sep 9.06; BC fails 0.05 success/0.40
-  collisions); phase-aware 20-feature ablation gives no benefit; no benchmark
-  freeze; frozen `drone-v0.1` untouched
+  collisions); phase-aware 20-feature ablation gives no benefit; geometry
+  robustness mixed (0226: lane/formation-radius shifts 0.90–1.00 success / 0
+  collisions / 0 violations; travel shifts break formation constraint:
+  wide_travel task 0.50, far_travel 0.00, zero collisions/min sep ≥5.60; H6
+  fails, 9/10 gates pass); no benchmark freeze; frozen `drone-v0.1` untouched
 - **World:** `drone` world #2 (2D point-mass, 4 drones, opt-in collision)
 - **Owner:** FABLINE
 - **Date:** 2026-12-17
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md),
   [`0050-drone-collision.md`](../rfcs/0050-drone-collision.md)
-- **ADR:** [`0109-drone-formation-convoy-local-bc.md`](../decisions/0109-drone-formation-convoy-local-bc.md),
+- **ADR:** [`0110-drone-formation-convoy-robustness.md`](../decisions/0110-drone-formation-convoy-robustness.md),
+  [`0109-drone-formation-convoy-local-bc.md`](../decisions/0109-drone-formation-convoy-local-bc.md),
   [`0108-drone-formation-convoy.md`](../decisions/0108-drone-formation-convoy.md),
   [`0103-drone-v01-freeze.md`](../decisions/0103-drone-v01-freeze.md),
   [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
@@ -133,6 +137,34 @@ actions, hash
 0225 gates pass; `positive = true`; phase-aware features give no benefit over
 local view; no benchmark freeze.
 
+## Geometry robustness — 0226 (mixed)
+
+One local DAgger policy trained only on default geometry was evaluated on
+seven fixed variants over fresh seeds 380150–380169:
+
+| Variant | Teacher | Local BC | Local DAgger | Coll | Viol | Min sep | Peak form rad | Steps |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| default | 1.00 | 0.10 | **1.00** | 0.00 | 0.00 | 9.24 | 9.13 | 467.1 |
+| low_lane | 1.00 | 0.00 | **0.90** | 0.00 | 0.00 | 8.58 | 10.10 | 562.6 |
+| high_lane | 1.00 | 0.00 | **1.00** | 0.00 | 0.00 | 8.61 | 9.57 | 469.8 |
+| wide_travel | 1.00 | 0.00 | **0.50** | 0.00 | 0.50 | 7.82 | 12.53 | 524.6 |
+| far_travel | 1.00 | 0.00 | **0.00** | 0.00 | 1.00 | 7.27 | 16.16 | 997.9 |
+| small_formation | 1.00 | 0.00 | **1.00** | 0.00 | 0.00 | 5.60 | 6.31 | 465.9 |
+| large_formation | 1.00 | 0.00 | **1.00** | 0.00 | 0.00 | 11.19 | 10.64 | 468.2 |
+
+Lane and formation-radius shifts transfer with zero collisions/violations
+(low_lane 0.90; others 1.00). Travel shifts preserve collision safety (0
+collisions, min sep ≥7.27) but break the formation-radius constraint:
+`wide_travel` world 1.00/task 0.50 (formation violations 0.50, peak 12.53);
+`far_travel` world 0.60/task 0.00 (formation violations 1.00, peak 16.16,
+final distance 2.01). Independent PD fails all variants (0.00 / collisions
+1.00); teacher 1.00 / 0 collisions / 0 violations all; mean BC 0.0143; mean
+DAgger 0.7714. H1–H5 and H7–H10 pass; **H6 constraints preserved fails**;
+`positive = false`; 9/10 gates. Rows 37,492 → 193,788; training/eval 538.7 s;
+replay exact: default seed 380150, 469 actions, hash
+`5c5896235dfc9b479340b5e99b992ccbf877bd3e7f7e12cf5e480240f46455c6`. No
+retuning; no benchmark freeze.
+
 ## Known pitfalls
 
 - **Formation constraint is task-layer, not canonical physics.** No new
@@ -149,22 +181,28 @@ local view; no benchmark freeze.
   target-center offsets (20 features) also reaches 1.00 but is not better
   (min sep 8.59, 471.3 steps, score 10.3711 vs local 9.06/467.3/10.3714);
   keep the plain 17-feature local view as primary. Do not claim a feature gain.
-- **One seed family, one geometry range, one collision radius.** Pilot
-  (`350150–350169`) and formal (`360150–360169`) seeds are documented; do not
-  tune geometry, limits, gains, rotation steps, budgets, features, or formal
-  seeds on test.
+- **Geometry robustness is mixed.** Lane and formation-radius shifts stay
+  0.90–1.00 with zero collisions/violations, but travel-span shifts break the
+  formation-radius constraint: `wide_travel` task 0.50, `far_travel` task 0.00
+  despite zero collisions (peak formation radius 16.16). Do not add travel
+  variants to training or retune 0226 on formal seeds.
+- **One seed family, one collision radius.** Pilot (`350150–350169`,
+  `370150–370169`) and formal (`360150–360169`, `380150–380169`) seeds are
+  documented; do not tune geometry, limits, gains, rotation steps, budgets,
+  features, or formal seeds on test.
 - **Frozen `drone-v0.1` is untouched.** This task is outside the frozen
   benchmark and requires a future benchmark version for inclusion.
 - Not a benchmark; do not mix with factory scores.
 
 ## Next
 
-1. Report positive local-view baseline and neutral/negative phase-aware
-   ablation; do not retune 0225.
-2. Geometry/radius/moving-formation robustness only with a new pre-registration.
+1. Report positive local-view baseline, neutral/negative phase-aware ablation,
+   and mixed travel-shift robustness; do not retune 0225/0226.
+2. Travel-span coverage/curriculum or moving-formation task only with a new
+   pre-registration on fresh seeds.
 3. Future benchmark version (`drone-v0.2`) if promoted; do not modify frozen
    `drone-v0.1`.
 
 ## Version
 
-`world.drone.formation-convoy.v1` / 0.1.1. Not a frozen benchmark.
+`world.drone.formation-convoy.v1` / 0.1.2. Not a frozen benchmark.

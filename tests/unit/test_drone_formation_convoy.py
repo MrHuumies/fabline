@@ -47,6 +47,8 @@ def test_formation_convoy_config_validation() -> None:
         DroneFormationConvoyConfig(avoid_radius=-1.0)
     with pytest.raises(ValueError, match="settle_radius"):
         DroneFormationConvoyConfig(settle_radius=-1.0)
+    with pytest.raises(ValueError, match="base_angles"):
+        DroneFormationConvoyConfig(base_angles=())
 
 
 def test_formation_convoy_state_and_smoke() -> None:
