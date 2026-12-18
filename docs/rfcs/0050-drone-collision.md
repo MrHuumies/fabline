@@ -17,8 +17,11 @@
   and formation-radius shifts transfer, travel shifts break formation
   constraint with zero collisions; H6 fails); 0227 travel-span coverage DAgger
   positive (coverage 1.00/0 collisions/0 violations all training + held-out
-  travel shapes; control travel mean 0.4833; BC 0.00); frozen `drone-v0.1`
-  untouched; no benchmark freeze
+  travel shapes; control travel mean 0.4833; BC 0.00); 0228 local observation
+  noise mixed (clean DAgger 1.00 at noise 0–0.02 → 0.00 at 0.2; noisy 48-ep
+  BC/DAgger partial max-noise recovery 0.45/0.60 but H7/H8 all-level robust
+  gates fail, 8/10 gates; RFC 0052); frozen `drone-v0.1` untouched; no
+  benchmark freeze
 - **Date:** 2026-12-16
 - **Related:** RFC 0046, RFC 0049, ADR 0067, ADR 0094,
   [world card](../worlds/drone.md),
@@ -126,6 +129,12 @@ frozen factory benchmarks are untouched.
   coverage DAgger 1.00 task/world / 0 collisions / 0 violations / min sep ≥7.82
   / peak formation radius ≤9.30 on all seven variants, control travel mean
   0.4833, coverage BC mean 0.00; all 10 gates pass; no benchmark freeze.
+- 0228 local observation-noise robustness under RFC 0052: clean DAgger 1.00 at
+  noise 0–0.02, 0.80 at 0.05, 0.05 at 0.10, 0.00 at 0.20; noise-augmented
+  48-episode BC/DAgger reach 0.90/0.85/0.80/0.55/0.45 and
+  0.50/0.50/0.55/0.55/0.60 task success across noise 0–0.2, improving max-noise
+  success from 0.00 to 0.45/0.60 but failing H7/H8 all-level robust gates due
+  collisions/violations (8/10 gates); mixed; no benchmark freeze.
 
 ## Kill or rescope if
 

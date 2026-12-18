@@ -203,7 +203,12 @@
 > (0227, ADR 0111) is **positive**: coverage reaches 1.00 task/world success / 0
 > collisions / 0 violations / min sep ≥7.82 on all four training travel
 > variants and three held-out travel shapes (span58, offset64, very-far); control
-> travel mean 0.4833, coverage BC 0.00; all 10 gates pass.
+> travel mean 0.4833, coverage BC 0.00; all 10 gates pass. A deterministic local
+> observation-noise contract (RFC 0052) and 0228 are **mixed**: clean DAgger
+> succeeds at noise 0–0.02 (1.00) and 0.05 (0.80) then collapses at 0.1–0.2
+> (0.05/0.00); noise-augmented 48-episode BC/DAgger partially recover max-noise
+> task success (0.45/0.60 vs 0.00) but keep collisions/violations and fail
+> all-level robust gates H7/H8 (8/10 gates pass).
 > There is no learned assignment. Probability-calibrated policies,
 > history-based reporters, phase-aware observation, or turning-point sweeps are
 > next before a benchmark. A proper actor-critic at a much larger budget remains a

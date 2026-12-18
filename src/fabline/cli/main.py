@@ -407,6 +407,11 @@ from fabline.harness.drone_formation_convoy_local_bc import (
     run_drone_formation_convoy_local_bc,
     write_drone_formation_convoy_local_bc_report,
 )
+from fabline.harness.drone_formation_convoy_noise import (
+    DroneFormationConvoyNoiseConfig,
+    run_drone_formation_convoy_noise,
+    write_drone_formation_convoy_noise_report,
+)
 from fabline.harness.drone_formation_convoy_robustness import (
     DroneFormationConvoyRobustnessConfig,
     run_drone_formation_convoy_robustness,
@@ -3741,6 +3746,75 @@ def cmd_drone_formation_convoy_coverage(
                     }
                     for item in report["variants"]
                 },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_formation_convoy_noise(
+    args: argparse.Namespace,
+) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    train_levels = tuple(
+        float(value)
+        for value in args.train_noise_levels.split(",")
+    )
+    eval_levels = tuple(
+        float(value)
+        for value in args.eval_noise_levels.split(",")
+    )
+    cfg = DroneFormationConvoyNoiseConfig(
+        eval_seeds=seeds,
+        clean_episodes=args.clean_episodes,
+        noisy_episodes=args.noisy_episodes,
+        train_seed_start=args.train_seed_start,
+        dagger_rounds=args.dagger_rounds,
+        hidden=args.hidden,
+        max_iter=args.max_iter,
+        sensor_range=args.sensor_range,
+        train_noise_levels=train_levels,
+        eval_noise_levels=eval_levels,
+    )
+    report = run_drone_formation_convoy_noise(cfg)
+    path = write_drone_formation_convoy_noise_report(
+        args.out, report
+    )
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "rows": report["rows"],
+                "levels": [
+                    {
+                        "noise_scale": item["noise_scale"],
+                        "results": {
+                            name: {
+                                "task_success": row[
+                                    "success_rate"
+                                ],
+                                "collisions": row[
+                                    "collision_rate"
+                                ],
+                                "violations": row[
+                                    "violation_rate"
+                                ],
+                                "min_separation": row[
+                                    "min_min_separation"
+                                ],
+                                "score": row["mean_score"],
+                            }
+                            for name, row in item[
+                                "results"
+                            ].items()
+                        },
+                    }
+                    for item in report["levels"]
+                ],
             },
             indent=2,
             sort_keys=True,
@@ -12064,6 +12138,62 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_formation_convoy_coverage.set_defaults(
         func=cmd_drone_formation_convoy_coverage
+    )
+
+    drone_formation_convoy_noise = subparsers.add_parser(
+        "drone-formation-convoy-noise",
+        help=(
+            "run local observation-noise robustness for "
+            "the formation convoy policy"
+        ),
+    )
+    drone_formation_convoy_noise.add_argument(
+        "--out",
+        type=str,
+        default=(
+            "results/drone-formation-convoy-noise"
+        ),
+    )
+    drone_formation_convoy_noise.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(
+            str(seed) for seed in range(420150, 420170)
+        ),
+    )
+    drone_formation_convoy_noise.add_argument(
+        "--clean-episodes", type=int, default=20
+    )
+    drone_formation_convoy_noise.add_argument(
+        "--noisy-episodes", type=int, default=48
+    )
+    drone_formation_convoy_noise.add_argument(
+        "--train-seed-start", type=int, default=31_000
+    )
+    drone_formation_convoy_noise.add_argument(
+        "--dagger-rounds", type=int, default=2
+    )
+    drone_formation_convoy_noise.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_formation_convoy_noise.add_argument(
+        "--max-iter", type=int, default=300
+    )
+    drone_formation_convoy_noise.add_argument(
+        "--sensor-range", type=float, default=60.0
+    )
+    drone_formation_convoy_noise.add_argument(
+        "--train-noise-levels",
+        type=str,
+        default="0.0,0.05,0.1,0.2",
+    )
+    drone_formation_convoy_noise.add_argument(
+        "--eval-noise-levels",
+        type=str,
+        default="0.0,0.02,0.05,0.1,0.2",
+    )
+    drone_formation_convoy_noise.set_defaults(
+        func=cmd_drone_formation_convoy_noise
     )
 
     drone_collision_crossing_local_bc = subparsers.add_parser(

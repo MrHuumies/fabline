@@ -167,6 +167,12 @@ factory content.
   sep ≥7.82 on all training variants and three held-out travel shapes
   (including extrapolated very-far); control travel mean 0.4833, coverage BC
   0.00; all 10 gates pass; frozen `drone-v0.1` untouched.
+- Local observation noise: RFC 0052 adds deterministic Gaussian noise on 13
+  continuous channels of the 17-feature local view. 0228 is mixed: clean DAgger
+  1.00 at noise 0–0.02 → 0.00 at 0.20; noise-augmented 48-episode BC/DAgger
+  partially recover max-noise task success (0.45/0.60 vs 0.00) but fail H7/H8
+  all-level robust gates due collisions/violations (8/10 gates); frozen
+  `drone-v0.1` untouched.
 - No benchmark freeze.
 
 Kill or rescope if:
