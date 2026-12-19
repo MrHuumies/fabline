@@ -423,5 +423,7 @@ The current frozen benchmark is documented separately in
 
 - [0230 — Actuation-delay contract and formation-convoy delay sweep](0230-drone-formation-convoy-delay/summary.md) — **mixed**: RFC 0053 deterministic queue/replay exact; teacher 1.00 through delay 25, breaks at 30; local DAgger 1.00 through 15, 0.90/violations 0.10 at 20, fails 25–30; local BC fails all; H6 fails (8/9 gates); no freeze.
 
+- [0231 — Four-drone moving-formation convoy task audit](0231-drone-moving-formation/summary.md) — positive: moving-formation teacher 1.00 task/world success / 0 collisions / 0 formation/corridor violations / min sep 9.94 / peak formation radius 9.88; independent collides 1.00; generic separation-aware avoidance 0.00 task / 1.00 violations; hover/random fail; all 9 gates pass; no learned baseline; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

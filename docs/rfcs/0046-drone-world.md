@@ -178,7 +178,11 @@ factory content.
   Actuation delay: RFC 0053 adds deterministic FIFO action delay; 0230 mixed
   (teacher 1.00 through delay25, breaks at30; local DAgger 1.00 through15,
   0.90/violations0.10 at20, fails25–30; local BC fails all; H6 fails, 8/9
-  gates); frozen `drone-v0.1` untouched.
+  gates); frozen `drone-v0.1` untouched. Moving formation: `world.drone.moving-
+  formation.v1` (0231, ADR 0115) combines RFC 0048 moving targets with
+  formation convoy; teacher 1.00 / 0 collisions / 0 violations / min sep 9.94 /
+  peak 9.88; independent collides 1.00; generic avoidance fails task; all 9
+  gates pass; no learned baseline; frozen `drone-v0.1` untouched.
 - No benchmark freeze.
 
 Kill or rescope if:

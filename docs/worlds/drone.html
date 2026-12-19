@@ -481,6 +481,11 @@
                 <td><span class="good">Task audit + local DAgger</span>: formation teacher 1.00 task/world success / 0 collisions / 0 formation+corridor violations / min sep 9.43 / peak formation radius 8.85 (limit 11); independent collides 1.00/dies; generic separation-aware avoidance 0.00 task / 1.00 violations (world 0.25); hover/random fail (9/9 gates); shared 17-feature local DAgger 1.00 task/world / 0 collisions / 0 violations / min sep 9.06 / score 10.3714 matches teacher, local BC fails 0.05 success/0.40 collisions, 20-feature phase-aware ablation also 1.00 but no benefit (min sep 8.59) (12/12 gates, 0224/0225); geometry robustness <span class="warn">mixed</span>: lane/formation-radius shifts 0.90–1.00 / 0 collisions / 0 violations, travel shifts keep zero collisions/min sep ≥5.60 but break formation constraint (wide_travel task 0.50, far_travel 0.00; peaks 12.53/16.16), H6 fails (9/10 gates, 0226); travel-span coverage DAgger <span class="good">positive</span>: 1.00 task/world / 0 collisions / 0 violations / min sep ≥7.82 on four training travel variants + three held-out travel shapes, control travel mean 0.4833, coverage BC 0.00, all 10 gates pass (0227); local observation-noise robustness <span class="warn">mixed</span>: clean DAgger 1.00 at noise 0–0.02, 0.80 at 0.05, 0.05 at 0.1, 0.00 at 0.2; noisy 48-episode BC/DAgger max-noise task 0.45/0.60 vs clean 0.00 but H7/H8 all-level robust gates fail due collisions/violations (8/10 gates, RFC 0052, 0228); 4-frame noise-history filtering <span class="warn">negative/mixed</span>: stack BC/DAgger max-noise task 0.30/0.60 vs single 0.60/0.70, stack formation violations 0.40–0.70, H3–H6 fail (4/8 gates, 0229); actuation-delay contract/sweep <span class="warn">mixed</span>: RFC 0053 deterministic queue/replay exact; teacher 1.00 through delay 25, breaks at 30; local DAgger 1.00 through 15, 0.90/violations 0.10 at 20, fails 25–30; local BC fails all; H6 fails (8/9 gates, 0230).</td>
               </tr>
               <tr>
+                <td><strong>Moving-formation convoy</strong></td>
+                <td>Can four drones intercept and swap around a moving target formation under corridor/formation constraints?</td>
+                <td><span class="good">Task audit positive</span>: moving-slot teacher 1.00 task/world success / 0 collisions / 0 formation+corridor violations / min sep 9.94 / peak formation radius 9.88; independent collides 1.00/dies; generic separation-aware avoidance 0.00 task / 1.00 violations (peak 23.13); hover/random fail; all 9 gates pass; no learned baseline (0231).</td>
+              </tr>
+              <tr>
                 <td><strong>Frozen benchmark</strong></td>
                 <td>What is the first frozen drone benchmark?</td>
                 <td><span class="good">Frozen <code>drone-v0.1</code></span> (2026-12-16; ADR 0103; RFC 0051/ADR 0098/0101/0102): gap-waypoint, random-search, noisy-partial-report, collision-swap; runner + immutable expected summary + freeze review. Initial draft failed old learned gate H6 on retired test seeds; ADR 0102 uses task-validity/scripted/trivial gates and fresh test seeds 312000–312009, reporting learned baselines as reference results. <span class="good">Frozen test block passes all nine gates, all replay checks, and 0-mismatch expected check</span>; changes require a new benchmark version.</td>
@@ -767,7 +772,14 @@
               pass). Probability-calibrated policies, history-based reporters,
               phase-aware observation, assignment, recovery, delay-aware
               training, GRU/explicit noise filtering, held-out-aware geometry
-              curriculum, and formation physics remain open.
+              curriculum, and formation physics remain open. A four-drone
+              moving-formation convoy task audit (0231) is positive: the
+              moving-slot teacher reaches 1.00 task/world success with 0
+              collisions and 0 formation/corridor violations, min sep 9.94,
+              peak formation radius 9.88; independent PD collides 1.00 and
+              dies, generic separation-aware avoidance fails (0.00 task, 1.00
+              violations), and hover/random fail. All nine gates pass; no
+              learned moving-formation baseline yet.
             </p>
           </div>
         </div>

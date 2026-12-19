@@ -457,6 +457,11 @@ from fabline.harness.drone_moving_delay_sweep import (
     run_drone_moving_delay_sweep,
     write_drone_moving_delay_sweep_report,
 )
+from fabline.harness.drone_moving_formation import (
+    DroneMovingFormationConfig,
+    run_drone_moving_formation,
+    write_drone_moving_formation_report,
+)
 from fabline.harness.drone_moving_report import (
     DroneMovingReportConfig,
     run_drone_moving_report,
@@ -3959,6 +3964,70 @@ def cmd_drone_formation_convoy_delay(
                     }
                     for item in report["levels"]
                 ],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_moving_formation(
+    args: argparse.Namespace,
+) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    cfg = DroneMovingFormationConfig(
+        seeds=seeds,
+        max_steps=args.max_steps,
+        collision_radius=args.collision_radius,
+        target_center_x=args.target_center_x,
+        target_velocity=(args.target_vx, args.target_vy),
+        formation_radius_max=args.formation_radius_max,
+        corridor_half_width=args.corridor_half_width,
+        kp=args.kp,
+        kd=args.kd,
+        rotation_steps=args.rotation_steps,
+        avoid_radius=args.avoid_radius,
+        repulsion=args.repulsion,
+        side_gain=args.side_gain,
+        settle_radius=args.settle_radius,
+    )
+    report = run_drone_moving_formation(cfg)
+    path = write_drone_moving_formation_report(
+        args.out, report
+    )
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "results": {
+                    name: {
+                        "task_success": row["success_rate"],
+                        "world_success": row[
+                            "world_success_rate"
+                        ],
+                        "collisions": row["collision_rate"],
+                        "violations": row["violation_rate"],
+                        "formation_violations": row[
+                            "formation_violation_rate"
+                        ],
+                        "corridor_violations": row[
+                            "corridor_violation_rate"
+                        ],
+                        "min_separation": row[
+                            "min_min_separation"
+                        ],
+                        "peak_formation_radius": row[
+                            "peak_formation_radius"
+                        ],
+                        "score": row["mean_score"],
+                    }
+                    for name, row in report[
+                        "results"
+                    ].items()
+                },
             },
             indent=2,
             sort_keys=True,
@@ -12451,6 +12520,71 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_formation_convoy_delay.set_defaults(
         func=cmd_drone_formation_convoy_delay
+    )
+
+    drone_moving_formation = subparsers.add_parser(
+        "drone-moving-formation",
+        help=(
+            "run four-drone moving-formation convoy "
+            "task audit"
+        ),
+    )
+    drone_moving_formation.add_argument(
+        "--out",
+        type=str,
+        default="results/drone-moving-formation",
+    )
+    drone_moving_formation.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(
+            str(seed) for seed in range(490150, 490170)
+        ),
+    )
+    drone_moving_formation.add_argument(
+        "--max-steps", type=int, default=1500
+    )
+    drone_moving_formation.add_argument(
+        "--collision-radius", type=float, default=1.0
+    )
+    drone_moving_formation.add_argument(
+        "--target-center-x", type=float, default=60.0
+    )
+    drone_moving_formation.add_argument(
+        "--target-vx", type=float, default=0.6
+    )
+    drone_moving_formation.add_argument(
+        "--target-vy", type=float, default=0.0
+    )
+    drone_moving_formation.add_argument(
+        "--formation-radius-max", type=float, default=11.0
+    )
+    drone_moving_formation.add_argument(
+        "--corridor-half-width", type=float, default=20.0
+    )
+    drone_moving_formation.add_argument(
+        "--kp", type=float, default=0.2
+    )
+    drone_moving_formation.add_argument(
+        "--kd", type=float, default=0.5
+    )
+    drone_moving_formation.add_argument(
+        "--rotation-steps", type=int, default=420
+    )
+    drone_moving_formation.add_argument(
+        "--avoid-radius", type=float, default=25.0
+    )
+    drone_moving_formation.add_argument(
+        "--repulsion", type=float, default=4.0
+    )
+    drone_moving_formation.add_argument(
+        "--side-gain", type=float, default=4.0
+    )
+    drone_moving_formation.add_argument(
+        "--settle-radius", type=float, default=5.0
+    )
+    drone_moving_formation.set_defaults(
+        func=cmd_drone_moving_formation
     )
 
     drone_collision_crossing_local_bc = subparsers.add_parser(

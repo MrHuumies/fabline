@@ -215,7 +215,12 @@
 > actuation-delay contract/sweep (0230, ADR 0114, RFC 0053) is **mixed**:
 > deterministic FIFO delay/replay exact; teacher 1.00 through delay 25, breaks
 > at 30; local DAgger 1.00 through 15, 0.90/violations 0.10 at 20, fails 25–30;
-> local BC fails all; H6 fails (8/9 gates).
+> local BC fails all; H6 fails (8/9 gates). A four-drone moving-formation
+> convoy task audit (0231, ADR 0115, RFC 0048) is **positive**: moving-slot
+> teacher 1.00 task/world success / 0 collisions / 0 formation/corridor
+> violations / min sep 9.94 / peak formation radius 9.88; independent PD
+> collides 1.00; generic separation-aware avoidance 0.00 task / 1.00
+> violations; hover/random fail; all nine gates pass; no learned baseline yet.
 > There is no learned assignment. Probability-calibrated policies,
 > history-based reporters, phase-aware observation, or turning-point sweeps are
 > next before a benchmark. A proper actor-critic at a much larger budget remains a

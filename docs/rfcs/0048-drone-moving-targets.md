@@ -84,3 +84,10 @@ motion-model receiver intercepts.
 - Validation-size + full-cutoff calibration 0206: N=256 never regresses vs
   fixed 0.20, matches oracle at noise 0, gains +0.40/+0.80 at noise 10/12;
   all gates pass.
+- Moving-formation convoy 0231: `world.drone.moving-formation.v1` combines
+  RFC 0048 constant-velocity targets with four-drone formation/corridor
+  constraints and canonical collision; moving-slot teacher 1.00 task/world /
+  0 collisions / 0 formation/corridor violations / min sep 9.94 / peak
+  formation radius 9.88; independent PD collides 1.00; generic avoidance 0.00
+  task / 1.00 violations; hover/random fail; all 9 gates pass; no learned
+  baseline; frozen `drone-v0.1` untouched.

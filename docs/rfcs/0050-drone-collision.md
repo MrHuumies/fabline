@@ -25,7 +25,10 @@
   formation violations 0.40–0.70; H3–H6 fail, 4/8 gates); 0230 actuation-delay
   sweep mixed (teacher 1.00 through delay25, breaks at30; local DAgger 1.00
   through15, 0.90/violations0.10 at20, fails25–30; H6 fails, 8/9 gates; RFC
-  0053); frozen `drone-v0.1` untouched; no benchmark freeze
+  0053); 0231 moving-formation convoy task audit positive (moving teacher 1.00
+  task/world/0 collisions/0 violations/min sep9.94/peak9.88; independent
+  collides1.00; generic avoidance 0.00 task/1.00 violations; hover/random fail;
+  9/9 gates); frozen `drone-v0.1` untouched; no benchmark freeze
 - **Date:** 2026-12-16
 - **Related:** RFC 0046, RFC 0049, ADR 0067, ADR 0094,
   [world card](../worlds/drone.md),
@@ -150,6 +153,13 @@ frozen factory benchmarks are untouched.
   1.00 through delay 15, 0.90 task / violations 0.10 / peak 11.15 at delay 20,
   fails delays 25–30; local BC 0.00 all delays; independent 0.00 / collisions
   1.00; hover/random 0.00; H6 fails (8/9 gates); mixed; no benchmark freeze.
+- 0231 moving-formation convoy task audit: four drones swap to antipodal slots
+  around a moving target formation (target velocity (0.6,0), RFC 0048) with
+  task-layer formation radius ≤11 and corridor ±20 under canonical collision;
+  moving teacher 1.00 task/world / 0 collisions / 0 violations / min sep 9.94 /
+  peak formation radius 9.88; independent collides 1.00; generic separation
+  avoidance 0.00 task / 1.00 violations (peak 23.13); hover/random fail; all 9
+  gates pass; no learned baseline; no benchmark freeze.
 
 ## Kill or rescope if
 
