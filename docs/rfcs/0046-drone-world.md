@@ -172,7 +172,9 @@ factory content.
   1.00 at noise 0–0.02 → 0.00 at 0.20; noise-augmented 48-episode BC/DAgger
   partially recover max-noise task success (0.45/0.60 vs 0.00) but fail H7/H8
   all-level robust gates due collisions/violations (8/10 gates); frozen
-  `drone-v0.1` untouched.
+  `drone-v0.1` untouched. 0229 tests 4-frame history filtering: negative/mixed;
+  stack BC/DAgger max-noise task 0.30/0.60 vs single 0.60/0.70; stack formation
+  violations 0.40–0.70; H3–H6 fail (4/8 gates); frozen `drone-v0.1` untouched.
 - No benchmark freeze.
 
 Kill or rescope if:

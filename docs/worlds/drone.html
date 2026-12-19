@@ -478,7 +478,7 @@
               <tr>
                 <td><strong>Formation convoy corridor</strong></td>
                 <td>Can four drones maintain formation while traversing a corridor and swapping slots?</td>
-                <td><span class="good">Task audit + local DAgger</span>: formation teacher 1.00 task/world success / 0 collisions / 0 formation+corridor violations / min sep 9.43 / peak formation radius 8.85 (limit 11); independent collides 1.00/dies; generic separation-aware avoidance 0.00 task / 1.00 violations (world 0.25); hover/random fail (9/9 gates); shared 17-feature local DAgger 1.00 task/world / 0 collisions / 0 violations / min sep 9.06 / score 10.3714 matches teacher, local BC fails 0.05 success/0.40 collisions, 20-feature phase-aware ablation also 1.00 but no benefit (min sep 8.59) (12/12 gates, 0224/0225); geometry robustness <span class="warn">mixed</span>: lane/formation-radius shifts 0.90–1.00 / 0 collisions / 0 violations, travel shifts keep zero collisions/min sep ≥5.60 but break formation constraint (wide_travel task 0.50, far_travel 0.00; peaks 12.53/16.16), H6 fails (9/10 gates, 0226); travel-span coverage DAgger <span class="good">positive</span>: 1.00 task/world / 0 collisions / 0 violations / min sep ≥7.82 on four training travel variants + three held-out travel shapes, control travel mean 0.4833, coverage BC 0.00, all 10 gates pass (0227); local observation-noise robustness <span class="warn">mixed</span>: clean DAgger 1.00 at noise 0–0.02, 0.80 at 0.05, 0.05 at 0.1, 0.00 at 0.2; noisy 48-episode BC/DAgger max-noise task 0.45/0.60 vs clean 0.00 but H7/H8 all-level robust gates fail due collisions/violations (8/10 gates, RFC 0052, 0228).</td>
+                <td><span class="good">Task audit + local DAgger</span>: formation teacher 1.00 task/world success / 0 collisions / 0 formation+corridor violations / min sep 9.43 / peak formation radius 8.85 (limit 11); independent collides 1.00/dies; generic separation-aware avoidance 0.00 task / 1.00 violations (world 0.25); hover/random fail (9/9 gates); shared 17-feature local DAgger 1.00 task/world / 0 collisions / 0 violations / min sep 9.06 / score 10.3714 matches teacher, local BC fails 0.05 success/0.40 collisions, 20-feature phase-aware ablation also 1.00 but no benefit (min sep 8.59) (12/12 gates, 0224/0225); geometry robustness <span class="warn">mixed</span>: lane/formation-radius shifts 0.90–1.00 / 0 collisions / 0 violations, travel shifts keep zero collisions/min sep ≥5.60 but break formation constraint (wide_travel task 0.50, far_travel 0.00; peaks 12.53/16.16), H6 fails (9/10 gates, 0226); travel-span coverage DAgger <span class="good">positive</span>: 1.00 task/world / 0 collisions / 0 violations / min sep ≥7.82 on four training travel variants + three held-out travel shapes, control travel mean 0.4833, coverage BC 0.00, all 10 gates pass (0227); local observation-noise robustness <span class="warn">mixed</span>: clean DAgger 1.00 at noise 0–0.02, 0.80 at 0.05, 0.05 at 0.1, 0.00 at 0.2; noisy 48-episode BC/DAgger max-noise task 0.45/0.60 vs clean 0.00 but H7/H8 all-level robust gates fail due collisions/violations (8/10 gates, RFC 0052, 0228); 4-frame noise-history filtering <span class="warn">negative/mixed</span>: stack BC/DAgger max-noise task 0.30/0.60 vs single 0.60/0.70, stack formation violations 0.40–0.70, H3–H6 fail (4/8 gates, 0229).</td>
               </tr>
               <tr>
                 <td><strong>Frozen benchmark</strong></td>
@@ -754,17 +754,22 @@
               clean DAgger succeeds at noise 0–0.02 and collapses by 0.2;
               noise-augmented 48-episode BC/DAgger partially recover max-noise
               task success (0.45/0.60 vs 0.00) but keep collisions/violations
-              and fail all-level robust gates H7/H8 (8/10 gates pass).
-              Probability-calibrated policies, history-based reporters,
-              phase-aware observation, assignment, recovery, noise filtering,
-              and formation physics remain open.
+              and fail all-level robust gates H7/H8 (8/10 gates pass). A
+              4-frame history-stack filtering experiment (0229) is
+              negative/mixed: stack BC/DAgger max-noise task 0.30/0.60 vs
+              single-frame 0.60/0.70, stack formation violations 0.40–0.70,
+              H3–H6 fail (4/8 gates pass); history filtering is closed negative
+              at this budget. Probability-calibrated policies, history-based
+              reporters, phase-aware observation, assignment, recovery, GRU/
+              explicit noise filtering, held-out-aware geometry curriculum, and
+              formation physics remain open.
             </p>
           </div>
         </div>
       </section>
 
       <div class="footer">
-        <span>FABLINE · World #2 · updated 2026-12-18</span>
+        <span>FABLINE · World #2 · updated 2026-12-19</span>
         <span>
           <a href="drone.md">World card</a> ·
           <a href="../coverage-map.md">Coverage map</a> ·

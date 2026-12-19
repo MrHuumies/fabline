@@ -78,6 +78,11 @@ hiding noise in the simulation or in a renderer.
   0–0.2, improving max-noise success from 0.00 to 0.45/0.60 but failing
   all-level robust gates (H7/H8) with remaining collisions/violations. Contract
   deterministic and replay exact; **mixed** result; no benchmark freeze.
+- 0229 fixed 4-frame history stack under the same contract: negative/mixed;
+  stack BC/DAgger task success 0.55/0.40, 0.50/0.40, 0.50/0.40, 0.50/0.40,
+  0.30/0.60 across noise 0–0.2 vs single-frame 0.75/0.65, 0.90/0.65,
+  0.85/0.65, 0.75/0.65, 0.60/0.70; stack formation violations 0.40–0.70; H3–H6
+  fail (4/8 gates); history filtering closed negative at this budget.
 
 ## Kill or rescope if
 

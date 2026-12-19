@@ -419,5 +419,7 @@ The current frozen benchmark is documented separately in
 
 - [0228 — Local observation-noise robustness of formation-convoy policy](0228-drone-formation-convoy-noise/summary.md) — **mixed**: clean DAgger 1.00 at noise 0–0.02, 0.80 at 0.05, 0.05 at 0.1, 0.00 at 0.2; noisy 48-episode BC/DAgger max-noise task 0.45/0.60 vs clean 0.00 (H5/H6 pass) but all-level robust gates H7/H8 fail due collisions/violations (8/10 gates); RFC 0052 noise contract deterministic; no freeze.
 
+- [0229 — Fixed-window history filtering under local observation noise](0229-drone-formation-convoy-noise-history/summary.md) — **negative/mixed**: 4-frame stack BC/DAgger max-noise task 0.30/0.60 vs single-frame 0.60/0.70; stack formation violations 0.40–0.70; H3–H6 fail (4/8 gates); no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

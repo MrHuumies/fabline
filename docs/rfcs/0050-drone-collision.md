@@ -20,8 +20,10 @@
   travel shapes; control travel mean 0.4833; BC 0.00); 0228 local observation
   noise mixed (clean DAgger 1.00 at noise 0–0.02 → 0.00 at 0.2; noisy 48-ep
   BC/DAgger partial max-noise recovery 0.45/0.60 but H7/H8 all-level robust
-  gates fail, 8/10 gates; RFC 0052); frozen `drone-v0.1` untouched; no
-  benchmark freeze
+  gates fail, 8/10 gates; RFC 0052); 0229 noise-history filtering negative/mixed
+  (stack BC/DAgger max-noise task 0.30/0.60 vs single 0.60/0.70; stack
+  formation violations 0.40–0.70; H3–H6 fail, 4/8 gates); frozen `drone-v0.1`
+  untouched; no benchmark freeze
 - **Date:** 2026-12-16
 - **Related:** RFC 0046, RFC 0049, ADR 0067, ADR 0094,
   [world card](../worlds/drone.md),
@@ -135,6 +137,12 @@ frozen factory benchmarks are untouched.
   0.50/0.50/0.55/0.55/0.60 task success across noise 0–0.2, improving max-noise
   success from 0.00 to 0.45/0.60 but failing H7/H8 all-level robust gates due
   collisions/violations (8/10 gates); mixed; no benchmark freeze.
+- 0229 fixed-window history filtering under observation noise: 4-frame stack
+  vs single-frame at matched 48-episode noisy budget; single BC/DAgger task
+  success 0.75/0.65, 0.90/0.65, 0.85/0.65, 0.75/0.65, 0.60/0.70 vs stack
+  0.55/0.40, 0.50/0.40, 0.50/0.40, 0.50/0.40, 0.30/0.60 across noise 0–0.2;
+  stack formation violations 0.40–0.70; H3–H6 fail (4/8 gates); negative/mixed;
+  no benchmark freeze.
 
 ## Kill or rescope if
 

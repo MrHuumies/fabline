@@ -37,7 +37,8 @@
   geometry-coverage DAgger (0223) + formation-convoy corridor task audit
   (0224) + shared local-view formation-convoy BC/DAgger baseline (0225) +
   mixed formation geometry robustness (0226) + positive travel-span coverage
-  recovery (0227) + mixed local observation-noise robustness (0228) +
+  recovery (0227) + mixed local observation-noise robustness (0228) + negative
+  noise-history filtering (0229) +
   first-benchmark scope `drone-v0.1` (RFC 0051/ADR 0098) + benchmark
   package/runner/expected summary (ADR 0101; revised task-validity gates and
   fresh test seeds ADR 0102; **frozen 2026-12-16 ADR 0103**) + minimal
@@ -60,7 +61,8 @@
   [`0109-drone-formation-convoy-local-bc.md`](../decisions/0109-drone-formation-convoy-local-bc.md),
   [`0110-drone-formation-convoy-robustness.md`](../decisions/0110-drone-formation-convoy-robustness.md),
   [`0111-drone-formation-convoy-coverage.md`](../decisions/0111-drone-formation-convoy-coverage.md),
-  [`0112-drone-formation-convoy-noise.md`](../decisions/0112-drone-formation-convoy-noise.md)
+  [`0112-drone-formation-convoy-noise.md`](../decisions/0112-drone-formation-convoy-noise.md),
+  [`0113-drone-formation-convoy-noise-history.md`](../decisions/0113-drone-formation-convoy-noise-history.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
   [HTML overview](drone.html)
 
@@ -511,6 +513,23 @@ violations 0.10–0.55, noisy DAgger has collisions 0.15–0.30 and violations
 1.00; 8/10 gates pass; replay exact (noisy DAgger noise 0.2 seed 420150, 543
 actions); no retuning; frozen `drone-v0.1` untouched; no benchmark freeze.
 
+0229 tests a fixed 4-frame per-drone noisy-observation FIFO stack (68 features,
+initial frame repeated 4×, reset at tick 0) against single-frame window 1 (17
+features) under the same RFC 0052 noise contract, same 48 teacher + 2 × 48
+DAgger episode budget, MLP 64×64, sensor range 60, collision radius 1, on fresh
+seeds 440150–440169. Single-frame BC/DAgger task success is 0.75/0.65,
+0.90/0.65, 0.85/0.65, 0.75/0.65, 0.60/0.70 across noise 0–0.2; the 4-frame
+stack reaches only 0.55/0.40, 0.50/0.40, 0.50/0.40, 0.50/0.40, 0.30/0.60. At
+max noise stack BC is 0.30 vs single BC 0.60 and stack DAgger 0.60 vs single
+DAgger 0.70 (H3/H4 fail). Stack BC has collisions 0.45–0.55 and violations
+0.45–0.70; stack DAgger holds collisions 0.10 and world success 0.90 but has
+formation violations 0.40–0.60 (peak formation radius 25–27 vs 11), capping
+task success at 0.40–0.60 (H5/H6 fail). Teacher reference 1.00/1.00/0
+collisions/0 violations/min sep 9.64; independent PD 0.00/collisions 1.00; 4 of
+8 gates pass; replay exact (stack DAgger noise 0.2 seed 440150, 440 actions);
+no retuning; history filtering closed negative at this budget; frozen
+`drone-v0.1` untouched; no benchmark freeze.
+
 ## First benchmark — `drone-v0.1` frozen (RFC 0051 / ADR 0098 / ADR 0101 / ADR 0102 / ADR 0103)
 
 The first drone benchmark is **frozen as `drone-v0.1`** on 2026-12-16 after
@@ -618,6 +637,7 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
 .venv/bin/python -m fabline drone-formation-convoy-robustness --out results/drone-formation-convoy-robustness
 .venv/bin/python -m fabline drone-formation-convoy-coverage --out results/drone-formation-convoy-coverage
 .venv/bin/python -m fabline drone-formation-convoy-noise --out results/drone-formation-convoy-noise
+.venv/bin/python -m fabline drone-formation-convoy-noise-history --out results/drone-formation-convoy-noise-history
 .venv/bin/python -m fabline drone-render --seed 7
 .venv/bin/python -m fabline drone-render --seed 7 --screenshot docs/drone-view.png --ticks 40
 .venv/bin/python -m fabline drone-play --out datasets/drone-human-v0.1 --seed 7
@@ -680,7 +700,7 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
 51. collision-radius safety-margin sweep — independent collides 1.00 at radii ≥0.5; teacher/local DAgger 1.00/0.90 through 8, break at 12 (0217);
 52. four-drone canonical collision crossing — antipodal 4-drone crossing; independent collides 1.00/dies, all-pairs sep-aware 1.00/0 collisions/min sep 7.81 (0218);
 53. learned local BC/DAgger on four-drone crossing — shared 17-feature policy; DAgger 0.75 success/0 collisions/min sep 5.96 vs teacher 0.95/9.85; BC 0.15/0.15 collisions; mixed/negative, 3 gates fail (0219);
-54. do not retune 0219/0222/0223/0225/0226/0227/0228; future pre-registration for history/recurrent noise filtering, broader noise curriculum, held-out-aware geometry/radius curriculum, or moving-formation task under RFC 0050;
+54. do not retune 0219/0222/0223/0225/0226/0227/0228/0229; future pre-registration for recurrent/GRU or explicit noise filtering, broader noise curriculum, held-out-aware geometry/radius curriculum, or moving-formation task under RFC 0050;
 55. combined geometry+range augmentation; actuator-delay task, sensor-noise contract;
 56. offline flight-log control;
 57. next-state/world model.
@@ -847,7 +867,11 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
   observation-noise robustness is mixed (clean DAgger 1.00 at noise 0–0.02,
   0.80 at 0.05, 0.05 at 0.1, 0.00 at 0.2; noisy BC/DAgger max-noise task
   0.45/0.60 vs clean 0.00 but H7/H8 all-level robust gates fail due
-  collisions/violations, 8/10 gates). All are outside frozen `drone-v0.1`.
+  collisions/violations, 8/10 gates); 0229 4-frame noise-history filtering is
+  negative/mixed (stack BC/DAgger max-noise task 0.30/0.60 vs single 0.60/0.70;
+  stack formation violations 0.40–0.70; H3–H6 fail, 4/8 gates; history
+  filtering closed negative at this budget). All are outside frozen
+  `drone-v0.1`.
 - Minimal read-only viewer/`DroneReplay` playback and human play recording are
   implemented (ADR 0099/ADR 0100); human play currently covers single-drone
   waypoint only.

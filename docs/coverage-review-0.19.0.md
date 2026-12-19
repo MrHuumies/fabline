@@ -208,7 +208,10 @@
 > succeeds at noise 0–0.02 (1.00) and 0.05 (0.80) then collapses at 0.1–0.2
 > (0.05/0.00); noise-augmented 48-episode BC/DAgger partially recover max-noise
 > task success (0.45/0.60 vs 0.00) but keep collisions/violations and fail
-> all-level robust gates H7/H8 (8/10 gates pass).
+> all-level robust gates H7/H8 (8/10 gates pass). A fixed 4-frame noise-history
+> filtering experiment (0229, ADR 0113, RFC 0052) is **negative/mixed**:
+> 4-frame stack BC/DAgger max-noise task success 0.30/0.60 vs single-frame
+> 0.60/0.70; stack formation violations 0.40–0.70; H3–H6 fail (4/8 gates).
 > There is no learned assignment. Probability-calibrated policies,
 > history-based reporters, phase-aware observation, or turning-point sweeps are
 > next before a benchmark. A proper actor-critic at a much larger budget remains a

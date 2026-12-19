@@ -1,7 +1,7 @@
 # Task card — drone four-drone formation-convoy corridor
 
 - **Task ID:** `world.drone.formation-convoy.v1`
-- **Version:** 0.1.4
+- **Version:** 0.1.5
 - **Status:** task audit positive (0224); formation-tracking teacher succeeds
   with zero collisions/violations; independent PD collides/dies; generic
   separation-aware policy fails formation/corridor constraints; hover/random
@@ -18,14 +18,18 @@
   robustness mixed (0228: clean DAgger 1.00 at noise 0–0.02, 0.80 at 0.05, 0.05
   at 0.1, 0 at 0.2; noise-augmented BC/DAgger max-noise task 0.45/0.60 vs clean
   0.00 but H7/H8 all-level robust gates fail due collisions/violations, 8/10
-  gates pass); no benchmark freeze; frozen `drone-v0.1` untouched
+  gates pass); 4-frame history-stack noise filtering negative/mixed (0229:
+  stack BC/DAgger max-noise task 0.30/0.60 vs single 0.60/0.70, stack
+  formation violations 0.40–0.70; H3–H6 fail, 4/8 gates pass); no benchmark
+  freeze; frozen `drone-v0.1` untouched
 - **World:** `drone` world #2 (2D point-mass, 4 drones, opt-in collision)
 - **Owner:** FABLINE
 - **Date:** 2026-12-17
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md),
   [`0050-drone-collision.md`](../rfcs/0050-drone-collision.md),
   [`0052-drone-local-observation-noise.md`](../rfcs/0052-drone-local-observation-noise.md)
-- **ADR:** [`0112-drone-formation-convoy-noise.md`](../decisions/0112-drone-formation-convoy-noise.md),
+- **ADR:** [`0113-drone-formation-convoy-noise-history.md`](../decisions/0113-drone-formation-convoy-noise-history.md),
+  [`0112-drone-formation-convoy-noise.md`](../decisions/0112-drone-formation-convoy-noise.md),
   [`0111-drone-formation-convoy-coverage.md`](../decisions/0111-drone-formation-convoy-coverage.md),
   [`0110-drone-formation-convoy-robustness.md`](../decisions/0110-drone-formation-convoy-robustness.md),
   [`0109-drone-formation-convoy-local-bc.md`](../decisions/0109-drone-formation-convoy-local-bc.md),
@@ -234,6 +238,36 @@ noise0.2 seed420150,543 actions,hash
 `03eb00eed13fbcb1d3afa53c0872c0d6dfe91271826d91ccc6bd1f31abc2ff07`. No
 retuning; no benchmark freeze.
 
+## Noise-history filtering — 0229 (negative/mixed)
+
+Fixed 4-frame per-drone noisy-observation FIFO stack (68 features, initial frame
+repeated4x, reset at tick0) vs single-frame window1 (17 features) under RFC0052
+noise; both conditions 48 teacher +2 ×48 DAgger episodes, same 64×64 MLP,
+sensor range60, collision radius1, train noise {0,0.05,0.1,0.2}, eval noise
+{0,0.02,0.05,0.1,0.2}. Formal fresh seeds440150–440169 task success:
+
+| Noise | Single BC | Single DAgger | Stack BC | Stack DAgger |
+|---:|---:|---:|---:|---:|
+| 0.00 | 0.75 | 0.65 | 0.55 | 0.40 |
+| 0.02 | 0.90 | 0.65 | 0.50 | 0.40 |
+| 0.05 | 0.85 | 0.65 | 0.50 | 0.40 |
+| 0.10 | 0.75 | 0.65 | 0.50 | 0.40 |
+| 0.20 | 0.60 | 0.70 | 0.30 | 0.60 |
+
+Stack BC collisions 0.45–0.55, violations 0.45–0.70, min sep down to0.003 at
+0.2. Stack DAgger collisions0.10 at every level, corridor violations0.00,
+world success0.90, but formation violations0.40–0.60 (peak formation radius
+25–27 vs limit11) cap task success at0.40–0.60. At max noise stack BC0.30 vs
+single BC0.60; stack DAgger0.60 vs single DAgger0.70: H3/H4 fail; H5/H6 stack
+robust gates fail. H1/H2/H7/H8 pass; 4/8 gates; `positive=false`. Teacher
+reference1.00/1.00/0 collisions/0 violations/min sep9.64/peak8.88; independent
+PD0.00/collisions1.00. Rows single89,972→370,708; stack89,972→472,828;
+training/eval342.9 s; replay exact: stack DAgger noise0.2 seed440150,440
+actions,hash
+`61dd5617b2d140c45ab25b2eb0af9321a757813bf05b867c1ecd45a3b9bbeeba`. No
+retuning; history filtering closed negative at this budget; no benchmark
+freeze.
+
 ## Known pitfalls
 
 - **Formation constraint is task-layer, not canonical physics.** No new
@@ -257,16 +291,19 @@ retuning; no benchmark freeze.
   DAgger (0227) recovers all four training variants and transfers to three
   held-out travel shapes at 1.00/0 violations; scope is the travel-span family,
   not arbitrary geometry transfer. Do not retune 0225–0227 on formal seeds.
-- **Local observation noise is only partially recovered by 0228.** Clean
-  DAgger degrades sharply above noise ~0.02–0.05; noise-augmented 48-episode
-  BC/DAgger improve max-noise task success to 0.45/0.60 but remain collisions
-  and formation/corridor violations; H7/H8 robust gates fail. Do not tune noise
-  levels, budgets, gates, or formal seeds.
+- **Local observation noise is only partially recovered by 0228; 4-frame
+  history stacking fails 0229.** Clean DAgger degrades sharply above noise
+  ~0.02–0.05; noise-augmented 48-episode BC/DAgger improve max-noise task
+  success to 0.45/0.60 but remain collisions and formation/corridor violations.
+  Fixed 4-frame history stack is negative at matched budget: stack BC/DAgger
+  max-noise task 0.30/0.60 vs single 0.60/0.70, with stack formation violations
+  0.40–0.70. Do not tune window, noise levels, budgets, gates, or formal seeds.
 - **One seed family, one collision radius.** Pilot/formal seeds are documented
-  (`350150–350169`, `370150–370169`, `390150–390169`, `410150–410169`
-  validation; `360150–360169`, `380150–380169`, `400150–400169`, `420150–420169`
-  formal); do not tune geometry, limits, gains, rotation steps, budgets,
-  features, or formal seeds on test.
+  (`350150–350169`, `370150–370169`, `390150–390169`, `410150–410169`,
+  `430150–430169` validation; `360150–360169`, `380150–380169`,
+  `400150–400169`, `420150–420169`, `440150–440169` formal); do not tune
+  geometry, limits, gains, rotation steps, budgets, features, or formal seeds on
+  test.
 - **Frozen `drone-v0.1` is untouched.** This task is outside the frozen
   benchmark and requires a future benchmark version for inclusion.
 - Not a benchmark; do not mix with factory scores.
@@ -274,13 +311,15 @@ retuning; no benchmark freeze.
 ## Next
 
 1. Report positive local-view baseline, neutral/negative phase-aware ablation,
-   mixed travel-shift robustness, positive travel-span coverage, and mixed
-   observation-noise robustness; do not retune 0225–0228.
-2. History/recurrent noise filtering, broader noise curriculum, or moving
-   formation task only with a new pre-registration on fresh seeds.
+   mixed travel-shift robustness, positive travel-span coverage, mixed
+   observation-noise robustness, and negative history filtering; do not retune
+   0225–0229.
+2. Recurrent/GRU state estimation, explicit filtering/smoothing, broader noise
+   curriculum, or moving formation task only with a new pre-registration on
+   fresh seeds.
 3. Future benchmark version (`drone-v0.2`) if promoted; do not modify frozen
    `drone-v0.1`.
 
 ## Version
 
-`world.drone.formation-convoy.v1` / 0.1.4. Not a frozen benchmark.
+`world.drone.formation-convoy.v1` / 0.1.5. Not a frozen benchmark.
