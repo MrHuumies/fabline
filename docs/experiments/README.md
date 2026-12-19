@@ -421,5 +421,7 @@ The current frozen benchmark is documented separately in
 
 - [0229 — Fixed-window history filtering under local observation noise](0229-drone-formation-convoy-noise-history/summary.md) — **negative/mixed**: 4-frame stack BC/DAgger max-noise task 0.30/0.60 vs single-frame 0.60/0.70; stack formation violations 0.40–0.70; H3–H6 fail (4/8 gates); no freeze.
 
+- [0230 — Actuation-delay contract and formation-convoy delay sweep](0230-drone-formation-convoy-delay/summary.md) — **mixed**: RFC 0053 deterministic queue/replay exact; teacher 1.00 through delay 25, breaks at 30; local DAgger 1.00 through 15, 0.90/violations 0.10 at 20, fails 25–30; local BC fails all; H6 fails (8/9 gates); no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

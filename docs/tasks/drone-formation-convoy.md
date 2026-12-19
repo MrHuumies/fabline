@@ -1,7 +1,7 @@
 # Task card — drone four-drone formation-convoy corridor
 
 - **Task ID:** `world.drone.formation-convoy.v1`
-- **Version:** 0.1.5
+- **Version:** 0.1.6
 - **Status:** task audit positive (0224); formation-tracking teacher succeeds
   with zero collisions/violations; independent PD collides/dies; generic
   separation-aware policy fails formation/corridor constraints; hover/random
@@ -20,15 +20,20 @@
   0.00 but H7/H8 all-level robust gates fail due collisions/violations, 8/10
   gates pass); 4-frame history-stack noise filtering negative/mixed (0229:
   stack BC/DAgger max-noise task 0.30/0.60 vs single 0.60/0.70, stack
-  formation violations 0.40–0.70; H3–H6 fail, 4/8 gates pass); no benchmark
-  freeze; frozen `drone-v0.1` untouched
+  formation violations 0.40–0.70; H3–H6 fail, 4/8 gates pass); actuation-delay
+  contract/sweep mixed (0230: teacher 1.00 through delay 25, breaks at 30;
+  local DAgger 1.00 through 15, 0.90/violations 0.10 at 20, fails 25–30; local
+  BC fails all; H6 fails, 8/9 gates pass); no benchmark freeze; frozen
+  `drone-v0.1` untouched
 - **World:** `drone` world #2 (2D point-mass, 4 drones, opt-in collision)
 - **Owner:** FABLINE
 - **Date:** 2026-12-17
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md),
   [`0050-drone-collision.md`](../rfcs/0050-drone-collision.md),
-  [`0052-drone-local-observation-noise.md`](../rfcs/0052-drone-local-observation-noise.md)
-- **ADR:** [`0113-drone-formation-convoy-noise-history.md`](../decisions/0113-drone-formation-convoy-noise-history.md),
+  [`0052-drone-local-observation-noise.md`](../rfcs/0052-drone-local-observation-noise.md),
+  [`0053-drone-actuation-delay.md`](../rfcs/0053-drone-actuation-delay.md)
+- **ADR:** [`0114-drone-formation-convoy-delay.md`](../decisions/0114-drone-formation-convoy-delay.md),
+  [`0113-drone-formation-convoy-noise-history.md`](../decisions/0113-drone-formation-convoy-noise-history.md),
   [`0112-drone-formation-convoy-noise.md`](../decisions/0112-drone-formation-convoy-noise.md),
   [`0111-drone-formation-convoy-coverage.md`](../decisions/0111-drone-formation-convoy-coverage.md),
   [`0110-drone-formation-convoy-robustness.md`](../decisions/0110-drone-formation-convoy-robustness.md),
@@ -268,6 +273,41 @@ actions,hash
 retuning; history filtering closed negative at this budget; no benchmark
 freeze.
 
+## Actuation delay — 0230 (mixed)
+
+RFC 0053 deterministic per-drone FIFO action queue: initial `delay_steps` zero
+`(4,2)` actions; each tick oldest queued action applied to world step, requested
+action appended; zero delay immediate; applied actions logged in replay with
+`delay_steps` metadata; canonical state unchanged. Clean local BC/DAgger trained
+at delay0 with 20 teacher +2 ×20 DAgger episodes (rows37,492→193,788),64×64
+MLP, sensor range60, collision radius1; formal fresh seeds460150–460169 delays
+`{0,1,2,3,5,8,10,12,15,20,25,30}`.
+
+| Delay | Teacher | Local BC | Local DAgger | DAgger coll | DAgger viol | DAgger min sep | DAgger peak rad |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 1.00 | 0.00 | **1.00** | 0.00 | 0.00 | 9.27 | 9.13 |
+| 1 | 1.00 | 0.00 | **1.00** | 0.00 | 0.00 | 9.28 | 9.13 |
+| 2 | 1.00 | 0.00 | **1.00** | 0.00 | 0.00 | 9.29 | 9.13 |
+| 3 | 1.00 | 0.00 | **1.00** | 0.00 | 0.00 | 9.29 | 9.12 |
+| 5 | 1.00 | 0.00 | **1.00** | 0.00 | 0.00 | 9.30 | 9.12 |
+| 8 | 1.00 | 0.00 | **1.00** | 0.00 | 0.00 | 9.30 | 9.17 |
+| 10 | 1.00 | 0.00 | **1.00** | 0.00 | 0.00 | 9.24 | 9.29 |
+| 12 | 1.00 | 0.00 | **1.00** | 0.00 | 0.00 | 9.21 | 9.62 |
+| 15 | 1.00 | 0.00 | **1.00** | 0.00 | 0.00 | 9.31 | 10.17 |
+| 20 | 1.00 | 0.00 | **0.90** | 0.00 | 0.10 | 5.64 | 11.15 |
+| 25 | 1.00 | 0.00 | 0.00 | 0.10 | 0.95 | 0.73 | 22.96 |
+| 30 | 0.00 | 0.00 | 0.00 | 1.00 | 1.00 | 0.11 | 39.04 |
+
+Teacher stays 1.00/0 collisions/0 violations through delay25 (min sep9.67/peak
+9.04), breaks at30 (task0/violations0.95/peak12.78). Local DAgger 1.00/0/0
+through15; at20 world1.00/task0.90/violations0.10 (peak11.15>11), failing H6
+robust through delay20; fails25–30. Local BC0 all delays (collisions0.20–0.60,
+violations0.95–1.00); independent PD0/collisions1.00; hover/random0. H1–H5 and
+H7–H9 pass; **H6 fails**; 8/9 gates; `positive=false`. Rows/time700.1 s;
+replay exact: local DAgger delay20 seed460150,461 actions,hash
+`ed5f0ed5d1fe0436406db0932de69f6bc5a0d09bc14ce929f7a4b399b0587e9c`. No
+retuning; no benchmark freeze.
+
 ## Known pitfalls
 
 - **Formation constraint is task-layer, not canonical physics.** No new
@@ -298,12 +338,16 @@ freeze.
   Fixed 4-frame history stack is negative at matched budget: stack BC/DAgger
   max-noise task 0.30/0.60 vs single 0.60/0.70, with stack formation violations
   0.40–0.70. Do not tune window, noise levels, budgets, gates, or formal seeds.
+- **Actuation delay tolerance is mixed.** Teacher tolerates delays through 25
+  and breaks at 30; local DAgger is clean through 15, marginal at 20 (0.90
+  task, 0.10 formation violations), fails 25–30. RFC 0053 contract deterministic
+  and replay exact; do not tune delays/budgets/gates/formal seeds.
 - **One seed family, one collision radius.** Pilot/formal seeds are documented
   (`350150–350169`, `370150–370169`, `390150–390169`, `410150–410169`,
-  `430150–430169` validation; `360150–360169`, `380150–380169`,
-  `400150–400169`, `420150–420169`, `440150–440169` formal); do not tune
-  geometry, limits, gains, rotation steps, budgets, features, or formal seeds on
-  test.
+  `430150–430169`, `450150–450169` validation; `360150–360169`,
+  `380150–380169`, `400150–400169`, `420150–420169`, `440150–440169`,
+  `460150–460169` formal); do not tune geometry, limits, gains, rotation steps,
+  budgets, features, or formal seeds on test.
 - **Frozen `drone-v0.1` is untouched.** This task is outside the frozen
   benchmark and requires a future benchmark version for inclusion.
 - Not a benchmark; do not mix with factory scores.
@@ -312,14 +356,14 @@ freeze.
 
 1. Report positive local-view baseline, neutral/negative phase-aware ablation,
    mixed travel-shift robustness, positive travel-span coverage, mixed
-   observation-noise robustness, and negative history filtering; do not retune
-   0225–0229.
-2. Recurrent/GRU state estimation, explicit filtering/smoothing, broader noise
-   curriculum, or moving formation task only with a new pre-registration on
-   fresh seeds.
+   observation-noise robustness, negative history filtering, and mixed
+   actuation-delay tolerance; do not retune 0225–0230.
+2. Delay-aware training/compensation, recurrent/GRU or explicit noise
+   filtering, broader noise curriculum, or moving formation task only with a
+   new pre-registration on fresh seeds.
 3. Future benchmark version (`drone-v0.2`) if promoted; do not modify frozen
    `drone-v0.1`.
 
 ## Version
 
-`world.drone.formation-convoy.v1` / 0.1.5. Not a frozen benchmark.
+`world.drone.formation-convoy.v1` / 0.1.6. Not a frozen benchmark.

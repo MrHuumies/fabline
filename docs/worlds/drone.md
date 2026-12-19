@@ -38,7 +38,7 @@
   (0224) + shared local-view formation-convoy BC/DAgger baseline (0225) +
   mixed formation geometry robustness (0226) + positive travel-span coverage
   recovery (0227) + mixed local observation-noise robustness (0228) + negative
-  noise-history filtering (0229) +
+  noise-history filtering (0229) + mixed actuation-delay contract/sweep (0230) +
   first-benchmark scope `drone-v0.1` (RFC 0051/ADR 0098) + benchmark
   package/runner/expected summary (ADR 0101; revised task-validity gates and
   fresh test seeds ADR 0102; **frozen 2026-12-16 ADR 0103**) + minimal
@@ -62,7 +62,8 @@
   [`0110-drone-formation-convoy-robustness.md`](../decisions/0110-drone-formation-convoy-robustness.md),
   [`0111-drone-formation-convoy-coverage.md`](../decisions/0111-drone-formation-convoy-coverage.md),
   [`0112-drone-formation-convoy-noise.md`](../decisions/0112-drone-formation-convoy-noise.md),
-  [`0113-drone-formation-convoy-noise-history.md`](../decisions/0113-drone-formation-convoy-noise-history.md)
+  [`0113-drone-formation-convoy-noise-history.md`](../decisions/0113-drone-formation-convoy-noise-history.md),
+  [`0114-drone-formation-convoy-delay.md`](../decisions/0114-drone-formation-convoy-delay.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
   [HTML overview](drone.html)
 
@@ -530,6 +531,22 @@ collisions/0 violations/min sep 9.64; independent PD 0.00/collisions 1.00; 4 of
 no retuning; history filtering closed negative at this budget; frozen
 `drone-v0.1` untouched; no benchmark freeze.
 
+0230 adds RFC 0053 deterministic per-drone FIFO actuation-delay queue
+(initial `delay_steps` zero actions, oldest requested action applied each tick,
+requested action appended, zero-delay immediate, applied actions recorded for
+replay with `delay_steps` metadata, canonical state unchanged) and sweeps delays
+`{0,1,2,3,5,8,10,12,15,20,25,30}` on fresh seeds 460150–460169. Teacher stays
+1.00 task/world / 0 collisions / 0 violations through delay 25 (min sep 9.67 /
+peak 9.04) and breaks at 30 (0.00 / violations 0.95 / peak 12.78). Clean local
+DAgger stays 1.00 / 0 / 0 through delay 15 (min sep 9.31 / peak 10.17), drops
+at delay 20 to 0.90 task / world 1.00 / collisions 0 / formation violations
+0.10 / min sep 5.64 / peak 11.15, then fails at 25–30. Local BC fails all
+delays (collisions 0.20–0.60, violations 0.95–1.00); independent PD fails all
+(0.00 / collisions 1.00); hover/random fail all. H6 local DAgger robust
+through delay 20 fails; 8 of 9 gates pass; replay exact (local DAgger delay 20
+seed 460150, 461 actions); no retuning; frozen `drone-v0.1` untouched; no
+benchmark freeze.
+
 ## First benchmark — `drone-v0.1` frozen (RFC 0051 / ADR 0098 / ADR 0101 / ADR 0102 / ADR 0103)
 
 The first drone benchmark is **frozen as `drone-v0.1`** on 2026-12-16 after
@@ -638,6 +655,7 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
 .venv/bin/python -m fabline drone-formation-convoy-coverage --out results/drone-formation-convoy-coverage
 .venv/bin/python -m fabline drone-formation-convoy-noise --out results/drone-formation-convoy-noise
 .venv/bin/python -m fabline drone-formation-convoy-noise-history --out results/drone-formation-convoy-noise-history
+.venv/bin/python -m fabline drone-formation-convoy-delay --out results/drone-formation-convoy-delay
 .venv/bin/python -m fabline drone-render --seed 7
 .venv/bin/python -m fabline drone-render --seed 7 --screenshot docs/drone-view.png --ticks 40
 .venv/bin/python -m fabline drone-play --out datasets/drone-human-v0.1 --seed 7
@@ -700,7 +718,7 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
 51. collision-radius safety-margin sweep — independent collides 1.00 at radii ≥0.5; teacher/local DAgger 1.00/0.90 through 8, break at 12 (0217);
 52. four-drone canonical collision crossing — antipodal 4-drone crossing; independent collides 1.00/dies, all-pairs sep-aware 1.00/0 collisions/min sep 7.81 (0218);
 53. learned local BC/DAgger on four-drone crossing — shared 17-feature policy; DAgger 0.75 success/0 collisions/min sep 5.96 vs teacher 0.95/9.85; BC 0.15/0.15 collisions; mixed/negative, 3 gates fail (0219);
-54. do not retune 0219/0222/0223/0225/0226/0227/0228/0229; future pre-registration for recurrent/GRU or explicit noise filtering, broader noise curriculum, held-out-aware geometry/radius curriculum, or moving-formation task under RFC 0050;
+54. do not retune 0219/0222/0223/0225/0226/0227/0228/0229/0230; future pre-registration for delay-aware training/compensation, recurrent/GRU or explicit noise filtering, broader noise curriculum, held-out-aware geometry/radius curriculum, or moving-formation task under RFC 0050;
 55. combined geometry+range augmentation; actuator-delay task, sensor-noise contract;
 56. offline flight-log control;
 57. next-state/world model.
@@ -870,8 +888,11 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
   collisions/violations, 8/10 gates); 0229 4-frame noise-history filtering is
   negative/mixed (stack BC/DAgger max-noise task 0.30/0.60 vs single 0.60/0.70;
   stack formation violations 0.40–0.70; H3–H6 fail, 4/8 gates; history
-  filtering closed negative at this budget). All are outside frozen
-  `drone-v0.1`.
+  filtering closed negative at this budget); 0230 actuation-delay contract/sweep
+  is mixed (RFC 0053 deterministic queue/replay exact; teacher 1.00 through
+  delay 25, breaks at 30; local DAgger 1.00 through 15, 0.90/violations 0.10 at
+  20, fails 25–30; local BC fails all; H6 fails, 8/9 gates). All are outside
+  frozen `drone-v0.1`.
 - Minimal read-only viewer/`DroneReplay` playback and human play recording are
   implemented (ADR 0099/ADR 0100); human play currently covers single-drone
   waypoint only.

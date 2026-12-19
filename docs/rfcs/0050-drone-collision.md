@@ -22,8 +22,10 @@
   BC/DAgger partial max-noise recovery 0.45/0.60 but H7/H8 all-level robust
   gates fail, 8/10 gates; RFC 0052); 0229 noise-history filtering negative/mixed
   (stack BC/DAgger max-noise task 0.30/0.60 vs single 0.60/0.70; stack
-  formation violations 0.40–0.70; H3–H6 fail, 4/8 gates); frozen `drone-v0.1`
-  untouched; no benchmark freeze
+  formation violations 0.40–0.70; H3–H6 fail, 4/8 gates); 0230 actuation-delay
+  sweep mixed (teacher 1.00 through delay25, breaks at30; local DAgger 1.00
+  through15, 0.90/violations0.10 at20, fails25–30; H6 fails, 8/9 gates; RFC
+  0053); frozen `drone-v0.1` untouched; no benchmark freeze
 - **Date:** 2026-12-16
 - **Related:** RFC 0046, RFC 0049, ADR 0067, ADR 0094,
   [world card](../worlds/drone.md),
@@ -143,6 +145,11 @@ frozen factory benchmarks are untouched.
   0.55/0.40, 0.50/0.40, 0.50/0.40, 0.50/0.40, 0.30/0.60 across noise 0–0.2;
   stack formation violations 0.40–0.70; H3–H6 fail (4/8 gates); negative/mixed;
   no benchmark freeze.
+- 0230 actuation-delay sweep under RFC 0053: teacher 1.00 task/world / 0
+  collisions / 0 violations through delay 25, breaks at delay 30; local DAgger
+  1.00 through delay 15, 0.90 task / violations 0.10 / peak 11.15 at delay 20,
+  fails delays 25–30; local BC 0.00 all delays; independent 0.00 / collisions
+  1.00; hover/random 0.00; H6 fails (8/9 gates); mixed; no benchmark freeze.
 
 ## Kill or rescope if
 

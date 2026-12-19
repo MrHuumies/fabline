@@ -175,6 +175,10 @@ factory content.
   `drone-v0.1` untouched. 0229 tests 4-frame history filtering: negative/mixed;
   stack BC/DAgger max-noise task 0.30/0.60 vs single 0.60/0.70; stack formation
   violations 0.40–0.70; H3–H6 fail (4/8 gates); frozen `drone-v0.1` untouched.
+  Actuation delay: RFC 0053 adds deterministic FIFO action delay; 0230 mixed
+  (teacher 1.00 through delay25, breaks at30; local DAgger 1.00 through15,
+  0.90/violations0.10 at20, fails25–30; local BC fails all; H6 fails, 8/9
+  gates); frozen `drone-v0.1` untouched.
 - No benchmark freeze.
 
 Kill or rescope if:

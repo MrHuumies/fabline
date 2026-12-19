@@ -73,8 +73,9 @@ audit (0223, ADR 0107), formation-convoy corridor task audit (0224, ADR 0108),
 shared local-view formation-convoy BC/DAgger baseline (0225, ADR 0109),
 formation-convoy geometry robustness audit (0226, ADR 0110), travel-span
 coverage DAgger audit (0227, ADR 0111), and local observation-noise contract
-and robustness audit (0228, ADR 0112), and fixed-window history-filtering audit
-(0229, ADR 0113) do not change the frozen benchmark. A minimal read-only viewer/replay player and
+and robustness audit (0228, ADR 0112), fixed-window history-filtering audit
+(0229, ADR 0113), and actuation-delay contract/sweep (0230, ADR 0114) do not
+change the frozen benchmark. A minimal read-only viewer/replay player and
 human play recorder are added later in ADR 0099/ADR 0100; they are not part of
 this ADR.
 

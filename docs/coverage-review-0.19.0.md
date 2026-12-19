@@ -211,7 +211,11 @@
 > all-level robust gates H7/H8 (8/10 gates pass). A fixed 4-frame noise-history
 > filtering experiment (0229, ADR 0113, RFC 0052) is **negative/mixed**:
 > 4-frame stack BC/DAgger max-noise task success 0.30/0.60 vs single-frame
-> 0.60/0.70; stack formation violations 0.40–0.70; H3–H6 fail (4/8 gates).
+> 0.60/0.70; stack formation violations 0.40–0.70; H3–H6 fail (4/8 gates). An
+> actuation-delay contract/sweep (0230, ADR 0114, RFC 0053) is **mixed**:
+> deterministic FIFO delay/replay exact; teacher 1.00 through delay 25, breaks
+> at 30; local DAgger 1.00 through 15, 0.90/violations 0.10 at 20, fails 25–30;
+> local BC fails all; H6 fails (8/9 gates).
 > There is no learned assignment. Probability-calibrated policies,
 > history-based reporters, phase-aware observation, or turning-point sweeps are
 > next before a benchmark. A proper actor-critic at a much larger budget remains a
