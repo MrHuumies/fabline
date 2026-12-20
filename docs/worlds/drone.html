@@ -483,7 +483,7 @@
               <tr>
                 <td><strong>Moving-formation convoy</strong></td>
                 <td>Can four drones intercept and swap around a moving target formation under corridor/formation constraints?</td>
-                <td><span class="good">Task audit positive</span>: moving-slot teacher 1.00 task/world success / 0 collisions / 0 formation+corridor violations / min sep 9.94 / peak formation radius 9.88; independent collides 1.00/dies; generic separation-aware avoidance 0.00 task / 1.00 violations (peak 23.13); hover/random fail; all 9 gates pass; no learned baseline (0231).</td>
+                <td><span class="good">Task audit + local DAgger positive</span>: moving-slot teacher 1.00 task/world success / 0 collisions / 0 formation+corridor violations / min sep 9.94 / peak formation radius 9.88; independent collides 1.00/dies; generic separation-aware avoidance 0.00 task / 1.00 violations (peak 23.13); hover/random fail; all 9 gates pass (0231). Shared 17-feature local DAgger 1.00 task/world / 0 collisions / 0 violations / min sep 9.90 / score 10.2617 matches teacher, local BC fails 0.00 success / 0.80 collisions; 20-feature phase-aware ablation also 1.00 (min sep 10.00, score 10.2615) but no meaningful gain; all 12 gates pass (0232).</td>
               </tr>
               <tr>
                 <td><strong>Frozen benchmark</strong></td>
@@ -778,15 +778,26 @@
               collisions and 0 formation/corridor violations, min sep 9.94,
               peak formation radius 9.88; independent PD collides 1.00 and
               dies, generic separation-aware avoidance fails (0.00 task, 1.00
-              violations), and hover/random fail. All nine gates pass; no
-              learned moving-formation baseline yet.
+              violations), and hover/random fail. All nine gates pass. A
+              shared local-view BC/DAgger baseline (0232) also reaches teacher
+              parity with the plain 17-feature view: 1.00 task/world success /
+              0 collisions / 0 formation+corridor violations / min sep 9.90 /
+              peak formation radius 10.53 / score 10.2617 (teacher 10.2616),
+              while local BC fails (0.00 success, 0.80 collisions, 1.00
+              formation/corridor violations). A 20-feature phase-aware
+              ablation also reaches 1.00 with zero collisions/violations (min
+              sep 10.00, score 10.2615) but gives no meaningful gain, and phase
+              BC fails (0.00 success, 0.90 collisions). All twelve 0232 gates
+              pass; phase-aware observation, formation robustness, delay-aware
+              training, GRU/explicit noise filtering, and assignment remain
+              open.
             </p>
           </div>
         </div>
       </section>
 
       <div class="footer">
-        <span>FABLINE · World #2 · updated 2026-12-19</span>
+        <span>FABLINE · World #2 · updated 2026-12-20</span>
         <span>
           <a href="drone.md">World card</a> ·
           <a href="../coverage-map.md">Coverage map</a> ·

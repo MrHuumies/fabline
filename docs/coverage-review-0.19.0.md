@@ -220,10 +220,15 @@
 > teacher 1.00 task/world success / 0 collisions / 0 formation/corridor
 > violations / min sep 9.94 / peak formation radius 9.88; independent PD
 > collides 1.00; generic separation-aware avoidance 0.00 task / 1.00
-> violations; hover/random fail; all nine gates pass; no learned baseline yet.
-> There is no learned assignment. Probability-calibrated policies,
-> history-based reporters, phase-aware observation, or turning-point sweeps are
-> next before a benchmark. A proper actor-critic at a much larger budget remains a
+> violations; hover/random fail; all nine gates pass. A shared local-view
+> BC/DAgger baseline (0232, ADR 0116) is **positive with a neutral phase-aware
+> ablation**: 17-feature local DAgger 1.00 task/world success / 0 collisions /
+> 0 violations / min sep 9.90 / score 10.2617 matches the moving teacher; local
+> BC fails (0.00 success, 0.80 collisions); a 20-feature phase-aware ablation
+> also reaches 1.00 (min sep 10.00, score 10.2615) but gives no meaningful
+> gain; all 12 gates pass. There is no learned assignment. Moving-formation
+> robustness, probability-calibrated policies, history-based reporters,
+> assignment, or turning-point sweeps are next before a benchmark. A proper actor-critic at a much larger budget remains a
 > separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.

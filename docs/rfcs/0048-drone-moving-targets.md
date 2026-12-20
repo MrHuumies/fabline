@@ -91,3 +91,9 @@ motion-model receiver intercepts.
   formation radius 9.88; independent PD collides 1.00; generic avoidance 0.00
   task / 1.00 violations; hover/random fail; all 9 gates pass; no learned
   baseline; frozen `drone-v0.1` untouched.
+- Moving-formation local BC/DAgger 0232: shared 17-feature local DAgger 1.00
+  task/world success / 0 collisions / 0 formation/corridor violations / min
+  sep 9.90 / score 10.2617 matches moving teacher; local BC fails 0.00 success
+  / 0.80 collisions; 20-feature phase-aware ablation also 1.00 (min sep 10.00,
+  score 10.2615) but no meaningful gain; all 12 gates pass; frozen
+  `drone-v0.1` untouched.

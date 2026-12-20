@@ -183,6 +183,11 @@ factory content.
   formation convoy; teacher 1.00 / 0 collisions / 0 violations / min sep 9.94 /
   peak 9.88; independent collides 1.00; generic avoidance fails task; all 9
   gates pass; no learned baseline; frozen `drone-v0.1` untouched.
+  Moving-formation local BC/DAgger (0232, ADR 0116) is positive: plain
+  17-feature local DAgger 1.00 task/world / 0 collisions / 0 violations / min
+  sep 9.90 / score 10.2617 matches teacher; local BC fails 0.00 success / 0.80
+  collisions; 20-feature phase-aware ablation also 1.00 but no meaningful gain;
+  all 12 gates pass; frozen `drone-v0.1` untouched.
 - No benchmark freeze.
 
 Kill or rescope if:

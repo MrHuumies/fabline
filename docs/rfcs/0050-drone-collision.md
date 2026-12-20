@@ -28,7 +28,11 @@
   0053); 0231 moving-formation convoy task audit positive (moving teacher 1.00
   task/world/0 collisions/0 violations/min sep9.94/peak9.88; independent
   collides1.00; generic avoidance 0.00 task/1.00 violations; hover/random fail;
-  9/9 gates); frozen `drone-v0.1` untouched; no benchmark freeze
+  9/9 gates); 0232 moving-formation local BC/DAgger positive (17-feature local
+  DAgger 1.00 task/world/0 collisions/0 violations/min sep9.90/score10.2617
+  matches teacher; local BC fails 0.00/0.80 collisions; 20-feature phase-aware
+  ablation also 1.00 but no meaningful gain; 12/12 gates); frozen `drone-v0.1`
+  untouched; no benchmark freeze
 - **Date:** 2026-12-16
 - **Related:** RFC 0046, RFC 0049, ADR 0067, ADR 0094,
   [world card](../worlds/drone.md),
@@ -160,6 +164,13 @@ frozen factory benchmarks are untouched.
   peak formation radius 9.88; independent collides 1.00; generic separation
   avoidance 0.00 task / 1.00 violations (peak 23.13); hover/random fail; all 9
   gates pass; no learned baseline; no benchmark freeze.
+- 0232 moving-formation local BC/DAgger: shared 17-feature local DAgger 1.00
+  task/world success / 0 collisions / 0 formation+corridor violations / min
+  sep 9.90 / peak formation radius 10.53 / score 10.2617 matches moving
+  teacher; local BC fails 0.00 success / 0.80 collisions / peak 76.24; 20-feature
+  phase-aware ablation also 1.00 (min sep 10.00, peak 10.39, score 10.2615) but
+  no meaningful gain; phase BC fails 0.00 / 0.90 collisions; all 12 gates pass;
+  no benchmark freeze.
 
 ## Kill or rescope if
 
