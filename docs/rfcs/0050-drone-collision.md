@@ -36,7 +36,12 @@
   small-formation/slow-target 1.00; lane/travel/large/fast/reverse/vertical
   degrade with collisions or violations; mean BC 0.0000 vs DAgger 0.4091;
   teacher 1.00 all; independent 0.00/collisions 1.00 all; H5–H8 fail, 7/11
-  gates); frozen `drone-v0.1` untouched; no benchmark freeze
+  gates); 0234 moving-formation geometry/target-velocity coverage DAgger
+  positive (1.00 on 14/15 variants and 0.95 on large_formation with 0.05
+  formation violations / 0 collisions; mean coverage 0.9967 vs control 0.4733
+  vs coverage BC 0.0233; four held-out variants 1.00; teacher 1.00 all;
+  independent 0.00/collisions 1.00 all; 13/13 gates); frozen `drone-v0.1`
+  untouched; no benchmark freeze
 - **Date:** 2026-12-16
 - **Related:** RFC 0046, RFC 0049, ADR 0067, ADR 0094,
   [world card](../worlds/drone.md),
@@ -183,6 +188,12 @@ frozen factory benchmarks are untouched.
   0.00/1.00 collisions, reverse timeout, vertical corridor violations 1.00;
   mean BC 0.0000 vs DAgger 0.4091; teacher 1.00 all; independent 0.00/collisions
   1.00 all; H5–H8 fail (7/11 gates); mixed/negative; no benchmark freeze.
+- 0234 moving-formation geometry/target-velocity coverage DAgger: coverage
+  policy trained across all 11 0233 variants reaches 1.00 on 14/15 variants
+  and 0.95 on large_formation (0.05 formation violations, 0 collisions); mean
+  coverage 0.9967 vs control 0.4733 vs coverage BC 0.0233; all four held-out
+  variants 1.00; teacher 1.00 all; independent 0.00/collisions 1.00 all; all 13
+  gates pass; no benchmark freeze.
 
 ## Kill or rescope if
 

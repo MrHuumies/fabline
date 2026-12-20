@@ -103,3 +103,9 @@ motion-model receiver intercepts.
   collisions or violations; mean BC 0.0000 vs DAgger 0.4091; teacher 1.00 all,
   independent 0.00/collisions 1.00 all; H5–H8 fail (7/11 gates); no retune;
   frozen `drone-v0.1` untouched.
+- Moving-formation coverage DAgger 0234: coverage policy trained across all 11
+  0233 variants reaches 1.00 on 14/15 variants and 0.95 on large_formation
+  (0.05 formation violations, 0 collisions); mean coverage 0.9967 vs control
+  0.4733 vs coverage BC 0.0233; all four held-out variants 1.00; teacher 1.00
+  all; independent 0.00/collisions 1.00 all; all 13 gates pass; frozen
+  `drone-v0.1` untouched.

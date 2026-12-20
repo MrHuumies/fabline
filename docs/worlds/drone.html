@@ -483,7 +483,7 @@
               <tr>
                 <td><strong>Moving-formation convoy</strong></td>
                 <td>Can four drones intercept and swap around a moving target formation under corridor/formation constraints?</td>
-                <td><span class="good">Task audit + local DAgger positive</span>: moving-slot teacher 1.00 task/world success / 0 collisions / 0 formation+corridor violations / min sep 9.94 / peak formation radius 9.88; independent collides 1.00/dies; generic separation-aware avoidance 0.00 task / 1.00 violations (peak 23.13); hover/random fail; all 9 gates pass (0231). Shared 17-feature local DAgger 1.00 task/world / 0 collisions / 0 violations / min sep 9.90 / score 10.2617 matches teacher, local BC fails 0.00 success / 0.80 collisions; 20-feature phase-aware ablation also 1.00 (min sep 10.00, score 10.2615) but no meaningful gain; all 12 gates pass (0232). Robustness <span class="warn">mixed/negative</span>: default/small-formation/slow-target 1.00, but lane shifts collide (low 0.15/0.85, high 0.70/0.30), travel fails collisions+formation constraints, large formation 0.65/0.35 collisions, fast target 0.00/1.00 collisions, reverse timeout, vertical corridor violation 1.00; mean BC 0.0000 vs DAgger 0.4091; teacher 1.00 all, independent 0.00/collisions 1.00 all; H5–H8 fail (7/11 gates, 0233).</td>
+                <td><span class="good">Task audit + local DAgger positive</span>: moving-slot teacher 1.00 task/world success / 0 collisions / 0 formation+corridor violations / min sep 9.94 / peak formation radius 9.88; independent collides 1.00/dies; generic separation-aware avoidance 0.00 task / 1.00 violations (peak 23.13); hover/random fail; all 9 gates pass (0231). Shared 17-feature local DAgger 1.00 task/world / 0 collisions / 0 violations / min sep 9.90 / score 10.2617 matches teacher, local BC fails 0.00 success / 0.80 collisions; 20-feature phase-aware ablation also 1.00 (min sep 10.00, score 10.2615) but no meaningful gain; all 12 gates pass (0232). Robustness <span class="warn">mixed/negative</span>: default/small-formation/slow-target 1.00, but lane shifts collide (low 0.15/0.85, high 0.70/0.30), travel fails collisions+formation constraints, large formation 0.65/0.35 collisions, fast target 0.00/1.00 collisions, reverse timeout, vertical corridor violation 1.00; mean BC 0.0000 vs DAgger 0.4091; teacher 1.00 all, independent 0.00/collisions 1.00 all; H5–H8 fail (7/11 gates, 0233). Coverage DAgger <span class="good">positive</span>: 1.00 on 14/15 variants and 0.95 on large_formation (0.05 formation violations, 0 collisions), mean coverage 0.9967 vs control 0.4733 and coverage BC 0.0233, all four held-out variants 1.00; all 13 gates pass (0234).</td>
               </tr>
               <tr>
                 <td><strong>Frozen benchmark</strong></td>
@@ -799,8 +799,17 @@
               and vertical target has 1.00 corridor violations; mean local BC
               0.0000 vs local DAgger 0.4091; teacher 1.00 and independent
               0.00/collisions 1.00 on all variants; H5–H8 fail (7/11 gates).
-              Moving-formation velocity/geometry coverage training,
-              velocity-aware observation/feedforward, delay-aware training,
+              Geometry and target-velocity coverage DAgger (0234) is positive:
+              training across all 11 0233 variants reaches 1.00 task/world
+              success / 0 collisions / 0 violations on 14 of 15 variants and
+              0.95 on large_formation (world 1.00, 0 collisions, 0.05
+              formation violations, peak 11.01, min sep 11.87); all four
+              held-out variants (mid lane, medium target, diagonal target,
+              low-lane-slow) reach 1.00 / 0 / 0. Mean coverage 0.9967 vs
+              control 0.4733 and coverage BC 0.0233; teacher 1.00 and
+              independent 0.00/collisions 1.00 on all variants; all 13 gates
+              pass. Velocity-aware observation/feedforward, moving-task
+              observation noise/actuation delay, delay-aware training,
               GRU/explicit noise filtering, and assignment remain open.
             </p>
           </div>

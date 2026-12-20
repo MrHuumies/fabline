@@ -193,6 +193,11 @@ factory content.
   travel, large-formation, fast/reverse/vertical target shifts (mean BC 0.0000
   vs DAgger 0.4091; H5–H8 fail, 7/11 gates); teacher 1.00 all, independent
   0.00/collisions 1.00 all; frozen `drone-v0.1` untouched.
+  Moving-formation coverage DAgger (0234, ADR 0118) is positive: coverage 1.00
+  on 14/15 variants and 0.95 on large_formation (0.05 formation violations, 0
+  collisions), mean coverage 0.9967 vs control 0.4733 vs coverage BC 0.0233,
+  all four held-out variants 1.00; all 13 gates pass; frozen `drone-v0.1`
+  untouched.
 - No benchmark freeze.
 
 Kill or rescope if:

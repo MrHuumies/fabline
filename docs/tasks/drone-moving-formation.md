@@ -4,16 +4,20 @@
 - **Version:** 0.1.0
 - **Status:** task audit positive (0231) + shared local-view BC/DAgger
   baseline positive with neutral phase-aware ablation (0232) + robustness
-  audit mixed/negative (0233; H5–H8 fail, 7/11 gates pass); moving-slot
-  formation teacher and shared 17-feature local DAgger both 1.00 task/world
-  success / 0 collisions / 0 violations on default (local DAgger min sep 9.90,
-  score 10.2617); local BC fails (0.00 success, 0.80 collisions); 20-feature
-  phase-aware ablation also 1.00 but adds no meaningful gain; independent PD
-  collides 1.00/dies; generic avoidance fails; hover/random fail; all 12 gates
-  pass (0232; 9 gates 0231); robustness 0233 local DAgger preserves
+  audit mixed/negative (0233; H5–H8 fail, 7/11 gates pass) + geometry and
+  target-velocity coverage DAgger positive (0234; all 13 gates pass); moving
+  teacher and shared 17-feature local DAgger both 1.00 task/world success / 0
+  collisions / 0 violations on default (local DAgger min sep 9.90, score
+  10.2617); local BC fails (0.00 success, 0.80 collisions); phase-aware
+  ablation also 1.00 but adds no meaningful gain; independent PD collides
+  1.00/dies; generic avoidance fails; hover/random fail; all 12 gates pass
+  (0232; 9 gates 0231); robustness 0233 default-only DAgger preserves
   default/small-formation/slow-target (1.00) but degrades on lane, travel,
   large-formation, and fast/reverse/vertical target shifts (mean DAgger 0.4091
-  vs mean BC 0.0000; teacher 1.00 all variants); no benchmark freeze; frozen
+  vs mean BC 0.0000; teacher 1.00 all variants); coverage 0234 recovers to
+  mean coverage 0.9967 (14/15 variants 1.00, large_formation 0.95/0.05
+  formation violation, 0 collisions) vs control 0.4733 and coverage BC 0.0233,
+  with all four held-out variants 1.00; no benchmark freeze; frozen
   `drone-v0.1` untouched
 - **World:** `drone` world #2 (2D point-mass, 4 drones, moving targets, opt-in
   collision)
@@ -22,7 +26,8 @@
 - **RFC:** [`0048-drone-moving-targets.md`](../rfcs/0048-drone-moving-targets.md),
   [`0050-drone-collision.md`](../rfcs/0050-drone-collision.md),
   [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
-- **ADR:** [`0117-drone-moving-formation-robustness.md`](../decisions/0117-drone-moving-formation-robustness.md),
+- **ADR:** [`0118-drone-moving-formation-coverage.md`](../decisions/0118-drone-moving-formation-coverage.md),
+  [`0117-drone-moving-formation-robustness.md`](../decisions/0117-drone-moving-formation-robustness.md),
   [`0116-drone-moving-formation-local-bc.md`](../decisions/0116-drone-moving-formation-local-bc.md),
   [`0115-drone-moving-formation.md`](../decisions/0115-drone-moving-formation.md),
   [`0108-drone-formation-convoy.md`](../decisions/0108-drone-formation-convoy.md),
@@ -149,6 +154,43 @@ hash
 `c021af558019d92d89d4445bf2c409d6fba0719d87ca2b05cc8d6daee01992f2`.
 Mixed/negative: H5–H8 fail; H1–H4 and H9–H11 pass (7/11 gates); no retuning.
 
+## Results — 0234 geometry and target-velocity coverage DAgger
+
+Control: default-only 20 teacher + 2 × 20 DAgger episodes (rows 30,000 →
+176,500). Coverage: 66 teacher + 2 × 66 DAgger episodes cycling across all 11
+0233 training variants, 6 episodes/variant/round (rows 98,844 → 442,260). Both
+use the shared 17-feature local view, sensor range 60, 64×64 MLP max_iter 300.
+Evaluated on 15 variants × fresh seeds 550150–550169 (20 seeds × 5 policies;
+training/eval 893.4 s):
+
+| Variant | Split | Control | Coverage BC | Coverage | World succ | Coll | Viol | Form viol | Corr viol | Min sep | Peak form rad | Steps | Score |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| default | train | 0.95 | 0.00 | **1.00** | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 | 9.90 | 10.28 | 392.9 | 10.2611 |
+| low_lane | train | 0.30 | 0.00 | **1.00** | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 | 9.90 | 10.25 | 445.2 | 10.2619 |
+| high_lane | train | 0.75 | 0.00 | **1.00** | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 | 9.75 | 10.44 | 377.8 | 10.2613 |
+| wide_travel | train | 0.00 | 0.05 | **1.00** | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 | 9.91 | 10.01 | 385.6 | 10.3429 |
+| far_travel | train | 0.00 | 0.25 | **1.00** | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 | 9.64 | 9.83 | 439.5 | 10.3983 |
+| small_formation | train | 1.00 | 0.05 | **1.00** | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 | 5.80 | 7.07 | 373.4 | 10.2552 |
+| large_formation | train | 0.70 | 0.00 | **0.95** | 1.00 | 0.00 | 0.05 | 0.05 | 0.00 | 11.87 | 11.01 | 480.8 | 10.2661 |
+| slow_target | train | 1.00 | 0.00 | **1.00** | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 | 9.88 | 10.35 | 403.8 | 10.2612 |
+| fast_target | train | 0.00 | 0.00 | **1.00** | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 | 9.93 | 10.07 | 379.6 | 10.2613 |
+| reverse_target | train | 0.00 | 0.00 | **1.00** | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 | 9.78 | 10.32 | 437.5 | 10.2621 |
+| vertical_target | train | 0.00 | 0.00 | **1.00** | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 | 9.89 | 10.36 | 483.4 | 10.2627 |
+| heldout_mid_lane | heldout | 0.75 | 0.00 | **1.00** | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 | 9.91 | 10.26 | 413.4 | 10.2614 |
+| heldout_medium_target | heldout | 0.70 | 0.00 | **1.00** | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 | 9.91 | 10.22 | 382.5 | 10.2611 |
+| heldout_diagonal_target | heldout | 0.00 | 0.00 | **1.00** | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 | 9.91 | 10.36 | 483.4 | 10.2626 |
+| heldout_low_lane_slow | heldout | 0.95 | 0.00 | **1.00** | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 | 9.88 | 10.29 | 469.3 | 10.2623 |
+
+Held-out definitions: `heldout_mid_lane` lane 30–40; `heldout_medium_target`
+velocity `(0.8,0)`; `heldout_diagonal_target` `(0.6,0.3)`;
+`heldout_low_lane_slow` lane 20–30 + `(0.3,0)`. Teacher 1.00 / 0 collisions / 0
+violations on all 15; independent PD 0.00 / collisions 1.00 all; coverage mean
+0.9967 vs control 0.4733 vs coverage BC 0.0233; eight 0233-failing variants
+coverage mean 0.99375 vs control 0.21875 (+0.775). Replay exact: coverage
+DAgger default seed 550150, 375 actions, hash
+`b2e1918d79469e2aeae774acc751b3710a2e5d43279ec6deab2e39dd98d5caa5`.
+All 13 gates pass; positive; no retuning.
+
 ## Gates
 
 | Gate | Threshold | 0231 |
@@ -196,6 +238,24 @@ Mixed/negative: H5–H8 fail; H1–H4 and H9–H11 pass (7/11 gates); no retunin
 | H10 replay/hash | exact | pass |
 | H11 cost | rows/episodes/variants/seconds reported | pass |
 
+### 0234 coverage DAgger gates
+
+| Gate | Threshold | 0234 |
+|---|---|---|
+| H1 teacher robust | every training+heldout variant task/world ≥0.80, collisions ≤0.05, formation/corridor violations ≤0.05, min sep ≥4 | pass, 1.00 / 0 / 0 / 0 / ≥6.44 |
+| H2 independent fails all | every variant task ≤0.20, collisions ≥0.80 | pass, 0.00 / 1.00 |
+| H3 default preserved | default coverage task/world ≥0.80, collisions ≤0.05, formation/corridor violations ≤0.05 | pass, 1.00 / 1.00 / 0.00 / 0.00 / 0.00 |
+| H4 seen travel recovered | wide/far travel coverage task ≥0.80, collisions ≤0.05, formation/corridor violations ≤0.05 | pass, 1.00 / 1.00 / 0.00 / 0.00 / 0.00 |
+| H5 seen lane/formation recovered | low/high lane, small/large formation coverage task ≥0.80, collisions ≤0.05, formation/corridor violations ≤0.05 | pass, 0.95–1.00 / 0.00 / 0.00–0.05 |
+| H6 seen velocity recovered | slow/fast/reverse/vertical target coverage task ≥0.80, collisions ≤0.05, formation/corridor violations ≤0.05 | pass, all 1.00 / 0.00 / 0.00 / 0.00 |
+| H7 held-out transfer | every held-out variant coverage task ≥0.80, collisions ≤0.05, formation/corridor violations ≤0.05 | pass, all 1.00 / 0.00 / 0.00 / 0.00 |
+| H8 collision safety | every variant coverage collisions ≤0.05, min sep ≥4 | pass, 0.00 / ≥5.80 |
+| H9 constraints preserved | every variant coverage formation/corridor violations ≤0.05 | pass, ≤0.05 / 0.00 |
+| H10 coverage improves failures | mean coverage on 8 failing variants ≥ control +0.30 | pass, 0.99375 vs 0.21875 (+0.775) |
+| H11 coverage over BC | mean coverage ≥ mean coverage BC +0.40 | pass, 0.9967 vs 0.0233 (+0.973) |
+| H12 replay/hash | exact | pass |
+| H13 cost | rows/episodes/variants/seconds reported | pass |
+
 ## Known pitfalls
 
 - **Moving targets use existing RFC 0048 velocities.** No new canonical state;
@@ -223,9 +283,16 @@ Mixed/negative: H5–H8 fail; H1–H4 and H9–H11 pass (7/11 gates); no retunin
   (0.00, corridor violations 1.00). Teacher succeeds 1.00 on all eleven.
   H5–H8 fail; do not retune on formal seeds; coverage/velocity-aware training
   requires a fresh pre-registration.
+- **Coverage DAgger recovers the 0233 failures and transfers (0234).** Across
+  all 11 training variants + 4 held-out combinations, coverage DAgger reaches
+  1.00 on 14/15 variants and 0.95 on `large_formation` (one seed with 0.05
+  formation violation, peak 11.007 vs limit 11.0, zero collisions), mean
+  0.9967 vs control 0.4733 and coverage BC 0.0233; all four held-out variants
+  1.00 with zero collisions/violations. Do not retune; BC remains insufficient.
 - **Remaining robustness axes are open.** Observation noise and actuation
-  delay on this moving task (and geometry/velocity coverage) require fresh
-  pre-registrations; do not tune on the formal seeds.
+  delay on this moving task (and broader mechanics/velocity-aware
+  observations) require fresh pre-registrations; do not tune on the formal
+  seeds.
 - **One seed family, one target velocity, one collision radius.** Pilot and
   formal seeds are documented; do not tune geometry, velocity, limits, gains,
   rotation steps, or formal seeds on test.
@@ -235,11 +302,11 @@ Mixed/negative: H5–H8 fail; H1–H4 and H9–H11 pass (7/11 gates); no retunin
 
 ## Next
 
-1. Pre-register moving-formation velocity/geometry coverage training or
-   velocity-aware observations/feedforward as a new experiment; do not retune
-   0233 or 0231/0232 on test.
-2. Moving-formation observation-noise or actuation-delay sweeps only with a new
-   pre-registration.
+1. Report positive geometry/target-velocity coverage recovery and held-out
+   transfer; do not retune 0234 or 0231–0233.
+2. Moving-formation observation-noise or actuation-delay sweeps,
+   velocity-aware observations/feedforward, or broader mechanics remain new
+   pre-registrations.
 3. Future benchmark version (`drone-v0.2`) if promoted; do not modify frozen
    `drone-v0.1`.
 

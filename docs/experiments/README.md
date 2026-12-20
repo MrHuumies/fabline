@@ -429,5 +429,7 @@ The current frozen benchmark is documented separately in
 
 - [0233 — Geometry and target-velocity robustness of moving-formation local policy](0233-drone-moving-formation-robustness/summary.md) — **mixed/negative**: default/small-formation/slow-target 1.00, but lane shifts lose collisions (low 0.15/0.85 collisions, high 0.70/0.30), travel shifts fail collisions+formation constraints, large formation 0.65/0.35 collisions, fast target 0.00/1.00 collisions, reverse timeout, vertical corridor violation 1.00; mean BC 0.0000 vs DAgger 0.4091; teacher 1.00 all, independent 0.00/collisions 1.00 all; H5–H8 fail (7/11 gates); no retune; no freeze.
 
+- [0234 — Geometry and target-velocity coverage DAgger for moving-formation policy](0234-drone-moving-formation-coverage/summary.md) — positive coverage recovery + held-out transfer: coverage DAgger 1.00 on 14/15 variants and 0.95 on large_formation (0.05 formation violations, 0 collisions); mean coverage 0.9967 vs control 0.4733 and coverage BC 0.0233; all four held-out variants 1.00; teacher 1.00 all, independent 0.00/collisions 1.00 all; all 13 gates pass; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

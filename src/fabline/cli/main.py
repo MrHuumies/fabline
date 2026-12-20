@@ -462,6 +462,11 @@ from fabline.harness.drone_moving_formation import (
     run_drone_moving_formation,
     write_drone_moving_formation_report,
 )
+from fabline.harness.drone_moving_formation_coverage import (
+    DroneMovingFormationCoverageConfig,
+    run_drone_moving_formation_coverage,
+    write_drone_moving_formation_coverage_report,
+)
 from fabline.harness.drone_moving_formation_local_bc import (
     DroneMovingFormationLocalBCConfig,
     run_drone_moving_formation_local_bc,
@@ -4096,6 +4101,66 @@ def cmd_drone_moving_formation_local_bc(
                     for name, row in report[
                         "results"
                     ].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_moving_formation_coverage(
+    args: argparse.Namespace,
+) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    cfg = DroneMovingFormationCoverageConfig(
+        eval_seeds=seeds,
+        control_episodes=args.control_episodes,
+        coverage_episodes=args.coverage_episodes,
+        train_seed_start=args.train_seed_start,
+        dagger_rounds=args.dagger_rounds,
+        hidden=args.hidden,
+        max_iter=args.max_iter,
+        sensor_range=args.sensor_range,
+        max_steps=args.max_steps,
+        rotation_steps=args.rotation_steps,
+    )
+    report = run_drone_moving_formation_coverage(cfg)
+    path = write_drone_moving_formation_coverage_report(
+        args.out, report
+    )
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "rows": report["rows"],
+                "summary": report["summary"],
+                "variants": {
+                    item["name"]: {
+                        "split": item["split"],
+                        "control_dagger": item["results"][
+                            "control_dagger"
+                        ]["success_rate"],
+                        "coverage_bc": item["results"][
+                            "coverage_bc"
+                        ]["success_rate"],
+                        "coverage_dagger": item["results"][
+                            "coverage_dagger"
+                        ]["success_rate"],
+                        "collisions": item["results"][
+                            "coverage_dagger"
+                        ]["collision_rate"],
+                        "violations": item["results"][
+                            "coverage_dagger"
+                        ]["violation_rate"],
+                        "min_separation": item["results"][
+                            "coverage_dagger"
+                        ]["min_min_separation"],
+                    }
+                    for item in report["variants"]
                 },
             },
             indent=2,
@@ -12811,6 +12876,58 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_moving_formation_robustness.set_defaults(
         func=cmd_drone_moving_formation_robustness
+    )
+
+    drone_moving_formation_coverage = subparsers.add_parser(
+        "drone-moving-formation-coverage",
+        help=(
+            "run geometry and target-velocity coverage DAgger "
+            "for the moving-formation local policy"
+        ),
+    )
+    drone_moving_formation_coverage.add_argument(
+        "--out",
+        type=str,
+        default=(
+            "results/drone-moving-formation-coverage"
+        ),
+    )
+    drone_moving_formation_coverage.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(
+            str(seed) for seed in range(550150, 550170)
+        ),
+    )
+    drone_moving_formation_coverage.add_argument(
+        "--control-episodes", type=int, default=20
+    )
+    drone_moving_formation_coverage.add_argument(
+        "--coverage-episodes", type=int, default=66
+    )
+    drone_moving_formation_coverage.add_argument(
+        "--train-seed-start", type=int, default=31_000
+    )
+    drone_moving_formation_coverage.add_argument(
+        "--dagger-rounds", type=int, default=2
+    )
+    drone_moving_formation_coverage.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_moving_formation_coverage.add_argument(
+        "--max-iter", type=int, default=300
+    )
+    drone_moving_formation_coverage.add_argument(
+        "--sensor-range", type=float, default=60.0
+    )
+    drone_moving_formation_coverage.add_argument(
+        "--max-steps", type=int, default=1500
+    )
+    drone_moving_formation_coverage.add_argument(
+        "--rotation-steps", type=int, default=420
+    )
+    drone_moving_formation_coverage.set_defaults(
+        func=cmd_drone_moving_formation_coverage
     )
 
     drone_collision_crossing_local_bc = subparsers.add_parser(
