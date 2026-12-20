@@ -226,9 +226,18 @@
 > 0 violations / min sep 9.90 / score 10.2617 matches the moving teacher; local
 > BC fails (0.00 success, 0.80 collisions); a 20-feature phase-aware ablation
 > also reaches 1.00 (min sep 10.00, score 10.2615) but gives no meaningful
-> gain; all 12 gates pass. There is no learned assignment. Moving-formation
-> robustness, probability-calibrated policies, history-based reporters,
-> assignment, or turning-point sweeps are next before a benchmark. A proper actor-critic at a much larger budget remains a
+> gain; all 12 gates pass. A geometry and target-velocity robustness audit
+> (0233, ADR 0117) is **mixed/negative**: local DAgger preserves default,
+> small-formation, and slow-target variants at 1.00 but degrades on lane shifts
+> (low_lane 0.15/0.85 collisions, high_lane 0.70/0.30 collisions), travel
+> shifts (collisions 0.85–1.00, formation violations 1.00, peaks 16.28/22.94),
+> large formation (0.65/0.35 collisions), fast target (0.00/1.00 collisions),
+> reverse target (timeout), and vertical target (corridor violations 1.00);
+> mean BC 0.0000 vs DAgger 0.4091; teacher 1.00 and independent
+> 0.00/collisions 1.00 on all variants; H5–H8 fail (7/11 gates). There is no
+> learned assignment. Moving-formation velocity/geometry coverage training,
+> probability-calibrated policies, history-based reporters, assignment, or
+> turning-point sweeps are next before a benchmark. A proper actor-critic at a much larger budget remains a
 > separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.

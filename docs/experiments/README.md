@@ -427,5 +427,7 @@ The current frozen benchmark is documented separately in
 
 - [0232 — Shared local-view and phase-aware BC/DAgger on moving-formation convoy](0232-drone-moving-formation-local-bc/summary.md) — positive learned local-view baseline + neutral feature ablation: 17-feature local DAgger 1.00 task/world success / 0 collisions / 0 violations / min sep 9.90 / score 10.2617 matches moving teacher; local BC fails 0.00 success/0.80 collisions; 20-feature phase-aware ablation also 1.00 (min sep 10.00, score 10.2615) but no meaningful gain; all 12 gates pass; no freeze.
 
+- [0233 — Geometry and target-velocity robustness of moving-formation local policy](0233-drone-moving-formation-robustness/summary.md) — **mixed/negative**: default/small-formation/slow-target 1.00, but lane shifts lose collisions (low 0.15/0.85 collisions, high 0.70/0.30), travel shifts fail collisions+formation constraints, large formation 0.65/0.35 collisions, fast target 0.00/1.00 collisions, reverse timeout, vertical corridor violation 1.00; mean BC 0.0000 vs DAgger 0.4091; teacher 1.00 all, independent 0.00/collisions 1.00 all; H5–H8 fail (7/11 gates); no retune; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

@@ -188,6 +188,11 @@ factory content.
   sep 9.90 / score 10.2617 matches teacher; local BC fails 0.00 success / 0.80
   collisions; 20-feature phase-aware ablation also 1.00 but no meaningful gain;
   all 12 gates pass; frozen `drone-v0.1` untouched.
+  Moving-formation robustness (0233, ADR 0117) is mixed/negative: local DAgger
+  preserves default/small-formation/slow-target at 1.00 but degrades on lane,
+  travel, large-formation, fast/reverse/vertical target shifts (mean BC 0.0000
+  vs DAgger 0.4091; H5–H8 fail, 7/11 gates); teacher 1.00 all, independent
+  0.00/collisions 1.00 all; frozen `drone-v0.1` untouched.
 - No benchmark freeze.
 
 Kill or rescope if:

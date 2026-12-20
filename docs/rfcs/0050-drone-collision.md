@@ -31,8 +31,12 @@
   9/9 gates); 0232 moving-formation local BC/DAgger positive (17-feature local
   DAgger 1.00 task/world/0 collisions/0 violations/min sep9.90/score10.2617
   matches teacher; local BC fails 0.00/0.80 collisions; 20-feature phase-aware
-  ablation also 1.00 but no meaningful gain; 12/12 gates); frozen `drone-v0.1`
-  untouched; no benchmark freeze
+  ablation also 1.00 but no meaningful gain; 12/12 gates); 0233
+  moving-formation geometry/target-velocity robustness mixed/negative (default/
+  small-formation/slow-target 1.00; lane/travel/large/fast/reverse/vertical
+  degrade with collisions or violations; mean BC 0.0000 vs DAgger 0.4091;
+  teacher 1.00 all; independent 0.00/collisions 1.00 all; H5–H8 fail, 7/11
+  gates); frozen `drone-v0.1` untouched; no benchmark freeze
 - **Date:** 2026-12-16
 - **Related:** RFC 0046, RFC 0049, ADR 0067, ADR 0094,
   [world card](../worlds/drone.md),
@@ -171,6 +175,14 @@ frozen factory benchmarks are untouched.
   phase-aware ablation also 1.00 (min sep 10.00, peak 10.39, score 10.2615) but
   no meaningful gain; phase BC fails 0.00 / 0.90 collisions; all 12 gates pass;
   no benchmark freeze.
+- 0233 moving-formation geometry/target-velocity robustness: local DAgger
+  preserves default/small-formation/slow-target at 1.00 (single 0232 policy)
+  but lane shifts collide (low 0.15/0.85, high 0.70/0.30), travel shifts fail
+  collisions+formation constraints (0.85–1.00 collisions, 1.00 violations,
+  peaks 16.28/22.94), large formation 0.65/0.35 collisions, fast target
+  0.00/1.00 collisions, reverse timeout, vertical corridor violations 1.00;
+  mean BC 0.0000 vs DAgger 0.4091; teacher 1.00 all; independent 0.00/collisions
+  1.00 all; H5–H8 fail (7/11 gates); mixed/negative; no benchmark freeze.
 
 ## Kill or rescope if
 

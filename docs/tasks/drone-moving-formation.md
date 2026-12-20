@@ -3,13 +3,18 @@
 - **Task ID:** `world.drone.moving-formation.v1`
 - **Version:** 0.1.0
 - **Status:** task audit positive (0231) + shared local-view BC/DAgger
-  baseline positive with neutral phase-aware ablation (0232); moving-slot
+  baseline positive with neutral phase-aware ablation (0232) + robustness
+  audit mixed/negative (0233; H5–H8 fail, 7/11 gates pass); moving-slot
   formation teacher and shared 17-feature local DAgger both 1.00 task/world
-  success / 0 collisions / 0 violations (local DAgger min sep 9.90, score
-  10.2617); local BC fails (0.00 success, 0.80 collisions); 20-feature
+  success / 0 collisions / 0 violations on default (local DAgger min sep 9.90,
+  score 10.2617); local BC fails (0.00 success, 0.80 collisions); 20-feature
   phase-aware ablation also 1.00 but adds no meaningful gain; independent PD
   collides 1.00/dies; generic avoidance fails; hover/random fail; all 12 gates
-  pass (0232; 9 gates 0231); no benchmark freeze; frozen `drone-v0.1` untouched
+  pass (0232; 9 gates 0231); robustness 0233 local DAgger preserves
+  default/small-formation/slow-target (1.00) but degrades on lane, travel,
+  large-formation, and fast/reverse/vertical target shifts (mean DAgger 0.4091
+  vs mean BC 0.0000; teacher 1.00 all variants); no benchmark freeze; frozen
+  `drone-v0.1` untouched
 - **World:** `drone` world #2 (2D point-mass, 4 drones, moving targets, opt-in
   collision)
 - **Owner:** FABLINE
@@ -17,7 +22,8 @@
 - **RFC:** [`0048-drone-moving-targets.md`](../rfcs/0048-drone-moving-targets.md),
   [`0050-drone-collision.md`](../rfcs/0050-drone-collision.md),
   [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
-- **ADR:** [`0116-drone-moving-formation-local-bc.md`](../decisions/0116-drone-moving-formation-local-bc.md),
+- **ADR:** [`0117-drone-moving-formation-robustness.md`](../decisions/0117-drone-moving-formation-robustness.md),
+  [`0116-drone-moving-formation-local-bc.md`](../decisions/0116-drone-moving-formation-local-bc.md),
   [`0115-drone-moving-formation.md`](../decisions/0115-drone-moving-formation.md),
   [`0108-drone-formation-convoy.md`](../decisions/0108-drone-formation-convoy.md),
   [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md)
@@ -113,6 +119,36 @@ distance 0.7931 vs teacher 11.337 / 8.9616 / 0.8092. Replay exact: seed 510150,
 377 actions, hash
 `dafd04679b0e22763f4d75210878e2c5f0184aaf909588501a0d0a52f2bc7ecb`.
 
+## Results — 0233 geometry and target-velocity robustness
+
+One default 17-feature local DAgger policy evaluated across eleven fixed
+variants on fresh seeds 530150–530169 (20 seeds × 11 variants × 4 policies;
+rows teacher 30,000 / DAgger 176,500; training/eval 642.2 s):
+
+| Variant | Teacher | Local BC | Local DAgger | World succ | Coll | Viol | Form viol | Corr viol | Min sep | Peak form rad | Steps | Score |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| default | 1.00 | 0.00 | **1.00** | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 | 9.68 | 10.54 | 377.1 | 10.2619 |
+| low_lane | 1.00 | 0.00 | 0.15 | 0.15 | 0.85 | 0.00 | 0.00 | 0.00 | 0.94 | 10.89 | 1250.4 | 1.7532 |
+| high_lane | 1.00 | 0.00 | 0.70 | 0.70 | 0.30 | 0.00 | 0.00 | 0.00 | 0.96 | 10.57 | 1016.7 | 7.2604 |
+| wide_travel | 1.00 | 0.00 | 0.00 | 0.15 | 0.85 | 1.00 | 1.00 | 0.00 | 0.95 | 16.28 | 1206.0 | 1.8297 |
+| far_travel | 1.00 | 0.00 | 0.00 | 0.00 | 1.00 | 1.00 | 1.00 | 0.00 | 0.94 | 22.94 | 1180.3 | 0.3837 |
+| small_formation | 1.00 | 0.00 | **1.00** | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 | 4.76 | 6.98 | 382.0 | 10.2551 |
+| large_formation | 1.00 | 0.00 | 0.65 | 0.65 | 0.35 | 0.15 | 0.15 | 0.00 | 0.94 | 11.47 | 745.0 | 6.7607 |
+| slow_target | 1.00 | 0.00 | **1.00** | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 | 9.23 | 10.26 | 949.3 | 10.2626 |
+| fast_target | 1.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.40 | 0.40 | 0.00 | 0.88 | 21.78 | 952.0 | 0.2015 |
+| reverse_target | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 7.16 | 10.63 | 1500.0 | 0.2413 |
+| vertical_target | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 | 1.00 | 0.00 | 1.00 | 8.75 | 10.49 | 1500.0 | 0.2592 |
+
+Variants: `low_lane` lane 20–30; `high_lane` 70–80; `wide_travel` centers
+18/66; `far_travel` 14/70; `small_formation` radius 4.5–6.0;
+`large_formation` 8.5–9.5; target velocity `(0.3,0)`, `(1.2,0)`, `(-0.6,0)`,
+`(0,0.3)`. Independent PD fails all variants (0.00 / collisions 1.00); teacher
+1.00 / 0 collisions / 0 violations all; mean local BC 0.0000, mean local
+DAgger 0.4091. Replay exact: local DAgger default seed 530150, 378 actions,
+hash
+`c021af558019d92d89d4445bf2c409d6fba0719d87ca2b05cc8d6daee01992f2`.
+Mixed/negative: H5–H8 fail; H1–H4 and H9–H11 pass (7/11 gates); no retuning.
+
 ## Gates
 
 | Gate | Threshold | 0231 |
@@ -144,6 +180,22 @@ distance 0.7931 vs teacher 11.337 / 8.9616 / 0.8092. Replay exact: seed 510150,
 | H11 replay/hash | exact | pass |
 | H12 cost | rows/episodes/rounds/seconds reported | pass |
 
+### 0233 robustness gates
+
+| Gate | Threshold | 0233 |
+|---|---|---|
+| H1 teacher robust | every variant task/world ≥0.80, collisions ≤0.05, formation/corridor violations ≤0.05, min sep ≥4 | pass, 1.00 / 0 / 0 / 0 / ≥6.43 |
+| H2 independent fails all | every variant task ≤0.20, collisions ≥0.80 | pass, 0.00 / 1.00 |
+| H3 local BC weak | mean local BC success ≤0.20 | pass, 0.0000 |
+| H4 default preserved | default DAgger task/world ≥0.80, collisions ≤0.05, formation/corridor violations ≤0.05 | pass, 1.00 / 1.00 / 0.00 / 0.00 / 0.00 |
+| H5 collision safety preserved | every variant DAgger collisions ≤0.05, min sep ≥4 | fail: low_lane 0.85, high_lane 0.30, wide_travel 0.85, far_travel 1.00, large_formation 0.35, fast_target 1.00 |
+| H6 constraints preserved | every variant DAgger formation/corridor violations ≤0.05 | fail: wide/far formation 1.00, large 0.15, fast 0.40, vertical corridor 1.00 |
+| H7 non-travel geometry generalizes | low/high lane, small/large formation success ≥0.80, collisions ≤0.05, formation/corridor violations ≤0.05 | fail: low_lane 0.15, high_lane 0.70, large_formation 0.65; only small_formation 1.00 |
+| H8 target velocity generalizes | slow/fast/reverse/vertical success ≥0.80, collisions ≤0.05, formation/corridor violations ≤0.05 | fail: only slow_target 1.00; fast/reverse/vertical 0.00 |
+| H9 DAgger over BC | mean DAgger ≥ mean BC +0.40 | pass, 0.4091 vs 0.0000 |
+| H10 replay/hash | exact | pass |
+| H11 cost | rows/episodes/variants/seconds reported | pass |
+
 ## Known pitfalls
 
 - **Moving targets use existing RFC 0048 velocities.** No new canonical state;
@@ -161,8 +213,18 @@ distance 0.7931 vs teacher 11.337 / 8.9616 / 0.8092. Replay exact: seed 510150,
   1.00 but its tiny formal differences are mixed (min sep 10.00 vs 9.90, peak
   10.39 vs 10.53, steps 373.9 vs 376.4, score 10.2615 vs 10.2617) and its pilot
   was weaker (0.95 success / 0.05 collisions); do not claim a feature gain.
-- **Moving-formation robustness is open.** Geometry/target-velocity shifts,
-  observation noise, and actuation delay for this task require fresh
+- **Robustness audit is mixed/negative (0233).** The 17-feature local-view
+  policy trained only on default geometry/velocity preserves default, small
+  formation, and slow target (1.00), but loses lane shifts (collisions
+  0.85/0.30), travel shifts (collisions 0.85–1.00, formation violations 1.00,
+  peaks 16.28/22.94), large formation (0.65, 0.35 collisions, 0.15 formation
+  violations), fast target (0.00, 1.00 collisions, 0.40 formation violations),
+  reverse target (0.00 timeout, no collisions/violations), and vertical target
+  (0.00, corridor violations 1.00). Teacher succeeds 1.00 on all eleven.
+  H5–H8 fail; do not retune on formal seeds; coverage/velocity-aware training
+  requires a fresh pre-registration.
+- **Remaining robustness axes are open.** Observation noise and actuation
+  delay on this moving task (and geometry/velocity coverage) require fresh
   pre-registrations; do not tune on the formal seeds.
 - **One seed family, one target velocity, one collision radius.** Pilot and
   formal seeds are documented; do not tune geometry, velocity, limits, gains,
@@ -173,9 +235,12 @@ distance 0.7931 vs teacher 11.337 / 8.9616 / 0.8092. Replay exact: seed 510150,
 
 ## Next
 
-1. Moving-formation geometry/target-velocity robustness, observation-noise, or
-   actuation-delay sweeps only with a new pre-registration.
-2. Future benchmark version (`drone-v0.2`) if promoted; do not modify frozen
+1. Pre-register moving-formation velocity/geometry coverage training or
+   velocity-aware observations/feedforward as a new experiment; do not retune
+   0233 or 0231/0232 on test.
+2. Moving-formation observation-noise or actuation-delay sweeps only with a new
+   pre-registration.
+3. Future benchmark version (`drone-v0.2`) if promoted; do not modify frozen
    `drone-v0.1`.
 
 ## Version

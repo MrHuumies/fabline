@@ -97,3 +97,9 @@ motion-model receiver intercepts.
   / 0.80 collisions; 20-feature phase-aware ablation also 1.00 (min sep 10.00,
   score 10.2615) but no meaningful gain; all 12 gates pass; frozen
   `drone-v0.1` untouched.
+- Moving-formation robustness 0233: geometry and target-velocity shifts of the
+  0232 local policy are mixed/negative; default/small-formation/slow-target
+  1.00, but lane/travel/large/fast/reverse/vertical variants degrade with
+  collisions or violations; mean BC 0.0000 vs DAgger 0.4091; teacher 1.00 all,
+  independent 0.00/collisions 1.00 all; H5–H8 fail (7/11 gates); no retune;
+  frozen `drone-v0.1` untouched.
