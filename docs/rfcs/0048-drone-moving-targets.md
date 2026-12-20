@@ -109,3 +109,8 @@ motion-model receiver intercepts.
   0.4733 vs coverage BC 0.0233; all four held-out variants 1.00; teacher 1.00
   all; independent 0.00/collisions 1.00 all; all 13 gates pass; frozen
   `drone-v0.1` untouched.
+- Moving-formation observation-noise robustness 0235 (RFC 0052): clean DAgger
+  1.00 at noise 0–0.02/0.10, 0.95 at 0.05, 0.50 at 0.20; noisy DAgger
+  0.75–0.80 with 0.15 collisions/0.10 violations all levels (H6 passes, H8
+  fails); noisy BC 0.40–0.70 with violations up to 0.60 (H5/H7 fail); 7/10
+  gates; mixed; no retune; frozen `drone-v0.1` untouched.

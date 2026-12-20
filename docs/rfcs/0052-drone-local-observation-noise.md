@@ -83,6 +83,11 @@ hiding noise in the simulation or in a renderer.
   0.30/0.60 across noise 0–0.2 vs single-frame 0.75/0.65, 0.90/0.65,
   0.85/0.65, 0.75/0.65, 0.60/0.70; stack formation violations 0.40–0.70; H3–H6
   fail (4/8 gates); history filtering closed negative at this budget.
+- 0235 moving-formation noise robustness under the same contract: clean DAgger
+  1.00 at noise 0–0.02/0.10, 0.95 at 0.05, 0.50 at 0.20; noisy DAgger
+  0.75–0.80 with 0.15 collisions/0.10 violations all levels (H6 passes, H8
+  fails); noisy BC 0.40–0.70 with violations up to 0.60 (H5/H7 fail); 7/10
+  gates; mixed; no benchmark freeze.
 
 ## Kill or rescope if
 

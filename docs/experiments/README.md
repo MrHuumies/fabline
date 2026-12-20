@@ -431,5 +431,7 @@ The current frozen benchmark is documented separately in
 
 - [0234 — Geometry and target-velocity coverage DAgger for moving-formation policy](0234-drone-moving-formation-coverage/summary.md) — positive coverage recovery + held-out transfer: coverage DAgger 1.00 on 14/15 variants and 0.95 on large_formation (0.05 formation violations, 0 collisions); mean coverage 0.9967 vs control 0.4733 and coverage BC 0.0233; all four held-out variants 1.00; teacher 1.00 all, independent 0.00/collisions 1.00 all; all 13 gates pass; no freeze.
 
+- [0235 — Local observation-noise robustness of moving-formation policy](0235-drone-moving-formation-noise/summary.md) — **mixed**: clean DAgger 1.00 at noise 0–0.02/0.10, 0.95 at 0.05, 0.50 at 0.20; noisy DAgger 0.75–0.80 with 0.15 collisions/0.10 violations all levels (H6 passes, H8 fails); noisy BC 0.40–0.70 with violations up to 0.60 (H5/H7 fail); 7/10 gates pass; no retune; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

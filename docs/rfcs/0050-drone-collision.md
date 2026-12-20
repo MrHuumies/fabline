@@ -40,7 +40,11 @@
   positive (1.00 on 14/15 variants and 0.95 on large_formation with 0.05
   formation violations / 0 collisions; mean coverage 0.9967 vs control 0.4733
   vs coverage BC 0.0233; four held-out variants 1.00; teacher 1.00 all;
-  independent 0.00/collisions 1.00 all; 13/13 gates); frozen `drone-v0.1`
+  independent 0.00/collisions 1.00 all; 13/13 gates); 0235 moving-formation
+  local observation-noise robustness mixed (clean DAgger 1.00 at noise
+  0–0.02/0.10, 0.95 at 0.05, 0.50 at 0.20; noisy DAgger 0.75–0.80 with 0.15
+  collisions/0.10 violations all levels; noisy BC 0.40–0.70 with violations up
+  to 0.60; H5/H7/H8 fail, 7/10 gates; RFC 0052); frozen `drone-v0.1`
   untouched; no benchmark freeze
 - **Date:** 2026-12-16
 - **Related:** RFC 0046, RFC 0049, ADR 0067, ADR 0094,
@@ -194,6 +198,11 @@ frozen factory benchmarks are untouched.
   coverage 0.9967 vs control 0.4733 vs coverage BC 0.0233; all four held-out
   variants 1.00; teacher 1.00 all; independent 0.00/collisions 1.00 all; all 13
   gates pass; no benchmark freeze.
+- 0235 moving-formation local observation-noise robustness (RFC 0052): clean
+  DAgger 1.00 at noise 0–0.02/0.10, 0.95 at 0.05, 0.50 at 0.20; noisy DAgger
+  0.75–0.80 with 0.15 collisions/0.10 violations all levels (H6 passes, H8
+  fails); noisy BC 0.40–0.70 with violations up to 0.60 (H5/H7 fail); 7/10
+  gates; mixed; no retune; no benchmark freeze.
 
 ## Kill or rescope if
 

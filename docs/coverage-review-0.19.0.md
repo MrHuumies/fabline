@@ -239,12 +239,16 @@
 > **positive**: coverage 1.00 on 14/15 variants and 0.95 on large_formation
 > (0.05 formation violations, 0 collisions), mean coverage 0.9967 vs control
 > 0.4733 vs coverage BC 0.0233, all four held-out variants 1.00, teacher 1.00
-> and independent 0.00/collisions 1.00 on all; all 13 gates pass. There is no
-> learned assignment. Velocity-aware observation/feedforward, moving-task
-> observation noise/actuation delay, probability-calibrated policies,
-> history-based reporters, assignment, or turning-point sweeps are next before
-> a benchmark. A proper actor-critic at a much larger budget remains a
-> separate decision.
+> and independent 0.00/collisions 1.00 on all; all 13 gates pass. A local
+> observation-noise robustness audit (0235, ADR 0119, RFC 0052) is **mixed**:
+> clean DAgger 1.00 at noise 0–0.02 and 0.10, 0.95 at 0.05, then 0.50 at 0.20;
+> noisy DAgger 0.75–0.80 with 0.15 collisions/0.10 violations all levels (H6
+> passes, H8 fails); noisy BC 0.40–0.70 with violations up to 0.60 (H5/H7
+> fail); 7/10 gates pass. There is no learned assignment. Velocity-aware
+> observation/feedforward, moving-task actuation delay, probability-calibrated
+> policies, history-based reporters, assignment, or turning-point sweeps are
+> next before a benchmark. A proper actor-critic at a much larger budget
+> remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
 

@@ -198,6 +198,11 @@ factory content.
   collisions), mean coverage 0.9967 vs control 0.4733 vs coverage BC 0.0233,
   all four held-out variants 1.00; all 13 gates pass; frozen `drone-v0.1`
   untouched.
+  Moving-formation observation-noise robustness (0235, RFC 0052) is mixed:
+  clean DAgger 1.00 at noise 0–0.02/0.10, 0.95 at 0.05, 0.50 at 0.20; noisy
+  DAgger 0.75–0.80 with 0.15 collisions/0.10 violations all levels; noisy BC
+  0.40–0.70 with violations up to 0.60; teacher 1.00/0 collisions/0
+  violations; H5/H7/H8 fail (7/10 gates); frozen `drone-v0.1` untouched.
 - No benchmark freeze.
 
 Kill or rescope if:

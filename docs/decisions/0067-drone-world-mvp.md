@@ -78,8 +78,9 @@ and robustness audit (0228, ADR 0112), fixed-window history-filtering audit
 moving-formation convoy task audit (0231, ADR 0115), shared local-view
 moving-formation BC/DAgger baseline (0232, ADR 0116), its mixed/negative
 geometry/target-velocity robustness audit (0233, ADR 0117), and its positive
-geometry/target-velocity coverage DAgger (0234, ADR 0118) do not change the
-frozen benchmark. A minimal read-only viewer/replay player and
+geometry/target-velocity coverage DAgger (0234, ADR 0118), and its mixed local
+observation-noise robustness audit (0235, ADR 0119) do not change the frozen
+benchmark. A minimal read-only viewer/replay player and
 human play recorder are added later in ADR 0099/ADR 0100; they are not part of
 this ADR.
 

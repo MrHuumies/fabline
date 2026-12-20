@@ -5,28 +5,34 @@
 - **Status:** task audit positive (0231) + shared local-view BC/DAgger
   baseline positive with neutral phase-aware ablation (0232) + robustness
   audit mixed/negative (0233; H5–H8 fail, 7/11 gates pass) + geometry and
-  target-velocity coverage DAgger positive (0234; all 13 gates pass); moving
-  teacher and shared 17-feature local DAgger both 1.00 task/world success / 0
-  collisions / 0 violations on default (local DAgger min sep 9.90, score
-  10.2617); local BC fails (0.00 success, 0.80 collisions); phase-aware
-  ablation also 1.00 but adds no meaningful gain; independent PD collides
-  1.00/dies; generic avoidance fails; hover/random fail; all 12 gates pass
-  (0232; 9 gates 0231); robustness 0233 default-only DAgger preserves
+  target-velocity coverage DAgger positive (0234; all 13 gates pass) +
+  local observation-noise robustness mixed (0235; H5/H7/H8 fail, 7/10 gates
+  pass); moving teacher and shared 17-feature local DAgger both 1.00
+  task/world success / 0 collisions / 0 violations on default (local DAgger
+  min sep 9.90, score 10.2617); local BC fails (0.00 success, 0.80 collisions);
+  phase-aware ablation also 1.00 but adds no meaningful gain; independent PD
+  collides 1.00/dies; generic avoidance fails; hover/random fail; all 12 gates
+  pass (0232; 9 gates 0231); robustness 0233 default-only DAgger preserves
   default/small-formation/slow-target (1.00) but degrades on lane, travel,
   large-formation, and fast/reverse/vertical target shifts (mean DAgger 0.4091
   vs mean BC 0.0000; teacher 1.00 all variants); coverage 0234 recovers to
   mean coverage 0.9967 (14/15 variants 1.00, large_formation 0.95/0.05
   formation violation, 0 collisions) vs control 0.4733 and coverage BC 0.0233,
-  with all four held-out variants 1.00; no benchmark freeze; frozen
-  `drone-v0.1` untouched
+  with all four held-out variants 1.00; noise 0235 clean DAgger 1.00 at noise
+  0–0.02/0.10, 0.95 at 0.05, 0.50 at 0.20; noisy DAgger 0.75–0.80 but 0.15
+  collisions/0.10 violations all levels; noisy BC 0.40–0.70 with violations up
+  to 0.60; teacher 1.00/0 collisions/0 violations; H1–H4/H6/H9/H10 pass,
+  H5/H7/H8 fail; no benchmark freeze; frozen `drone-v0.1` untouched
 - **World:** `drone` world #2 (2D point-mass, 4 drones, moving targets, opt-in
   collision)
 - **Owner:** FABLINE
 - **Date:** 2026-12-20
 - **RFC:** [`0048-drone-moving-targets.md`](../rfcs/0048-drone-moving-targets.md),
   [`0050-drone-collision.md`](../rfcs/0050-drone-collision.md),
+  [`0052-drone-local-observation-noise.md`](../rfcs/0052-drone-local-observation-noise.md),
   [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
-- **ADR:** [`0118-drone-moving-formation-coverage.md`](../decisions/0118-drone-moving-formation-coverage.md),
+- **ADR:** [`0119-drone-moving-formation-noise.md`](../decisions/0119-drone-moving-formation-noise.md),
+  [`0118-drone-moving-formation-coverage.md`](../decisions/0118-drone-moving-formation-coverage.md),
   [`0117-drone-moving-formation-robustness.md`](../decisions/0117-drone-moving-formation-robustness.md),
   [`0116-drone-moving-formation-local-bc.md`](../decisions/0116-drone-moving-formation-local-bc.md),
   [`0115-drone-moving-formation.md`](../decisions/0115-drone-moving-formation.md),
@@ -191,6 +197,35 @@ DAgger default seed 550150, 375 actions, hash
 `b2e1918d79469e2aeae774acc751b3710a2e5d43279ec6deab2e39dd98d5caa5`.
 All 13 gates pass; positive; no retuning.
 
+## Results — 0235 local observation-noise robustness
+
+RFC 0052 noise levels `{0, 0.02, 0.05, 0.1, 0.2}` on fresh seeds
+570150–570169 (20 seeds × 5 levels). Clean control 20 teacher + 2 × 20 DAgger
+episodes; noise-augmented 48 teacher + 2 × 48 DAgger episodes cycling
+`{0.0, 0.05, 0.1, 0.2}`; same 17-feature local view, sensor range 60, 64×64
+MLP max_iter 300. Rows clean 30,000 → 176,500; noisy 71,976 → 449,700;
+training/eval 547.3 s.
+
+| Noise | Clean BC | Clean DAgger | Noisy BC | Noisy DAgger |
+|---:|---:|---:|---:|---:|
+| 0.00 | 0.00 | **1.00** | **0.65** | 0.75 |
+| 0.02 | 0.00 | **1.00** | **0.70** | 0.75 |
+| 0.05 | 0.00 | **0.95** | **0.70** | 0.75 |
+| 0.10 | 0.00 | **1.00** | **0.60** | 0.75 |
+| 0.20 | 0.00 | **0.50** | **0.40** | **0.80** |
+
+Clean DAgger at noise 0.2: world 0.80, collisions 0.20, violations 0.45
+formation / 0.00 corridor, min sep 0.91, peak formation radius 32.30. Noisy BC
+across levels: collisions 0.20/0.20/0.10/0.10/0.30, violations
+0.35/0.30/0.30/0.40/0.60, min sep 0.19/0.04/0.28/0.14/0.08, peak
+68.85/66.66/66.59/67.74/67.30. Noisy DAgger across levels: world 0.85 all,
+collisions 0.15 all, violations 0.10 all (formation 0.10, corridor 0.00), min
+sep 0.94–0.98, peak 11.48–11.60, score 8.7593. Teacher 1.00 / 0 collisions / 0
+violations / min sep 9.94; independent 0.00 / collisions 1.00 / violations
+0.40. Replay exact: noisy DAgger noise 0.2 seed 570150, 463 actions, hash
+`afd3c6454756c2cf3cef040dc66d46b54ad9c814362ec644371abf9e5f8a1972`.
+Mixed: H5/H7/H8 fail; H1–H4, H6, H9, H10 pass (7/10 gates); no retuning.
+
 ## Gates
 
 | Gate | Threshold | 0231 |
@@ -256,6 +291,21 @@ All 13 gates pass; positive; no retuning.
 | H12 replay/hash | exact | pass |
 | H13 cost | rows/episodes/variants/seconds reported | pass |
 
+### 0235 observation-noise gates
+
+| Gate | Threshold | 0235 |
+|---|---|---|
+| H1 teacher robust | task/world ≥0.80, collisions ≤0.05, formation/corridor violations ≤0.05, min sep ≥4 | pass, 1.00 / 1.00 / 0.00 / 0.00 / 0.00 / 9.94 |
+| H2 independent fails | task ≤0.20, collisions ≥0.80 | pass, 0.00 / 1.00 |
+| H3 clean zero-noise works | clean DAgger noise 0 task ≥0.80 | pass, 1.00 |
+| H4 clean degrades | clean DAgger 0 minus max-noise success ≥0.30 | pass, 1.00 vs 0.50 (+0.50) |
+| H5 noisy BC improves high noise | noisy BC max-noise success ≥ clean max +0.30 | fail, 0.40 vs 0.50 + 0.30 |
+| H6 noisy DAgger improves high noise | noisy DAgger max-noise success ≥ clean max +0.30 | pass, 0.80 vs 0.50 + 0.30 |
+| H7 noisy BC robust | every level success ≥0.80, collisions ≤0.05, formation/corridor violations ≤0.05 | fail, success 0.40–0.70, collisions up to 0.30, violations up to 0.60 |
+| H8 noisy DAgger robust | every level success ≥0.80, collisions ≤0.05, formation/corridor violations ≤0.05 | fail, success 0.75–0.80, collisions 0.15, violations 0.10 |
+| H9 replay/hash | exact | pass |
+| H10 cost | rows/episodes/levels/seconds reported | pass |
+
 ## Known pitfalls
 
 - **Moving targets use existing RFC 0048 velocities.** No new canonical state;
@@ -289,10 +339,16 @@ All 13 gates pass; positive; no retuning.
   formation violation, peak 11.007 vs limit 11.0, zero collisions), mean
   0.9967 vs control 0.4733 and coverage BC 0.0233; all four held-out variants
   1.00 with zero collisions/violations. Do not retune; BC remains insufficient.
-- **Remaining robustness axes are open.** Observation noise and actuation
-  delay on this moving task (and broader mechanics/velocity-aware
-  observations) require fresh pre-registrations; do not tune on the formal
-  seeds.
+- **Local observation-noise robustness is mixed (0235).** Clean DAgger is 1.00
+  at noise 0–0.02 and 0.10, 0.95 at 0.05, then 0.50 at 0.20 (0.20 collisions,
+  0.45 formation violations, peak 32.30). Noise-augmented DAgger recovers
+  max-noise success to 0.80 (H6 passes at exact threshold) but stays 0.75 at
+  0–0.10 with 0.15 collisions/0.10 formation violations all levels (H8 fails);
+  noisy BC is 0.40–0.70 with violations up to 0.60 (H5/H7 fail). H1–H4, H6,
+  H9, H10 pass (7/10 gates); do not retune.
+- **Remaining robustness axes are open.** Actuation delay, velocity-aware
+  observations/feedforward, and broader mechanics require fresh
+  pre-registrations; do not tune on the formal seeds.
 - **One seed family, one target velocity, one collision radius.** Pilot and
   formal seeds are documented; do not tune geometry, velocity, limits, gains,
   rotation steps, or formal seeds on test.
@@ -303,9 +359,10 @@ All 13 gates pass; positive; no retuning.
 ## Next
 
 1. Report positive geometry/target-velocity coverage recovery and held-out
-   transfer; do not retune 0234 or 0231–0233.
-2. Moving-formation observation-noise or actuation-delay sweeps,
-   velocity-aware observations/feedforward, or broader mechanics remain new
+   transfer (0234) and mixed observation-noise result (0235); do not retune
+   0231–0235.
+2. Moving-formation actuation-delay sweeps, velocity-aware
+   observations/feedforward, or broader noise/history curricula remain new
    pre-registrations.
 3. Future benchmark version (`drone-v0.2`) if promoted; do not modify frozen
    `drone-v0.1`.
