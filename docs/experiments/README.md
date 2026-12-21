@@ -433,5 +433,7 @@ The current frozen benchmark is documented separately in
 
 - [0235 — Local observation-noise robustness of moving-formation policy](0235-drone-moving-formation-noise/summary.md) — **mixed**: clean DAgger 1.00 at noise 0–0.02/0.10, 0.95 at 0.05, 0.50 at 0.20; noisy DAgger 0.75–0.80 with 0.15 collisions/0.10 violations all levels (H6 passes, H8 fails); noisy BC 0.40–0.70 with violations up to 0.60 (H5/H7 fail); 7/10 gates pass; no retune; no freeze.
 
+- [0236 — Moving-formation actuation-delay sweep](0236-drone-moving-formation-delay/summary.md) — **mixed**: teacher 1.00/0/0 through delay 20, 0.95 at 25, breaks at 30; local DAgger 0.95 at delay 0–3, 1.00 at 5, 0.95 at 8–10, 0.85 at 12, 0.75/0.20 collisions at 15, 0.65/0.30 formation violations at 20 (peak 11.69), fails 25–30; local BC 0.00/0.05; H6 fails, 8/9 gates pass; no retune; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

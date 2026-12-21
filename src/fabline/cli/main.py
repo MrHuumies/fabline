@@ -467,6 +467,11 @@ from fabline.harness.drone_moving_formation_coverage import (
     run_drone_moving_formation_coverage,
     write_drone_moving_formation_coverage_report,
 )
+from fabline.harness.drone_moving_formation_delay import (
+    DroneMovingFormationDelayConfig,
+    run_drone_moving_formation_delay,
+    write_drone_moving_formation_delay_report,
+)
 from fabline.harness.drone_moving_formation_local_bc import (
     DroneMovingFormationLocalBCConfig,
     run_drone_moving_formation_local_bc,
@@ -4107,6 +4112,77 @@ def cmd_drone_moving_formation_local_bc(
                         "results"
                     ].items()
                 },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_moving_formation_delay(
+    args: argparse.Namespace,
+) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    delays = tuple(
+        int(value) for value in args.delays.split(",")
+    )
+    cfg = DroneMovingFormationDelayConfig(
+        eval_seeds=seeds,
+        delays=delays,
+        train_episodes=args.train_episodes,
+        train_seed_start=args.train_seed_start,
+        dagger_rounds=args.dagger_rounds,
+        dagger_episodes=args.dagger_episodes,
+        hidden=args.hidden,
+        max_iter=args.max_iter,
+        sensor_range=args.sensor_range,
+        max_steps=args.max_steps,
+        rotation_steps=args.rotation_steps,
+        replay_delay=args.replay_delay,
+    )
+    report = run_drone_moving_formation_delay(cfg)
+    path = write_drone_moving_formation_delay_report(
+        args.out, report
+    )
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "rows": report["rows"],
+                "levels": [
+                    {
+                        "delay_steps": item["delay_steps"],
+                        "results": {
+                            name: {
+                                "task_success": row[
+                                    "success_rate"
+                                ],
+                                "world_success": row[
+                                    "world_success_rate"
+                                ],
+                                "collisions": row[
+                                    "collision_rate"
+                                ],
+                                "violations": row[
+                                    "violation_rate"
+                                ],
+                                "min_separation": row[
+                                    "min_min_separation"
+                                ],
+                                "peak_formation_radius": row[
+                                    "peak_formation_radius"
+                                ],
+                            }
+                            for name, row in item[
+                                "results"
+                            ].items()
+                        },
+                    }
+                    for item in report["levels"]
+                ],
             },
             indent=2,
             sort_keys=True,
@@ -13067,6 +13143,66 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_moving_formation_noise.set_defaults(
         func=cmd_drone_moving_formation_noise
+    )
+
+    drone_moving_formation_delay = subparsers.add_parser(
+        "drone-moving-formation-delay",
+        help=(
+            "run actuation-delay sweep for the moving-formation "
+            "policy"
+        ),
+    )
+    drone_moving_formation_delay.add_argument(
+        "--out",
+        type=str,
+        default=(
+            "results/drone-moving-formation-delay"
+        ),
+    )
+    drone_moving_formation_delay.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(
+            str(seed) for seed in range(590150, 590170)
+        ),
+    )
+    drone_moving_formation_delay.add_argument(
+        "--delays",
+        type=str,
+        default="0,1,2,3,5,8,10,12,15,20,25,30",
+    )
+    drone_moving_formation_delay.add_argument(
+        "--train-episodes", type=int, default=20
+    )
+    drone_moving_formation_delay.add_argument(
+        "--train-seed-start", type=int, default=31_000
+    )
+    drone_moving_formation_delay.add_argument(
+        "--dagger-rounds", type=int, default=2
+    )
+    drone_moving_formation_delay.add_argument(
+        "--dagger-episodes", type=int, default=20
+    )
+    drone_moving_formation_delay.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_moving_formation_delay.add_argument(
+        "--max-iter", type=int, default=300
+    )
+    drone_moving_formation_delay.add_argument(
+        "--sensor-range", type=float, default=60.0
+    )
+    drone_moving_formation_delay.add_argument(
+        "--max-steps", type=int, default=1500
+    )
+    drone_moving_formation_delay.add_argument(
+        "--rotation-steps", type=int, default=420
+    )
+    drone_moving_formation_delay.add_argument(
+        "--replay-delay", type=int, default=20
+    )
+    drone_moving_formation_delay.set_defaults(
+        func=cmd_drone_moving_formation_delay
     )
 
     drone_collision_crossing_local_bc = subparsers.add_parser(

@@ -7,7 +7,8 @@
   audit mixed/negative (0233; H5–H8 fail, 7/11 gates pass) + geometry and
   target-velocity coverage DAgger positive (0234; all 13 gates pass) +
   local observation-noise robustness mixed (0235; H5/H7/H8 fail, 7/10 gates
-  pass); moving teacher and shared 17-feature local DAgger both 1.00
+  pass) + moving-formation actuation-delay sweep mixed (0236; H6 fails, 8/9
+  gates pass); moving teacher and shared 17-feature local DAgger both 1.00
   task/world success / 0 collisions / 0 violations on default (local DAgger
   min sep 9.90, score 10.2617); local BC fails (0.00 success, 0.80 collisions);
   phase-aware ablation also 1.00 but adds no meaningful gain; independent PD
@@ -22,16 +23,24 @@
   0–0.02/0.10, 0.95 at 0.05, 0.50 at 0.20; noisy DAgger 0.75–0.80 but 0.15
   collisions/0.10 violations all levels; noisy BC 0.40–0.70 with violations up
   to 0.60; teacher 1.00/0 collisions/0 violations; H1–H4/H6/H9/H10 pass,
-  H5/H7/H8 fail; no benchmark freeze; frozen `drone-v0.1` untouched
+  H5/H7/H8 fail; delay 0236 teacher 1.00/0/0 through delay 20, 0.95/0.05
+  formation violations at 25, collapses at 30; local DAgger 0.95 at 0–3
+  (0.05 collisions), 1.00 at 5, 0.95 at 8–10, 0.85 at 12, 0.75 at 15, 0.65 at
+  20 (0.30 formation violations, peak 11.69), fails at 25–30; local BC 0.00
+  (0.05 at delay 0) with collisions 0.40–0.85; independent 0.00/collisions
+  1.00, hover/random 0.00; H6 fails, 8/9 gates pass; no benchmark freeze;
+  frozen `drone-v0.1` untouched
 - **World:** `drone` world #2 (2D point-mass, 4 drones, moving targets, opt-in
   collision)
 - **Owner:** FABLINE
-- **Date:** 2026-12-20
+- **Date:** 2026-12-21
 - **RFC:** [`0048-drone-moving-targets.md`](../rfcs/0048-drone-moving-targets.md),
   [`0050-drone-collision.md`](../rfcs/0050-drone-collision.md),
   [`0052-drone-local-observation-noise.md`](../rfcs/0052-drone-local-observation-noise.md),
+  [`0053-drone-actuation-delay.md`](../rfcs/0053-drone-actuation-delay.md),
   [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
-- **ADR:** [`0119-drone-moving-formation-noise.md`](../decisions/0119-drone-moving-formation-noise.md),
+- **ADR:** [`0120-drone-moving-formation-delay.md`](../decisions/0120-drone-moving-formation-delay.md),
+  [`0119-drone-moving-formation-noise.md`](../decisions/0119-drone-moving-formation-noise.md),
   [`0118-drone-moving-formation-coverage.md`](../decisions/0118-drone-moving-formation-coverage.md),
   [`0117-drone-moving-formation-robustness.md`](../decisions/0117-drone-moving-formation-robustness.md),
   [`0116-drone-moving-formation-local-bc.md`](../decisions/0116-drone-moving-formation-local-bc.md),
@@ -226,6 +235,38 @@ violations / min sep 9.94; independent 0.00 / collisions 1.00 / violations
 `afd3c6454756c2cf3cef040dc66d46b54ad9c814362ec644371abf9e5f8a1972`.
 Mixed: H5/H7/H8 fail; H1–H4, H6, H9, H10 pass (7/10 gates); no retuning.
 
+## Results — 0236 moving-formation actuation-delay sweep
+
+RFC 0053 deterministic FIFO applied-action queue across delays
+`{0,1,2,3,5,8,10,12,15,20,25,30}` on fresh seeds 590150–590169 (20 seeds × 12
+delays). Clean 17-feature local BC/DAgger trained at delay 0 (20 teacher + 2 ×
+20 DAgger episodes, rows 30,000 → 176,500); shared 64×64 MLP max_iter 300,
+sensor range 60. Training/eval 692.8 s.
+
+| Delay | Teacher | Local BC | Local DAgger | DAgger world | DAgger coll | DAgger viol | DAgger min sep | DAgger peak rad |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 1.00 | 0.05 | 0.95 | 0.95 | 0.05 | 0.00 | 0.96 | 10.75 |
+| 1 | 1.00 | 0.00 | 0.95 | 0.95 | 0.05 | 0.00 | 0.96 | 10.76 |
+| 2 | 1.00 | 0.00 | 0.95 | 0.95 | 0.05 | 0.00 | 0.96 | 10.78 |
+| 3 | 1.00 | 0.00 | 0.95 | 0.95 | 0.05 | 0.00 | 0.96 | 10.79 |
+| 5 | 1.00 | 0.00 | **1.00** | 1.00 | 0.00 | 0.00 | 9.57 | 10.82 |
+| 8 | 1.00 | 0.00 | 0.95 | 0.95 | 0.05 | 0.00 | 0.97 | 10.88 |
+| 10 | 1.00 | 0.00 | 0.95 | 0.95 | 0.05 | 0.00 | 0.97 | 10.91 |
+| 12 | 1.00 | 0.00 | 0.85 | 0.85 | 0.15 | 0.00 | 0.97 | 10.95 |
+| 15 | 1.00 | 0.00 | **0.75** | 0.80 | 0.20 | 0.05 | 0.98 | 11.00 |
+| 20 | 1.00 | 0.00 | **0.65** | 0.95 | 0.05 | 0.30 | 0.93 | 11.69 |
+| 25 | 0.95 | 0.00 | 0.00 | 0.20 | 0.80 | 0.80 | 0.95 | 13.35 |
+| 30 | 0.00 | 0.00 | 0.00 | 0.00 | 0.85 | 1.00 | 0.87 | 15.30 |
+
+Teacher 1.00 / 0 collisions / 0 violations through delay 20; delay 25 0.95
+task / 1.00 world / 0.05 formation violations; delay 30 0.00 / collisions 0.05
+/ violations 0.90. Local BC 0.05 at delay 0 and 0.00 otherwise (collisions
+0.40–0.85, violations 0.95–1.00); independent 0.00 / collisions 1.00 all
+delays; hover/random 0.00 all (random collisions 0.25, violations 1.00).
+Replay exact: local DAgger delay 20 seed 590150, 381 actions, hash
+`daf5e5aa53d456730dea02f216cea87fb463c4e6d33af0ae2abaf99cc51a1d5c`.
+Mixed: H6 fails; H1–H5 and H7–H9 pass (8/9 gates); no retuning.
+
 ## Gates
 
 | Gate | Threshold | 0231 |
@@ -306,6 +347,20 @@ Mixed: H5/H7/H8 fail; H1–H4, H6, H9, H10 pass (7/10 gates); no retuning.
 | H9 replay/hash | exact | pass |
 | H10 cost | rows/episodes/levels/seconds reported | pass |
 
+### 0236 actuation-delay gates
+
+| Gate | Threshold | 0236 |
+|---|---|---|
+| H1 teacher zero delay | task/world ≥0.80, collisions ≤0.05, formation/corridor violations ≤0.05, min sep ≥4 | pass, 1.00 / 1.00 / 0.00 / 0.00 / 0.00 / 9.93 |
+| H2 independent zero delay fails | task ≤0.20, collisions ≥0.80 | pass, 0.00 / 1.00 |
+| H3 local DAgger zero delay | task ≥0.80, collisions ≤0.05, violations ≤0.05 | pass, 0.95 / 0.05 / 0.00 |
+| H4 local BC zero delay fails | task ≤0.20 | pass, 0.05 |
+| H5 teacher robust through delay 20 | every delay ≤20 task ≥0.80, collisions ≤0.05, violations ≤0.05 | pass, teacher 1.00 / 0 / 0 through delay 20 |
+| H6 local DAgger robust through delay 20 | every delay ≤20 task ≥0.80, collisions ≤0.05, violations ≤0.05 | fail, delay 15 task 0.75 / collisions 0.20 / violations 0.05; delay 20 task 0.65 / violations 0.30 |
+| H7 teacher max-delay breaks | delay 30 teacher task ≤0.20 | pass, 0.00 |
+| H8 replay/hash | exact | pass |
+| H9 cost | rows/seeds/delays/seconds reported | pass |
+
 ## Known pitfalls
 
 - **Moving targets use existing RFC 0048 velocities.** No new canonical state;
@@ -346,9 +401,15 @@ Mixed: H5/H7/H8 fail; H1–H4, H6, H9, H10 pass (7/10 gates); no retuning.
   0–0.10 with 0.15 collisions/0.10 formation violations all levels (H8 fails);
   noisy BC is 0.40–0.70 with violations up to 0.60 (H5/H7 fail). H1–H4, H6,
   H9, H10 pass (7/10 gates); do not retune.
-- **Remaining robustness axes are open.** Actuation delay, velocity-aware
-  observations/feedforward, and broader mechanics require fresh
-  pre-registrations; do not tune on the formal seeds.
+- **Actuation-delay robustness is mixed (0236).** Teacher is 1.00/0/0 through
+  delay 20, 0.95 at 25 (0.05 formation violations), breaks at 30; local DAgger
+  is 0.95 at delays 0–3 (0.05 collisions), 1.00 at 5, 0.95 at 8–10, 0.85 at
+  12, 0.75/0.20 collisions at 15, 0.65/0.30 formation violations at 20 (peak
+  11.69), then fails at 25–30. H6 fails; H1–H5 and H7–H9 pass (8/9 gates); do
+  not retune.
+- **Remaining axes are open.** Velocity-aware observations/feedforward,
+  delay-aware training/compensation, history/noise curricula, and broader
+  mechanics require fresh pre-registrations; do not tune on formal seeds.
 - **One seed family, one target velocity, one collision radius.** Pilot and
   formal seeds are documented; do not tune geometry, velocity, limits, gains,
   rotation steps, or formal seeds on test.
@@ -359,10 +420,10 @@ Mixed: H5/H7/H8 fail; H1–H4, H6, H9, H10 pass (7/10 gates); no retuning.
 ## Next
 
 1. Report positive geometry/target-velocity coverage recovery and held-out
-   transfer (0234) and mixed observation-noise result (0235); do not retune
-   0231–0235.
-2. Moving-formation actuation-delay sweeps, velocity-aware
-   observations/feedforward, or broader noise/history curricula remain new
+   transfer (0234), mixed observation-noise result (0235), and mixed
+   actuation-delay result (0236); do not retune 0231–0236.
+2. Velocity-aware observations/feedforward, delay-aware
+   training/compensation, or broader noise/history curricula remain new
    pre-registrations.
 3. Future benchmark version (`drone-v0.2`) if promoted; do not modify frozen
    `drone-v0.1`.

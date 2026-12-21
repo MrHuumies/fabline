@@ -203,6 +203,11 @@ factory content.
   DAgger 0.75–0.80 with 0.15 collisions/0.10 violations all levels; noisy BC
   0.40–0.70 with violations up to 0.60; teacher 1.00/0 collisions/0
   violations; H5/H7/H8 fail (7/10 gates); frozen `drone-v0.1` untouched.
+  Moving-formation actuation-delay sweep (0236, RFC 0053) is mixed: teacher
+  1.00/0/0 through delay 20, 0.95 at 25, breaks at 30; local DAgger 0.95 at
+  delay 0–3, 1.00 at 5, 0.95 at 8–10, 0.85 at 12, 0.75/0.20 collisions at 15,
+  0.65/0.30 formation violations at 20 (peak 11.69), fails 25–30; local BC
+  0.00/0.05; H6 fails (8/9 gates); frozen `drone-v0.1` untouched.
 - No benchmark freeze.
 
 Kill or rescope if:
