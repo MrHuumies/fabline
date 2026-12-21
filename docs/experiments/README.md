@@ -437,5 +437,7 @@ The current frozen benchmark is documented separately in
 
 - [0237 — Delay-augmented DAgger for moving-formation policy](0237-drone-moving-formation-delay-coverage/summary.md) — positive delay recovery + held-out transfer: delayed DAgger 1.00 task/world / 0 collisions / 0 violations at every delay 0–20 including held-out {1,3,5,10,15} (min sep ≥9.62, peak ≤10.39); robust mean 1.00 vs control 0.905 vs delayed BC 0.46; high-delay mean 1.00 vs control 0.80; fails 25–30; all 12 gates pass; no freeze.
 
+- [0238 — Moving-formation wind robustness and wind-augmented DAgger](0238-drone-moving-formation-wind/summary.md) — **mixed**: wind DAgger 1.00 task/world / 0 collisions / 0 violations on all nine variants (five x-axis training winds + four held-out y/diagonal winds); control all mean 0.7444 / nonzero 0.7250; wind BC 0.0222; H3 default control (0.90/0.10 collisions) and H9 nonzero improvement (+0.275 < +0.30) fail; 10/12 gates pass; no retune; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

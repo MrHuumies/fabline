@@ -8,7 +8,8 @@
   target-velocity coverage DAgger positive (0234; all 13 gates pass) +
   local observation-noise robustness mixed (0235; H5/H7/H8 fail, 7/10 gates
   pass) + moving-formation actuation-delay sweep mixed (0236; H6 fails, 8/9
-  gates pass) + delay-augmented DAgger positive (0237; all 12 gates pass);
+  gates pass) + delay-augmented DAgger positive (0237; all 12 gates pass) +
+  moving-formation wind robustness mixed (0238; H3/H9 fail, 10/12 gates pass);
   moving teacher and shared 17-feature local DAgger both 1.00 task/world
   success / 0 collisions / 0 violations on default (local DAgger min sep 9.90,
   score 10.2617); local BC fails (0.00 success, 0.80 collisions); phase-aware
@@ -33,8 +34,13 @@
   delayed DAgger 1.00 task/world / 0 collisions / 0 violations at every delay
   0–20 including held-out {1,3,5,10,15} (min sep 9.62–10.00, peak 9.97–10.39);
   robust mean 1.00 vs control 0.905 vs delayed BC 0.46; high-delay mean 1.00
-  vs control 0.80; fails 25–30; all 12 gates pass; no benchmark freeze;
-  frozen `drone-v0.1` untouched
+  vs control 0.80; fails 25–30; all 12 gates pass; wind 0238 wind-augmented
+  DAgger 1.00 task/world / 0 collisions / 0 violations on all nine variants
+  (five x-axis training winds + four held-out y/diagonal winds; min sep
+  8.53–9.62, peak 9.80–10.54); control all mean 0.7444 / nonzero 0.7250;
+  wind BC mean 0.0222; H3 default control fails (0.90/0.10 collisions) and H9
+  nonzero improvement fails (1.00 vs 0.725 + 0.30); 10/12 gates pass; no
+  benchmark freeze; frozen `drone-v0.1` untouched
 - **World:** `drone` world #2 (2D point-mass, 4 drones, moving targets, opt-in
   collision)
 - **Owner:** FABLINE
@@ -44,7 +50,8 @@
   [`0052-drone-local-observation-noise.md`](../rfcs/0052-drone-local-observation-noise.md),
   [`0053-drone-actuation-delay.md`](../rfcs/0053-drone-actuation-delay.md),
   [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
-- **ADR:** [`0121-drone-moving-formation-delay-coverage.md`](../decisions/0121-drone-moving-formation-delay-coverage.md),
+- **ADR:** [`0122-drone-moving-formation-wind.md`](../decisions/0122-drone-moving-formation-wind.md),
+  [`0121-drone-moving-formation-delay-coverage.md`](../decisions/0121-drone-moving-formation-delay-coverage.md),
   [`0120-drone-moving-formation-delay.md`](../decisions/0120-drone-moving-formation-delay.md),
   [`0119-drone-moving-formation-noise.md`](../decisions/0119-drone-moving-formation-noise.md),
   [`0118-drone-moving-formation-coverage.md`](../decisions/0118-drone-moving-formation-coverage.md),
@@ -306,6 +313,35 @@ Replay exact: delayed DAgger delay 20 seed 610150, 367 actions, hash
 `27bd3daebdbd39f2a10e592f594555e7fba0bd5d66a780211b7b1f10d1b80526`.
 All 12 gates pass; positive; no retuning.
 
+## Results — 0238 wind robustness and wind-augmented DAgger
+
+Wind uses canonical `DroneConfig.wind`. Control: clean default wind 0, 20
+teacher + 2 × 20 DAgger episodes (rows 30,000 → 176,500). Wind-augmented: 50
+teacher + 2 × 50 DAgger episodes cycling five x-axis training winds
+`{(0,0),(±0.2,0),(±0.4,0)}` (10 per wind/round; rows 107,576 → 515,296); both
+17-feature local view, sensor range 60, 64×64 MLP max_iter 300. Evaluated on
+fresh seeds 630150–630169 across 9 variants (training/eval 757.6 s):
+
+| Variant | Wind | Split | Teacher | Control | Wind BC | Wind DAgger | Coll | Viol | Min sep | Peak rad | Steps | Score |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| default | (0,0) | train | 1.00 | 0.90 | 0.00 | **1.00** | 0.00 | 0.00 | 9.56 | 10.04 | 377.8 | 10.2623 |
+| x_pos_low | (0.2,0) | train | 1.00 | 0.95 | 0.05 | **1.00** | 0.00 | 0.00 | 9.50 | 10.00 | 410.2 | 10.2618 |
+| x_neg_low | (-0.2,0) | train | 1.00 | 0.95 | 0.00 | **1.00** | 0.00 | 0.00 | 9.60 | 10.06 | 381.4 | 10.2627 |
+| x_pos_high | (0.4,0) | train | 1.00 | 1.00 | 0.15 | **1.00** | 0.00 | 0.00 | 9.36 | 9.93 | 960.5 | 10.2622 |
+| x_neg_high | (-0.4,0) | train | 1.00 | 0.90 | 0.00 | **1.00** | 0.00 | 0.00 | 9.62 | 10.14 | 388.3 | 10.2630 |
+| y_pos | (0,0.2) | heldout | 1.00 | 1.00 | 0.00 | **1.00** | 0.00 | 0.00 | 9.21 | 10.54 | 488.6 | 10.2617 |
+| y_neg | (0,-0.2) | heldout | 1.00 | 0.00 | 0.00 | **1.00** | 0.00 | 0.00 | 8.68 | 9.82 | 485.5 | 10.2623 |
+| diag_pos | (0.2,0.2) | heldout | 1.00 | 1.00 | 0.00 | **1.00** | 0.00 | 0.00 | 8.78 | 10.47 | 537.0 | 10.2615 |
+| diag_neg | (-0.2,-0.2) | heldout | 1.00 | 0.00 | 0.00 | **1.00** | 0.00 | 0.00 | 8.53 | 9.80 | 461.6 | 10.2629 |
+
+Teacher 1.00 / 0 collisions / 0 violations / min sep 9.91 all; independent PD
+0.00 / collisions 1.00 all. Control nonzero mean 0.7250, all mean 0.7444; wind
+DAgger all and nonzero mean 1.0000; wind BC mean 0.0222. Replay exact: wind
+DAgger default seed 630150, 376 actions, hash
+`546a97116ae91f37c5c38438128d8b4fb2fc2bdfb6a67037657cc04b7235d1d5`.
+Mixed: H3 default control (0.90/0.10 collisions) and H9 nonzero improvement
+(+0.275 < +0.30) fail; other 10 gates pass; no retuning.
+
 ## Gates
 
 | Gate | Threshold | 0231 |
@@ -417,6 +453,23 @@ All 12 gates pass; positive; no retuning.
 | H11 replay/hash | exact | pass |
 | H12 cost | rows/seeds/delays/seconds reported | pass |
 
+### 0238 wind robustness gates
+
+| Gate | Threshold | 0238 |
+|---|---|---|
+| H1 teacher robust | every variant task/world ≥0.80, collisions ≤0.05, formation/corridor violations ≤0.05, min sep ≥4 | pass, 1.00 / 1.00 / 0.00 / 0.00 / 0.00 / 9.91 |
+| H2 independent fails all | every variant task ≤0.20, collisions ≥0.80 | pass, 0.00 / 1.00 |
+| H3 default control works | default control task/world ≥0.80, collisions ≤0.05, formation/corridor violations ≤0.05 | fail, 0.90 / 0.90 / 0.10 collisions / 0.00 violations |
+| H4 default wind works | default wind DAgger task/world ≥0.80, collisions ≤0.05, violations ≤0.05 | pass, 1.00 / 1.00 / 0.00 / 0.00 / 0.00 |
+| H5 trained winds recovered | all five training variants wind DAgger task/world ≥0.80, collisions ≤0.05, violations ≤0.05 | pass, all 1.00 / 0.00 / 0.00 |
+| H6 held-out winds transfer | all four held-out variants wind DAgger task/world ≥0.80, collisions ≤0.05, violations ≤0.05 | pass, all 1.00 / 0.00 / 0.00 |
+| H7 collision safety | every variant wind DAgger collisions ≤0.05, min sep ≥4 | pass, 0.00 / ≥8.53 |
+| H8 constraints preserved | every variant wind DAgger formation/corridor violations ≤0.05 | pass, 0.00 / 0.00 |
+| H9 wind improves nonzero | mean wind over 8 nonzero variants ≥ mean control +0.30 | fail, 1.0000 vs 0.7250 (+0.275 < 0.30) |
+| H10 wind over BC | mean wind over all 9 variants ≥ mean wind BC +0.40 | pass, 1.0000 vs 0.0222 (+0.978) |
+| H11 replay/hash | exact | pass |
+| H12 cost | rows/seeds/variants/seconds reported | pass |
+
 ## Known pitfalls
 
 - **Moving targets use existing RFC 0048 velocities.** No new canonical state;
@@ -470,8 +523,15 @@ All 12 gates pass; positive; no retuning.
   high-delay mean 1.00 vs control 0.80. Delayed BC works at low delays
   (0.80–0.85) but falls to 0.00 at delay 20 with 1.00 collisions/violations.
   Fails at delay 25–30 (0.05/0.00 task); do not claim extrapolation beyond 20.
+- **Wind-augmented DAgger works across trained and held-out winds, but the
+  audit is mixed (0238).** Wind DAgger is 1.00 task/world / 0 collisions / 0
+  violations on all nine variants (five x-axis training winds + four held-out
+  y/diagonal winds; min sep 8.53–9.62, peak 9.80–10.54), vs control all mean
+  0.7444 / nonzero 0.7250 and wind BC 0.0222. However H3 fails (clean default
+  control 0.90/0.10 collisions) and H9 misses by 0.025 (1.00 vs 0.725 + 0.30);
+  10/12 gates pass; do not retune.
 - **Remaining axes are open.** Velocity-aware observations/feedforward,
-  noise-history/recurrent filtering, or extrapolation delay curricula require
+  noise-history/recurrent filtering, or broader wind/noise curricula require
   fresh pre-registrations; do not tune on formal seeds.
 - **One seed family, one target velocity, one collision radius.** Pilot and
   formal seeds are documented; do not tune geometry, velocity, limits, gains,
@@ -482,11 +542,11 @@ All 12 gates pass; positive; no retuning.
 
 ## Next
 
-1. Report positive delay-augmented DAgger recovery and held-out interpolation
-   transfer (0237), plus earlier 0234 coverage and mixed 0235/0236 results; do
-   not retune 0231–0237.
+1. Report positive delay-augmented DAgger (0237) and mixed wind result (0238),
+   plus earlier 0234 coverage and mixed 0235/0236 results; do not retune
+   0231–0238.
 2. Velocity-aware observations/feedforward, noise-history/recurrent filtering,
-   or extrapolation delay curricula remain new pre-registrations.
+   or broader wind/noise curricula remain new pre-registrations.
 3. Future benchmark version (`drone-v0.2`) if promoted; do not modify frozen
    `drone-v0.1`.
 

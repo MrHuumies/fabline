@@ -52,8 +52,12 @@
   moving-formation delay-augmented DAgger positive (1.00 task/world / 0
   collisions / 0 violations at every delay 0–20 including held-out
   {1,3,5,10,15}; robust mean 1.00 vs control 0.905 vs delayed BC 0.46;
-  high-delay mean 1.00 vs control 0.80; fails 25–30; 12/12 gates); frozen
-  `drone-v0.1` untouched; no benchmark freeze
+  high-delay mean 1.00 vs control 0.80; fails 25–30; 12/12 gates); 0238
+  moving-formation wind robustness mixed (wind DAgger 1.00 task/world / 0
+  collisions / 0 violations on all nine variants including held-out y/diagonal
+  winds; control all 0.7444 / nonzero 0.7250; wind BC 0.0222; H3 default
+  control and H9 nonzero improvement fail, 10/12 gates); frozen `drone-v0.1`
+  untouched; no benchmark freeze
 - **Date:** 2026-12-16
 - **Related:** RFC 0046, RFC 0049, ADR 0067, ADR 0094,
   [world card](../worlds/drone.md),
@@ -221,6 +225,11 @@ frozen factory benchmarks are untouched.
   held-out {1,3,5,10,15}; robust mean 1.00 vs control 0.905 vs delayed BC 0.46;
   high-delay mean 1.00 vs control 0.80; fails 25–30; all 12 gates pass;
   positive; no benchmark freeze.
+- 0238 moving-formation wind robustness/wind-augmented DAgger: wind DAgger 1.00
+  task/world / 0 collisions / 0 violations on all nine variants (five x-axis
+  training + four held-out y/diagonal winds); control all mean 0.7444 / nonzero
+  0.7250; wind BC 0.0222; H3 default control and H9 nonzero improvement fail
+  (+0.275 < +0.30), 10/12 gates; mixed; no retune; no benchmark freeze.
 
 ## Kill or rescope if
 

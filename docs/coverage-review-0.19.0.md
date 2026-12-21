@@ -253,9 +253,14 @@
 > delayed DAgger 1.00 task/world / 0 collisions / 0 violations at every delay
 > 0–20 including held-out {1,3,5,10,15}; robust mean 1.00 vs control 0.905 vs
 > delayed BC 0.46; high-delay mean 1.00 vs control 0.80; fails 25–30; all 12
-> gates pass. There is no learned assignment. Velocity-aware
-> observation/feedforward, noise-history/recurrent filtering, extrapolation
-> delay curricula, probability-calibrated policies, assignment, or
+> gates pass. A moving-formation wind robustness/wind-augmented DAgger
+> experiment (0238, ADR 0122) is **mixed**: wind-augmented DAgger reaches 1.00
+> task/world / 0 collisions / 0 violations on all nine variants including
+> held-out y/diagonal winds; control all mean 0.7444 / nonzero 0.7250; wind BC
+> 0.0222; H3 default control (0.90/0.10 collisions) and H9 nonzero improvement
+> (+0.275 < +0.30) fail, 10/12 gates pass. There is no learned assignment.
+> Velocity-aware observation/feedforward, noise-history/recurrent filtering,
+> broader wind/noise curricula, probability-calibrated policies, assignment, or
 > turning-point sweeps are next before a benchmark. A proper actor-critic at a
 > much larger budget remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open

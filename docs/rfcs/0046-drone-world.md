@@ -213,6 +213,12 @@ factory content.
   held-out {1,3,5,10,15}; robust mean 1.00 vs control 0.905 vs delayed BC 0.46;
   high-delay mean 1.00 vs control 0.80; fails 25–30; all 12 gates pass; frozen
   `drone-v0.1` untouched.
+  Moving-formation wind robustness/wind-augmented DAgger (0238) is mixed:
+  wind DAgger 1.00 task/world / 0 collisions / 0 violations on all nine
+  variants (five x-axis training + four held-out y/diagonal winds); control all
+  mean 0.7444 / nonzero 0.7250; wind BC 0.0222; H3 default control (0.90/0.10
+  collisions) and H9 nonzero improvement (+0.275 < +0.30) fail (10/12 gates);
+  frozen `drone-v0.1` untouched.
 - No benchmark freeze.
 
 Kill or rescope if:
