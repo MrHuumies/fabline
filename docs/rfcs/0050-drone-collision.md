@@ -48,7 +48,11 @@
   actuation-delay sweep mixed (teacher 1.00/0/0 through delay 20, 0.95 at 25,
   breaks at 30; local DAgger 0.95 at delay 0–3, 1.00 at 5, 0.95 at 8–10, 0.85
   at 12, 0.75/0.20 collisions at 15, 0.65/0.30 formation violations at 20,
-  fails 25–30; local BC 0.00/0.05; H6 fails, 8/9 gates; RFC 0053); frozen
+  fails 25–30; local BC 0.00/0.05; H6 fails, 8/9 gates; RFC 0053); 0237
+  moving-formation delay-augmented DAgger positive (1.00 task/world / 0
+  collisions / 0 violations at every delay 0–20 including held-out
+  {1,3,5,10,15}; robust mean 1.00 vs control 0.905 vs delayed BC 0.46;
+  high-delay mean 1.00 vs control 0.80; fails 25–30; 12/12 gates); frozen
   `drone-v0.1` untouched; no benchmark freeze
 - **Date:** 2026-12-16
 - **Related:** RFC 0046, RFC 0049, ADR 0067, ADR 0094,
@@ -212,6 +216,11 @@ frozen factory benchmarks are untouched.
   1.00 at 5, 0.95 at 8–10, 0.85 at 12, 0.75/0.20 collisions at 15, 0.65/0.30
   formation violations at 20 (peak 11.69), fails 25–30; local BC 0.00/0.05;
   H6 fails (8/9 gates); mixed; no retune; no benchmark freeze.
+- 0237 moving-formation delay-augmented DAgger (RFC 0053): delayed DAgger 1.00
+  task/world / 0 collisions / 0 violations at every delay 0–20 including
+  held-out {1,3,5,10,15}; robust mean 1.00 vs control 0.905 vs delayed BC 0.46;
+  high-delay mean 1.00 vs control 0.80; fails 25–30; all 12 gates pass;
+  positive; no benchmark freeze.
 
 ## Kill or rescope if
 

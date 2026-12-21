@@ -80,8 +80,8 @@ moving-formation BC/DAgger baseline (0232, ADR 0116), its mixed/negative
 geometry/target-velocity robustness audit (0233, ADR 0117), and its positive
 geometry/target-velocity coverage DAgger (0234, ADR 0118), and its mixed local
 observation-noise robustness audit (0235, ADR 0119), and its mixed
-moving-formation actuation-delay sweep (0236, ADR 0120) do not change the
-frozen benchmark. A minimal read-only viewer/replay player and
+moving-formation actuation-delay sweep (0236, ADR 0120), and its positive
+delay-augmented DAgger (0237, ADR 0121) do not change the frozen benchmark. A minimal read-only viewer/replay player and
 human play recorder are added later in ADR 0099/ADR 0100; they are not part of
 this ADR.
 

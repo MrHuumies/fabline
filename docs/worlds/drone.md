@@ -45,6 +45,7 @@
   positive moving-formation geometry/target-velocity coverage DAgger (0234) +
   mixed moving-formation local observation-noise robustness (0235) +
   mixed moving-formation actuation-delay sweep (0236) +
+  positive moving-formation delay-augmented DAgger (0237) +
   first-benchmark scope `drone-v0.1` (RFC 0051/ADR 0098) + benchmark
   package/runner/expected summary (ADR 0101; revised task-validity gates and
   fresh test seeds ADR 0102; **frozen 2026-12-16 ADR 0103**) + minimal
@@ -75,7 +76,8 @@
   [`0117-drone-moving-formation-robustness.md`](../decisions/0117-drone-moving-formation-robustness.md),
   [`0118-drone-moving-formation-coverage.md`](../decisions/0118-drone-moving-formation-coverage.md),
   [`0119-drone-moving-formation-noise.md`](../decisions/0119-drone-moving-formation-noise.md),
-  [`0120-drone-moving-formation-delay.md`](../decisions/0120-drone-moving-formation-delay.md)
+  [`0120-drone-moving-formation-delay.md`](../decisions/0120-drone-moving-formation-delay.md),
+  [`0121-drone-moving-formation-delay-coverage.md`](../decisions/0121-drone-moving-formation-delay-coverage.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
   [HTML overview](drone.html)
 
@@ -631,7 +633,19 @@ then fails at 25–30; H6 robust-through-20 fails. Local BC is 0.05 at delay 0
 and 0.00 elsewhere (collisions 0.40–0.85, violations 0.95–1.00); independent
 PD fails all delays; hover/random fail all. H1–H5 and H7–H9 pass (8/9 gates);
 replay exact (seed 590150 delay 20, 381 actions); frozen `drone-v0.1`
-untouched; no benchmark freeze. See
+untouched; no benchmark freeze. A delay-augmented DAgger experiment (0237) is
+**positive**: delayed DAgger trained across delays `{0,2,8,12,20}` reaches 1.00
+task/world success / 0 collisions / 0 formation violations / 0 corridor
+violations at every delay 0–20 (`0,1,2,3,5,8,10,12,15,20`), including held-out
+interpolation delays `{1,3,5,10,15}` (min sep ≥9.62, peak formation radius
+≤10.39). Robust mean (≤20) 1.0000 vs control 0.9050 vs delayed BC 0.4600;
+high-delay mean (15,20) 1.0000 vs control 0.8000; delayed all-delay mean
+0.8375 vs BC 0.3833. Clean control degrades at 15/20 and fails 25–30; delayed
+BC works at low delays (0.80–0.85) but falls to 0.00 at 20; delayed DAgger
+fails 25–30 (0.05/0.00 task). Teacher 1.00 / 0 / 0 through 25, breaks at 30;
+independent 0.00/collisions 1.00 all. All 12 gates pass; replay exact (seed
+610150 delay 20, 367 actions); frozen `drone-v0.1` untouched; no benchmark
+freeze. See
 [`tasks/drone-moving-formation.md`](../tasks/drone-moving-formation.md).
 
 ## First benchmark — `drone-v0.1` frozen (RFC 0051 / ADR 0098 / ADR 0101 / ADR 0102 / ADR 0103)
@@ -749,6 +763,7 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
 .venv/bin/python -m fabline drone-moving-formation-coverage --out results/drone-moving-formation-coverage
 .venv/bin/python -m fabline drone-moving-formation-noise --out results/drone-moving-formation-noise
 .venv/bin/python -m fabline drone-moving-formation-delay --out results/drone-moving-formation-delay
+.venv/bin/python -m fabline drone-moving-formation-delay-coverage --out results/drone-moving-formation-delay-coverage
 .venv/bin/python -m fabline drone-render --seed 7
 .venv/bin/python -m fabline drone-render --seed 7 --screenshot docs/drone-view.png --ticks 40
 .venv/bin/python -m fabline drone-play --out datasets/drone-human-v0.1 --seed 7
@@ -811,7 +826,7 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
 51. collision-radius safety-margin sweep — independent collides 1.00 at radii ≥0.5; teacher/local DAgger 1.00/0.90 through 8, break at 12 (0217);
 52. four-drone canonical collision crossing — antipodal 4-drone crossing; independent collides 1.00/dies, all-pairs sep-aware 1.00/0 collisions/min sep 7.81 (0218);
 53. learned local BC/DAgger on four-drone crossing — shared 17-feature policy; DAgger 0.75 success/0 collisions/min sep 5.96 vs teacher 0.95/9.85; BC 0.15/0.15 collisions; mixed/negative, 3 gates fail (0219);
-54. do not retune 0219/0222/0223/0225/0226/0227/0228/0229/0230/0231/0232/0233/0234/0235/0236; future pre-registration for velocity-aware observation/feedforward, delay-aware training/compensation, recurrent/GRU or explicit noise filtering, broader noise curriculum, or held-out-aware geometry/radius curriculum under RFC 0050;
+54. do not retune 0219/0222/0223/0225/0226/0227/0228/0229/0230/0231/0232/0233/0234/0235/0236/0237; future pre-registration for velocity-aware observation/feedforward, recurrent/GRU or explicit noise filtering, broader noise curriculum, or held-out-aware geometry/radius curriculum under RFC 0050;
 55. combined geometry+range augmentation; actuator-delay task, sensor-noise contract;
 56. offline flight-log control;
 57. next-state/world model.
@@ -1014,8 +1029,11 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
   1.00/0/0 through delay 20, 0.95/0.05 formation violations at 25, breaks at
   30; local DAgger 0.95 at delay 0–3, 1.00 at 5, 0.95 at 8–10, 0.85 at 12,
   0.75/0.20 collisions at 15, 0.65/0.30 formation violations at 20, fails
-  25–30; local BC 0.00/0.05; H6 fails, 8/9 gates; RFC 0053). All are outside
-  frozen `drone-v0.1`.
+  25–30; local BC 0.00/0.05; H6 fails, 8/9 gates; RFC 0053). 0237
+  delay-augmented DAgger is positive (1.00 task/world / 0 collisions / 0
+  violations at every delay 0–20 including held-out {1,3,5,10,15}; robust mean
+  1.00 vs control 0.905 vs delayed BC 0.46; high-delay mean 1.00 vs control
+  0.80; fails 25–30; 12/12 gates). All are outside frozen `drone-v0.1`.
 - Minimal read-only viewer/`DroneReplay` playback and human play recording are
   implemented (ADR 0099/ADR 0100); human play currently covers single-drone
   waypoint only.

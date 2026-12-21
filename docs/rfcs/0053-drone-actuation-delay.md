@@ -74,6 +74,11 @@ ML concerns or hidden state into the simulation core.
   1.00 at 5, 0.95 at 8–10, 0.85 at 12, 0.75/0.20 collisions at 15, 0.65/0.30
   formation violations at 20 (peak 11.69), fails 25–30; local BC 0.00/0.05;
   H6 fails (8/9 gates); mixed; no benchmark freeze.
+- 0237 moving-formation delay-augmented DAgger under the same contract:
+  delayed DAgger 1.00 task/world / 0 collisions / 0 violations at every delay
+  0–20 including held-out {1,3,5,10,15}; robust mean 1.00 vs control 0.905 vs
+  delayed BC 0.46; high-delay mean 1.00 vs control 0.80; fails 25–30; all 12
+  gates pass; positive; no benchmark freeze.
 
 ## Kill or rescope if
 

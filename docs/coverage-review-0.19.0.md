@@ -248,11 +248,16 @@
 > is **mixed**: teacher 1.00/0/0 through delay 20, 0.95 at 25, breaks at 30;
 > local DAgger 0.95 at delay 0–3, 1.00 at 5, 0.95 at 8–10, 0.85 at 12,
 > 0.75/0.20 collisions at 15, 0.65/0.30 formation violations at 20 (peak
-> 11.69), fails 25–30; local BC 0.00/0.05; H6 fails (8/9 gates). There is no
-> learned assignment. Velocity-aware observation/feedforward, delay-aware
-> training/compensation, probability-calibrated policies, history-based
-> reporters, assignment, or turning-point sweeps are next before a benchmark.
-> A proper actor-critic at a much larger budget remains a separate decision.
+> 11.69), fails 25–30; local BC 0.00/0.05; H6 fails (8/9 gates). A
+> delay-augmented DAgger experiment (0237, ADR 0121, RFC 0053) is **positive**:
+> delayed DAgger 1.00 task/world / 0 collisions / 0 violations at every delay
+> 0–20 including held-out {1,3,5,10,15}; robust mean 1.00 vs control 0.905 vs
+> delayed BC 0.46; high-delay mean 1.00 vs control 0.80; fails 25–30; all 12
+> gates pass. There is no learned assignment. Velocity-aware
+> observation/feedforward, noise-history/recurrent filtering, extrapolation
+> delay curricula, probability-calibrated policies, assignment, or
+> turning-point sweeps are next before a benchmark. A proper actor-critic at a
+> much larger budget remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
 

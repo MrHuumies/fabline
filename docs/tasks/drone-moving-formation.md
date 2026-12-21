@@ -8,12 +8,13 @@
   target-velocity coverage DAgger positive (0234; all 13 gates pass) +
   local observation-noise robustness mixed (0235; H5/H7/H8 fail, 7/10 gates
   pass) + moving-formation actuation-delay sweep mixed (0236; H6 fails, 8/9
-  gates pass); moving teacher and shared 17-feature local DAgger both 1.00
-  task/world success / 0 collisions / 0 violations on default (local DAgger
-  min sep 9.90, score 10.2617); local BC fails (0.00 success, 0.80 collisions);
-  phase-aware ablation also 1.00 but adds no meaningful gain; independent PD
-  collides 1.00/dies; generic avoidance fails; hover/random fail; all 12 gates
-  pass (0232; 9 gates 0231); robustness 0233 default-only DAgger preserves
+  gates pass) + delay-augmented DAgger positive (0237; all 12 gates pass);
+  moving teacher and shared 17-feature local DAgger both 1.00 task/world
+  success / 0 collisions / 0 violations on default (local DAgger min sep 9.90,
+  score 10.2617); local BC fails (0.00 success, 0.80 collisions); phase-aware
+  ablation also 1.00 but adds no meaningful gain; independent PD collides
+  1.00/dies; generic avoidance fails; hover/random fail; all 12 gates pass
+  (0232; 9 gates 0231); robustness 0233 default-only DAgger preserves
   default/small-formation/slow-target (1.00) but degrades on lane, travel,
   large-formation, and fast/reverse/vertical target shifts (mean DAgger 0.4091
   vs mean BC 0.0000; teacher 1.00 all variants); coverage 0234 recovers to
@@ -28,7 +29,11 @@
   (0.05 collisions), 1.00 at 5, 0.95 at 8–10, 0.85 at 12, 0.75 at 15, 0.65 at
   20 (0.30 formation violations, peak 11.69), fails at 25–30; local BC 0.00
   (0.05 at delay 0) with collisions 0.40–0.85; independent 0.00/collisions
-  1.00, hover/random 0.00; H6 fails, 8/9 gates pass; no benchmark freeze;
+  1.00, hover/random 0.00; H6 fails, 8/9 gates pass; delay coverage 0237
+  delayed DAgger 1.00 task/world / 0 collisions / 0 violations at every delay
+  0–20 including held-out {1,3,5,10,15} (min sep 9.62–10.00, peak 9.97–10.39);
+  robust mean 1.00 vs control 0.905 vs delayed BC 0.46; high-delay mean 1.00
+  vs control 0.80; fails 25–30; all 12 gates pass; no benchmark freeze;
   frozen `drone-v0.1` untouched
 - **World:** `drone` world #2 (2D point-mass, 4 drones, moving targets, opt-in
   collision)
@@ -39,7 +44,8 @@
   [`0052-drone-local-observation-noise.md`](../rfcs/0052-drone-local-observation-noise.md),
   [`0053-drone-actuation-delay.md`](../rfcs/0053-drone-actuation-delay.md),
   [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
-- **ADR:** [`0120-drone-moving-formation-delay.md`](../decisions/0120-drone-moving-formation-delay.md),
+- **ADR:** [`0121-drone-moving-formation-delay-coverage.md`](../decisions/0121-drone-moving-formation-delay-coverage.md),
+  [`0120-drone-moving-formation-delay.md`](../decisions/0120-drone-moving-formation-delay.md),
   [`0119-drone-moving-formation-noise.md`](../decisions/0119-drone-moving-formation-noise.md),
   [`0118-drone-moving-formation-coverage.md`](../decisions/0118-drone-moving-formation-coverage.md),
   [`0117-drone-moving-formation-robustness.md`](../decisions/0117-drone-moving-formation-robustness.md),
@@ -267,6 +273,39 @@ Replay exact: local DAgger delay 20 seed 590150, 381 actions, hash
 `daf5e5aa53d456730dea02f216cea87fb463c4e6d33af0ae2abaf99cc51a1d5c`.
 Mixed: H6 fails; H1–H5 and H7–H9 pass (8/9 gates); no retuning.
 
+## Results — 0237 delay-augmented DAgger
+
+Control: clean delay-0 local BC/DAgger 20 teacher + 2 × 20 DAgger episodes
+(rows 30,000 → 176,500). Delay-augmented: 50 teacher + 2 × 50 DAgger episodes
+cycling training delays `{0,2,8,12,20}` (10/delay/round; rows 74,580 →
+368,672). Both 17-feature local view, sensor range 60, 64×64 MLP max_iter 300.
+Evaluated on fresh seeds 610150–610169 across 12 delays (20 seeds; training/eval
+751.3 s):
+
+| Delay | Teacher | Control | Delayed BC | Delayed DAgger | Coll | Viol | Min sep | Peak rad | Steps | Score |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 1.00 | 0.95 | 0.80 | **1.00** | 0.00 | 0.00 | 9.62 | 9.97 | 380.2 | 10.2622 |
+| 1 | 1.00 | 0.95 | 0.85 | **1.00** | 0.00 | 0.00 | 9.66 | 9.99 | 379.6 | 10.2622 |
+| 2 | 1.00 | 0.95 | 0.80 | **1.00** | 0.00 | 0.00 | 9.70 | 10.01 | 378.9 | 10.2622 |
+| 3 | 1.00 | 0.95 | 0.80 | **1.00** | 0.00 | 0.00 | 9.73 | 10.03 | 378.3 | 10.2622 |
+| 5 | 1.00 | 0.95 | 0.55 | **1.00** | 0.00 | 0.00 | 9.79 | 10.07 | 377.0 | 10.2623 |
+| 8 | 1.00 | 0.90 | 0.45 | **1.00** | 0.00 | 0.00 | 9.86 | 10.11 | 375.1 | 10.2624 |
+| 10 | 1.00 | 0.90 | 0.20 | **1.00** | 0.00 | 0.00 | 9.91 | 10.13 | 373.8 | 10.2625 |
+| 12 | 1.00 | 0.90 | 0.10 | **1.00** | 0.00 | 0.00 | 9.95 | 10.15 | 372.6 | 10.2627 |
+| 15 | 1.00 | 0.80 | 0.05 | **1.00** | 0.00 | 0.00 | 10.00 | 10.19 | 370.5 | 10.2629 |
+| 20 | 1.00 | 0.80 | 0.00 | **1.00** | 0.00 | 0.00 | 9.95 | 10.39 | 365.6 | 10.2632 |
+| 25 | 1.00 | 0.00 | 0.00 | 0.05 | 0.45 | 0.70 | 0.86 | 17.39 | 1410.9 | 0.7489 |
+| 30 | 0.00 | 0.00 | 0.00 | 0.00 | 0.90 | 1.00 | 0.56 | 20.76 | 1471.2 | 0.2235 |
+
+Held-out interpolation delays `{1,3,5,10,15}` are excluded from training and
+all reach 1.00 / 0 collisions / 0 violations. Control robust mean (≤20) 0.9050
+vs delayed 1.0000 vs delayed BC 0.4600; high-delay mean (15,20) 1.0000 vs
+control 0.8000; delayed all-delay mean 0.8375 vs delayed BC 0.3833. Teacher
+1.00/0/0 through delay 25, breaks at 30; independent 0.00/collisions 1.00 all.
+Replay exact: delayed DAgger delay 20 seed 610150, 367 actions, hash
+`27bd3daebdbd39f2a10e592f594555e7fba0bd5d66a780211b7b1f10d1b80526`.
+All 12 gates pass; positive; no retuning.
+
 ## Gates
 
 | Gate | Threshold | 0231 |
@@ -361,6 +400,23 @@ Mixed: H6 fails; H1–H5 and H7–H9 pass (8/9 gates); no retuning.
 | H8 replay/hash | exact | pass |
 | H9 cost | rows/seeds/delays/seconds reported | pass |
 
+### 0237 delay-augmented DAgger gates
+
+| Gate | Threshold | 0237 |
+|---|---|---|
+| H1 teacher zero delay | task/world ≥0.80, collisions ≤0.05, formation/corridor violations ≤0.05, min sep ≥4 | pass, 1.00 / 1.00 / 0.00 / 0.00 / 0.00 / 10.09 |
+| H2 independent zero delay fails | task ≤0.20, collisions ≥0.80 | pass, 0.00 / 1.00 |
+| H3 control zero delay works | task ≥0.80, collisions ≤0.05, violations ≤0.05 | pass, 0.95 / 0.05 / 0.00 |
+| H4 delayed BC max robust delay fails | delayed BC task at delay 20 ≤0.20 | pass, 0.00 |
+| H5 teacher robust through delay 20 | every delay ≤20 teacher task ≥0.80, collisions ≤0.05, violations ≤0.05 | pass, 1.00 / 0 / 0 through delay 20 |
+| H6 teacher max-delay breaks | delay 30 teacher task ≤0.20 | pass, 0.00 |
+| H7 delayed DAgger robust through delay 20 | every delay ≤20 delayed DAgger task ≥0.80, collisions ≤0.05, violations ≤0.05 | pass, all 1.00 / 0 / 0 |
+| H8 held-out delay transfer | every held-out delay {1,3,5,10,15} delayed DAgger task ≥0.80, collisions ≤0.05, violations ≤0.05 | pass, all 1.00 / 0 / 0 |
+| H9 delayed DAgger high-delay floor | mean delayed DAgger success at {15,20} ≥0.90 | pass, 1.00 |
+| H10 delayed DAgger over BC | mean delayed DAgger over delays ≤20 ≥ mean delayed BC +0.40 | pass, 1.0000 vs 0.4600 (+0.540) |
+| H11 replay/hash | exact | pass |
+| H12 cost | rows/seeds/delays/seconds reported | pass |
+
 ## Known pitfalls
 
 - **Moving targets use existing RFC 0048 velocities.** No new canonical state;
@@ -407,9 +463,16 @@ Mixed: H6 fails; H1–H5 and H7–H9 pass (8/9 gates); no retuning.
   12, 0.75/0.20 collisions at 15, 0.65/0.30 formation violations at 20 (peak
   11.69), then fails at 25–30. H6 fails; H1–H5 and H7–H9 pass (8/9 gates); do
   not retune.
+- **Delay-augmented DAgger recovers robust delay control (0237).** Training
+  across delays `{0,2,8,12,20}` yields 1.00 task/world / 0 collisions / 0
+  violations at every delay 0–20, including held-out interpolation delays
+  `{1,3,5,10,15}`; robust mean 1.00 vs control 0.905 vs delayed BC 0.46;
+  high-delay mean 1.00 vs control 0.80. Delayed BC works at low delays
+  (0.80–0.85) but falls to 0.00 at delay 20 with 1.00 collisions/violations.
+  Fails at delay 25–30 (0.05/0.00 task); do not claim extrapolation beyond 20.
 - **Remaining axes are open.** Velocity-aware observations/feedforward,
-  delay-aware training/compensation, history/noise curricula, and broader
-  mechanics require fresh pre-registrations; do not tune on formal seeds.
+  noise-history/recurrent filtering, or extrapolation delay curricula require
+  fresh pre-registrations; do not tune on formal seeds.
 - **One seed family, one target velocity, one collision radius.** Pilot and
   formal seeds are documented; do not tune geometry, velocity, limits, gains,
   rotation steps, or formal seeds on test.
@@ -419,12 +482,11 @@ Mixed: H6 fails; H1–H5 and H7–H9 pass (8/9 gates); no retuning.
 
 ## Next
 
-1. Report positive geometry/target-velocity coverage recovery and held-out
-   transfer (0234), mixed observation-noise result (0235), and mixed
-   actuation-delay result (0236); do not retune 0231–0236.
-2. Velocity-aware observations/feedforward, delay-aware
-   training/compensation, or broader noise/history curricula remain new
-   pre-registrations.
+1. Report positive delay-augmented DAgger recovery and held-out interpolation
+   transfer (0237), plus earlier 0234 coverage and mixed 0235/0236 results; do
+   not retune 0231–0237.
+2. Velocity-aware observations/feedforward, noise-history/recurrent filtering,
+   or extrapolation delay curricula remain new pre-registrations.
 3. Future benchmark version (`drone-v0.2`) if promoted; do not modify frozen
    `drone-v0.1`.
 
