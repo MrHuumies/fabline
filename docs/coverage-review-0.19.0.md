@@ -258,11 +258,14 @@
 > task/world / 0 collisions / 0 violations on all nine variants including
 > held-out y/diagonal winds; control all mean 0.7444 / nonzero 0.7250; wind BC
 > 0.0222; H3 default control (0.90/0.10 collisions) and H9 nonzero improvement
-> (+0.275 < +0.30) fail, 10/12 gates pass. There is no learned assignment.
-> Velocity-aware observation/feedforward, noise-history/recurrent filtering,
-> broader wind/noise curricula, probability-calibrated policies, assignment, or
-> turning-point sweeps are next before a benchmark. A proper actor-critic at a
-> much larger budget remains a separate decision.
+> (+0.275 < +0.30) fail, 10/12 gates pass. A velocity-aware local observation
+> extrapolation experiment (0239, ADR 0123) is **negative for the feature
+> gain**: 17-feature local and 19-feature velocity-aware DAgger both mean 0.6125
+> on unseen velocities (H7/H8 fail, 8/10 gates). There is no learned assignment.
+> Noise-history/recurrent filtering, broader wind/noise and extrapolation
+> curricula, probability-calibrated policies, assignment, or turning-point
+> sweeps are next before a benchmark. A proper actor-critic at a much larger
+> budget remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
 

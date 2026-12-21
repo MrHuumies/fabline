@@ -219,6 +219,10 @@ factory content.
   mean 0.7444 / nonzero 0.7250; wind BC 0.0222; H3 default control (0.90/0.10
   collisions) and H9 nonzero improvement (+0.275 < +0.30) fail (10/12 gates);
   frozen `drone-v0.1` untouched.
+  Moving-formation velocity-aware observation extrapolation (0239) is negative
+  for the feature gain: 17-feature local and 19-feature velocity-aware DAgger
+  both mean 0.6125 on four unseen velocities (H7/H8 fail, 8/10 gates); frozen
+  `drone-v0.1` untouched.
 - No benchmark freeze.
 
 Kill or rescope if:

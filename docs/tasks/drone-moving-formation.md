@@ -9,7 +9,9 @@
   local observation-noise robustness mixed (0235; H5/H7/H8 fail, 7/10 gates
   pass) + moving-formation actuation-delay sweep mixed (0236; H6 fails, 8/9
   gates pass) + delay-augmented DAgger positive (0237; all 12 gates pass) +
-  moving-formation wind robustness mixed (0238; H3/H9 fail, 10/12 gates pass);
+  moving-formation wind robustness mixed (0238; H3/H9 fail, 10/12 gates pass) +
+  velocity-aware observation extrapolation negative (0239; H7/H8 fail, 8/10
+  gates pass);
   moving teacher and shared 17-feature local DAgger both 1.00 task/world
   success / 0 collisions / 0 violations on default (local DAgger min sep 9.90,
   score 10.2617); local BC fails (0.00 success, 0.80 collisions); phase-aware
@@ -39,8 +41,10 @@
   (five x-axis training winds + four held-out y/diagonal winds; min sep
   8.53–9.62, peak 9.80–10.54); control all mean 0.7444 / nonzero 0.7250;
   wind BC mean 0.0222; H3 default control fails (0.90/0.10 collisions) and H9
-  nonzero improvement fails (1.00 vs 0.725 + 0.30); 10/12 gates pass; no
-  benchmark freeze; frozen `drone-v0.1` untouched
+  nonzero improvement fails (1.00 vs 0.725 + 0.30); 10/12 gates pass;
+  velocity-aware 19-feature DAgger vs local 17-feature on four unseen-velocity
+  extrapolations both mean 0.6125 (H7/H8 fail; 8/10 gates); no benchmark
+  freeze; frozen `drone-v0.1` untouched
 - **World:** `drone` world #2 (2D point-mass, 4 drones, moving targets, opt-in
   collision)
 - **Owner:** FABLINE
@@ -50,7 +54,8 @@
   [`0052-drone-local-observation-noise.md`](../rfcs/0052-drone-local-observation-noise.md),
   [`0053-drone-actuation-delay.md`](../rfcs/0053-drone-actuation-delay.md),
   [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
-- **ADR:** [`0122-drone-moving-formation-wind.md`](../decisions/0122-drone-moving-formation-wind.md),
+- **ADR:** [`0123-drone-moving-formation-velocity.md`](../decisions/0123-drone-moving-formation-velocity.md),
+  [`0122-drone-moving-formation-wind.md`](../decisions/0122-drone-moving-formation-wind.md),
   [`0121-drone-moving-formation-delay-coverage.md`](../decisions/0121-drone-moving-formation-delay-coverage.md),
   [`0120-drone-moving-formation-delay.md`](../decisions/0120-drone-moving-formation-delay.md),
   [`0119-drone-moving-formation-noise.md`](../decisions/0119-drone-moving-formation-noise.md),
@@ -342,6 +347,32 @@ DAgger default seed 630150, 376 actions, hash
 Mixed: H3 default control (0.90/0.10 collisions) and H9 nonzero improvement
 (+0.275 < +0.30) fail; other 10 gates pass; no retuning.
 
+## Results — 0239 velocity-aware observation extrapolation
+
+Both conditions train on the 11 0233 variants with 66 teacher + 2 × 66 DAgger
+episodes (6/variant/round; rows local 98,844 → 442,260; velocity 98,844 →
+575,168), shared 64×64 MLP, sensor range 60. Local view is 17 features;
+velocity-aware view appends normalized mean target vx/vy (19 features).
+Extrapolation variants are teacher-solvable (teacher 1.00/0/0 all five).
+Evaluated on fresh seeds 650150–650169 (20 seeds × 5 variants; training/eval
+732.8 s):
+
+| Variant | Velocity | Teacher | Local DAgger | Velocity DAgger | Coll | Viol | Min sep | Peak rad | Steps | Score |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| default | (0.6,0) | 1.00 | **1.00** | **1.00** | 0.00 | 0.00 | 9.88 | 10.12 | 438.1 | 10.2616 |
+| heldout_very_slow | (0.15,0) | 1.00 | **1.00** | **1.00** | 0.00 | 0.00 | 9.83 | 10.38 | 477.6 | 10.2618 |
+| heldout_fast | (1.5,0) | 1.00 | 0.35 | 0.60 | 0.40 | 0.35 | 0.88 | 32.13 | 803.7 | 6.1693 |
+| heldout_vertical_high | (0,0.4) | 1.00 | 1.00 | 0.85 | 0.00 | 0.15 | 8.72 | 15.56 | 624.5 | 8.7569 |
+| heldout_reverse_fast | (-1.2,0) | 1.00 | 0.10 | 0.00 | 1.00 | 0.65 | 0.94 | 21.59 | 1362.3 | 0.1864 |
+
+Local BC and velocity BC 0.00 all variants; independent PD 0.00 / collisions
+1.00 all. Extrapolation mean 0.6125 for both views (H8 requires +0.20); H7
+velocity extrapolation fails (fast/vertical/reverse). Replay exact: velocity
+DAgger default seed 650150, 372 actions, hash
+`417903b4494970ef6c5631d57be3bc681fc4267827bf34a82b4b7f5e998ad017`.
+Negative feature-gain: H7/H8 fail; H1–H6, H9, H10 pass (8/10 gates); no
+retuning.
+
 ## Gates
 
 | Gate | Threshold | 0231 |
@@ -470,6 +501,21 @@ Mixed: H3 default control (0.90/0.10 collisions) and H9 nonzero improvement
 | H11 replay/hash | exact | pass |
 | H12 cost | rows/seeds/variants/seconds reported | pass |
 
+### 0239 velocity-aware observation gates
+
+| Gate | Threshold | 0239 |
+|---|---|---|
+| H1 teacher robust | every eval variant task/world ≥0.80, collisions ≤0.05, formation/corridor violations ≤0.05, min sep ≥4 | pass, 1.00 / 0 / 0 / 0 / 9.97 |
+| H2 independent fails all | every variant task ≤0.20, collisions ≥0.80 | pass, 0.00 / 1.00 |
+| H3 local default works | default local DAgger task/world ≥0.80, collisions ≤0.05, violations ≤0.05 | pass, 1.00 / 1.00 / 0.00 / 0.00 |
+| H4 velocity default works | default velocity DAgger task/world ≥0.80, collisions ≤0.05, violations ≤0.05 | pass, 1.00 / 1.00 / 0.00 / 0.00 |
+| H5 local BC weak | mean local BC success ≤0.20 | pass, 0.00 |
+| H6 velocity BC weak | mean velocity BC success ≤0.20 | pass, 0.00 |
+| H7 velocity extrapolation | every extrap variant velocity DAgger task/world ≥0.80, collisions ≤0.05, violations ≤0.05 | fail, fast 0.60/0.40 collisions, vertical 0.85/0.15 violations, reverse 0.00/1.00 collisions |
+| H8 velocity over local extrap | mean velocity DAgger extrap ≥ mean local +0.20 | fail, 0.6125 vs 0.6125 |
+| H9 replay/hash | exact | pass |
+| H10 cost | rows/seeds/variants/seconds reported | pass |
+
 ## Known pitfalls
 
 - **Moving targets use existing RFC 0048 velocities.** No new canonical state;
@@ -530,9 +576,14 @@ Mixed: H3 default control (0.90/0.10 collisions) and H9 nonzero improvement
   0.7444 / nonzero 0.7250 and wind BC 0.0222. However H3 fails (clean default
   control 0.90/0.10 collisions) and H9 misses by 0.025 (1.00 vs 0.725 + 0.30);
   10/12 gates pass; do not retune.
-- **Remaining axes are open.** Velocity-aware observations/feedforward,
-  noise-history/recurrent filtering, or broader wind/noise curricula require
-  fresh pre-registrations; do not tune on formal seeds.
+- **Velocity-aware observation is negative for extrapolation (0239).**
+  Adding canonical mean target-vx/vy channels (19 features) does not improve
+  unseen-velocity extrapolation vs the 17-feature local view (both 0.6125 mean;
+  fast 0.60 vs 0.35 but vertical 0.85 vs 1.00 and reverse 0.00 vs 0.10); both
+  views fail far extrapolation safety/constraints; H7/H8 fail, 8/10 gates pass.
+- **Remaining axes are open.** Noise-history/recurrent filtering, broader
+  wind/noise curriculum, extrapolation velocity curricula, or new task
+  mechanics require fresh pre-registrations; do not tune on formal seeds.
 - **One seed family, one target velocity, one collision radius.** Pilot and
   formal seeds are documented; do not tune geometry, velocity, limits, gains,
   rotation steps, or formal seeds on test.
@@ -542,11 +593,11 @@ Mixed: H3 default control (0.90/0.10 collisions) and H9 nonzero improvement
 
 ## Next
 
-1. Report positive delay-augmented DAgger (0237) and mixed wind result (0238),
-   plus earlier 0234 coverage and mixed 0235/0236 results; do not retune
-   0231–0238.
-2. Velocity-aware observations/feedforward, noise-history/recurrent filtering,
-   or broader wind/noise curricula remain new pre-registrations.
+1. Report positive delay-augmented DAgger (0237), mixed wind result (0238),
+   and negative velocity-aware extrapolation result (0239), plus earlier 0234
+   coverage and mixed 0235/0236 results; do not retune 0231–0239.
+2. Noise-history/recurrent filtering, broader wind/noise curricula, or
+   extrapolation velocity curricula remain new pre-registrations.
 3. Future benchmark version (`drone-v0.2`) if promoted; do not modify frozen
    `drone-v0.1`.
 

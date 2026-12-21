@@ -439,5 +439,7 @@ The current frozen benchmark is documented separately in
 
 - [0238 — Moving-formation wind robustness and wind-augmented DAgger](0238-drone-moving-formation-wind/summary.md) — **mixed**: wind DAgger 1.00 task/world / 0 collisions / 0 violations on all nine variants (five x-axis training winds + four held-out y/diagonal winds); control all mean 0.7444 / nonzero 0.7250; wind BC 0.0222; H3 default control (0.90/0.10 collisions) and H9 nonzero improvement (+0.275 < +0.30) fail; 10/12 gates pass; no retune; no freeze.
 
+- [0239 — Velocity-aware local observation for moving-formation extrapolation](0239-drone-moving-formation-velocity/summary.md) — **negative feature gain**: 17-feature local and 19-feature velocity-aware DAgger both mean 0.6125 on unseen-velocity extrapolation; local 0.35/velocity 0.60 on fast (1.5,0), local 1.00/velocity 0.85 on vertical (0,0.4), local 0.10/velocity 0.00 on reverse (-1.2,0); H7/H8 fail, 8/10 gates pass; no retune; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

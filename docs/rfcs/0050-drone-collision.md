@@ -56,8 +56,10 @@
   moving-formation wind robustness mixed (wind DAgger 1.00 task/world / 0
   collisions / 0 violations on all nine variants including held-out y/diagonal
   winds; control all 0.7444 / nonzero 0.7250; wind BC 0.0222; H3 default
-  control and H9 nonzero improvement fail, 10/12 gates); frozen `drone-v0.1`
-  untouched; no benchmark freeze
+  control and H9 nonzero improvement fail, 10/12 gates); 0239 moving-formation
+  velocity-aware observation extrapolation negative (17-feature local and
+  19-feature velocity-aware both 0.6125 extrap mean; H7/H8 fail, 8/10 gates);
+  frozen `drone-v0.1` untouched; no benchmark freeze
 - **Date:** 2026-12-16
 - **Related:** RFC 0046, RFC 0049, ADR 0067, ADR 0094,
   [world card](../worlds/drone.md),
@@ -230,6 +232,11 @@ frozen factory benchmarks are untouched.
   training + four held-out y/diagonal winds); control all mean 0.7444 / nonzero
   0.7250; wind BC 0.0222; H3 default control and H9 nonzero improvement fail
   (+0.275 < +0.30), 10/12 gates; mixed; no retune; no benchmark freeze.
+- 0239 moving-formation velocity-aware observation extrapolation: 17-feature
+  local and 19-feature velocity-aware DAgger both mean 0.6125 on unseen
+  velocities (fast 0.60 vs 0.35, vertical 0.85 vs 1.00, reverse 0.00 vs 0.10);
+  default and very-slow 1.00; BC 0.00; H7/H8 fail, 8/10 gates; negative feature
+  gain; no retune; no benchmark freeze.
 
 ## Kill or rescope if
 

@@ -492,6 +492,11 @@ from fabline.harness.drone_moving_formation_robustness import (
     run_drone_moving_formation_robustness,
     write_drone_moving_formation_robustness_report,
 )
+from fabline.harness.drone_moving_formation_velocity import (
+    DroneMovingFormationVelocityConfig,
+    run_drone_moving_formation_velocity,
+    write_drone_moving_formation_velocity_report,
+)
 from fabline.harness.drone_moving_formation_wind import (
     DroneMovingFormationWindConfig,
     run_drone_moving_formation_wind,
@@ -4121,6 +4126,71 @@ def cmd_drone_moving_formation_local_bc(
                     for name, row in report[
                         "results"
                     ].items()
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_moving_formation_velocity(
+    args: argparse.Namespace,
+) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    cfg = DroneMovingFormationVelocityConfig(
+        eval_seeds=seeds,
+        train_episodes=args.train_episodes,
+        train_seed_start=args.train_seed_start,
+        dagger_rounds=args.dagger_rounds,
+        hidden=args.hidden,
+        max_iter=args.max_iter,
+        sensor_range=args.sensor_range,
+        max_steps=args.max_steps,
+        rotation_steps=args.rotation_steps,
+    )
+    report = run_drone_moving_formation_velocity(cfg)
+    path = write_drone_moving_formation_velocity_report(
+        args.out, report
+    )
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "rows": report["rows"],
+                "summary": report["summary"],
+                "variants": {
+                    item["name"]: {
+                        "target_velocity": item[
+                            "target_velocity"
+                        ],
+                        "split": item["split"],
+                        "teacher": item["results"][
+                            "teacher"
+                        ]["success_rate"],
+                        "local_bc": item["results"]["local_bc"][
+                            "success_rate"
+                        ],
+                        "local_dagger": item["results"][
+                            "local_dagger"
+                        ]["success_rate"],
+                        "velocity_bc": item["results"][
+                            "velocity_bc"
+                        ]["success_rate"],
+                        "velocity_dagger": item["results"][
+                            "velocity_dagger"
+                        ]["success_rate"],
+                        "collisions": item["results"][
+                            "velocity_dagger"
+                        ]["collision_rate"],
+                        "violations": item["results"][
+                            "velocity_dagger"
+                        ]["violation_rate"],
+                    }
+                    for item in report["variants"]
                 },
             },
             indent=2,
@@ -13416,6 +13486,55 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_moving_formation_delay_coverage.set_defaults(
         func=cmd_drone_moving_formation_delay_coverage
+    )
+
+    drone_moving_formation_velocity = subparsers.add_parser(
+        "drone-moving-formation-velocity",
+        help=(
+            "run velocity-aware observation vs local-view "
+            "moving-formation extrapolation"
+        ),
+    )
+    drone_moving_formation_velocity.add_argument(
+        "--out",
+        type=str,
+        default=(
+            "results/drone-moving-formation-velocity"
+        ),
+    )
+    drone_moving_formation_velocity.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(
+            str(seed) for seed in range(650150, 650170)
+        ),
+    )
+    drone_moving_formation_velocity.add_argument(
+        "--train-episodes", type=int, default=66
+    )
+    drone_moving_formation_velocity.add_argument(
+        "--train-seed-start", type=int, default=31_000
+    )
+    drone_moving_formation_velocity.add_argument(
+        "--dagger-rounds", type=int, default=2
+    )
+    drone_moving_formation_velocity.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_moving_formation_velocity.add_argument(
+        "--max-iter", type=int, default=300
+    )
+    drone_moving_formation_velocity.add_argument(
+        "--sensor-range", type=float, default=60.0
+    )
+    drone_moving_formation_velocity.add_argument(
+        "--max-steps", type=int, default=1500
+    )
+    drone_moving_formation_velocity.add_argument(
+        "--rotation-steps", type=int, default=420
+    )
+    drone_moving_formation_velocity.set_defaults(
+        func=cmd_drone_moving_formation_velocity
     )
 
     drone_moving_formation_wind = subparsers.add_parser(

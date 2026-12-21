@@ -130,3 +130,8 @@ motion-model receiver intercepts.
   0.7250; wind BC 0.0222; H3 default control and H9 nonzero improvement fail
   (+0.275 < +0.30), 10/12 gates; mixed; no retune; frozen `drone-v0.1`
   untouched.
+- Moving-formation velocity-aware observation extrapolation 0239: 17-feature
+  local and 19-feature velocity-aware DAgger both mean 0.6125 on unseen
+  velocities (fast 0.60 vs 0.35, vertical 0.85 vs 1.00, reverse 0.00 vs 0.10;
+  default and very-slow 1.00); BC 0.00; H7/H8 fail, 8/10 gates; negative
+  feature gain; no retune; frozen `drone-v0.1` untouched.
