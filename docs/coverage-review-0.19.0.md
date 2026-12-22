@@ -261,8 +261,12 @@
 > (+0.275 < +0.30) fail, 10/12 gates pass. A velocity-aware local observation
 > extrapolation experiment (0239, ADR 0123) is **negative for the feature
 > gain**: 17-feature local and 19-feature velocity-aware DAgger both mean 0.6125
-> on unseen velocities (H7/H8 fail, 8/10 gates). There is no learned assignment.
-> Noise-history/recurrent filtering, broader wind/noise and extrapolation
+> on unseen velocities (H7/H8 fail, 8/10 gates). An extrapolation-velocity
+> coverage DAgger experiment (0240, ADR 0124) is **positive**: 15-variant
+> coverage reaches 1.00 task/world / 0 collisions / 0 violations on all nine
+> evaluated variants including four fresh held-out velocities, vs control
+> extrapolation mean 0.6625 and coverage BC 0.0333; all 12 gates pass. There is
+> no learned assignment. Noise-history/recurrent filtering, broader wind/noise
 > curricula, probability-calibrated policies, assignment, or turning-point
 > sweeps are next before a benchmark. A proper actor-critic at a much larger
 > budget remains a separate decision.

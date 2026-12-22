@@ -135,3 +135,11 @@ motion-model receiver intercepts.
   velocities (fast 0.60 vs 0.35, vertical 0.85 vs 1.00, reverse 0.00 vs 0.10;
   default and very-slow 1.00); BC 0.00; H7/H8 fail, 8/10 gates; negative
   feature gain; no retune; frozen `drone-v0.1` untouched.
+- Moving-formation extrapolation-velocity coverage DAgger 0240: adding the four
+  0239 extrapolation velocities to the 11-variant coverage set (15 variants,
+  75 teacher + 2 × 75 DAgger) yields 1.00 task/world / 0 collisions / 0
+  violations on all nine evaluated variants including four fresh held-out
+  velocities `(0.2,0)`, `(1.6,0)`, `(0,0.45)`, `(-1.4,0)` (min sep ≥6.94, peak
+  ≤10.57); control extrapolation mean 0.6625 (fast 0.65, reverse 0.00) vs
+  coverage 1.0000; coverage BC 0.0333; all 12 gates pass; positive; no retune;
+  frozen `drone-v0.1` untouched.

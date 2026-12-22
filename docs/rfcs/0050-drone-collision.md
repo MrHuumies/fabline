@@ -59,7 +59,10 @@
   control and H9 nonzero improvement fail, 10/12 gates); 0239 moving-formation
   velocity-aware observation extrapolation negative (17-feature local and
   19-feature velocity-aware both 0.6125 extrap mean; H7/H8 fail, 8/10 gates);
-  frozen `drone-v0.1` untouched; no benchmark freeze
+  0240 extrapolation-velocity coverage DAgger positive (1.00 task/world / 0
+  collisions / 0 violations on all nine evaluated variants incl four held-out
+  velocities; control extrap mean 0.6625 vs coverage 1.0000; coverage BC
+  0.0333; all 12 gates); frozen `drone-v0.1` untouched; no benchmark freeze
 - **Date:** 2026-12-16
 - **Related:** RFC 0046, RFC 0049, ADR 0067, ADR 0094,
   [world card](../worlds/drone.md),
@@ -237,6 +240,15 @@ frozen factory benchmarks are untouched.
   velocities (fast 0.60 vs 0.35, vertical 0.85 vs 1.00, reverse 0.00 vs 0.10);
   default and very-slow 1.00; BC 0.00; H7/H8 fail, 8/10 gates; negative feature
   gain; no retune; no benchmark freeze.
+- 0240 moving-formation extrapolation-velocity coverage DAgger: 15-variant
+  coverage (11 base + four extrapolation velocities, 75 teacher + 2 × 75
+  DAgger) yields 1.00 task/world / 0 collisions / 0 formation+corridor
+  violations on all nine evaluated variants including four fresh held-out
+  velocities `(0.2,0)`, `(1.6,0)`, `(0,0.45)`, `(-1.4,0)` (min sep ≥6.94, peak
+  ≤10.57); control extrapolation mean 0.6625 (fast 0.65/0.25 formation
+  violations, reverse 0.00/1.00 collisions) vs coverage 1.0000; coverage BC
+  0.0333; teacher 1.00 / 0 / 0 all, independent 0.00 / collisions 1.00 all;
+  all 12 gates pass; positive; no retune; no benchmark freeze.
 
 ## Kill or rescope if
 

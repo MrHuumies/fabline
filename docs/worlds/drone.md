@@ -48,6 +48,7 @@
   positive moving-formation delay-augmented DAgger (0237) +
   mixed moving-formation wind robustness and wind-augmented DAgger (0238) +
   negative moving-formation velocity-aware observation extrapolation (0239) +
+  positive moving-formation extrapolation-velocity coverage DAgger (0240) +
   first-benchmark scope `drone-v0.1` (RFC 0051/ADR 0098) + benchmark
   package/runner/expected summary (ADR 0101; revised task-validity gates and
   fresh test seeds ADR 0102; **frozen 2026-12-16 ADR 0103**) + minimal
@@ -81,7 +82,8 @@
   [`0120-drone-moving-formation-delay.md`](../decisions/0120-drone-moving-formation-delay.md),
   [`0121-drone-moving-formation-delay-coverage.md`](../decisions/0121-drone-moving-formation-delay-coverage.md),
   [`0122-drone-moving-formation-wind.md`](../decisions/0122-drone-moving-formation-wind.md),
-  [`0123-drone-moving-formation-velocity.md`](../decisions/0123-drone-moving-formation-velocity.md)
+  [`0123-drone-moving-formation-velocity.md`](../decisions/0123-drone-moving-formation-velocity.md),
+  [`0124-drone-moving-formation-velocity-coverage.md`](../decisions/0124-drone-moving-formation-velocity-coverage.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
   [HTML overview](drone.html)
 
@@ -667,7 +669,17 @@ velocity 0.85 on vertical-high `(0,0.4)`, local 0.10 vs velocity 0.00 on
 reverse-fast `(-1.2,0)`; default and very-slow `(0.15,0)` are 1.00/0/0 for both;
 teacher 1.00 / 0 collisions / 0 violations all five; BC 0.00. H7/H8 fail,
 H1–H6/H9/H10 pass (8/10 gates); no retuning; frozen `drone-v0.1` untouched; no
-benchmark freeze. See
+benchmark freeze. An extrapolation-velocity coverage DAgger experiment (0240,
+ADR 0124) is **positive**: adding the four 0239 extrapolation velocities to the
+11-variant coverage set (15 variants, 75 teacher + 2 × 75 DAgger) reaches 1.00
+task/world / 0 collisions / 0 formation+corridor violations on all nine
+evaluated variants including four fresh held-out velocities `(0.2,0)`,
+`(1.6,0)`, `(0,0.45)`, `(-1.4,0)` (min sep ≥6.94, peak ≤10.57; score
+10.2611–10.2623), vs control extrapolation mean 0.6625 (fast 0.65/0.25
+formation violations, reverse 0.00/1.00 collisions) and coverage BC 0.0333;
+teacher 1.00 / 0 / 0 all; independent 0.00 / collisions 1.00 all; all 12 gates
+pass; replay exact; no retuning; frozen `drone-v0.1` untouched; no benchmark
+freeze. See
 [`tasks/drone-moving-formation.md`](../tasks/drone-moving-formation.md).
 
 ## First benchmark — `drone-v0.1` frozen (RFC 0051 / ADR 0098 / ADR 0101 / ADR 0102 / ADR 0103)
@@ -788,6 +800,7 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
 .venv/bin/python -m fabline drone-moving-formation-delay-coverage --out results/drone-moving-formation-delay-coverage
 .venv/bin/python -m fabline drone-moving-formation-wind --out results/drone-moving-formation-wind
 .venv/bin/python -m fabline drone-moving-formation-velocity --out results/drone-moving-formation-velocity
+.venv/bin/python -m fabline drone-moving-formation-velocity-coverage --out results/drone-moving-formation-velocity-coverage
 .venv/bin/python -m fabline drone-render --seed 7
 .venv/bin/python -m fabline drone-render --seed 7 --screenshot docs/drone-view.png --ticks 40
 .venv/bin/python -m fabline drone-play --out datasets/drone-human-v0.1 --seed 7
@@ -850,7 +863,7 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
 51. collision-radius safety-margin sweep — independent collides 1.00 at radii ≥0.5; teacher/local DAgger 1.00/0.90 through 8, break at 12 (0217);
 52. four-drone canonical collision crossing — antipodal 4-drone crossing; independent collides 1.00/dies, all-pairs sep-aware 1.00/0 collisions/min sep 7.81 (0218);
 53. learned local BC/DAgger on four-drone crossing — shared 17-feature policy; DAgger 0.75 success/0 collisions/min sep 5.96 vs teacher 0.95/9.85; BC 0.15/0.15 collisions; mixed/negative, 3 gates fail (0219);
-54. do not retune 0219/0222/0223/0225/0226/0227/0228/0229/0230/0231/0232/0233/0234/0235/0236/0237/0238/0239; future pre-registration for recurrent/GRU or explicit noise filtering, broader noise/wind curriculum, extrapolation velocity curricula, or held-out-aware geometry/radius curriculum under RFC 0050;
+54. do not retune 0219/0222/0223/0225/0226/0227/0228/0229/0230/0231/0232/0233/0234/0235/0236/0237/0238/0239/0240; future pre-registration for recurrent/GRU or explicit noise filtering, broader noise/wind curriculum, or held-out-aware geometry/radius curriculum under RFC 0050;
 55. combined geometry+range augmentation; actuator-delay task, sensor-noise contract;
 56. offline flight-log control;
 57. next-state/world model.
@@ -1063,8 +1076,11 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
   0.7250; wind BC 0.0222; H3 default control and H9 nonzero improvement fail,
   10/12 gates); 0239 velocity-aware observation extrapolation is negative
   (local and 19-feature velocity-aware both 0.6125 extrap mean; fast 0.60 vs
-  0.35, vertical 0.85 vs 1.00, reverse 0.00 vs 0.10; H7/H8 fail, 8/10 gates).
-  All are outside frozen `drone-v0.1`.
+  0.35, vertical 0.85 vs 1.00, reverse 0.00 vs 0.10; H7/H8 fail, 8/10 gates);
+  0240 extrapolation-velocity coverage DAgger is positive (1.00 task/world / 0
+  collisions / 0 violations on all nine evaluated variants incl four held-out
+  velocities; control extrap mean 0.6625 vs coverage 1.0000, coverage BC
+  0.0333; all 12 gates). All are outside frozen `drone-v0.1`.
 - Minimal read-only viewer/`DroneReplay` playback and human play recording are
   implemented (ADR 0099/ADR 0100); human play currently covers single-drone
   waypoint only.

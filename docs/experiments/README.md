@@ -441,5 +441,7 @@ The current frozen benchmark is documented separately in
 
 - [0239 — Velocity-aware local observation for moving-formation extrapolation](0239-drone-moving-formation-velocity/summary.md) — **negative feature gain**: 17-feature local and 19-feature velocity-aware DAgger both mean 0.6125 on unseen-velocity extrapolation; local 0.35/velocity 0.60 on fast (1.5,0), local 1.00/velocity 0.85 on vertical (0,0.4), local 0.10/velocity 0.00 on reverse (-1.2,0); H7/H8 fail, 8/10 gates pass; no retune; no freeze.
 
+- [0240 — Extrapolation-velocity coverage DAgger for moving formation](0240-drone-moving-formation-velocity-coverage/summary.md) — positive: coverage DAgger trained on 11 base + four extrapolation velocities reaches 1.00 task/world / 0 collisions / 0 violations on all 9 evaluated variants (including all four held-out velocities); coverage extrapolation mean 1.00 vs control 0.6625; coverage BC 0.0333; all 12 gates pass; no retune; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

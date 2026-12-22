@@ -223,6 +223,12 @@ factory content.
   for the feature gain: 17-feature local and 19-feature velocity-aware DAgger
   both mean 0.6125 on four unseen velocities (H7/H8 fail, 8/10 gates); frozen
   `drone-v0.1` untouched.
+  Moving-formation extrapolation-velocity coverage DAgger (0240) is positive:
+  15-variant coverage (11 base + four extrapolation velocities) reaches 1.00
+  task/world / 0 collisions / 0 violations on all 9 evaluated variants
+  including four fresh held-out velocities (min sep ≥6.94, peak ≤10.57) vs
+  control extrapolation mean 0.6625 and coverage BC 0.0333; all 12 gates pass;
+  frozen `drone-v0.1` untouched.
 - No benchmark freeze.
 
 Kill or rescope if:
