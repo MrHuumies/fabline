@@ -443,5 +443,7 @@ The current frozen benchmark is documented separately in
 
 - [0240 — Extrapolation-velocity coverage DAgger for moving formation](0240-drone-moving-formation-velocity-coverage/summary.md) — positive: coverage DAgger trained on 11 base + four extrapolation velocities reaches 1.00 task/world / 0 collisions / 0 violations on all 9 evaluated variants (including all four held-out velocities); coverage extrapolation mean 1.00 vs control 0.6625; coverage BC 0.0333; all 12 gates pass; no retune; no freeze.
 
+- [0241 — Noise-augmented extrapolation-velocity coverage DAgger for moving formation](0241-drone-moving-formation-noise-coverage/summary.md) — **mixed**: 8/11 gates pass (H5/H7/H8 fail); noisy-coverage DAgger raises high-noise mean success 0.00 → 0.88 and keeps default/fast at 1.00 across all noise levels, but vertical/reverse/slow held-out variants retain 0.30–0.45/0.15–0.20/0.05–0.15 formation violations (reverse noise-0.2 collision 0.10, min sep 0.85) and clean transfer regresses (zero-noise mean 0.84 vs control 0.99); noisy BC 0.12 at high noise; no retune; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

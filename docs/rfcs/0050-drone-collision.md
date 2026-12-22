@@ -62,7 +62,10 @@
   0240 extrapolation-velocity coverage DAgger positive (1.00 task/world / 0
   collisions / 0 violations on all nine evaluated variants incl four held-out
   velocities; control extrap mean 0.6625 vs coverage 1.0000; coverage BC
-  0.0333; all 12 gates); frozen `drone-v0.1` untouched; no benchmark freeze
+  0.0333; all 12 gates); 0241 noise-augmented extrapolation-velocity coverage
+  mixed (8/11 gates; H5/H7/H8 fail; high-noise mean 0.00 → 0.88 but
+  vertical/reverse/slow retain formation violations/collisions and clean
+  transfer regresses); frozen `drone-v0.1` untouched; no benchmark freeze
 - **Date:** 2026-12-16
 - **Related:** RFC 0046, RFC 0049, ADR 0067, ADR 0094,
   [world card](../worlds/drone.md),
@@ -249,6 +252,13 @@ frozen factory benchmarks are untouched.
   violations, reverse 0.00/1.00 collisions) vs coverage 1.0000; coverage BC
   0.0333; teacher 1.00 / 0 / 0 all, independent 0.00 / collisions 1.00 all;
   all 12 gates pass; positive; no retune; no benchmark freeze.
+- 0241 moving-formation noise-augmented extrapolation-velocity coverage DAgger:
+  8/11 gates (H5/H7/H8 fail); noisy coverage lifts high-noise mean success
+  0.00 → 0.88 and keeps default/fast 1.00 across noise 0–0.2, but
+  vertical/reverse/slow held-out variants retain formation violations/collisions
+  (reverse at noise 0.20 0.10 collisions, min sep 0.85) and clean transfer
+  regresses (zero-noise mean 0.84 vs control 0.99); noisy BC high-noise 0.12;
+  mixed; no retune; no benchmark freeze.
 
 ## Kill or rescope if
 

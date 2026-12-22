@@ -143,3 +143,10 @@ motion-model receiver intercepts.
   ≤10.57); control extrapolation mean 0.6625 (fast 0.65, reverse 0.00) vs
   coverage 1.0000; coverage BC 0.0333; all 12 gates pass; positive; no retune;
   frozen `drone-v0.1` untouched.
+- Moving-formation noise-augmented extrapolation-velocity coverage DAgger 0241:
+  mixed (8/11 gates; H5/H7/H8 fail); noisy coverage raises high-noise mean
+  success 0.00 → 0.88 and keeps default/fast at 1.00 across noise 0–0.2, but
+  vertical/reverse/slow held-out variants retain formation violations/collisions
+  (vertical 0.30–0.45, reverse 0.15–0.20 plus noise-0.2 collision 0.10/min sep
+  0.85, slow 0.05–0.15) and zero-noise mean drops to 0.84 vs control 0.99;
+  noisy BC high-noise mean 0.12; no retune; frozen `drone-v0.1` untouched.

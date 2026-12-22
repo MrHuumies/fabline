@@ -229,6 +229,12 @@ factory content.
   including four fresh held-out velocities (min sep ≥6.94, peak ≤10.57) vs
   control extrapolation mean 0.6625 and coverage BC 0.0333; all 12 gates pass;
   frozen `drone-v0.1` untouched.
+  Moving-formation noise-augmented extrapolation-velocity coverage DAgger (0241)
+  is mixed: 8/11 gates pass (H5/H7/H8 fail); noisy coverage lifts high-noise
+  mean success 0.00 → 0.88 and keeps default/fast at 1.00 across all noise
+  levels, but vertical/reverse/slow held-out variants retain formation
+  violations/collisions and clean transfer regresses (zero-noise mean 0.84 vs
+  control 0.99); noisy BC 0.12 at high noise; frozen `drone-v0.1` untouched.
 - No benchmark freeze.
 
 Kill or rescope if:

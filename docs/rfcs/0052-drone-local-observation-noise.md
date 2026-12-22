@@ -88,6 +88,13 @@ hiding noise in the simulation or in a renderer.
   0.75–0.80 with 0.15 collisions/0.10 violations all levels (H6 passes, H8
   fails); noisy BC 0.40–0.70 with violations up to 0.60 (H5/H7 fail); 7/10
   gates; mixed; no benchmark freeze.
+- 0241 noise-augmented extrapolation-velocity coverage: noisy coverage lifts
+  high-noise mean success from 0.00 to 0.88 and keeps default/fast at 1.00
+  across noise 0–0.2, but vertical/reverse/slow held-out variants retain
+  formation violations/collisions (vertical 0.30–0.45, reverse 0.15–0.20 plus
+  noise-0.2 collision 0.10/min sep 0.85, slow 0.05–0.15) and clean transfer
+  regresses (zero-noise mean 0.84 vs control 0.99); noisy BC high-noise mean
+  0.12; H5/H7/H8 fail, 8/11 gates; mixed; no benchmark freeze.
 
 ## Kill or rescope if
 

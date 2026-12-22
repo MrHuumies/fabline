@@ -265,10 +265,15 @@
 > coverage DAgger experiment (0240, ADR 0124) is **positive**: 15-variant
 > coverage reaches 1.00 task/world / 0 collisions / 0 violations on all nine
 > evaluated variants including four fresh held-out velocities, vs control
-> extrapolation mean 0.6625 and coverage BC 0.0333; all 12 gates pass. There is
-> no learned assignment. Noise-history/recurrent filtering, broader wind/noise
-> curricula, probability-calibrated policies, assignment, or turning-point
-> sweeps are next before a benchmark. A proper actor-critic at a much larger
+> extrapolation mean 0.6625 and coverage BC 0.0333; all 12 gates pass. A
+> noise-augmented extrapolation-velocity coverage DAgger experiment (0241,
+> ADR 0125) is **mixed**: 8/11 gates pass (H5/H7/H8 fail); high-noise mean
+> success rises 0.00 → 0.88 and default/fast stay 1.00 across noise 0–0.2,
+> but vertical/reverse/slow held-out variants retain formation violations/
+> collisions and zero-noise mean regresses to 0.84 vs control 0.99; noisy BC
+> 0.12. There is no learned assignment. Noise-history/recurrent filtering,
+> clean/noise curricula, probability-calibrated policies, assignment, or
+> turning-point sweeps are next before a benchmark. A proper actor-critic at a much larger
 > budget remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.

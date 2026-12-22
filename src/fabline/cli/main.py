@@ -487,6 +487,11 @@ from fabline.harness.drone_moving_formation_noise import (
     run_drone_moving_formation_noise,
     write_drone_moving_formation_noise_report,
 )
+from fabline.harness.drone_moving_formation_noise_coverage import (
+    DroneMovingFormationNoiseCoverageConfig,
+    run_drone_moving_formation_noise_coverage,
+    write_drone_moving_formation_noise_coverage_report,
+)
 from fabline.harness.drone_moving_formation_robustness import (
     DroneMovingFormationRobustnessConfig,
     run_drone_moving_formation_robustness,
@@ -4262,6 +4267,55 @@ def cmd_drone_moving_formation_velocity_coverage(
                     }
                     for item in report["variants"]
                 },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_moving_formation_noise_coverage(
+    args: argparse.Namespace,
+) -> int:
+    seeds = tuple(int(value) for value in args.seeds.split(","))
+    train_levels = tuple(
+        float(value)
+        for value in args.train_noise_levels.split(",")
+    )
+    eval_levels = tuple(
+        float(value)
+        for value in args.eval_noise_levels.split(",")
+    )
+    cfg = DroneMovingFormationNoiseCoverageConfig(
+        eval_seeds=seeds,
+        control_episodes=args.control_episodes,
+        noise_episodes=args.noise_episodes,
+        train_seed_start=args.train_seed_start,
+        dagger_rounds=args.dagger_rounds,
+        hidden=args.hidden,
+        max_iter=args.max_iter,
+        sensor_range=args.sensor_range,
+        train_noise_levels=train_levels,
+        eval_noise_levels=eval_levels,
+        max_steps=args.max_steps,
+        rotation_steps=args.rotation_steps,
+    )
+    report = run_drone_moving_formation_noise_coverage(cfg)
+    path = (
+        write_drone_moving_formation_noise_coverage_report(
+            args.out, report
+        )
+    )
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "rows": report["rows"],
+                "summary": report["summary"],
+                "replay": report["replay"],
             },
             indent=2,
             sort_keys=True,
@@ -13659,6 +13713,70 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_moving_formation_velocity_coverage.set_defaults(
         func=cmd_drone_moving_formation_velocity_coverage
+    )
+
+    drone_moving_formation_noise_coverage = (
+        subparsers.add_parser(
+            "drone-moving-formation-noise-coverage",
+            help=(
+                "run noise-augmented extrapolation-velocity "
+                "coverage DAgger for moving formation"
+            ),
+        )
+    )
+    drone_moving_formation_noise_coverage.add_argument(
+        "--out",
+        type=str,
+        default=(
+            "results/drone-moving-formation-noise-coverage"
+        ),
+    )
+    drone_moving_formation_noise_coverage.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(
+            str(seed) for seed in range(690150, 690170)
+        ),
+    )
+    drone_moving_formation_noise_coverage.add_argument(
+        "--control-episodes", type=int, default=60
+    )
+    drone_moving_formation_noise_coverage.add_argument(
+        "--noise-episodes", type=int, default=60
+    )
+    drone_moving_formation_noise_coverage.add_argument(
+        "--train-seed-start", type=int, default=31_000
+    )
+    drone_moving_formation_noise_coverage.add_argument(
+        "--dagger-rounds", type=int, default=2
+    )
+    drone_moving_formation_noise_coverage.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_moving_formation_noise_coverage.add_argument(
+        "--max-iter", type=int, default=300
+    )
+    drone_moving_formation_noise_coverage.add_argument(
+        "--sensor-range", type=float, default=60.0
+    )
+    drone_moving_formation_noise_coverage.add_argument(
+        "--train-noise-levels",
+        type=str,
+        default="0.0,0.05,0.1,0.2",
+    )
+    drone_moving_formation_noise_coverage.add_argument(
+        "--eval-noise-levels",
+        type=str,
+        default="0.0,0.05,0.1,0.2",
+    )
+    drone_moving_formation_noise_coverage.add_argument(
+        "--max-steps", type=int, default=1500
+    )
+    drone_moving_formation_noise_coverage.add_argument(
+        "--rotation-steps", type=int, default=420
+    )
+    drone_moving_formation_noise_coverage.set_defaults(
+        func=cmd_drone_moving_formation_noise_coverage
     )
 
     drone_moving_formation_wind = subparsers.add_parser(

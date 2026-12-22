@@ -83,9 +83,10 @@ observation-noise robustness audit (0235, ADR 0119), and its mixed
 moving-formation actuation-delay sweep (0236, ADR 0120), and its positive
 delay-augmented DAgger (0237, ADR 0121), and its mixed moving-formation wind
 robustness/wind-augmented DAgger (0238, ADR 0122), its negative
-velocity-aware observation extrapolation (0239, ADR 0123), and its positive
-extrapolation-velocity coverage DAgger (0240, ADR 0124) do not change the
-frozen benchmark. A minimal read-only viewer/replay player and
+velocity-aware observation extrapolation (0239, ADR 0123), its positive
+extrapolation-velocity coverage DAgger (0240, ADR 0124), and its mixed
+noise-augmented extrapolation-velocity coverage DAgger (0241, ADR 0125) do not
+change the frozen benchmark. A minimal read-only viewer/replay player and
 human play recorder are added later in ADR 0099/ADR 0100; they are not part of
 this ADR.
 
