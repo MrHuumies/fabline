@@ -288,9 +288,14 @@
 > 0.0000 to 0.5333 (extrap 0.6000, held-out 0.3625) and default to 0.95,
 > but hard held-out variants remain unsafe with collisions/formation/corridor
 > failures (fast 0.15/0.85 collisions, vertical 0.45/0.25 formation+0.50
-> corridor, reverse 0.05/0.20 collisions/0.50 formation). There is no learned
-> assignment. Noise-history/recurrent filtering, broader offline recovery
-> curricula, clean/noise curricula, event-focused dynamics,
+> corridor, reverse 0.05/0.20 collisions/0.50 formation). A 2×-budget offline
+> recovery velocity coverage experiment (0245, ADR 0129) is **mixed**: 8/10
+> gates pass (H5/H6 fail); recovery mean rises to 0.9000 (clean 0.0111,
+> matched 0.0000; extrap 0.8875, held-out 0.8875), six variants reach 1.00,
+> held-out vertical is 0.95 with 0.05 corridor, and reverse variants remain
+> 0.55/0.60 with collisions/formation/timeouts. There is no learned
+> assignment. Noise-history/recurrent filtering, reverse-focused/broader
+> offline recovery curricula, clean/noise curricula, event-focused dynamics,
 > probability-calibrated policies, assignment, or turning-point sweeps are
 > next before a benchmark. A proper actor-critic at a much larger
 > budget remains a separate decision.

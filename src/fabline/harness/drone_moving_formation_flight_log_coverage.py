@@ -289,6 +289,8 @@ def _train_bc(
 def run_drone_moving_formation_flight_log_coverage(
     cfg: DroneMovingFormationFlightLogCoverageConfig
     | None = None,
+    *,
+    experiment_id: str | None = None,
 ) -> dict[str, Any]:
     cfg = (
         cfg or DroneMovingFormationFlightLogCoverageConfig()
@@ -535,7 +537,8 @@ def run_drone_moving_formation_flight_log_coverage(
     }
     return {
         "experiment": (
-            DRONE_MOVING_FORMATION_FLIGHT_LOG_COVERAGE_EXPERIMENT
+            experiment_id
+            or DRONE_MOVING_FORMATION_FLIGHT_LOG_COVERAGE_EXPERIMENT
         ),
         "task": DRONE_MOVING_FORMATION_TASK_ID,
         "config": {

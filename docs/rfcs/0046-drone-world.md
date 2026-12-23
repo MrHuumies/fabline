@@ -253,6 +253,11 @@ factory content.
   collisions, vertical 0.45 task / 1.00 world with 0.25 formation + 0.50
   corridor, reverse 0.05/0.20 collisions/0.50 formation; default 0.05
   collisions); H5/H6 fail, 8/10 gates; frozen `drone-v0.1` untouched.
+  At 2× offline recovery budget (0245), recovery mean rises 0.5333 → 0.9000
+  (clean 0.0111, matched 0.0000; extrap 0.8875, held-out 0.8875), six variants
+  reach 1.00, held-out vertical 0.95 with 0.05 corridor violation, and reverse
+  variants remain 0.55/0.60 with collisions/formation/timeouts (min sep
+  0.96/1.09); H5/H6 fail, 8/10 gates; frozen `drone-v0.1` untouched.
 - No benchmark freeze.
 
 Kill or rescope if:
