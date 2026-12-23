@@ -13,7 +13,8 @@
   velocity-aware observation extrapolation negative (0239; H7/H8 fail, 8/10
   gates pass) + extrapolation-velocity coverage DAgger positive (0240; all 12
   gates pass) + noise-augmented extrapolation-velocity coverage DAgger mixed
-  (0241; H5/H7/H8 fail, 8/11 gates pass);
+  (0241; H5/H7/H8 fail, 8/11 gates pass) + offline recovery-flight-log control
+  positive (0243; all 10 gates pass);
   moving teacher and shared 17-feature local DAgger both 1.00 task/world
   success / 0 collisions / 0 violations on default (local DAgger min sep 9.90,
   score 10.2617); local BC fails (0.00 success, 0.80 collisions); phase-aware
@@ -58,7 +59,13 @@
   violations/collisions (vertical 0.30–0.45, reverse 0.15–0.20 plus noise-0.2
   collision 0.10/min sep 0.85, slow 0.05–0.15) and zero-noise mean regresses
   to 0.84 vs control 0.99; noisy BC high-noise mean 0.12; H5/H7/H8 fail (8/11
-  gates); no benchmark freeze; frozen `drone-v0.1` untouched
+  gates); offline recovery-flight-log control 0243 logs clean teacher labels
+  on states reached under action perturbations `{0,0.5,1.0,1.5}` (30 episodes,
+  63,736 rows, zero online student queries) and reaches 1.00 task/world / 0
+  collisions / 0 violations / min sep 9.45 / score 10.2619 vs teacher 10.2618,
+  while clean 30-episode log BC is 0.00 (0.85 collisions) and row-matched
+  43-episode clean BC is 0.35 (0.65 collisions); all 10 gates pass; no
+  benchmark freeze; frozen `drone-v0.1` untouched
 - **World:** `drone` world #2 (2D point-mass, 4 drones, moving targets, opt-in
   collision)
 - **Owner:** FABLINE
@@ -68,7 +75,8 @@
   [`0052-drone-local-observation-noise.md`](../rfcs/0052-drone-local-observation-noise.md),
   [`0053-drone-actuation-delay.md`](../rfcs/0053-drone-actuation-delay.md),
   [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
-- **ADR:** [`0125-drone-moving-formation-noise-coverage.md`](../decisions/0125-drone-moving-formation-noise-coverage.md),
+- **ADR:** [`0127-drone-moving-formation-flight-log.md`](../decisions/0127-drone-moving-formation-flight-log.md),
+  [`0125-drone-moving-formation-noise-coverage.md`](../decisions/0125-drone-moving-formation-noise-coverage.md),
   [`0124-drone-moving-formation-velocity-coverage.md`](../decisions/0124-drone-moving-formation-velocity-coverage.md),
   [`0123-drone-moving-formation-velocity.md`](../decisions/0123-drone-moving-formation-velocity.md),
   [`0122-drone-moving-formation-wind.md`](../decisions/0122-drone-moving-formation-wind.md),
@@ -467,6 +475,29 @@ default seed 690150, 388 actions, hash
 Mixed: H5 clean transfer, H7 all-level success, H8 all-level safety fail; other
 8 gates pass; no retuning.
 
+## Results — 0243 offline recovery-flight-log control
+
+Offline log collection records clean teacher labels on states reached by
+executing teacher action plus seeded Gaussian action noise `N(0, level)` at
+cycling levels `{0,0.5,1.0,1.5}` (clipped to `[-1,1]`), with zero online
+student queries. Conditions: clean 30-episode log BC (44,984 rows);
+row-matched clean 43-episode BC (64,472 rows); recovery 30-episode log BC
+(63,736 rows). Shared 17-feature local view, 64×64 MLP, sensor range 60.
+Fresh seeds 730150–730169 (20 seeds; 84.3 s):
+
+| Policy | Task succ | World succ | Coll | Viol | Form viol | Corr viol | Min sep | Peak rad | Steps | Score |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| independent | 0.00 | 0.00 | 1.00 | 0.35 | 0.35 | 0.00 | 0.33 | 11.36 | 97.0 | 0.0800 |
+| teacher | 1.00 | 1.00 | 0.00 | 0.00 | 0.00 | 0.00 | 10.09 | 9.82 | 375.0 | 10.2618 |
+| clean_log_bc | 0.00 | 0.00 | 0.85 | 1.00 | 1.00 | 1.00 | 0.03 | 74.78 | 1488.3 | 0.0421 |
+| clean_matched_bc | 0.35 | 0.35 | 0.65 | 0.65 | 0.65 | 0.65 | 0.01 | 69.25 | 1075.5 | 3.6389 |
+| recovery_log_bc | **1.00** | **1.00** | **0.00** | **0.00** | **0.00** | **0.00** | 9.45 | 10.52 | 406.6 | 10.2619 |
+
+Summary: recovery-minus-clean +1.00, recovery-minus-matched +0.65. Replay
+exact: recovery BC seed 730150, 381 actions, hash
+`81d169bc30d428f8b186b54933f3bbabdc4dbda4df8c3130e473a84870785468`.
+All 10 gates pass; no retuning.
+
 ## Gates
 
 | Gate | Threshold | 0231 |
@@ -643,6 +674,21 @@ Mixed: H5 clean transfer, H7 all-level success, H8 all-level safety fail; other
 | H10 replay/hash | exact (noisy coverage DAgger noise 0.20 default seed 690150) | pass |
 | H11 cost | rows/seeds/variants/levels/seconds reported | pass |
 
+### 0243 offline recovery-flight-log gates
+
+| Gate | Threshold | 0243 |
+|---|---|---|
+| H1 teacher robust | teacher task/world ≥0.80, collisions ≤0.05, formation/corridor violations ≤0.05, min sep ≥4 | pass, 1.00 / 1.00 / 0.00 / 0.00 / 10.09 |
+| H2 independent fails | independent task ≤0.20, collisions ≥0.80 | pass, 0.00 / 1.00 |
+| H3 clean log BC weak | clean 30-episode BC task success ≤0.20 | pass, 0.00 |
+| H4 recovery over row-matched clean | recovery ≥ row-matched clean +0.40 | pass, 1.00 vs 0.35 (+0.65) |
+| H5 recovery success and constraints | recovery task/world ≥0.80, collisions ≤0.05, formation/corridor violations ≤0.05 | pass, 1.00 / 1.00 / 0.00 / 0.00 / 0.00 |
+| H6 recovery separation margin | recovery min sep ≥4 | pass, 9.45 |
+| H7 recovery over clean | recovery ≥ clean +0.40 | pass, 1.00 vs 0.00 (+1.00) |
+| H8 recovery near teacher score | recovery score ≥0.85 × teacher | pass, 10.2619 vs 10.2618 |
+| H9 replay/hash | exact (recovery BC seed 730150) | pass |
+| H10 cost | rows/episodes/perturbation levels/seconds reported | pass |
+
 ## Known pitfalls
 
 - **Moving targets use existing RFC 0048 velocities.** No new canonical state;
@@ -723,10 +769,17 @@ Mixed: H5 clean transfer, H7 all-level success, H8 all-level safety fail; other
   0.15–0.20 plus noise-0.2 collision 0.10/min sep 0.85, slow heldout has
   formation violations 0.05–0.15; zero-noise mean drops to 0.84 vs control
   0.99; noisy BC high-noise 0.12. H5/H7/H8 fail (8/11 gates); do not retune.
+- **Offline recovery-flight-log control closes the BC gap (0243).** Clean
+  teacher labels recorded on trajectories perturbed at levels
+  `{0,0.5,1.0,1.5}` (30 episodes, 63,736 rows, zero online student queries)
+  reach 1.00 task/world / 0 collisions / 0 violations / min sep 9.45 / score
+  10.2619, matching teacher (10.2618), while clean 30-episode BC is 0.00 and
+  row-matched 43-episode clean BC is only 0.35. All 10 gates pass; recovery
+  coverage, not row count, drives the gain; do not retune.
 - **Remaining axes are open.** Noise-history/recurrent filtering, further
-  wind/noise curriculum or clean/noise balancing, offline flight-log control,
-  or new task/world-model mechanics require fresh pre-registrations; do not
-  tune on formal seeds.
+  wind/noise curriculum or clean/noise balancing, recovery-log robustness or
+  alternative offline algorithms, or event-focused world-model mechanics
+  require fresh pre-registrations; do not tune on formal seeds.
 - **One seed family, one target velocity, one collision radius.** Pilot and
   formal seeds are documented; do not tune geometry, velocity, limits, gains,
   rotation steps, or formal seeds on test.
@@ -738,12 +791,14 @@ Mixed: H5 clean transfer, H7 all-level success, H8 all-level safety fail; other
 
 1. Report positive delay-augmented DAgger (0237), mixed wind result (0238),
    negative velocity-aware extrapolation result (0239), positive
-   extrapolation-velocity coverage DAgger (0240), and mixed noise-augmented
-   coverage DAgger (0241), plus earlier 0234 coverage and mixed 0235/0236
-   results; do not retune 0231–0241.
+   extrapolation-velocity coverage DAgger (0240), mixed noise-augmented
+   coverage DAgger (0241), and positive offline recovery-flight-log control
+   (0243), plus earlier 0234 coverage and mixed 0235/0236 results; do not
+   retune 0231–0243.
 2. Noise-history/recurrent filtering, further wind/noise curricula or
-   clean/noise balancing, offline flight-log control, or new task/world-model
-   mechanics remain new pre-registrations.
+   clean/noise balancing, recovery-log robustness/alternative offline
+   algorithms, or event-focused world-model mechanics remain new
+   pre-registrations.
 3. Future benchmark version (`drone-v0.2`) if promoted; do not modify frozen
    `drone-v0.1`.
 

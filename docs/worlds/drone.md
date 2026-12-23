@@ -52,6 +52,7 @@
   mixed moving-formation noise-augmented extrapolation-velocity coverage
   DAgger (0241) +
   positive action-conditioned control-dynamics prediction task audit (0242) +
+  positive offline recovery-flight-log control (0243) +
   first-benchmark scope `drone-v0.1` (RFC 0051/ADR 0098) + benchmark
   package/runner/expected summary (ADR 0101; revised task-validity gates and
   fresh test seeds ADR 0102; **frozen 2026-12-16 ADR 0103**) + minimal
@@ -88,7 +89,8 @@
   [`0123-drone-moving-formation-velocity.md`](../decisions/0123-drone-moving-formation-velocity.md),
   [`0124-drone-moving-formation-velocity-coverage.md`](../decisions/0124-drone-moving-formation-velocity-coverage.md),
   [`0125-drone-moving-formation-noise-coverage.md`](../decisions/0125-drone-moving-formation-noise-coverage.md),
-  [`0126-drone-control-dynamics.md`](../decisions/0126-drone-control-dynamics.md)
+  [`0126-drone-control-dynamics.md`](../decisions/0126-drone-control-dynamics.md),
+  [`0127-drone-moving-formation-flight-log.md`](../decisions/0127-drone-moving-formation-flight-log.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
   [HTML overview](drone.html)
 
@@ -696,6 +698,24 @@ zero-noise mean regresses to 0.84 vs control 0.99; noisy BC high-noise mean
 exact; no retuning; frozen `drone-v0.1` untouched; no benchmark freeze. See
 [`tasks/drone-moving-formation.md`](../tasks/drone-moving-formation.md).
 
+## Offline recovery-flight-log control (0243)
+
+The offline recovery-flight-log control experiment (`world.drone.moving-formation.v1`,
+ADR 0127) is **positive (10/10 gates)**: clean teacher labels are recorded on
+states reached by executing teacher actions plus seeded Gaussian action noise
+at cycling perturbation levels `{0,0.5,1.0,1.5}` (clipped to `[-1,1]`), with
+no online student queries (`student_queries=0`). On formal seeds 730150–730169,
+recovery-log BC (30 episodes, 63,736 rows) reaches **1.00 task/world success /
+0 collisions / 0 formation+corridor violations / min sep 9.45 / peak 10.52 /
+406.6 steps / score 10.2619**, matching teacher (1.00 / 0 / 0 / 10.09 / 9.82 /
+375.0 / 10.2618). Clean 30-episode log BC is 0.00 (0.85 collisions, 1.00
+violations, peak 74.78); row-matched 43-episode clean BC is 0.35 (0.65
+collisions, 0.65 violations, peak 69.25). Rows clean 44,984 / matched 64,472 /
+recovery 63,736; 84.3 s; replay exact (seed 730150, 381 actions, hash
+`81d169bc30d428f8b186b54933f3bbabdc4dbda4df8c3130e473a84870785468`); no
+retuning; frozen `drone-v0.1` untouched; no benchmark freeze. See
+[`tasks/drone-moving-formation.md`](../tasks/drone-moving-formation.md).
+
 ## Action-conditioned control-dynamics prediction (0242)
 
 The action-conditioned control-dynamics task (`world.drone.control-dynamics.v1`,
@@ -836,6 +856,7 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
 .venv/bin/python -m fabline drone-moving-formation-velocity-coverage --out results/drone-moving-formation-velocity-coverage
 .venv/bin/python -m fabline drone-moving-formation-noise-coverage --out results/drone-moving-formation-noise-coverage
 .venv/bin/python -m fabline drone-control-dynamics --out results/drone-control-dynamics
+.venv/bin/python -m fabline drone-moving-formation-flight-log --out results/drone-moving-formation-flight-log
 .venv/bin/python -m fabline drone-render --seed 7
 .venv/bin/python -m fabline drone-render --seed 7 --screenshot docs/drone-view.png --ticks 40
 .venv/bin/python -m fabline drone-play --out datasets/drone-human-v0.1 --seed 7
@@ -898,9 +919,9 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
 51. collision-radius safety-margin sweep — independent collides 1.00 at radii ≥0.5; teacher/local DAgger 1.00/0.90 through 8, break at 12 (0217);
 52. four-drone canonical collision crossing — antipodal 4-drone crossing; independent collides 1.00/dies, all-pairs sep-aware 1.00/0 collisions/min sep 7.81 (0218);
 53. learned local BC/DAgger on four-drone crossing — shared 17-feature policy; DAgger 0.75 success/0 collisions/min sep 5.96 vs teacher 0.95/9.85; BC 0.15/0.15 collisions; mixed/negative, 3 gates fail (0219);
-54. do not retune 0219/0222/0223/0225/0226/0227/0228/0229/0230/0231/0232/0233/0234/0235/0236/0237/0238/0239/0240/0241/0242; future pre-registration for recurrent/GRU or explicit noise filtering, clean/noise curriculum balancing, broader wind curriculum, or held-out-aware geometry/radius curriculum under RFC 0050;
+54. do not retune 0219/0222/0223/0225/0226/0227/0228/0229/0230/0231/0232/0233/0234/0235/0236/0237/0238/0239/0240/0241/0242/0243; future pre-registration for recurrent/GRU or explicit noise filtering, clean/noise curriculum balancing, broader wind curriculum, or held-out-aware geometry/radius curriculum under RFC 0050;
 55. combined geometry+range augmentation; actuator-delay task, sensor-noise contract;
-56. offline flight-log control;
+56. offline recovery-flight-log control done (0243; 1.00 zero-query recovery BC; clean log BC 0.00, row-matched 0.35); recovery-log robustness/alternative offline algorithms remain open;
 57. action-conditioned control-dynamics prediction task audit done (0242; linear-saturated); event-focused/nonlinear dynamics and model-based control remain open.
 
 ## Non-goals
@@ -1122,8 +1143,11 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
   0.12); 0242 action-conditioned control-dynamics prediction is a positive task
   audit but linear-saturated (linear test MSE 0.000164 vs copy 0.000896,
   cosine 0.999780 vs 0.998745, action sensitivity 0.009892; MLP weaker; shift
-  linear MAE/cosine beat copy but MSE tied/slightly worse; 7/7 gates). All are
-  outside frozen `drone-v0.1`.
+  linear MAE/cosine beat copy but MSE tied/slightly worse; 7/7 gates); 0243
+  offline recovery-flight-log control is positive (1.00 task/world / 0
+  collisions / 0 violations / min sep 9.45 / score 10.2619 vs teacher 10.2618
+  with zero online student queries; clean log BC 0.00, row-matched 0.35; 10/10
+  gates). All are outside frozen `drone-v0.1`.
 - Minimal read-only viewer/`DroneReplay` playback and human play recording are
   implemented (ADR 0099/ADR 0100); human play currently covers single-drone
   waypoint only.

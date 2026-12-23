@@ -241,6 +241,12 @@ factory content.
   0.999780 vs 0.998745, action sensitivity 0.009892; linear-saturated
   in-distribution, MLP weaker (MSE 0.0327); shift linear MAE/cosine beat copy
   but MSE tied/slightly worse; replay exact; frozen `drone-v0.1` untouched.
+  Offline recovery-flight-log control (0243) is positive (10/10 gates):
+  teacher labels on trajectories perturbed at levels `{0,0.5,1.0,1.5}`
+  (30 episodes, 63,736 rows, zero student queries) reach 1.00 task/world / 0
+  collisions / 0 violations / min sep 9.45 / score 10.2619 vs teacher 10.2618;
+  clean log BC 0.00 and row-matched clean BC 0.35; replay exact; frozen
+  `drone-v0.1` untouched.
 - No benchmark freeze.
 
 Kill or rescope if:

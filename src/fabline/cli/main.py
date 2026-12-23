@@ -482,6 +482,11 @@ from fabline.harness.drone_moving_formation_delay_coverage import (
     run_drone_moving_formation_delay_coverage,
     write_drone_moving_formation_delay_coverage_report,
 )
+from fabline.harness.drone_moving_formation_flight_log import (
+    DroneMovingFormationFlightLogConfig,
+    run_drone_moving_formation_flight_log,
+    write_drone_moving_formation_flight_log_report,
+)
 from fabline.harness.drone_moving_formation_local_bc import (
     DroneMovingFormationLocalBCConfig,
     run_drone_moving_formation_local_bc,
@@ -4590,6 +4595,52 @@ def cmd_drone_moving_formation_coverage(
                     }
                     for item in report["variants"]
                 },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_moving_formation_flight_log(
+    args: argparse.Namespace,
+) -> int:
+    seeds = tuple(
+        int(value) for value in args.seeds.split(",")
+    )
+    levels = tuple(
+        float(value)
+        for value in args.perturbation_levels.split(",")
+    )
+    cfg = DroneMovingFormationFlightLogConfig(
+        eval_seeds=seeds,
+        clean_episodes=args.clean_episodes,
+        matched_clean_episodes=args.matched_clean_episodes,
+        recovery_episodes=args.recovery_episodes,
+        perturbation_levels=levels,
+        train_seed_start=args.train_seed_start,
+        hidden=args.hidden,
+        max_iter=args.max_iter,
+        sensor_range=args.sensor_range,
+        max_steps=args.max_steps,
+        rotation_steps=args.rotation_steps,
+    )
+    report = run_drone_moving_formation_flight_log(cfg)
+    path = (
+        write_drone_moving_formation_flight_log_report(
+            args.out, report
+        )
+    )
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "rows": report["rows"],
+                "summary": report["summary"],
+                "replay": report["replay"],
             },
             indent=2,
             sort_keys=True,
@@ -13827,6 +13878,65 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_moving_formation_noise_coverage.set_defaults(
         func=cmd_drone_moving_formation_noise_coverage
+    )
+
+    drone_moving_formation_flight_log = subparsers.add_parser(
+        "drone-moving-formation-flight-log",
+        help=(
+            "run offline recovery-flight-log BC for "
+            "moving formation"
+        ),
+    )
+    drone_moving_formation_flight_log.add_argument(
+        "--out",
+        type=str,
+        default=(
+            "results/drone-moving-formation-flight-log"
+        ),
+    )
+    drone_moving_formation_flight_log.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(
+            str(seed) for seed in range(730150, 730170)
+        ),
+    )
+    drone_moving_formation_flight_log.add_argument(
+        "--clean-episodes", type=int, default=30
+    )
+    drone_moving_formation_flight_log.add_argument(
+        "--matched-clean-episodes",
+        type=int,
+        default=43,
+    )
+    drone_moving_formation_flight_log.add_argument(
+        "--recovery-episodes", type=int, default=30
+    )
+    drone_moving_formation_flight_log.add_argument(
+        "--perturbation-levels",
+        type=str,
+        default="0.0,0.5,1.0,1.5",
+    )
+    drone_moving_formation_flight_log.add_argument(
+        "--train-seed-start", type=int, default=31_000
+    )
+    drone_moving_formation_flight_log.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_moving_formation_flight_log.add_argument(
+        "--max-iter", type=int, default=300
+    )
+    drone_moving_formation_flight_log.add_argument(
+        "--sensor-range", type=float, default=60.0
+    )
+    drone_moving_formation_flight_log.add_argument(
+        "--max-steps", type=int, default=1500
+    )
+    drone_moving_formation_flight_log.add_argument(
+        "--rotation-steps", type=int, default=420
+    )
+    drone_moving_formation_flight_log.set_defaults(
+        func=cmd_drone_moving_formation_flight_log
     )
 
     drone_moving_formation_wind = subparsers.add_parser(

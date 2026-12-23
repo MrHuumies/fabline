@@ -447,5 +447,7 @@ The current frozen benchmark is documented separately in
 
 - [0242 — Action-conditioned drone control-dynamics prediction](0242-drone-control-dynamics/summary.md) — **positive task audit / linear-saturated**: all 7 gates pass; linear test MSE 0.000164 vs copy 0.000896 (ratio 0.183), cosine 0.999780 vs 0.998745, action sensitivity 0.009892; MLP weaker (MSE 0.0327); shift linear MAE/cosine beat copy but MSE tied/slightly worse (0.002871 vs 0.002848); replay exact; no retune; no freeze.
 
+- [0243 — Offline recovery-flight-log control for moving formation](0243-drone-moving-formation-flight-log/summary.md) — **positive offline control**: all 10 gates pass; recovery-log BC (30 episodes cycling perturbation levels `{0,0.5,1.0,1.5}`, 63,736 rows, zero online student queries) reaches 1.00 task/world / 0 collisions / 0 violations / min sep 9.45 / score 10.2619 vs teacher 10.2618; clean-log BC 0.00 (0.85 collisions), row-matched clean BC 0.35 (0.65 collisions); replay exact; no retune; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

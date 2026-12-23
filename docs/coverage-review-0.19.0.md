@@ -276,10 +276,16 @@
 > action features predict 42 state features 5 ticks ahead; linear test MSE
 > 0.000164 vs copy 0.000896 and cosine 0.999780 vs 0.998745, action
 > sensitivity 0.009892; MLP weaker (MSE 0.0327); shift linear MAE/cosine beat
-> copy but MSE tied/slightly worse. There is no learned assignment.
+> copy but MSE tied/slightly worse. An offline recovery-flight-log control
+> experiment (0243, ADR 0127) is **positive**: clean teacher labels on
+> perturbed trajectories (30 episodes cycling action perturbations
+> {0,0.5,1.0,1.5}, 63,736 rows, zero online student queries) reach 1.00
+> task/world / 0 collisions / 0 violations / min sep 9.45 / score 10.2619
+> vs teacher 10.2618, while clean-log BC is 0.00 and row-matched clean BC
+> 0.35; all 10 gates pass. There is no learned assignment.
 > Noise-history/recurrent filtering, clean/noise curricula, event-focused
-> dynamics, probability-calibrated policies, assignment, or turning-point
-> sweeps are next before a benchmark. A proper actor-critic at a much larger
+> dynamics, recovery-log robustness, probability-calibrated policies,
+> assignment, or turning-point sweeps are next before a benchmark. A proper actor-critic at a much larger
 > budget remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.
