@@ -271,9 +271,15 @@
 > success rises 0.00 → 0.88 and default/fast stay 1.00 across noise 0–0.2,
 > but vertical/reverse/slow held-out variants retain formation violations/
 > collisions and zero-noise mean regresses to 0.84 vs control 0.99; noisy BC
-> 0.12. There is no learned assignment. Noise-history/recurrent filtering,
-> clean/noise curricula, probability-calibrated policies, assignment, or
-> turning-point sweeps are next before a benchmark. A proper actor-critic at a much larger
+> 0.12. An action-conditioned control-dynamics prediction task audit (0242,
+> ADR 0126) is **positive** (7/7 gates) but linear-saturated: 42 state + 40
+> action features predict 42 state features 5 ticks ahead; linear test MSE
+> 0.000164 vs copy 0.000896 and cosine 0.999780 vs 0.998745, action
+> sensitivity 0.009892; MLP weaker (MSE 0.0327); shift linear MAE/cosine beat
+> copy but MSE tied/slightly worse. There is no learned assignment.
+> Noise-history/recurrent filtering, clean/noise curricula, event-focused
+> dynamics, probability-calibrated policies, assignment, or turning-point
+> sweeps are next before a benchmark. A proper actor-critic at a much larger
 > budget remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.

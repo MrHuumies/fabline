@@ -51,6 +51,7 @@
   positive moving-formation extrapolation-velocity coverage DAgger (0240) +
   mixed moving-formation noise-augmented extrapolation-velocity coverage
   DAgger (0241) +
+  positive action-conditioned control-dynamics prediction task audit (0242) +
   first-benchmark scope `drone-v0.1` (RFC 0051/ADR 0098) + benchmark
   package/runner/expected summary (ADR 0101; revised task-validity gates and
   fresh test seeds ADR 0102; **frozen 2026-12-16 ADR 0103**) + minimal
@@ -86,7 +87,8 @@
   [`0122-drone-moving-formation-wind.md`](../decisions/0122-drone-moving-formation-wind.md),
   [`0123-drone-moving-formation-velocity.md`](../decisions/0123-drone-moving-formation-velocity.md),
   [`0124-drone-moving-formation-velocity-coverage.md`](../decisions/0124-drone-moving-formation-velocity-coverage.md),
-  [`0125-drone-moving-formation-noise-coverage.md`](../decisions/0125-drone-moving-formation-noise-coverage.md)
+  [`0125-drone-moving-formation-noise-coverage.md`](../decisions/0125-drone-moving-formation-noise-coverage.md),
+  [`0126-drone-control-dynamics.md`](../decisions/0126-drone-control-dynamics.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
   [HTML overview](drone.html)
 
@@ -694,6 +696,25 @@ zero-noise mean regresses to 0.84 vs control 0.99; noisy BC high-noise mean
 exact; no retuning; frozen `drone-v0.1` untouched; no benchmark freeze. See
 [`tasks/drone-moving-formation.md`](../tasks/drone-moving-formation.md).
 
+## Action-conditioned control-dynamics prediction (0242)
+
+The action-conditioned control-dynamics task (`world.drone.control-dynamics.v1`,
+ADR 0126) is a **positive task audit (7/7 gates)**: 42 canonical-derived state
+features + 40 features for a 5-tick action sequence (82 inputs) predict 42
+state features 5 ticks ahead from 30 train / 12 test / 12 shift episodes of
+300 ticks each (8,850/3,540/3,540 rows; 7.6 s). On formal seeds 710150–710203,
+linear test MSE is 0.000164 vs copy 0.000896 (ratio 0.183), MAE 0.002606 vs
+0.010464, cosine 0.999780 vs 0.998745, and action sensitivity (zeroing action
+block) is 0.009892 (copy 0.0, MLP 0.016530). The task is **linear-saturated**
+in-distribution; MLP is much weaker (test MSE 0.032664, cosine 0.957188). On
+the unseen wind/target-velocity shift split linear improves MAE (0.008016 vs
+0.013040) and cosine (0.997732 vs 0.997567) but MSE is tied/slightly worse
+(0.002871 vs 0.002848) due to rare boundary/event errors; MLP shift MSE
+0.190085. Replay exact (first test seed 710180, 300 actions, hash
+`cb3aacf059d5f65f571ef2507dca9a49c60b18410eaf16fd84a5efb5433e0c68`); no
+retuning; frozen `drone-v0.1` untouched; no benchmark freeze. See
+[`tasks/drone-control-dynamics.md`](../tasks/drone-control-dynamics.md).
+
 ## First benchmark — `drone-v0.1` frozen (RFC 0051 / ADR 0098 / ADR 0101 / ADR 0102 / ADR 0103)
 
 The first drone benchmark is **frozen as `drone-v0.1`** on 2026-12-16 after
@@ -814,6 +835,7 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
 .venv/bin/python -m fabline drone-moving-formation-velocity --out results/drone-moving-formation-velocity
 .venv/bin/python -m fabline drone-moving-formation-velocity-coverage --out results/drone-moving-formation-velocity-coverage
 .venv/bin/python -m fabline drone-moving-formation-noise-coverage --out results/drone-moving-formation-noise-coverage
+.venv/bin/python -m fabline drone-control-dynamics --out results/drone-control-dynamics
 .venv/bin/python -m fabline drone-render --seed 7
 .venv/bin/python -m fabline drone-render --seed 7 --screenshot docs/drone-view.png --ticks 40
 .venv/bin/python -m fabline drone-play --out datasets/drone-human-v0.1 --seed 7
@@ -876,10 +898,10 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
 51. collision-radius safety-margin sweep — independent collides 1.00 at radii ≥0.5; teacher/local DAgger 1.00/0.90 through 8, break at 12 (0217);
 52. four-drone canonical collision crossing — antipodal 4-drone crossing; independent collides 1.00/dies, all-pairs sep-aware 1.00/0 collisions/min sep 7.81 (0218);
 53. learned local BC/DAgger on four-drone crossing — shared 17-feature policy; DAgger 0.75 success/0 collisions/min sep 5.96 vs teacher 0.95/9.85; BC 0.15/0.15 collisions; mixed/negative, 3 gates fail (0219);
-54. do not retune 0219/0222/0223/0225/0226/0227/0228/0229/0230/0231/0232/0233/0234/0235/0236/0237/0238/0239/0240/0241; future pre-registration for recurrent/GRU or explicit noise filtering, clean/noise curriculum balancing, broader wind curriculum, or held-out-aware geometry/radius curriculum under RFC 0050;
+54. do not retune 0219/0222/0223/0225/0226/0227/0228/0229/0230/0231/0232/0233/0234/0235/0236/0237/0238/0239/0240/0241/0242; future pre-registration for recurrent/GRU or explicit noise filtering, clean/noise curriculum balancing, broader wind curriculum, or held-out-aware geometry/radius curriculum under RFC 0050;
 55. combined geometry+range augmentation; actuator-delay task, sensor-noise contract;
 56. offline flight-log control;
-57. next-state/world model.
+57. action-conditioned control-dynamics prediction task audit done (0242; linear-saturated); event-focused/nonlinear dynamics and model-based control remain open.
 
 ## Non-goals
 
@@ -1097,7 +1119,11 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
   DAgger is mixed (8/11 gates; H5/H7/H8 fail; high-noise mean 0.00 → 0.88 and
   default/fast 1.00 across noise, but vertical/reverse/slow formation
   violations/collisions and zero-noise mean 0.84 vs control 0.99; noisy BC
-  0.12). All are outside frozen `drone-v0.1`.
+  0.12); 0242 action-conditioned control-dynamics prediction is a positive task
+  audit but linear-saturated (linear test MSE 0.000164 vs copy 0.000896,
+  cosine 0.999780 vs 0.998745, action sensitivity 0.009892; MLP weaker; shift
+  linear MAE/cosine beat copy but MSE tied/slightly worse; 7/7 gates). All are
+  outside frozen `drone-v0.1`.
 - Minimal read-only viewer/`DroneReplay` playback and human play recording are
   implemented (ADR 0099/ADR 0100); human play currently covers single-drone
   waypoint only.

@@ -327,6 +327,11 @@ from fabline.harness.drone_collision_swap_radius_sweep import (
     run_drone_collision_swap_radius_sweep,
     write_drone_collision_swap_radius_sweep_report,
 )
+from fabline.harness.drone_control_dynamics import (
+    DroneControlDynamicsConfig,
+    run_drone_control_dynamics,
+    write_drone_control_dynamics_report,
+)
 from fabline.harness.drone_corridor_swap import (
     DroneCorridorSwapConfig,
     run_drone_corridor_swap,
@@ -4802,6 +4807,51 @@ def cmd_drone_waypoint(args: argparse.Namespace) -> int:
                     }
                     for name, row in report["results"].items()
                 },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_control_dynamics(
+    args: argparse.Namespace,
+) -> int:
+    train_seeds = tuple(
+        int(value)
+        for value in args.train_seeds.split(",")
+    )
+    test_seeds = tuple(
+        int(value) for value in args.test_seeds.split(",")
+    )
+    shift_seeds = tuple(
+        int(value) for value in args.shift_seeds.split(",")
+    )
+    cfg = DroneControlDynamicsConfig(
+        train_seeds=train_seeds,
+        test_seeds=test_seeds,
+        shift_seeds=shift_seeds,
+        horizon=args.horizon,
+        episode_ticks=args.episode_ticks,
+        n_drones=args.drones,
+        hidden=args.hidden,
+        max_iter=args.max_iter,
+        bootstrap_samples=args.bootstrap_samples,
+    )
+    report = run_drone_control_dynamics(cfg)
+    path = write_drone_control_dynamics_report(
+        args.out, report
+    )
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "rows": report["rows"],
+                "summary": report["summary"],
+                "replay": report["replay"],
             },
             indent=2,
             sort_keys=True,
@@ -14076,6 +14126,61 @@ def build_parser() -> argparse.ArgumentParser:
     drone_waypoint.add_argument("--obstacles", type=int, default=0)
     drone_waypoint.add_argument("--target-radius", type=float, default=1.0)
     drone_waypoint.set_defaults(func=cmd_drone_waypoint)
+
+    drone_control_dynamics = subparsers.add_parser(
+        "drone-control-dynamics",
+        help=(
+            "run action-conditioned control-dynamics "
+            "prediction on the drone world"
+        ),
+    )
+    drone_control_dynamics.add_argument(
+        "--out",
+        type=str,
+        default="results/drone-control-dynamics",
+    )
+    drone_control_dynamics.add_argument(
+        "--train-seeds",
+        type=str,
+        default=",".join(
+            str(seed) for seed in range(710150, 710180)
+        ),
+    )
+    drone_control_dynamics.add_argument(
+        "--test-seeds",
+        type=str,
+        default=",".join(
+            str(seed) for seed in range(710180, 710192)
+        ),
+    )
+    drone_control_dynamics.add_argument(
+        "--shift-seeds",
+        type=str,
+        default=",".join(
+            str(seed) for seed in range(710192, 710204)
+        ),
+    )
+    drone_control_dynamics.add_argument(
+        "--horizon", type=int, default=5
+    )
+    drone_control_dynamics.add_argument(
+        "--episode-ticks", type=int, default=300
+    )
+    drone_control_dynamics.add_argument(
+        "--drones", type=int, default=4
+    )
+    drone_control_dynamics.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_control_dynamics.add_argument(
+        "--max-iter", type=int, default=300
+    )
+    drone_control_dynamics.add_argument(
+        "--bootstrap-samples", type=int, default=200
+    )
+    drone_control_dynamics.set_defaults(
+        func=cmd_drone_control_dynamics
+    )
 
     drone_smoke = subparsers.add_parser(
         "drone-smoke",

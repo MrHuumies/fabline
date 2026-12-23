@@ -235,6 +235,12 @@ factory content.
   levels, but vertical/reverse/slow held-out variants retain formation
   violations/collisions and clean transfer regresses (zero-noise mean 0.84 vs
   control 0.99); noisy BC 0.12 at high noise; frozen `drone-v0.1` untouched.
+  Action-conditioned control-dynamics prediction (0242) is a positive task
+  audit (7/7 gates): 42 state + 40 action = 82 input features predict 42 state
+  features 5 ticks ahead; linear test MSE 0.000164 vs copy 0.000896 and cosine
+  0.999780 vs 0.998745, action sensitivity 0.009892; linear-saturated
+  in-distribution, MLP weaker (MSE 0.0327); shift linear MAE/cosine beat copy
+  but MSE tied/slightly worse; replay exact; frozen `drone-v0.1` untouched.
 - No benchmark freeze.
 
 Kill or rescope if:

@@ -445,5 +445,7 @@ The current frozen benchmark is documented separately in
 
 - [0241 — Noise-augmented extrapolation-velocity coverage DAgger for moving formation](0241-drone-moving-formation-noise-coverage/summary.md) — **mixed**: 8/11 gates pass (H5/H7/H8 fail); noisy-coverage DAgger raises high-noise mean success 0.00 → 0.88 and keeps default/fast at 1.00 across all noise levels, but vertical/reverse/slow held-out variants retain 0.30–0.45/0.15–0.20/0.05–0.15 formation violations (reverse noise-0.2 collision 0.10, min sep 0.85) and clean transfer regresses (zero-noise mean 0.84 vs control 0.99); noisy BC 0.12 at high noise; no retune; no freeze.
 
+- [0242 — Action-conditioned drone control-dynamics prediction](0242-drone-control-dynamics/summary.md) — **positive task audit / linear-saturated**: all 7 gates pass; linear test MSE 0.000164 vs copy 0.000896 (ratio 0.183), cosine 0.999780 vs 0.998745, action sensitivity 0.009892; MLP weaker (MSE 0.0327); shift linear MAE/cosine beat copy but MSE tied/slightly worse (0.002871 vs 0.002848); replay exact; no retune; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
