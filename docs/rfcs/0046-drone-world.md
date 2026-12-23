@@ -247,6 +247,12 @@ factory content.
   collisions / 0 violations / min sep 9.45 / score 10.2619 vs teacher 10.2618;
   clean log BC 0.00 and row-matched clean BC 0.35; replay exact; frozen
   `drone-v0.1` untouched.
+  Offline recovery-flight-log velocity coverage (0244) is mixed: recovery-log
+  BC lifts 9-variant mean success from clean 0.0222 / matched 0.0000 to 0.5333
+  and default to 0.95, but hard heldout variants remain unsafe (fast 0.15/0.85
+  collisions, vertical 0.45 task / 1.00 world with 0.25 formation + 0.50
+  corridor, reverse 0.05/0.20 collisions/0.50 formation; default 0.05
+  collisions); H5/H6 fail, 8/10 gates; frozen `drone-v0.1` untouched.
 - No benchmark freeze.
 
 Kill or rescope if:

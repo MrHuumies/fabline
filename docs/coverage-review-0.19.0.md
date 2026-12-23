@@ -282,10 +282,17 @@
 > {0,0.5,1.0,1.5}, 63,736 rows, zero online student queries) reach 1.00
 > task/world / 0 collisions / 0 violations / min sep 9.45 / score 10.2619
 > vs teacher 10.2618, while clean-log BC is 0.00 and row-matched clean BC
-> 0.35; all 10 gates pass. There is no learned assignment.
-> Noise-history/recurrent filtering, clean/noise curricula, event-focused
-> dynamics, recovery-log robustness, probability-calibrated policies,
-> assignment, or turning-point sweeps are next before a benchmark. A proper actor-critic at a much larger
+> 0.35; all 10 gates pass. An offline recovery-flight-log velocity coverage
+> experiment (0244, ADR 0128) is **mixed**: 8/10 gates pass (H5/H6 fail);
+> recovery-log BC lifts 9-variant mean success from clean 0.0222 / matched
+> 0.0000 to 0.5333 (extrap 0.6000, held-out 0.3625) and default to 0.95,
+> but hard held-out variants remain unsafe with collisions/formation/corridor
+> failures (fast 0.15/0.85 collisions, vertical 0.45/0.25 formation+0.50
+> corridor, reverse 0.05/0.20 collisions/0.50 formation). There is no learned
+> assignment. Noise-history/recurrent filtering, broader offline recovery
+> curricula, clean/noise curricula, event-focused dynamics,
+> probability-calibrated policies, assignment, or turning-point sweeps are
+> next before a benchmark. A proper actor-critic at a much larger
 > budget remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.

@@ -14,7 +14,8 @@
   gates pass) + extrapolation-velocity coverage DAgger positive (0240; all 12
   gates pass) + noise-augmented extrapolation-velocity coverage DAgger mixed
   (0241; H5/H7/H8 fail, 8/11 gates pass) + offline recovery-flight-log control
-  positive (0243; all 10 gates pass);
+  positive (0243; all 10 gates pass) + offline recovery-flight-log velocity
+  coverage mixed (0244; H5/H6 fail, 8/10 gates pass);
   moving teacher and shared 17-feature local DAgger both 1.00 task/world
   success / 0 collisions / 0 violations on default (local DAgger min sep 9.90,
   score 10.2617); local BC fails (0.00 success, 0.80 collisions); phase-aware
@@ -64,8 +65,16 @@
   63,736 rows, zero online student queries) and reaches 1.00 task/world / 0
   collisions / 0 violations / min sep 9.45 / score 10.2619 vs teacher 10.2618,
   while clean 30-episode log BC is 0.00 (0.85 collisions) and row-matched
-  43-episode clean BC is 0.35 (0.65 collisions); all 10 gates pass; no
-  benchmark freeze; frozen `drone-v0.1` untouched
+  43-episode clean BC is 0.35 (0.65 collisions); all 10 gates pass; offline
+  recovery-flight-log velocity coverage 0244 (75 recovery episodes cycling 15
+  variants × action perturbations {0,0.5,1.0,1.5}, 167,012 rows, zero online
+  student queries) lifts 9-variant mean success from 0.0222 clean / 0.0000
+  matched to 0.5333 (extrap 0.6000, held-out 0.3625) and default to 0.95, but
+  hard held-out variants remain unsafe (`heldout_fast` 0.15/0.85 collisions,
+  `heldout_vertical` 0.45 task/1.00 world with 0.25 formation+0.50 corridor,
+  `heldout_reverse` 0.05/0.20 collisions/0.50 formation; default 0.05
+  collisions); H5/H6 fail (8/10 gates); no benchmark freeze; frozen
+  `drone-v0.1` untouched
 - **World:** `drone` world #2 (2D point-mass, 4 drones, moving targets, opt-in
   collision)
 - **Owner:** FABLINE
@@ -75,7 +84,8 @@
   [`0052-drone-local-observation-noise.md`](../rfcs/0052-drone-local-observation-noise.md),
   [`0053-drone-actuation-delay.md`](../rfcs/0053-drone-actuation-delay.md),
   [`0046-drone-world.md`](../rfcs/0046-drone-world.md)
-- **ADR:** [`0127-drone-moving-formation-flight-log.md`](../decisions/0127-drone-moving-formation-flight-log.md),
+- **ADR:** [`0128-drone-moving-formation-flight-log-coverage.md`](../decisions/0128-drone-moving-formation-flight-log-coverage.md),
+  [`0127-drone-moving-formation-flight-log.md`](../decisions/0127-drone-moving-formation-flight-log.md),
   [`0125-drone-moving-formation-noise-coverage.md`](../decisions/0125-drone-moving-formation-noise-coverage.md),
   [`0124-drone-moving-formation-velocity-coverage.md`](../decisions/0124-drone-moving-formation-velocity-coverage.md),
   [`0123-drone-moving-formation-velocity.md`](../decisions/0123-drone-moving-formation-velocity.md),
@@ -498,6 +508,37 @@ exact: recovery BC seed 730150, 381 actions, hash
 `81d169bc30d428f8b186b54933f3bbabdc4dbda4df8c3130e473a84870785468`.
 All 10 gates pass; no retuning.
 
+## Results — 0244 offline recovery-flight-log velocity coverage
+
+Offline log collection uses the same recovery mechanism with zero online
+student queries (`student_queries=0`): clean teacher labels; executed actions
+perturbed at cycling levels `{0,0.5,1.0,1.5}`. Conditions: clean 75 episodes
+(112,264 rows); row-matched clean 110 episodes (164,656 rows); recovery 75
+episodes cycling 15 variants × perturbation levels (167,012 rows). Eval
+default + four extrap-train + four heldout velocities; fresh seeds
+750150–750169 (20 seeds × 9 variants; 532.3 s):
+
+| Variant | Split | Velocity | Teacher | Clean | Matched | Recovery | Coll | Viol | Min sep | Peak rad |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| default | base | (0.6,0) | 1.00 | 0.20 | 0.00 | 0.95 | 0.05 | 0.00 | 0.96 | 10.70 |
+| extrap_very_slow | extrap_train | (0.15,0) | 1.00 | 0.00 | 0.00 | 0.80 | 0.00 | 0.05 | 9.47 | 11.04 |
+| extrap_fast | extrap_train | (1.5,0) | 1.00 | 0.00 | 0.00 | 0.25 | 0.75 | 0.75 | 0.87 | 40.72 |
+| extrap_vertical_high | extrap_train | (0,0.4) | 1.00 | 0.00 | 0.00 | 0.80 | 0.00 | 0.20 | 9.97 | 11.60 |
+| extrap_reverse_fast | extrap_train | (-1.2,0) | 1.00 | 0.00 | 0.00 | 0.55 | 0.10 | 0.30 | 0.97 | 11.94 |
+| heldout_slow_mid | heldout | (0.2,0) | 1.00 | 0.00 | 0.00 | 0.80 | 0.00 | 0.05 | 9.50 | 11.02 |
+| heldout_fast_extrap | heldout | (1.6,0) | 1.00 | 0.00 | 0.00 | 0.15 | 0.85 | 0.85 | 0.88 | 57.87 |
+| heldout_vertical_extrap | heldout | (0,0.45) | 1.00 | 0.00 | 0.00 | 0.45 | 0.00 | 0.55 | 9.91 | 11.64 |
+| heldout_reverse_extrap | heldout | (-1.4,0) | 1.00 | 0.00 | 0.00 | 0.05 | 0.20 | 0.50 | 0.94 | 13.81 |
+
+Teacher 1.00 / 0 / 0 all nine (min sep 10.05, peak 9.66); independent PD 0.00
+/ collisions 1.00 all. Clean mean 0.0222 vs matched 0.0000 vs recovery 0.5333
+(extrap 0.6000, heldout 0.3625); recovery-minus-clean +0.5111,
+recovery-minus-matched +0.5333. Replay exact: recovery BC default seed 750150,
+759 actions, hash
+`8c513ddb567361fdc2892f0c38d665c91f054f07377f5aed2fe5e1ab67011308`.
+Mixed: H5 all-variant recovery and H6 recovery safety fail; other 8 gates pass;
+no retuning.
+
 ## Gates
 
 | Gate | Threshold | 0231 |
@@ -689,6 +730,21 @@ All 10 gates pass; no retuning.
 | H9 replay/hash | exact (recovery BC seed 730150) | pass |
 | H10 cost | rows/episodes/perturbation levels/seconds reported | pass |
 
+### 0244 offline recovery-flight-log coverage gates
+
+| Gate | Threshold | 0244 |
+|---|---|---|
+| H1 teacher robust | every eval variant task/world ≥0.80, collisions ≤0.05, formation/corridor violations ≤0.05, min sep ≥4 | pass, 1.00 / 0 / 0 / 0 / 10.05 |
+| H2 independent fails all | every eval variant task ≤0.20, collisions ≥0.80 | pass, 0.00 / 1.00 |
+| H3 clean log BC weak | clean mean success ≤0.20 | pass, 0.0222 |
+| H4 matched clean BC weak | matched clean mean success ≤0.20 | pass, 0.0000 |
+| H5 recovery all variants clean | every eval variant recovery task/world ≥0.80, collisions ≤0.05, formation/corridor violations ≤0.05 | fail, extrap_fast 0.25/0.75 collisions, heldout_fast 0.15/0.85 collisions, heldout_vertical 0.45/0.25 formation+0.50 corridor, heldout_reverse 0.05/0.20 collisions+0.50 formation, reverse 0.55, vertical 0.80/0.20 formation, slow 0.80/0.05, default 0.05 collisions |
+| H6 recovery safety and constraints | every eval variant collisions ≤0.05, min sep ≥4, formation/corridor violations ≤0.05 | fail, collisions up to 0.85, min sep 0.87, formation up to 0.85, corridor up to 0.50 |
+| H7 recovery over clean | mean recovery ≥ mean clean +0.40 | pass, 0.5333 vs 0.0222 (+0.5111) |
+| H8 recovery over matched clean | mean recovery ≥ mean matched +0.40 | pass, 0.5333 vs 0.0000 (+0.5333) |
+| H9 replay/hash | exact (recovery BC default seed 750150) | pass |
+| H10 cost | rows/episodes/variants/perturbation levels/seconds reported | pass |
+
 ## Known pitfalls
 
 - **Moving targets use existing RFC 0048 velocities.** No new canonical state;
@@ -776,10 +832,18 @@ All 10 gates pass; no retuning.
   10.2619, matching teacher (10.2618), while clean 30-episode BC is 0.00 and
   row-matched 43-episode clean BC is only 0.35. All 10 gates pass; recovery
   coverage, not row count, drives the gain; do not retune.
-- **Remaining axes are open.** Noise-history/recurrent filtering, further
-  wind/noise curriculum or clean/noise balancing, recovery-log robustness or
-  alternative offline algorithms, or event-focused world-model mechanics
-  require fresh pre-registrations; do not tune on formal seeds.
+- **Offline recovery velocity coverage is mixed (0244).** Spreading the same
+  recovery mechanism over 15 variants at 75 episodes raises mean success from
+  0.0222 clean / 0.0000 matched to 0.5333 and default to 0.95, but hard heldout
+  cases fail: `heldout_fast_extrap` 0.15 with 0.85 collisions, vertical
+  heldout 0.45 task / 1.00 world with 0.25 formation+0.50 corridor, reverse
+  heldout 0.05 with 0.20 collisions+0.50 formation, and default has 0.05
+  collisions. H5/H6 fail (8/10 gates); do not retune; a broader offline
+  curriculum is a new pre-registration.
+- **Remaining axes are open.** Noise-history/recurrent filtering, broader
+  offline recovery curricula or alternative offline algorithms, further
+  wind/noise curriculum or clean/noise balancing, or event-focused world-model
+  mechanics require fresh pre-registrations; do not tune on formal seeds.
 - **One seed family, one target velocity, one collision radius.** Pilot and
   formal seeds are documented; do not tune geometry, velocity, limits, gains,
   rotation steps, or formal seeds on test.
@@ -792,12 +856,13 @@ All 10 gates pass; no retuning.
 1. Report positive delay-augmented DAgger (0237), mixed wind result (0238),
    negative velocity-aware extrapolation result (0239), positive
    extrapolation-velocity coverage DAgger (0240), mixed noise-augmented
-   coverage DAgger (0241), and positive offline recovery-flight-log control
-   (0243), plus earlier 0234 coverage and mixed 0235/0236 results; do not
-   retune 0231–0243.
-2. Noise-history/recurrent filtering, further wind/noise curricula or
-   clean/noise balancing, recovery-log robustness/alternative offline
-   algorithms, or event-focused world-model mechanics remain new
+   coverage DAgger (0241), positive default offline recovery-flight-log
+   control (0243), and mixed offline recovery-flight-log velocity coverage
+   (0244), plus earlier 0234 coverage and mixed 0235/0236 results; do not
+   retune 0231–0244.
+2. Noise-history/recurrent filtering, broader offline recovery curricula or
+   alternative offline algorithms, further wind/noise curricula or clean/noise
+   balancing, or event-focused world-model mechanics remain new
    pre-registrations.
 3. Future benchmark version (`drone-v0.2`) if promoted; do not modify frozen
    `drone-v0.1`.

@@ -449,5 +449,7 @@ The current frozen benchmark is documented separately in
 
 - [0243 — Offline recovery-flight-log control for moving formation](0243-drone-moving-formation-flight-log/summary.md) — **positive offline control**: all 10 gates pass; recovery-log BC (30 episodes cycling perturbation levels `{0,0.5,1.0,1.5}`, 63,736 rows, zero online student queries) reaches 1.00 task/world / 0 collisions / 0 violations / min sep 9.45 / score 10.2619 vs teacher 10.2618; clean-log BC 0.00 (0.85 collisions), row-matched clean BC 0.35 (0.65 collisions); replay exact; no retune; no freeze.
 
+- [0244 — Offline recovery-flight-log velocity coverage for moving formation](0244-drone-moving-formation-flight-log-coverage/summary.md) — **mixed**: 8/10 gates pass (H5/H6 fail); recovery-log BC lifts 9-variant mean success from clean 0.0222 / row-matched 0.0000 to 0.5333 (extrap 0.6000, held-out 0.3625) and default to 0.95, but hard held-out variants remain unsafe (`heldout_fast_extrap` 0.15 with 0.85 collisions; `heldout_vertical_extrap` 0.45 task / 1.00 world with 0.25 formation + 0.50 corridor violations; `heldout_reverse_extrap` 0.05 with 0.20 collisions/0.50 formation; default 0.05 collisions); replay exact; no retune; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.
