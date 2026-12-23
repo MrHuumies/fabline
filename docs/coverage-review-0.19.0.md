@@ -293,11 +293,15 @@
 > gates pass (H5/H6 fail); recovery mean rises to 0.9000 (clean 0.0111,
 > matched 0.0000; extrap 0.8875, held-out 0.8875), six variants reach 1.00,
 > held-out vertical is 0.95 with 0.05 corridor, and reverse variants remain
-> 0.55/0.60 with collisions/formation/timeouts. There is no learned
-> assignment. Noise-history/recurrent filtering, reverse-focused/broader
-> offline recovery curricula, clean/noise curricula, event-focused dynamics,
-> probability-calibrated policies, assignment, or turning-point sweeps are
-> next before a benchmark. A proper actor-critic at a much larger
+> 0.55/0.60 with collisions/formation/timeouts. A reverse-weighted recovery
+> coverage experiment (0246, ADR 0130) is **negative/mixed**: 8/10 gates
+> (H5/H6 fail); weighting reverse variants 3× drops mean success to 0.6111
+> (below uniform 0.9000), fast/vertical 0.60, reverse 0.10/0.00 with
+> collisions/formation failures, clean/matched 0.0000. There is no learned
+> assignment. Noise-history/recurrent filtering, structured/alternative
+> offline recovery algorithms, clean/noise curricula, event-focused
+> dynamics, probability-calibrated policies, assignment, or turning-point
+> sweeps are next before a benchmark. A proper actor-critic at a much larger
 > budget remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.

@@ -89,9 +89,9 @@ noise-augmented extrapolation-velocity coverage DAgger (0241, ADR 0125), and
 its action-conditioned control-dynamics prediction task audit (0242, ADR 0126),
 its positive offline recovery-flight-log control (0243, ADR 0127), and its
 mixed offline recovery-flight-log velocity coverage (0244, ADR 0128), and its
-mixed 2×-budget offline recovery-flight-log velocity coverage (0245, ADR 0129)
-do not change the frozen benchmark. A minimal read-only viewer/replay player
-and
+mixed 2×-budget offline recovery-flight-log velocity coverage (0245, ADR 0129),
+and its negative/mixed reverse-weighted recovery coverage (0246, ADR 0130) do
+not change the frozen benchmark. A minimal read-only viewer/replay player and
 human play recorder are added later in ADR 0099/ADR 0100; they are not part of
 this ADR.
 

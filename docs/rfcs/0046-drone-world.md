@@ -258,6 +258,12 @@ factory content.
   reach 1.00, held-out vertical 0.95 with 0.05 corridor violation, and reverse
   variants remain 0.55/0.60 with collisions/formation/timeouts (min sep
   0.96/1.09); H5/H6 fail, 8/10 gates; frozen `drone-v0.1` untouched.
+  Reverse-weighted 2× offline recovery coverage (0246) is negative/mixed:
+  weighting the two reverse training variants 3× drops recovery mean to 0.6111
+  (below 0245 uniform 0.9000), with fast/vertical 0.60, extrap_reverse_fast
+  0.10 (0.90 collisions), heldout_reverse 0.00 (1.00 collisions); only
+  default/very-slow/slow-mid 1.00; clean/matched 0.0000; H5/H6 fail, 8/10 gates;
+  frozen `drone-v0.1` untouched.
 - No benchmark freeze.
 
 Kill or rescope if:

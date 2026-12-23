@@ -86,6 +86,9 @@ class DroneMovingFormationFlightLogCoverageConfig:
     kp: float = 0.2
     kd: float = 0.5
     rotation_steps: int = 420
+    recovery_variants: tuple[
+        MovingFormationVariant, ...
+    ] | None = None
 
     def __post_init__(self) -> None:
         if not self.eval_seeds:
@@ -152,6 +155,24 @@ class DroneMovingFormationFlightLogCoverageConfig:
         }
         if required - base_names:
             raise ValueError("missing required variants")
+        if self.recovery_variants is not None:
+            if not self.recovery_variants:
+                raise ValueError(
+                    "recovery_variants must not be empty"
+                )
+            train_names = base_names | extrap_names
+            recovery_names = {
+                variant.name
+                for variant in self.recovery_variants
+            }
+            if recovery_names - train_names:
+                raise ValueError(
+                    "recovery_variants must be train variants"
+                )
+            if train_names - recovery_names:
+                raise ValueError(
+                    "recovery_variants must cover all train variants"
+                )
         for variant in (
             *self.base_variants,
             *self.extrapolation_variants,
@@ -202,8 +223,10 @@ def _collect_log(
     episodes: int,
     seed_start: int,
     perturbation_levels: tuple[float, ...],
+    variants: tuple[MovingFormationVariant, ...]
+    | None = None,
 ) -> tuple[np.ndarray, np.ndarray, int]:
-    variants = cfg.train_variants
+    variants = variants or cfg.train_variants
     features: list[np.ndarray] = []
     labels: list[np.ndarray] = []
     for offset in range(episodes):
@@ -262,12 +285,16 @@ def _train_bc(
     episodes: int,
     perturbation_levels: tuple[float, ...],
     name: str,
+    variants: tuple[MovingFormationVariant, ...]
+    | None = None,
 ) -> tuple[FormationLocalPolicy, dict[str, Any]]:
+    schedule = variants or cfg.train_variants
     features, labels, rows = _collect_log(
         cfg,
         episodes=episodes,
         seed_start=cfg.train_seed_start,
         perturbation_levels=perturbation_levels,
+        variants=schedule,
     )
     policy = FormationLocalPolicy(
         _model(cfg.hidden, cfg.max_iter).fit(
@@ -283,6 +310,9 @@ def _train_bc(
         "perturbation_levels": list(
             perturbation_levels
         ),
+        "variant_schedule": [
+            variant.name for variant in schedule
+        ],
     }
 
 
@@ -322,6 +352,7 @@ def run_drone_moving_formation_flight_log_coverage(
         episodes=cfg.recovery_episodes,
         perturbation_levels=cfg.perturbation_levels,
         name="recovery_log_bc",
+        variants=cfg.recovery_variants,
     )
     variant_results: list[dict[str, Any]] = []
     for variant in eval_variants:

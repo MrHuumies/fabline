@@ -453,5 +453,7 @@ The current frozen benchmark is documented separately in
 
 - [0245 — 2×-budget offline recovery-flight-log velocity coverage for moving formation](0245-drone-moving-formation-flight-log-coverage-scale/summary.md) — **mixed**: 8/10 gates pass (H5/H6 fail); 2× recovery budget lifts 9-variant mean success from clean 0.0111 / row-matched 0.0000 to **0.9000** (extrap 0.8875, held-out 0.8875); six variants 1.00, held-out vertical 0.95 with 0.05 corridor violation, reverse variants 0.55 (0.05 collision/0.05 formation, min sep 0.96) and 0.60 (timeouts, min sep 1.09); replay exact; no retune; no freeze.
 
+- [0246 — Reverse-weighted offline recovery-flight-log velocity coverage for moving formation](0246-drone-moving-formation-flight-log-coverage-reverse/summary.md) — **negative/mixed**: 8/10 gates pass (H5/H6 fail); reverse weighting drops mean recovery success to **0.6111** (below 0245 uniform 0.9000), with fast/vertical variants 0.60, extrap_reverse_fast 0.10 (0.90 collisions) and heldout_reverse 0.00 (1.00 collisions), only default/very-slow/slow-mid 1.00; clean/matched 0.0000; replay exact; no retune; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

@@ -492,6 +492,11 @@ from fabline.harness.drone_moving_formation_flight_log_coverage import (
     run_drone_moving_formation_flight_log_coverage,
     write_drone_moving_formation_flight_log_coverage_report,
 )
+from fabline.harness.drone_moving_formation_flight_log_coverage_reverse import (
+    DroneMovingFormationFlightLogCoverageReverseConfig,
+    run_drone_moving_formation_flight_log_coverage_reverse,
+    write_drone_moving_formation_flight_log_coverage_reverse_report,
+)
 from fabline.harness.drone_moving_formation_flight_log_coverage_scale import (
     DroneMovingFormationFlightLogCoverageScaleConfig,
     run_drone_moving_formation_flight_log_coverage_scale,
@@ -4736,6 +4741,54 @@ def cmd_drone_moving_formation_flight_log_coverage_scale(
         )
     )
     path = write_drone_moving_formation_flight_log_coverage_scale_report(
+        args.out, report
+    )
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "rows": report["rows"],
+                "summary": report["summary"],
+                "replay": report["replay"],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_moving_formation_flight_log_coverage_reverse(
+    args: argparse.Namespace,
+) -> int:
+    seeds = tuple(
+        int(value) for value in args.seeds.split(",")
+    )
+    levels = tuple(
+        float(value)
+        for value in args.perturbation_levels.split(",")
+    )
+    cfg = DroneMovingFormationFlightLogCoverageReverseConfig(
+        eval_seeds=seeds,
+        clean_episodes=args.clean_episodes,
+        matched_clean_episodes=args.matched_clean_episodes,
+        recovery_episodes=args.recovery_episodes,
+        perturbation_levels=levels,
+        train_seed_start=args.train_seed_start,
+        hidden=args.hidden,
+        max_iter=args.max_iter,
+        sensor_range=args.sensor_range,
+        max_steps=args.max_steps,
+        rotation_steps=args.rotation_steps,
+    )
+    report = (
+        run_drone_moving_formation_flight_log_coverage_reverse(
+            cfg
+        )
+    )
+    path = write_drone_moving_formation_flight_log_coverage_reverse_report(
         args.out, report
     )
     print(
@@ -14165,6 +14218,67 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_moving_formation_flight_log_coverage_scale.set_defaults(
         func=cmd_drone_moving_formation_flight_log_coverage_scale
+    )
+
+    drone_moving_formation_flight_log_coverage_reverse = (
+        subparsers.add_parser(
+            "drone-moving-formation-flight-log-coverage-reverse",
+            help=(
+                "run reverse-weighted offline recovery-flight-log "
+                "velocity coverage for moving formation"
+            ),
+        )
+    )
+    drone_moving_formation_flight_log_coverage_reverse.add_argument(
+        "--out",
+        type=str,
+        default=(
+            "results/drone-moving-formation-flight-log-coverage-reverse"
+        ),
+    )
+    drone_moving_formation_flight_log_coverage_reverse.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(
+            str(seed) for seed in range(790150, 790170)
+        ),
+    )
+    drone_moving_formation_flight_log_coverage_reverse.add_argument(
+        "--clean-episodes", type=int, default=150
+    )
+    drone_moving_formation_flight_log_coverage_reverse.add_argument(
+        "--matched-clean-episodes",
+        type=int,
+        default=220,
+    )
+    drone_moving_formation_flight_log_coverage_reverse.add_argument(
+        "--recovery-episodes", type=int, default=150
+    )
+    drone_moving_formation_flight_log_coverage_reverse.add_argument(
+        "--perturbation-levels",
+        type=str,
+        default="0.0,0.5,1.0,1.5",
+    )
+    drone_moving_formation_flight_log_coverage_reverse.add_argument(
+        "--train-seed-start", type=int, default=31_000
+    )
+    drone_moving_formation_flight_log_coverage_reverse.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_moving_formation_flight_log_coverage_reverse.add_argument(
+        "--max-iter", type=int, default=300
+    )
+    drone_moving_formation_flight_log_coverage_reverse.add_argument(
+        "--sensor-range", type=float, default=60.0
+    )
+    drone_moving_formation_flight_log_coverage_reverse.add_argument(
+        "--max-steps", type=int, default=1500
+    )
+    drone_moving_formation_flight_log_coverage_reverse.add_argument(
+        "--rotation-steps", type=int, default=420
+    )
+    drone_moving_formation_flight_log_coverage_reverse.set_defaults(
+        func=cmd_drone_moving_formation_flight_log_coverage_reverse
     )
 
     drone_moving_formation_wind = subparsers.add_parser(
