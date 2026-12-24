@@ -961,9 +961,11 @@ Negative/mixed: H5/H6 fail; other 8 gates pass; no retuning.
   pre-registration.
 - **Remaining axes are open.** Noise-history/recurrent filtering, broader or
   structured offline recovery curricula or alternative offline algorithms,
-  further wind/noise curriculum or clean/noise balancing, or event-focused
-  world-model mechanics require fresh pre-registrations; do not tune on formal
-  seeds.
+  further wind/noise curriculum or clean/noise balancing, or model-based
+  control require fresh pre-registrations; event-focused nonlinear dynamics
+  was added separately in experiment 0248
+  ([`drone-event-dynamics.md`](drone-event-dynamics.md), mixed); do not tune on
+  formal seeds.
 - **One seed family, one target velocity, one collision radius.** Pilot and
   formal seeds are documented; do not tune geometry, velocity, limits, gains,
   rotation steps, or formal seeds on test.
@@ -984,7 +986,8 @@ Negative/mixed: H5/H6 fail; other 8 gates pass; no retuning.
    0231–0246.
 2. Noise-history/recurrent filtering, structured/alternative offline recovery
    algorithms, further wind/noise curricula or clean/noise balancing, or
-   event-focused world-model mechanics remain new pre-registrations.
+   model-based control remain new pre-registrations; event-focused nonlinear
+   dynamics was added separately in 0248 (mixed).
 3. Future benchmark version (`drone-v0.2`) if promoted; do not modify frozen
    `drone-v0.1`.
 

@@ -92,4 +92,4 @@ structural but the obstacle/large shifts have no robust model.
 ## Artifacts
 
 - RFC 0033 / ADR 0044
-- Raw pilot: `/tmp/opencode/layout-shift-pilot4/` (not checked in)
+- Raw pilot: local scratch directory (not checked in)

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import math
+
 import numpy as np
 import pytest
 
@@ -136,6 +138,124 @@ def test_event_features_shape() -> None:
     assert np.isfinite(features).all()
 
 
+def _derived_event_gates(report: dict) -> dict[str, bool]:
+    summary = report["summary"]
+    subsets = report["subsets"]
+    test_flags = report["splits"]["test"][
+        "window_flag_counts"
+    ]
+    h1 = (
+        summary["test_event_fraction"] >= 0.30
+        and all(
+            test_flags[name] > 0
+            for name in (
+                "target_reflect",
+                "wall_clamp",
+                "death",
+            )
+        )
+    )
+    h2 = (
+        subsets["copy"]["test"]["event"]["mse"]
+        >= 0.10
+    )
+    h3 = (
+        subsets["event_hybrid"]["test"]["event"][
+            "mse"
+        ]
+        <= 0.25
+        * subsets["linear"]["test"]["event"]["mse"]
+    )
+    h4 = (
+        summary["test_hybrid_mse"]
+        <= 0.25 * summary["test_copy_mse"]
+        and summary["test_hybrid_mse"]
+        <= 0.25 * summary["test_linear_mse"]
+    )
+    h5 = (
+        subsets["event_hybrid"]["test"]["nonevent"][
+            "mse"
+        ]
+        <= subsets["copy"]["test"]["nonevent"]["mse"]
+    )
+    h6 = (
+        report["results"]["linear"][
+            "action_sensitivity"
+        ]
+        >= 1e-5
+        and report["results"]["event_hybrid"][
+            "action_sensitivity"
+        ]
+        >= 1e-5
+    )
+    h7 = (
+        summary["shift_wind_hybrid_mse"]
+        <= 0.25 * summary["shift_wind_copy_mse"]
+        and summary["shift_wind_hybrid_mse"]
+        <= 0.25
+        * summary["shift_wind_linear_mse"]
+        and subsets["event_hybrid"]["shift_wind"][
+            "event"
+        ]["mse"]
+        <= 0.25
+        * subsets["linear"]["shift_wind"]["event"][
+            "mse"
+        ]
+    )
+    h8 = (
+        summary["shift_speed_hybrid_mse"]
+        <= 0.95 * summary["shift_speed_copy_mse"]
+        and summary["shift_speed_hybrid_mse"]
+        <= 0.95
+        * summary["shift_speed_linear_mse"]
+    )
+    h9 = all(
+        math.isfinite(
+            float(
+                report["results"][name][split][
+                    "metrics"
+                ][metric]
+            )
+        )
+        for name in report["results"]
+        for split in (
+            "test",
+            "shift_wind",
+            "shift_speed",
+        )
+        for metric in ("mse", "mae", "cosine")
+    )
+    h10 = (
+        report["replay"]["state_hash"]
+        == report["replay"]["original_hash"]
+    )
+    h11 = (
+        all(
+            report["rows"][split] > 0
+            for split in (
+                "train",
+                "test",
+                "shift_wind",
+                "shift_speed",
+            )
+        )
+        and report["train_seconds"] > 0
+    )
+    return {
+        "H1_event_rich_test": h1,
+        "H2_copy_fails_events": h2,
+        "H3_hybrid_beats_linear_events": h3,
+        "H4_hybrid_beats_copy_linear_test": h4,
+        "H5_hybrid_smooth_nonevent": h5,
+        "H6_action_conditioning": h6,
+        "H7_unseen_wind_shift": h7,
+        "H8_unseen_speed_shift_overall": h8,
+        "H9_baselines_finite": h9,
+        "H10_replay_hash": h10,
+        "H11_cost": h11,
+    }
+
+
 def test_event_dynamics_smoke() -> None:
     report = run_drone_event_dynamics(
         DroneEventDynamicsConfig(
@@ -177,4 +297,15 @@ def test_event_dynamics_smoke() -> None:
         isinstance(value, bool)
         for value in report["gates"].values()
     )
-    assert isinstance(report["positive"], bool)
+    assert report["gates"] == _derived_event_gates(
+        report
+    )
+    assert report["positive"] == all(
+        report["gates"].values()
+    )
+    assert (
+        report["results"]["event_hybrid"][
+            "action_sensitivity"
+        ]
+        > 0.0
+    )

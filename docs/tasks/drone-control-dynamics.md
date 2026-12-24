@@ -87,16 +87,19 @@ first test episode seed 710180, 300 actions, hash
   slightly worse (0.002871 vs 0.002848). Report both honestly.
 - **A good next-state model is not a planner.** This is a prediction task, not
   control or planning; no benchmark freeze.
-- **No obstacles in this contract.** Obstacles/collisions are rare; event-heavy
-  dynamics is future work.
+- **No obstacles in this contract.** Obstacles/collisions are rare;
+  event-heavy dynamics was added separately as
+  `world.drone.event-dynamics.v1` (experiment 0248, mixed; see
+  [`drone-event-dynamics.md`](drone-event-dynamics.md)).
 - **Outside frozen `drone-v0.1`.** Do not mix drone and factory scores.
 
 ## Next
 
 1. Report positive action-conditioned dynamics task audit and linear
    saturation; do not tune 0242.
-2. Event-focused/nonlinear dynamics, model-based control, or offline flight-log
-   control require fresh pre-registrations.
+2. Offline recovery-flight-log control/coverage (0243–0246) and event-focused
+   nonlinear dynamics (0248, mixed) are separate experiments; model-based
+   control remains open and requires a fresh pre-registration.
 3. Future benchmark version (`drone-v0.2`) only if promoted; do not modify
    frozen `drone-v0.1`.
 

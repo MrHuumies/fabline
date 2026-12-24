@@ -108,6 +108,134 @@ def test_crossing_geometry_range_config_validation() -> None:
         DroneCrossingSwapGeometryRangeConfig(hidden=0)
 
 
+def _derived_crossing_gates(
+    report: dict,
+) -> dict[str, bool]:
+    cfg = report["config"]
+    separation_min = float(cfg["separation_min"])
+    control_sensor_range = float(
+        cfg["control_sensor_range"]
+    )
+    variants = list(cfg["geometry_variants"])
+    combos = report["combos"]
+    by_combo = {
+        (item["geometry"], float(item["sensor_range"])): (
+            item["results"]
+        )
+        for item in combos
+    }
+    teacher = report["baselines"]["teacher"]
+    independent = report["baselines"][
+        "independent"
+    ]
+
+    def clean(row: dict) -> bool:
+        return (
+            float(row["success_rate"]) >= 0.80
+            and float(row["violation_rate"])
+            <= 0.05
+            and float(row["min_min_separation"])
+            >= separation_min
+        )
+
+    def mean_success(
+        items: list[dict], name: str
+    ) -> float:
+        values = [
+            float(item["results"][name]["success_rate"])
+            for item in items
+        ]
+        return sum(values) / len(values)
+
+    mismatch = [
+        item
+        for item in combos
+        if not (
+            item["geometry"] == "default"
+            and float(item["sensor_range"])
+            == control_sensor_range
+        )
+    ]
+    range_mismatch = [
+        item
+        for item in combos
+        if float(item["sensor_range"])
+        != control_sensor_range
+    ]
+    control_range_mean = (
+        mean_success(range_mismatch, "control_dagger")
+        if range_mismatch
+        else 0.0
+    )
+    h1 = all(
+        float(teacher[name]["success_rate"]) >= 0.80
+        and float(teacher[name]["violation_rate"])
+        <= 0.05
+        for name in variants
+    )
+    h2 = all(
+        float(independent[name]["success_rate"])
+        <= 0.20
+        and float(independent[name]["violation_rate"])
+        >= 0.80
+        for name in variants
+    )
+    h3 = all(
+        clean(item["results"]["augmented_dagger"])
+        for item in combos
+    )
+    h4 = clean(
+        by_combo[("default", control_sensor_range)][
+            "control_dagger"
+        ]
+    )
+    h5 = (
+        bool(range_mismatch)
+        and all(
+            float(
+                item["results"]["control_dagger"][
+                    "success_rate"
+                ]
+            )
+            <= 0.70
+            for item in range_mismatch
+        )
+        and control_range_mean <= 0.40
+    )
+    h6 = (
+        mean_success(mismatch, "augmented_dagger")
+        >= mean_success(mismatch, "control_dagger") + 0.30
+    )
+    h7 = (
+        mean_success(combos, "augmented_dagger")
+        >= mean_success(combos, "control_dagger") + 0.30
+    )
+    h8 = (
+        mean_success(combos, "augmented_bc")
+        <= 0.40
+    )
+    h9 = bool(report["replay"]["state_hash"])
+    h10 = (
+        all(
+            value > 0
+            for value in report["rows"].values()
+        )
+        and report["train_seconds"] > 0
+    )
+    return {
+        "H1_teacher_robust": h1,
+        "H2_independent_fails_all": h2,
+        "H3_augmented_all_combos": h3,
+        "H4_control_default_range_works": h4,
+        "H5_control_range_mismatch_weak": h5,
+        "H6_augmented_over_control_mismatch": h6,
+        "H7_augmented_over_control_all": h7,
+        "H8_augmented_bc_weak": h8,
+        "H9_replay_hash": h9,
+        "H10_cost": h10,
+    }
+
+
 def test_crossing_geometry_range_smoke() -> None:
     report = run_drone_crossing_swap_geometry_range(
         DroneCrossingSwapGeometryRangeConfig(
@@ -136,3 +264,8 @@ def test_crossing_geometry_range_smoke() -> None:
     assert report["gates"]["H9_replay_hash"] is True
     assert report["gates"]["H10_cost"] is True
     assert report["replay"]["state_hash"]
+    derived = _derived_crossing_gates(report)
+    assert report["gates"] == derived
+    assert report["positive"] == all(
+        report["gates"].values()
+    )
