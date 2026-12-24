@@ -3,8 +3,10 @@
 Frozen benchmark releases live here as versioned specs and expected results.
 **Current factory benchmark:** [`factory-v0.19`](factory-v0.19/card.md)
 (hidden-node identity, standard).
-**Current drone benchmark:** [`drone-v0.1`](drone-v0.1/card.md) (world #2;
-frozen 2026-12-16; separate, never mixed with the factory ladder).
+**Current frozen drone benchmark:** [`drone-v0.1`](drone-v0.1/card.md)
+(world #2; frozen 2026-12-16; separate, never mixed with the factory ladder).
+**Draft next drone benchmark:** [`drone-v0.2`](drone-v0.2/card.md) (not frozen;
+three four-drone formation/corridor tasks; awaiting freeze approval).
 
 ## Drone benchmark (frozen)
 
@@ -19,6 +21,13 @@ frozen test block passes all nine task-validity gates and all four replay
 checks; ADR 0103 records owner approval and freeze (tag `drone-v0.1`). Learned
 baselines remain reported reference results. Drone scores never mix with the
 factory ladder.
+
+[`drone-v0.2`](drone-v0.2/card.md) is a **draft** three-task four-drone
+multi-agent/formation suite (corridor-swap, formation-convoy,
+moving-formation) approved in RFC 0054 / pre-registered in ADR 0133; its formal
+fresh draft block on test seeds `328000–328009` passes all nine reference
+gates and exact replays, but it is **not frozen** and has no tag until owner
+approval.
 
 ## Rules
 
@@ -69,6 +78,13 @@ benchmarks/
     expected/summary.json # reference result and tolerance
   drone-v0.1/             # frozen 2026-12-16
     benchmark.toml
+    card.md
+    spec.md
+    freeze-review.md
+    expected/summary.json
+  drone-v0.2/             # draft 2026-12-25 (not frozen)
+    benchmark.toml
+    preregistration.md
     card.md
     spec.md
     freeze-review.md

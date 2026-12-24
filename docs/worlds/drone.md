@@ -63,7 +63,9 @@
   package/runner/expected summary (ADR 0101; revised task-validity gates and
   fresh test seeds ADR 0102; **frozen 2026-12-16 ADR 0103**) + minimal
   read-only viewer/replay player (ADR 0099) + human play recorder (ADR 0100);
-  first frozen drone benchmark `drone-v0.1`
+  first frozen drone benchmark `drone-v0.1` + approved scope and draft package
+  for second drone benchmark `drone-v0.2` (RFC 0054/ADR 0133; formal fresh
+  draft block passes all nine reference gates; **not frozen**, no tag)
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md),
   [`0051-drone-benchmark-v0.1.md`](../rfcs/0051-drone-benchmark-v0.1.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md),
@@ -101,7 +103,8 @@
   [`0129-drone-moving-formation-flight-log-coverage-scale.md`](../decisions/0129-drone-moving-formation-flight-log-coverage-scale.md),
   [`0130-drone-moving-formation-flight-log-coverage-reverse.md`](../decisions/0130-drone-moving-formation-flight-log-coverage-reverse.md),
   [`0131-drone-crossing-swap-geometry-range.md`](../decisions/0131-drone-crossing-swap-geometry-range.md),
-  [`0132-drone-event-dynamics.md`](../decisions/0132-drone-event-dynamics.md)
+  [`0132-drone-event-dynamics.md`](../decisions/0132-drone-event-dynamics.md),
+  [`0133-drone-benchmark-v0.2.md`](../decisions/0133-drone-benchmark-v0.2.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
   [HTML overview](drone.html)
 
@@ -885,6 +888,34 @@ the four-drone collision crossing (0218/0219),
 delay/bouncing/cost-aware precision suites, geometry/range/wind sweeps,
 blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
 
+## Second benchmark — `drone-v0.2` draft (RFC 0054 / ADR 0133)
+
+The second drone benchmark is packaged as a **draft** three-task four-drone
+multi-agent/formation suite: `world.drone.corridor-swap.v1` (v0.1.3),
+`world.drone.formation-convoy.v1` (v0.1.6), and
+`world.drone.moving-formation.v1` (v0.1.0), fixed at default geometry with
+canonical collision radius 1.0. Splits are train `[320000, 324000)`,
+validation `326000–326009`, formal fresh test `328000–328009` (split digest
+`6b6caedf2a6832822dbedc4f1feaf666f661b40bbdb17b57f880b0d367ac9118`); each task
+uses 20 teacher + 2 × 20 DAgger reference episodes and 17-feature local-view
+BC/DAgger MLP references (reported, not gated). On fresh test seeds
+`328000–328009`, all **nine reference gates pass** and all three replays are
+exact: teacher and local DAgger 1.00 task success / 0 collisions / 0
+violations on all three tasks; independent PD collides 1.00; generic
+separation-aware avoidance fails formation/corridor tasks (0.00 task / 1.00
+violation); local BC is weak reference evidence (corridor 0.00, formation
+0.20, moving 0.00); hover/random 0.00. Replays (seed 328000): corridor 434
+actions hash `f6990eb921787ca295d1d79961bacfa39da47ef38c5b1bc14a650959c74e85a5`;
+formation 471 actions hash
+`32f3f99202604960218310a13d99416aefe3c4f0e65c42df60dbf25fa5a84bad`; moving 384
+actions hash
+`6d027c66eaff5569d4f6fefd41b0ba2eb946beb5a5bade13ba7e3118d621e24e`.
+Robustness sweeps and prediction tasks remain outside v0.2; status is
+**draft**, no tag, and freeze requires owner approval after freeze audit.
+Artifacts live in `benchmarks/drone-v0.2/`; runner
+`python -m fabline benchmark-drone-v02 --out results/drone-v0.2`. See
+[`benchmarks/drone-v0.2/card.md`](../../benchmarks/drone-v0.2/card.md).
+
 ## CLI
 
 ```bash
@@ -978,6 +1009,8 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
 .venv/bin/python -m fabline drone-play --out datasets/drone-human-v0.1 --seed 7
 .venv/bin/python -m fabline benchmark-drone-v01 --out results/drone-v0.1
 .venv/bin/python -m fabline benchmark-drone-v01 --out results/drone-v0.1 --check-expected benchmarks/drone-v0.1/expected/summary.json
+.venv/bin/python -m fabline benchmark-drone-v02 --out results/drone-v0.2
+.venv/bin/python -m fabline benchmark-drone-v02 --out results/drone-v0.2 --check-expected benchmarks/drone-v0.2/expected/summary.json
 ```
 
 ## Planned tasks
@@ -1038,7 +1071,8 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
 54. do not retune 0207–0215/0219/0222/0223/0225/0226/0227/0228/0229/0230/0231/0232/0233/0234/0235/0236/0237/0238/0239/0240/0241/0242/0243/0244/0245/0246/0247/0248; future pre-registration for recurrent/GRU or explicit noise filtering, clean/noise curriculum balancing, broader wind curriculum, or held-out-aware geometry/radius curriculum under RFC 0050;
 55. combined geometry+range augmentation done for crossing-swap (0247; 0.9833 mean over 6×3 grid, all combos ≥0.95/0 violations); actuator-delay task, sensor-noise contract done; corridor/formation combined variants remain open;
 56. offline recovery-flight-log control done (0243; 1.00 zero-query recovery BC; clean log BC 0.00, row-matched 0.35); offline recovery-flight-log velocity coverage mixed (0244; H5/H6 fail; mean 0.5333); 2×-budget coverage mixed (0245; H5/H6 fail; mean 0.9000, six variants 1.00, reverse 0.55/0.60 and heldout vertical 0.05 corridor); reverse-weighted coverage negative/mixed (0246; mean 0.6111, reverse 0.10/0.00, fast/vertical 0.60); structured/alternative offline algorithms remain open;
-57. action-conditioned control-dynamics prediction task audit done (0242; linear-saturated); event-focused nonlinear dynamics done (0248; mixed: in-distribution event hybrid positive, shift-wind event ratio and shift-speed overall fail, 9/11 gates); model-based control remains open.
+57. action-conditioned control-dynamics prediction task audit done (0242; linear-saturated); event-focused nonlinear dynamics done (0248; mixed: in-distribution event hybrid positive, shift-wind event ratio and shift-speed overall fail, 9/11 gates); model-based control remains open;
+58. second drone benchmark `drone-v0.2` scope approved and draft package implemented (RFC 0054/ADR 0133): three four-drone fixed-geometry tasks, formal fresh draft block 9/9 reference gates and exact replay; status draft, not frozen, no tag; awaiting freeze audit + explicit owner approval.
 
 ## Non-goals
 

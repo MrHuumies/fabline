@@ -25,6 +25,7 @@
   local DAgger 1.00 through 15, 0.90/violations 0.10 at 20, fails 25–30; local
   BC fails all; H6 fails, 8/9 gates pass); no benchmark freeze; frozen
   `drone-v0.1` untouched
+- **Benchmark scope:** selected for draft `drone-v0.2` (RFC 0054/ADR 0133; formal fresh draft block passes 9/9 gates; not frozen/no tag)
 - **World:** `drone` world #2 (2D point-mass, 4 drones, opt-in collision)
 - **Owner:** FABLINE
 - **Date:** 2026-12-17

@@ -1,0 +1,99 @@
+# drone-v0.2 benchmark specification.
+# Status is draft: not frozen; owner approval required before freeze/tag.
+
+[benchmark]
+name = "drone-v0.2"
+status = "draft"
+world = "drone"
+world_version = "0.1.0"
+tier = "multi-agent-formation-corridor"
+version = "0.2.0"
+date = "2026-12-25"
+plan = "drone-multiagent-v0.2"
+command = ".venv/bin/python -m fabline benchmark-drone-v02 --out results/drone-v0.2"
+expected = "benchmarks/drone-v0.2/expected/summary.json"
+check = ".venv/bin/python -m fabline benchmark-drone-v02 --out results/drone-v0.2 --check-expected benchmarks/drone-v0.2/expected/summary.json"
+
+[splits]
+train_range = [320000, 324000]
+val_range = [326000, 326010]
+test_range = [328000, 328010]
+policy = "episode-seed ranges; half-open [start,end); disjoint; no frame splits"
+
+[baselines]
+corridor_swap = [
+  "independent",
+  "teacher",
+  "hover",
+  "random",
+  "local_bc",
+  "local_dagger",
+]
+formation_convoy = [
+  "independent",
+  "separation_aware",
+  "teacher",
+  "hover",
+  "random",
+  "local_bc",
+  "local_dagger",
+]
+moving_formation = [
+  "independent",
+  "separation_aware",
+  "teacher",
+  "hover",
+  "random",
+  "local_bc",
+  "local_dagger",
+]
+
+[task.corridor-swap]
+id = "world.drone.corridor-swap.v1"
+version = "0.1.3"
+max_steps = 1500
+collision_radius = 1.0
+sensor_range = 60.0
+teacher_settle_radius = 7.0
+train_episodes = 20
+dagger_rounds = 2
+dagger_episodes = 20
+model = "StandardScaler+MLP(64,64,max_iter=300,random_state=0)"
+metrics = ["mean_score", "success_rate", "world_success_rate", "collision_rate", "mean_steps", "mean_final_distance", "mean_min_separation", "min_min_separation"]
+gates = ["H1_corridor_teacher", "H2_corridor_collision_active", "H7_trivial_floors_fail", "H8_replay_exact", "H9_splits_valid"]
+
+[task.formation-convoy]
+id = "world.drone.formation-convoy.v1"
+version = "0.1.6"
+max_steps = 1500
+collision_radius = 1.0
+sensor_range = 60.0
+formation_radius_max = 11.0
+corridor_half_width = 20.0
+train_episodes = 20
+dagger_rounds = 2
+dagger_episodes = 20
+model = "StandardScaler+MLP(64,64,max_iter=300,random_state=0)"
+metrics = ["mean_score", "success_rate", "world_success_rate", "collision_rate", "violation_rate", "formation_violation_rate", "corridor_violation_rate", "mean_steps", "mean_final_distance", "mean_min_separation", "min_min_separation", "mean_max_formation_radius", "peak_formation_radius"]
+gates = ["H3_formation_teacher", "H4_formation_avoidance_fails", "H7_trivial_floors_fail", "H8_replay_exact", "H9_splits_valid"]
+
+[task.moving-formation]
+id = "world.drone.moving-formation.v1"
+version = "0.1.0"
+max_steps = 1500
+collision_radius = 1.0
+sensor_range = 60.0
+target_velocity = [0.6, 0.0]
+target_center_x = 60.0
+formation_radius_max = 11.0
+corridor_half_width = 20.0
+train_episodes = 20
+dagger_rounds = 2
+dagger_episodes = 20
+model = "StandardScaler+MLP(64,64,max_iter=300,random_state=0)"
+metrics = ["mean_score", "success_rate", "world_success_rate", "collision_rate", "violation_rate", "formation_violation_rate", "corridor_violation_rate", "mean_steps", "mean_final_distance", "mean_min_separation", "min_min_separation", "mean_max_formation_radius", "peak_formation_radius"]
+gates = ["H5_moving_teacher", "H6_moving_avoidance_fails", "H7_trivial_floors_fail", "H8_replay_exact", "H9_splits_valid"]
+
+[expected]
+rtol = 0.03
+atol = 0.02

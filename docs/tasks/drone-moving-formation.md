@@ -88,6 +88,7 @@
   extrap_reverse_fast 0.10 (0.90 collisions), heldout_reverse 0.00 (1.00
   collisions), only default/very-slow/slow-mid 1.00, clean/matched 0.0000;
   H5/H6 fail (8/10 gates); no benchmark freeze; frozen `drone-v0.1` untouched
+- **Benchmark scope:** selected for draft `drone-v0.2` (RFC 0054/ADR 0133; formal fresh draft block passes 9/9 gates; not frozen/no tag)
 - **World:** `drone` world #2 (2D point-mass, 4 drones, moving targets, opt-in
   collision)
 - **Owner:** FABLINE

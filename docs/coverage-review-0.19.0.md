@@ -308,7 +308,10 @@
 > 0.020339 vs 0.241844; non-event 0.000237 vs copy 0.001569); shift-wind
 > overall 0.038182 beats copy/linear but event ratio 0.314× misses 0.25×;
 > shift-speed 0.107962 beats copy but loses to linear 0.091665 and non-event
-> degrades to 0.087028. There is no learned assignment.
+> degrades to 0.087028. The approved second drone benchmark scope/draft
+> package `drone-v0.2` (RFC 0054/ADR 0133; corridor-swap, formation-convoy,
+> moving-formation; not frozen) passes 9/9 reference gates and exact replays
+> on formal fresh draft seeds 328000–328009. There is no learned assignment.
 > Noise-history/recurrent filtering, structured/alternative offline
 > recovery algorithms, clean/noise curricula, model-based control,
 > probability-calibrated policies, assignment, or turning-point sweeps are

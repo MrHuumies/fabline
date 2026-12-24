@@ -137,7 +137,10 @@ recovery-flight-log velocity coverage (0245), and its negative/mixed
 reverse-weighted offline recovery velocity coverage (0246), and its positive
 combined geometry and sensor-range coverage DAgger for crossing-swap (0247),
 and its mixed event-focused nonlinear control-dynamics prediction task audit
-(0248) are implemented. The first-benchmark scope `drone-v0.1` selects four tasks
+(0248) are implemented, and the approved second drone benchmark scope/draft
+package `drone-v0.2` (RFC 0054/ADR 0133; three four-drone fixed-geometry tasks;
+formal fresh draft block passes 9/9 reference gates; not frozen, no tag) is
+packaged. The first-benchmark scope `drone-v0.1` selects four tasks
 (gap-waypoint, random-search, noisy-partial-report, collision-swap) under
 RFC 0051/ADR 0098 and is packaged as a draft with runner/splits/expected
 summary/freeze review (ADR 0101). The initial draft run on retired test seeds
@@ -260,10 +263,14 @@ nonlinear dynamics (0248) is mixed (9/11 gates; H7/H8 fail): event-rich 12×12
 test event hybrid MSE 0.009772 vs linear 0.151789 / copy 0.246273, event
 0.020339 vs 0.241844, non-event 0.000237 vs copy 0.001569; shift-wind overall
 0.038182 beats copy/linear but event ratio 0.314× misses 0.25×; shift-speed
-0.107962 beats copy but loses to linear 0.091665 and non-event 0.087028. See
+0.107962 beats copy but loses to linear 0.091665 and non-event 0.087028. The
+draft `drone-v0.2` package (RFC 0054/ADR 0133; not frozen) adds corridor-swap,
+formation-convoy, and moving-formation on fresh seeds 328000–328009, with all
+nine reference gates and exact replays passing in the formal draft block
+(teacher/local DAgger 1.00; weak local BC references). See
 [`worlds/drone.md`](worlds/drone.md), the
 [user-facing HTML overview](worlds/drone.html),
-RFC 0046/0047/0048/0049/0050/0051/0052/0053, ADR 0067–0132.
+RFC 0046/0047/0048/0049/0050/0051/0052/0053/0054, ADR 0067–0133.
 
 | Axis | Target |
 |---|---|

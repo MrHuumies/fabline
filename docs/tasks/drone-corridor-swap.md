@@ -12,6 +12,7 @@
   1.00, edge_high 0.60 → 1.00, zero collisions/min sep ≥6.51, heldout_compact_x
   0.30 vs control 0.90, H6 transfer fails, 9/10 gates pass); no benchmark
   freeze; frozen `drone-v0.1` untouched
+- **Benchmark scope:** selected for draft `drone-v0.2` (RFC 0054/ADR 0133; formal fresh draft block passes 9/9 gates; not frozen/no tag)
 - **World:** `drone` world #2 (2D point-mass, 4 drones, opt-in collision)
 - **Owner:** FABLINE
 - **Date:** 2026-12-16

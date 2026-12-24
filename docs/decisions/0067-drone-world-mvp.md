@@ -93,7 +93,8 @@ mixed 2×-budget offline recovery-flight-log velocity coverage (0245, ADR 0129),
 its negative/mixed reverse-weighted recovery coverage (0246, ADR 0130),
 its positive combined geometry/range crossing-swap coverage (0247, ADR 0131),
 and its mixed event-focused nonlinear dynamics audit (0248, ADR 0132) do not
-change the frozen benchmark. A minimal read-only viewer/replay player and
+change the frozen benchmark; the separate draft `drone-v0.2` package
+(RFC 0054/ADR 0133) also leaves `drone-v0.1` immutable. A minimal read-only viewer/replay player and
 human play recorder are added later in ADR 0099/ADR 0100; they are not part of
 this ADR.
 

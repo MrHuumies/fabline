@@ -1,14 +1,17 @@
 # RFC 0054 — Second drone benchmark scope (`drone-v0.2`)
 
-- **Status:** proposed scope; **not approved, not implemented, not frozen**;
-  owner approval needed before benchmark packaging and fresh test runs
+- **Status:** scope approved by owner 2026-12-25; draft package implemented
+  (ADR 0133); formal fresh draft block passes 9/9 reference gates and
+  expected-summary check 0 mismatches; pre-freeze audit complete; **not
+  frozen**, no tag; explicit owner approval pending
 - **Date:** 2026-12-25
 - **Related:** RFC 0046, RFC 0049, RFC 0050, RFC 0051, ADR 0067, ADR 0098,
   ADR 0101–0103, ADR 0131, ADR 0132, experiment 0248,
   [world card](../worlds/drone.md),
   [benchmark protocol](../benchmark.md), first full audit (2026-12-25,
-  private report; AUD-006/AUD-007 follow-ups)
-- **Benchmark ID:** `drone-v0.2` (proposed)
+  private report; AUD-006 fixed, AUD-007 accepted manual CI policy),
+  [ADR 0133](../decisions/0133-drone-benchmark-v0.2.md)
+- **Benchmark ID:** `drone-v0.2` (draft package; not frozen)
 - **World:** `drone` world #2, world version `0.1.0`
 - **Isolation:** parallel to frozen `drone-v0.1` and the factory ladder; never
   mixed with either
@@ -115,9 +118,9 @@ approves this scope.
 - Run a freeze audit before requesting owner approval; public export/scrub must
   stay clean and private-only audit files stay private.
 
-## Decision requested
+## Decision (approved 2026-12-25)
 
-Please approve or adjust:
+Owner approved:
 
 1. the three-task `drone-v0.2` scope (corridor-swap, formation-convoy,
    moving-formation) versus adding/deferring any task;
@@ -128,6 +131,6 @@ Please approve or adjust:
    gated) and no freeze until fresh test block + freeze audit + explicit owner
    approval.
 
-On approval, the next implementation step is an ADR + benchmark
-spec/runner/expected-summary package in separate commits, not a silent
-extension of `drone-v0.1`.
+Implementation is tracked in ADR 0133 and
+`benchmarks/drone-v0.2/preregistration.md`; status remains draft until the
+formal fresh block, freeze audit, and explicit owner approval.
