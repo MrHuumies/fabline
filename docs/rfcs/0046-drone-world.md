@@ -264,6 +264,12 @@ factory content.
   0.10 (0.90 collisions), heldout_reverse 0.00 (1.00 collisions); only
   default/very-slow/slow-mid 1.00; clean/matched 0.0000; H5/H6 fail, 8/10 gates;
   frozen `drone-v0.1` untouched.
+  Combined geometry and sensor-range coverage for crossing-swap (0247) is
+  positive (10/10 gates): one local-view DAgger policy across 6 geometries × 5
+  ranges reaches mean 0.9833 over the 6×3 eval grid (all combos ≥0.95, zero
+  violations, min sep ≥8.64; range-mismatch 0.9875) vs default/range60 control
+  0.3583 (range-mismatch 0.0542) and augmented BC 0.2306; closes item 55;
+  replay exact; frozen `drone-v0.1` untouched.
 - No benchmark freeze.
 
 Kill or rescope if:

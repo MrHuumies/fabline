@@ -56,6 +56,8 @@
   mixed offline recovery-flight-log velocity coverage (0244) +
   mixed 2×-budget offline recovery-flight-log velocity coverage (0245) +
   negative/mixed reverse-weighted offline recovery velocity coverage (0246) +
+  positive combined geometry and sensor-range coverage DAgger for crossing-swap
+  (0247) +
   first-benchmark scope `drone-v0.1` (RFC 0051/ADR 0098) + benchmark
   package/runner/expected summary (ADR 0101; revised task-validity gates and
   fresh test seeds ADR 0102; **frozen 2026-12-16 ADR 0103**) + minimal
@@ -96,7 +98,8 @@
   [`0127-drone-moving-formation-flight-log.md`](../decisions/0127-drone-moving-formation-flight-log.md),
   [`0128-drone-moving-formation-flight-log-coverage.md`](../decisions/0128-drone-moving-formation-flight-log-coverage.md),
   [`0129-drone-moving-formation-flight-log-coverage-scale.md`](../decisions/0129-drone-moving-formation-flight-log-coverage-scale.md),
-  [`0130-drone-moving-formation-flight-log-coverage-reverse.md`](../decisions/0130-drone-moving-formation-flight-log-coverage-reverse.md)
+  [`0130-drone-moving-formation-flight-log-coverage-reverse.md`](../decisions/0130-drone-moving-formation-flight-log-coverage-reverse.md),
+  [`0131-drone-crossing-swap-geometry-range.md`](../decisions/0131-drone-crossing-swap-geometry-range.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
   [HTML overview](drone.html)
 
@@ -779,6 +782,23 @@ actions, hash
 retuning; frozen `drone-v0.1` untouched; no benchmark freeze. See
 [`tasks/drone-moving-formation.md`](../tasks/drone-moving-formation.md).
 
+## Combined geometry and sensor-range coverage for crossing-swap (0247)
+
+One local-view DAgger policy trained across 6 crossing-swap geometries × 5
+sensor ranges `{20,40,60,80,100}` (90 teacher + 2 × 90 DAgger episodes; 53,396
+→ 322,132 rows) is **positive (10/10 gates)** on the 6×3 eval grid
+(`{20,60,100}`, seeds 850150–850169): mean **0.9833** task success, all 18
+combos ≥0.95 (12 at 1.00, six at 0.95), zero violations, min sep 8.64–9.68;
+range-mismatch mean 0.9875 vs control 0.0542; mismatch (non-default/60) 0.9853
+vs control 0.3206. Control default/range60 is 1.00 but all mean 0.3583;
+augmented BC mean 0.2306. Teacher 1.00 / 0 violations all; independent 0.00 /
+violations 1.00 all. Rows control 74,506 / augmented teacher 53,396 / DAgger
+322,132; 663.6 s; replay exact (default/range60 seed 850150, 301 actions, hash
+`3db40c7b1eb77dc80f1cf1cfab325ccd03c2c562bea9e7683735993c169b7b0c`); closes
+world #2 item 55 for crossing-swap; no retuning; frozen `drone-v0.1` untouched;
+no benchmark freeze. See
+[`tasks/drone-crossing-swap.md`](../tasks/drone-crossing-swap.md).
+
 ## Action-conditioned control-dynamics prediction (0242)
 
 The action-conditioned control-dynamics task (`world.drone.control-dynamics.v1`,
@@ -891,6 +911,7 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
 .venv/bin/python -m fabline drone-crossing-swap-local-robustness --out results/drone-crossing-swap-local-robustness
 .venv/bin/python -m fabline drone-crossing-swap-sensor-sweep --out results/drone-crossing-swap-sensor-sweep
 .venv/bin/python -m fabline drone-crossing-swap-range-augmented --out results/drone-crossing-swap-range-augmented
+.venv/bin/python -m fabline drone-crossing-swap-geometry-range --out results/drone-crossing-swap-geometry-range
 .venv/bin/python -m fabline drone-crossing-swap-threshold-sweep --out results/drone-crossing-swap-threshold-sweep
 .venv/bin/python -m fabline drone-collision-swap --out results/drone-collision-swap
 .venv/bin/python -m fabline drone-collision-swap-radius-sweep --out results/drone-collision-swap-radius-sweep
@@ -985,8 +1006,8 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
 51. collision-radius safety-margin sweep — independent collides 1.00 at radii ≥0.5; teacher/local DAgger 1.00/0.90 through 8, break at 12 (0217);
 52. four-drone canonical collision crossing — antipodal 4-drone crossing; independent collides 1.00/dies, all-pairs sep-aware 1.00/0 collisions/min sep 7.81 (0218);
 53. learned local BC/DAgger on four-drone crossing — shared 17-feature policy; DAgger 0.75 success/0 collisions/min sep 5.96 vs teacher 0.95/9.85; BC 0.15/0.15 collisions; mixed/negative, 3 gates fail (0219);
-54. do not retune 0219/0222/0223/0225/0226/0227/0228/0229/0230/0231/0232/0233/0234/0235/0236/0237/0238/0239/0240/0241/0242/0243/0244/0245/0246; future pre-registration for recurrent/GRU or explicit noise filtering, clean/noise curriculum balancing, broader wind curriculum, or held-out-aware geometry/radius curriculum under RFC 0050;
-55. combined geometry+range augmentation; actuator-delay task, sensor-noise contract;
+54. do not retune 0207–0215/0219/0222/0223/0225/0226/0227/0228/0229/0230/0231/0232/0233/0234/0235/0236/0237/0238/0239/0240/0241/0242/0243/0244/0245/0246/0247; future pre-registration for recurrent/GRU or explicit noise filtering, clean/noise curriculum balancing, broader wind curriculum, or held-out-aware geometry/radius curriculum under RFC 0050;
+55. combined geometry+range augmentation done for crossing-swap (0247; 0.9833 mean over 6×3 grid, all combos ≥0.95/0 violations); actuator-delay task, sensor-noise contract done; corridor/formation combined variants remain open;
 56. offline recovery-flight-log control done (0243; 1.00 zero-query recovery BC; clean log BC 0.00, row-matched 0.35); offline recovery-flight-log velocity coverage mixed (0244; H5/H6 fail; mean 0.5333); 2×-budget coverage mixed (0245; H5/H6 fail; mean 0.9000, six variants 1.00, reverse 0.55/0.60 and heldout vertical 0.05 corridor); reverse-weighted coverage negative/mixed (0246; mean 0.6111, reverse 0.10/0.00, fast/vertical 0.60); structured/alternative offline algorithms remain open;
 57. action-conditioned control-dynamics prediction task audit done (0242; linear-saturated); event-focused/nonlinear dynamics and model-based control remain open.
 
@@ -1220,7 +1241,10 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
   clean 0.0111/matched 0.0000, six variants 1.00, reverse 0.55/0.60 and
   heldout vertical 0.05 corridor); 0246 reverse-weighted coverage is
   negative/mixed (8/10 gates; H5/H6 fail; mean 0.6111, fast/vertical 0.60,
-  reverse 0.10/0.00). All are outside frozen `drone-v0.1`.
+  reverse 0.10/0.00); 0247 combined crossing-swap geometry/range coverage is
+  positive (10/10 gates; mean 0.9833 across 6×3 grid, all combos ≥0.95 / 0
+  violations / min sep ≥8.64; control 0.3583, BC 0.2306). All are outside
+  frozen `drone-v0.1`.
 - Minimal read-only viewer/`DroneReplay` playback and human play recording are
   implemented (ADR 0099/ADR 0100); human play currently covers single-drone
   waypoint only.

@@ -1,18 +1,21 @@
 # Task card — drone crossing-swap separation
 
 - **Task ID:** `world.drone.crossing-swap.v1`
-- **Version:** 0.1.8
+- **Version:** 0.1.9
 - **Status:** task audit positive (0207); scripted and learned DAgger baselines
   positive (0208); geometry-shift robustness mixed (0209); coverage DAgger
   recovers all variants (0210); factored local policy generalizes across
   geometries (0211–0212); sensor-range sweep shows retraining works but
   transfer fails (0213); range-augmented local DAgger 1.00 across all masks
-  (0214); separation threshold margin mapped (0215); no benchmark freeze
+  (0214); separation threshold margin mapped (0215); combined geometry ×
+  sensor-range coverage DAgger positive (0247; all 10 gates pass, 0.9833 mean
+  over 6×3 eval grid); no benchmark freeze
 - **World:** `drone` world #2 (2D point-mass, 2 drones)
 - **Owner:** FABLINE
-- **Date:** 2026-12-15
+- **Date:** 2026-12-24
 - **RFC:** [`0049-drone-separation.md`](../rfcs/0049-drone-separation.md)
-- **ADR:** [`0093-drone-crossing-swap-threshold-sweep.md`](../decisions/0093-drone-crossing-swap-threshold-sweep.md),
+- **ADR:** [`0131-drone-crossing-swap-geometry-range.md`](../decisions/0131-drone-crossing-swap-geometry-range.md),
+  [`0093-drone-crossing-swap-threshold-sweep.md`](../decisions/0093-drone-crossing-swap-threshold-sweep.md),
   [`0092-drone-crossing-swap-range-augmented.md`](../decisions/0092-drone-crossing-swap-range-augmented.md),
   [`0091-drone-crossing-swap-sensor-sweep.md`](../decisions/0091-drone-crossing-swap-sensor-sweep.md),
   [`0090-drone-crossing-swap-local-robustness.md`](../decisions/0090-drone-crossing-swap-local-robustness.md),
@@ -157,6 +160,35 @@ violations, min sep 9.64); thresholds 2–6 preserve that. Threshold 10 drops to
 fails every threshold (0.00 / 1.00 violations); local BC is 0.50 / 0.50
 violations at 8. All nine 0215 gates pass; replay exact; no benchmark freeze.
 
+## Combined geometry and sensor-range coverage — 0247
+
+One local-view DAgger policy trained across 6 geometry variants × 5 sensor
+ranges `{20,40,60,80,100}` (90 teacher + 2 × 90 episodes; 53,396 → 322,132
+rows) evaluated on the 6×3 grid (`{20,60,100}`) over fresh seeds
+850150–850169 reaches **0.9833 mean** task success; all 18 combos ≥0.95 (12 at
+1.00, six at 0.95), **0 violations**, min separation 8.64–9.68. Range-mismatch
+mean is 0.9875 vs control 0.0542; mismatched (non-default/60) 0.9853 vs
+control 0.3206. Control (default/range60, 74,506 rows) default/range60 is
+1.00 but all mean 0.3583 and range-mismatch 0.0542; augmented BC mean 0.2306
+(range20 all 0.00). Teacher 1.00 / 0 violations all geometries; independent
+0.00 / violations 1.00 all. Replay exact: default/range60 seed 850150, 301
+actions, hash
+`3db40c7b1eb77dc80f1cf1cfab325ccd03c2c562bea9e7683735993c169b7b0c`.
+All 10 gates pass; no benchmark freeze.
+
+| Gate | Threshold | 0247 |
+|---|---|---|
+| H1 teacher robust | every geometry task ≥0.80, violations ≤0.05 | pass, 1.00 / 0.00 |
+| H2 independent fails | every geometry task ≤0.20, violations ≥0.80 | pass, 0.00 / 1.00 |
+| H3 augmented all combos | every combo task ≥0.80, violations ≤0.05, min sep ≥8 | pass, all ≥0.95 / 0.00 / ≥8.64 |
+| H4 control default/range60 works | default/range60 control task ≥0.80, violations ≤0.05, min sep ≥8 | pass, 1.00 / 0.00 |
+| H5 control range-mismatch weak | every range≠60 combo control ≤0.70 and mean ≤0.40 | pass, max 0.25 / mean 0.0542 |
+| H6 augmented over control mismatch | mean mismatch augmented ≥ control +0.30 | pass, 0.9853 vs 0.3206 (+0.6647) |
+| H7 augmented over control all | mean all augmented ≥ control +0.30 | pass, 0.9833 vs 0.3583 (+0.6250) |
+| H8 augmented BC weak | mean augmented BC ≤0.40 | pass, 0.2306 |
+| H9 replay/hash | exact (default/range60 seed 850150) | pass |
+| H10 cost | rows/episodes/geometries/ranges/combos/seconds reported | pass |
+
 ## Known pitfalls
 
 - **Task-layer separation only.** The canonical world still has no collision
@@ -181,6 +213,11 @@ violations at 8. All nine 0215 gates pass; replay exact; no benchmark freeze.
   Retrained at any range 20–100, local DAgger succeeds (0.95–1.00);
   transferring the range-60 policy fails at range 20 and slows at 80/100.
   Range-augmented training yields one policy at 1.00 across all five masks.
+- **Combined geometry+range coverage closes both together (0247).** One local
+  policy across 6 geometries × 5 ranges reaches 0.9833 mean on the 6×3 grid
+  with all combos ≥0.95, 0 violations, min sep ≥8.64; control all mean 0.3583
+  and range-mismatch 0.0542; augmented BC 0.2306. Do not retune; item 55 is
+  closed for crossing-swap.
 - **Separation threshold 8 has ~1.6–1.8 margin.** Threshold 10 drops teacher
   to 0.85 and local DAgger to 0.65; threshold 12 breaks both (0.20/0.00).
 - **DAgger round-2 local default is 0.90** (round 1 was 0.95); no test tuning.
@@ -192,9 +229,9 @@ violations at 8. All nine 0215 gates pass; replay exact; no benchmark freeze.
 ## Next
 
 1. Canonical collision/formation physics only with a separate RFC/ADR.
-2. Combined geometry × range augmentation or corridor/formation task variant
-   under RFC 0049.
+2. Corridor/formation task variants under RFC 0049 remain open; combined
+   geometry × range coverage is closed for crossing-swap (0247).
 
 ## Version
 
-`world.drone.crossing-swap.v1` / 0.1.8. Not a frozen benchmark.
+`world.drone.crossing-swap.v1` / 0.1.9. Not a frozen benchmark.

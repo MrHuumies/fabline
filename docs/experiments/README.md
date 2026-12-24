@@ -455,5 +455,7 @@ The current frozen benchmark is documented separately in
 
 - [0246 — Reverse-weighted offline recovery-flight-log velocity coverage for moving formation](0246-drone-moving-formation-flight-log-coverage-reverse/summary.md) — **negative/mixed**: 8/10 gates pass (H5/H6 fail); reverse weighting drops mean recovery success to **0.6111** (below 0245 uniform 0.9000), with fast/vertical variants 0.60, extrap_reverse_fast 0.10 (0.90 collisions) and heldout_reverse 0.00 (1.00 collisions), only default/very-slow/slow-mid 1.00; clean/matched 0.0000; replay exact; no retune; no freeze.
 
+- [0247 — Combined geometry and sensor-range coverage DAgger for crossing-swap](0247-drone-crossing-swap-geometry-range/summary.md) — **positive**: all 10 gates pass; one local-view policy trained across 6 geometries × 5 ranges reaches **0.9833 mean** across the 6×3 eval grid (all 18 combos ≥0.95, zero violations, min sep ≥8.64; range-mismatch 0.9875) vs control 0.3583 (range-mismatch 0.0542) and augmented BC 0.2306; closes world #2 item 55; replay exact; no retune; no freeze.
+
 The `factory-v0.19` card is in
 [`benchmarks/factory-v0.19/card.md`](../../benchmarks/factory-v0.19/card.md).This is a chronological index; the summary is the authoritative record. Entries are pointers, not current-status claims.

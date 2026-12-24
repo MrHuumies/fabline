@@ -297,11 +297,16 @@
 > coverage experiment (0246, ADR 0130) is **negative/mixed**: 8/10 gates
 > (H5/H6 fail); weighting reverse variants 3× drops mean success to 0.6111
 > (below uniform 0.9000), fast/vertical 0.60, reverse 0.10/0.00 with
-> collisions/formation failures, clean/matched 0.0000. There is no learned
-> assignment. Noise-history/recurrent filtering, structured/alternative
-> offline recovery algorithms, clean/noise curricula, event-focused
-> dynamics, probability-calibrated policies, assignment, or turning-point
-> sweeps are next before a benchmark. A proper actor-critic at a much larger
+> collisions/formation failures, clean/matched 0.0000. Combined geometry and
+> sensor-range coverage for crossing-swap (0247, ADR 0131) is **positive**:
+> 10/10 gates; one local policy across 6 geometries × 5 ranges reaches mean
+> 0.9833 over the 6×3 grid (all combos ≥0.95, zero violations, min sep
+> ≥8.64; range-mismatch 0.9875) vs control 0.3583 (range-mismatch 0.0542)
+> and BC 0.2306, closing item 55. There is no learned assignment.
+> Noise-history/recurrent filtering, structured/alternative offline
+> recovery algorithms, clean/noise curricula, event-focused dynamics,
+> probability-calibrated policies, assignment, or turning-point sweeps are
+> next before a benchmark. A proper actor-critic at a much larger
 > budget remains a separate decision.
 > End-to-end learned multi-agent control under partial views remains the open
 > method axis.

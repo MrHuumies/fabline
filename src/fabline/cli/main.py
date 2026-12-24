@@ -367,6 +367,11 @@ from fabline.harness.drone_crossing_swap_coverage import (
     run_drone_crossing_swap_coverage,
     write_drone_crossing_swap_coverage_report,
 )
+from fabline.harness.drone_crossing_swap_geometry_range import (
+    DroneCrossingSwapGeometryRangeConfig,
+    run_drone_crossing_swap_geometry_range,
+    write_drone_crossing_swap_geometry_range_report,
+)
 from fabline.harness.drone_crossing_swap_local_bc import (
     DroneCrossingSwapLocalBCConfig,
     run_drone_crossing_swap_local_bc,
@@ -3152,6 +3157,53 @@ def cmd_drone_crossing_swap_sensor_sweep(
                     }
                     for item in report["transfer"]
                 ],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_crossing_swap_geometry_range(
+    args: argparse.Namespace,
+) -> int:
+    seeds = tuple(
+        int(value) for value in args.seeds.split(",")
+    )
+    sensor_ranges = tuple(
+        float(value)
+        for value in args.sensor_ranges.split(",")
+    )
+    eval_sensor_ranges = tuple(
+        float(value)
+        for value in args.eval_sensor_ranges.split(",")
+    )
+    cfg = DroneCrossingSwapGeometryRangeConfig(
+        eval_seeds=seeds,
+        sensor_ranges=sensor_ranges,
+        eval_sensor_ranges=eval_sensor_ranges,
+        control_sensor_range=args.control_sensor_range,
+        control_episodes=args.control_episodes,
+        augmented_episodes=args.augmented_episodes,
+        dagger_rounds=args.dagger_rounds,
+        train_seed_start=args.train_seed_start,
+        hidden=args.hidden,
+        max_iter=args.max_iter,
+    )
+    report = run_drone_crossing_swap_geometry_range(cfg)
+    path = write_drone_crossing_swap_geometry_range_report(
+        args.out, report
+    )
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "rows": report["rows"],
+                "summary": report["summary"],
+                "replay": report["replay"],
             },
             indent=2,
             sort_keys=True,
@@ -12743,6 +12795,60 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_crossing_swap_range_augmented.set_defaults(
         func=cmd_drone_crossing_swap_range_augmented
+    )
+
+    drone_crossing_swap_geometry_range = subparsers.add_parser(
+        "drone-crossing-swap-geometry-range",
+        help=(
+            "run combined geometry and sensor-range "
+            "coverage DAgger on crossing-swap"
+        ),
+    )
+    drone_crossing_swap_geometry_range.add_argument(
+        "--out",
+        type=str,
+        default="results/drone-crossing-swap-geometry-range",
+    )
+    drone_crossing_swap_geometry_range.add_argument(
+        "--seeds",
+        type=str,
+        default=",".join(
+            str(seed) for seed in range(850150, 850170)
+        ),
+    )
+    drone_crossing_swap_geometry_range.add_argument(
+        "--sensor-ranges",
+        type=str,
+        default="20,40,60,80,100",
+    )
+    drone_crossing_swap_geometry_range.add_argument(
+        "--eval-sensor-ranges",
+        type=str,
+        default="20,60,100",
+    )
+    drone_crossing_swap_geometry_range.add_argument(
+        "--control-sensor-range", type=float, default=60.0
+    )
+    drone_crossing_swap_geometry_range.add_argument(
+        "--control-episodes", type=int, default=20
+    )
+    drone_crossing_swap_geometry_range.add_argument(
+        "--augmented-episodes", type=int, default=90
+    )
+    drone_crossing_swap_geometry_range.add_argument(
+        "--dagger-rounds", type=int, default=2
+    )
+    drone_crossing_swap_geometry_range.add_argument(
+        "--train-seed-start", type=int, default=31_000
+    )
+    drone_crossing_swap_geometry_range.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_crossing_swap_geometry_range.add_argument(
+        "--max-iter", type=int, default=300
+    )
+    drone_crossing_swap_geometry_range.set_defaults(
+        func=cmd_drone_crossing_swap_geometry_range
     )
 
     drone_crossing_swap_threshold_sweep = subparsers.add_parser(
