@@ -42,7 +42,7 @@ Frozen benchmark runner:
   --out results/drone-v0.1
 ```
 
-Expected-summary verification (draft reference):
+Expected-summary verification (frozen reference):
 
 ```bash
 .venv/bin/python -m fabline benchmark-drone-v01 \
@@ -112,6 +112,9 @@ report. Trivial hover/random floors have 0.00 success across all four tasks.
 - [x] Public export scrub gate clean on final package export.
 - [x] Explicit owner approval recorded — **frozen 2026-12-16 (ADR 0103)**.
 - [x] Status flipped to frozen and tag `drone-v0.1` created in both repos.
+- [x] Docs-only wording correction 2026-12-25 (audit AUD-006): “draft
+      reference” -> “frozen reference”; no task/split/seed/gate/expected
+      change.
 
 ## Risks
 

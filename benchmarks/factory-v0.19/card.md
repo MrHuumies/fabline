@@ -80,7 +80,7 @@ is small (0.613 vs 0.625 count; 0.550 vs 0.562 exact).
 - Known observed node set; hidden count is 2/3/4 by split.
 - Task layer, not canonical world state.
 - Hand-crafted pair features and standard classifiers, not an end-to-end GNN.
-- No package release yet; benchmark version and package version differ.
+- Package release 0.20.0; benchmark version (0.19.0) and package version differ by design.
 - One held-out topology family.
 
 ## Changelog

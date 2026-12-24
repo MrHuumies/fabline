@@ -1,4 +1,4 @@
-# Benchmark card — factory-v0.3 (draft)
+# Benchmark card — factory-v0.3
 
 - **Status:** frozen
 - **Version:** 0.3.0
@@ -67,3 +67,5 @@ Demand calibration/causal and generative tasks are deferred.
 ## Changelog
 
 - 2026-11-26 — draft card created with the 12-task candidate.
+- 2026-12-25 — docs-only correction (audit AUD-006): removed stale draft
+  title; no task/split/seed/gate/expected change.

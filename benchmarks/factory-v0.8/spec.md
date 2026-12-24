@@ -80,7 +80,7 @@ harder wear/hazard regime, or a larger learned budget is a new pre-registration.
 
 ## Scope cuts
 
-- The spatial grammar is a separate tier; `factory-v0.7` is not frozen.
+- The spatial grammar is a separate frozen tier; `factory-v0.7` is not part of this benchmark.
 - One target, one fault at a time; no correlated multi-machine outages.
 - No demand stream, layout split, or multi-agent coupling in the fault tier.
 - No deep belief RL or POMDP solver in this freeze; the particle filter and

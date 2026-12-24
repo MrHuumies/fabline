@@ -24,8 +24,8 @@ score, and neither task mixes layout and belief state.
 | pomdp-maintenance | belief-state control | **challenge** | noisy sensor history | continue/inspect/repair |
 
 The default world hash and frozen v0.1–v0.6 assets are unchanged. The spatial
-grammar (`factory-v0.7`) is **not frozen**; it remains a separate diagnostic
-candidate and is not part of this benchmark.
+grammar (`factory-v0.7`) is a separate frozen spatial-tier benchmark and is
+not part of this benchmark.
 
 ## Formal result — stochastic fault detection (0100)
 

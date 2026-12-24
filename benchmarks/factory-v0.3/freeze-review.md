@@ -1,4 +1,4 @@
-# `factory-v0.3` freeze review (draft)
+# `factory-v0.3` freeze review
 
 - **Status:** frozen as `factory-v0.3`
 - **Date:** 2026-11-26
@@ -8,7 +8,7 @@
 
 ## Decision summary
 
-`factory-v0.3` is proposed as a **12-task benchmark**:
+`factory-v0.3` is frozen as a **12-task benchmark**:
 
 1. the 10 headline tasks frozen in `factory-v0.2`;
 2. **order-control**;
@@ -148,6 +148,10 @@ Planned CI:
 - Cheap check: `benchmark-v03 --skip-v02-planning --skip-diagnostics
   --skip-production` passes.
 - `factory-v0.2` assets unchanged.
+- Provenance note (docs-only correction, audit AUD-006): commit `e8c3a07`
+  (same day) removed `mean_seconds` timing fields from the expected summary
+  after freeze commit `e018fd5` to keep the check deterministic; tasks, splits,
+  seeds, gates, and expected values were unchanged.
 
 ## Next steps
 
@@ -159,3 +163,6 @@ Planned CI:
 
 - 2026-11-26 — draft freeze review; 12 tasks; production mix/RL diagnostics;
   calibration/causal/generative deferred.
+- 2026-12-25 — docs-only correction (audit AUD-006): removed stale draft
+  title/proposed wording; documented timing-field provenance; no
+  task/split/seed/gate/expected change.
