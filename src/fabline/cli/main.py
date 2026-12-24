@@ -402,6 +402,11 @@ from fabline.harness.drone_crossing_swap_threshold_sweep import (
     run_drone_crossing_swap_threshold_sweep,
     write_drone_crossing_swap_threshold_sweep_report,
 )
+from fabline.harness.drone_event_dynamics import (
+    DroneEventDynamicsConfig,
+    run_drone_event_dynamics,
+    write_drone_event_dynamics_report,
+)
 from fabline.harness.drone_formation_convoy import (
     DroneFormationConvoyConfig,
     run_drone_formation_convoy,
@@ -5103,6 +5108,62 @@ def cmd_drone_control_dynamics(
     )
     report = run_drone_control_dynamics(cfg)
     path = write_drone_control_dynamics_report(
+        args.out, report
+    )
+    print(
+        json.dumps(
+            {
+                "report": str(path),
+                "gates": report["gates"],
+                "positive": report["positive"],
+                "rows": report["rows"],
+                "summary": report["summary"],
+                "replay": report["replay"],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
+    return 0
+
+
+def cmd_drone_event_dynamics(
+    args: argparse.Namespace,
+) -> int:
+    train_seeds = tuple(
+        int(value)
+        for value in args.train_seeds.split(",")
+    )
+    test_seeds = tuple(
+        int(value) for value in args.test_seeds.split(",")
+    )
+    shift_wind_seeds = tuple(
+        int(value)
+        for value in args.shift_wind_seeds.split(",")
+    )
+    shift_speed_seeds = tuple(
+        int(value)
+        for value in args.shift_speed_seeds.split(",")
+    )
+    cfg = DroneEventDynamicsConfig(
+        train_seeds=train_seeds,
+        test_seeds=test_seeds,
+        shift_wind_seeds=shift_wind_seeds,
+        shift_speed_seeds=shift_speed_seeds,
+        horizon=args.horizon,
+        episode_ticks=args.episode_ticks,
+        n_drones=args.drones,
+        hidden=args.hidden,
+        max_iter=args.max_iter,
+        forest_estimators=args.forest_estimators,
+        forest_min_samples_leaf=(
+            args.forest_min_samples_leaf
+        ),
+        forest_random_state=args.forest_random_state,
+        bootstrap_samples=args.bootstrap_samples,
+    )
+    report = run_drone_event_dynamics(cfg)
+    path = write_drone_event_dynamics_report(
         args.out, report
     )
     print(
@@ -14738,6 +14799,81 @@ def build_parser() -> argparse.ArgumentParser:
     )
     drone_control_dynamics.set_defaults(
         func=cmd_drone_control_dynamics
+    )
+
+    drone_event_dynamics = subparsers.add_parser(
+        "drone-event-dynamics",
+        help=(
+            "run event-focused nonlinear control-dynamics "
+            "prediction on the drone world"
+        ),
+    )
+    drone_event_dynamics.add_argument(
+        "--out",
+        type=str,
+        default="results/drone-event-dynamics",
+    )
+    drone_event_dynamics.add_argument(
+        "--train-seeds",
+        type=str,
+        default=",".join(
+            str(seed) for seed in range(830150, 830180)
+        ),
+    )
+    drone_event_dynamics.add_argument(
+        "--test-seeds",
+        type=str,
+        default=",".join(
+            str(seed) for seed in range(830180, 830195)
+        ),
+    )
+    drone_event_dynamics.add_argument(
+        "--shift-wind-seeds",
+        type=str,
+        default=",".join(
+            str(seed) for seed in range(830195, 830210)
+        ),
+    )
+    drone_event_dynamics.add_argument(
+        "--shift-speed-seeds",
+        type=str,
+        default=",".join(
+            str(seed) for seed in range(830210, 830225)
+        ),
+    )
+    drone_event_dynamics.add_argument(
+        "--horizon", type=int, default=5
+    )
+    drone_event_dynamics.add_argument(
+        "--episode-ticks", type=int, default=300
+    )
+    drone_event_dynamics.add_argument(
+        "--drones", type=int, default=4
+    )
+    drone_event_dynamics.add_argument(
+        "--hidden", type=int, default=64
+    )
+    drone_event_dynamics.add_argument(
+        "--max-iter", type=int, default=300
+    )
+    drone_event_dynamics.add_argument(
+        "--forest-estimators", type=int, default=50
+    )
+    drone_event_dynamics.add_argument(
+        "--forest-min-samples-leaf",
+        type=int,
+        default=2,
+    )
+    drone_event_dynamics.add_argument(
+        "--forest-random-state",
+        type=int,
+        default=0,
+    )
+    drone_event_dynamics.add_argument(
+        "--bootstrap-samples", type=int, default=200
+    )
+    drone_event_dynamics.set_defaults(
+        func=cmd_drone_event_dynamics
     )
 
     drone_smoke = subparsers.add_parser(

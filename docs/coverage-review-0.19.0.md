@@ -302,9 +302,15 @@
 > 10/10 gates; one local policy across 6 geometries × 5 ranges reaches mean
 > 0.9833 over the 6×3 grid (all combos ≥0.95, zero violations, min sep
 > ≥8.64; range-mismatch 0.9875) vs control 0.3583 (range-mismatch 0.0542)
-> and BC 0.2306, closing item 55. There is no learned assignment.
+> and BC 0.2306, closing item 55. Event-focused nonlinear dynamics (0248,
+> ADR 0132) is **mixed**: 9/11 gates pass (H7/H8 fail); event-rich 12×12
+> test event hybrid MSE 0.009772 vs linear 0.151789 / copy 0.246273 (event
+> 0.020339 vs 0.241844; non-event 0.000237 vs copy 0.001569); shift-wind
+> overall 0.038182 beats copy/linear but event ratio 0.314× misses 0.25×;
+> shift-speed 0.107962 beats copy but loses to linear 0.091665 and non-event
+> degrades to 0.087028. There is no learned assignment.
 > Noise-history/recurrent filtering, structured/alternative offline
-> recovery algorithms, clean/noise curricula, event-focused dynamics,
+> recovery algorithms, clean/noise curricula, model-based control,
 > probability-calibrated policies, assignment, or turning-point sweeps are
 > next before a benchmark. A proper actor-critic at a much larger
 > budget remains a separate decision.

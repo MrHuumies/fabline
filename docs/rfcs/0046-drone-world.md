@@ -270,6 +270,14 @@ factory content.
   violations, min sep ≥8.64; range-mismatch 0.9875) vs default/range60 control
   0.3583 (range-mismatch 0.0542) and augmented BC 0.2306; closes item 55;
   replay exact; frozen `drone-v0.1` untouched.
+  Event-focused nonlinear control-dynamics prediction (0248) is **mixed**:
+  9/11 gates pass (H7/H8 fail); event-rich in-distribution event hybrid test
+  MSE 0.009772 vs linear 0.151789 / copy 0.246273 (event 0.020339 vs 0.241844;
+  non-event 0.000237 vs copy 0.001569); unseen-wind shift overall 0.038182
+  beats copy 0.248080 / linear 0.155465 but event ratio 0.314× misses 0.25×;
+  unseen-speed shift 0.107962 beats copy 0.129347 but loses to linear 0.091665
+  and non-event degrades to 0.087028; replay exact; frozen `drone-v0.1`
+  untouched.
 - No benchmark freeze.
 
 Kill or rescope if:

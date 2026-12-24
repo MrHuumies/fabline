@@ -58,6 +58,7 @@
   negative/mixed reverse-weighted offline recovery velocity coverage (0246) +
   positive combined geometry and sensor-range coverage DAgger for crossing-swap
   (0247) +
+  mixed event-focused nonlinear control-dynamics prediction task audit (0248) +
   first-benchmark scope `drone-v0.1` (RFC 0051/ADR 0098) + benchmark
   package/runner/expected summary (ADR 0101; revised task-validity gates and
   fresh test seeds ADR 0102; **frozen 2026-12-16 ADR 0103**) + minimal
@@ -99,7 +100,8 @@
   [`0128-drone-moving-formation-flight-log-coverage.md`](../decisions/0128-drone-moving-formation-flight-log-coverage.md),
   [`0129-drone-moving-formation-flight-log-coverage-scale.md`](../decisions/0129-drone-moving-formation-flight-log-coverage-scale.md),
   [`0130-drone-moving-formation-flight-log-coverage-reverse.md`](../decisions/0130-drone-moving-formation-flight-log-coverage-reverse.md),
-  [`0131-drone-crossing-swap-geometry-range.md`](../decisions/0131-drone-crossing-swap-geometry-range.md)
+  [`0131-drone-crossing-swap-geometry-range.md`](../decisions/0131-drone-crossing-swap-geometry-range.md),
+  [`0132-drone-event-dynamics.md`](../decisions/0132-drone-event-dynamics.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
   [HTML overview](drone.html)
 
@@ -818,6 +820,32 @@ the unseen wind/target-velocity shift split linear improves MAE (0.008016 vs
 retuning; frozen `drone-v0.1` untouched; no benchmark freeze. See
 [`tasks/drone-control-dynamics.md`](../tasks/drone-control-dynamics.md).
 
+## Event-focused nonlinear control-dynamics prediction (0248)
+
+The event-focused dynamics task (`world.drone.event-dynamics.v1`, ADR 0132)
+is **mixed (9/11 gates; H7/H8 fail)**. On a 12×12 event-rich canonical plane
+(4 drones, fast axis targets reflecting at bounds, random thrust, collision
+radius 1), 47.4% of test 5-tick windows contain a discrete event (target
+reflection, wall clamp, or collision death); 42 state + 40 action = 82 base
+features and 130 pre-event features predict 42-state features 5 ticks ahead.
+The event-aware hybrid (linear smooth base fit on non-event windows + gated
+random-forest residual on event features; 50 trees, threshold 0.5) is strongly
+positive in-distribution on formal seeds 830150–830224 (8,225 train / 4,189
+test / 3,431 shift-wind / 4,124 shift-speed rows; 44.1 s): test MSE **0.009772**
+vs copy 0.246273 and linear 0.151789 (MLP 0.317373), test event MSE 0.020339
+vs copy 0.517456 / linear 0.241844, non-event 0.000237 vs copy 0.001569, cosine
+0.994282. On unseen diagonal winds, hybrid all MSE is **0.038182** vs copy
+0.248080 / linear 0.155465 and hybrid event MSE 0.076199 vs linear 0.242987
+(overall much better, but the event ratio 0.314× misses the pre-registered
+≤0.25× threshold, H7 fail). On unseen speed-4 targets, hybrid all MSE is
+0.107962 (better than copy 0.129347) but worse than linear 0.091665 (H8 fail),
+and gate false positives (579) inflate non-event MSE to 0.087028 vs copy
+0.001243 (smooth base alone 0.000196). Replay exact (first test seed 830180,
+300 actions, hash
+`d567dce8f533910c0f45d116f0343a69da76b1bb5322aa24d6130e86d844a45d`); no
+retuning; frozen `drone-v0.1` untouched; no benchmark freeze. See
+[`tasks/drone-event-dynamics.md`](../tasks/drone-event-dynamics.md).
+
 ## First benchmark — `drone-v0.1` frozen (RFC 0051 / ADR 0098 / ADR 0101 / ADR 0102 / ADR 0103)
 
 The first drone benchmark is **frozen as `drone-v0.1`** on 2026-12-16 after
@@ -940,6 +968,7 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
 .venv/bin/python -m fabline drone-moving-formation-velocity-coverage --out results/drone-moving-formation-velocity-coverage
 .venv/bin/python -m fabline drone-moving-formation-noise-coverage --out results/drone-moving-formation-noise-coverage
 .venv/bin/python -m fabline drone-control-dynamics --out results/drone-control-dynamics
+.venv/bin/python -m fabline drone-event-dynamics --out results/drone-event-dynamics
 .venv/bin/python -m fabline drone-moving-formation-flight-log --out results/drone-moving-formation-flight-log
 .venv/bin/python -m fabline drone-moving-formation-flight-log-coverage --out results/drone-moving-formation-flight-log-coverage
 .venv/bin/python -m fabline drone-moving-formation-flight-log-coverage-scale --out results/drone-moving-formation-flight-log-coverage-scale
@@ -1006,10 +1035,10 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
 51. collision-radius safety-margin sweep — independent collides 1.00 at radii ≥0.5; teacher/local DAgger 1.00/0.90 through 8, break at 12 (0217);
 52. four-drone canonical collision crossing — antipodal 4-drone crossing; independent collides 1.00/dies, all-pairs sep-aware 1.00/0 collisions/min sep 7.81 (0218);
 53. learned local BC/DAgger on four-drone crossing — shared 17-feature policy; DAgger 0.75 success/0 collisions/min sep 5.96 vs teacher 0.95/9.85; BC 0.15/0.15 collisions; mixed/negative, 3 gates fail (0219);
-54. do not retune 0207–0215/0219/0222/0223/0225/0226/0227/0228/0229/0230/0231/0232/0233/0234/0235/0236/0237/0238/0239/0240/0241/0242/0243/0244/0245/0246/0247; future pre-registration for recurrent/GRU or explicit noise filtering, clean/noise curriculum balancing, broader wind curriculum, or held-out-aware geometry/radius curriculum under RFC 0050;
+54. do not retune 0207–0215/0219/0222/0223/0225/0226/0227/0228/0229/0230/0231/0232/0233/0234/0235/0236/0237/0238/0239/0240/0241/0242/0243/0244/0245/0246/0247/0248; future pre-registration for recurrent/GRU or explicit noise filtering, clean/noise curriculum balancing, broader wind curriculum, or held-out-aware geometry/radius curriculum under RFC 0050;
 55. combined geometry+range augmentation done for crossing-swap (0247; 0.9833 mean over 6×3 grid, all combos ≥0.95/0 violations); actuator-delay task, sensor-noise contract done; corridor/formation combined variants remain open;
 56. offline recovery-flight-log control done (0243; 1.00 zero-query recovery BC; clean log BC 0.00, row-matched 0.35); offline recovery-flight-log velocity coverage mixed (0244; H5/H6 fail; mean 0.5333); 2×-budget coverage mixed (0245; H5/H6 fail; mean 0.9000, six variants 1.00, reverse 0.55/0.60 and heldout vertical 0.05 corridor); reverse-weighted coverage negative/mixed (0246; mean 0.6111, reverse 0.10/0.00, fast/vertical 0.60); structured/alternative offline algorithms remain open;
-57. action-conditioned control-dynamics prediction task audit done (0242; linear-saturated); event-focused/nonlinear dynamics and model-based control remain open.
+57. action-conditioned control-dynamics prediction task audit done (0242; linear-saturated); event-focused nonlinear dynamics done (0248; mixed: in-distribution event hybrid positive, shift-wind event ratio and shift-speed overall fail, 9/11 gates); model-based control remains open.
 
 ## Non-goals
 
@@ -1243,8 +1272,12 @@ blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
   negative/mixed (8/10 gates; H5/H6 fail; mean 0.6111, fast/vertical 0.60,
   reverse 0.10/0.00); 0247 combined crossing-swap geometry/range coverage is
   positive (10/10 gates; mean 0.9833 across 6×3 grid, all combos ≥0.95 / 0
-  violations / min sep ≥8.64; control 0.3583, BC 0.2306). All are outside
-  frozen `drone-v0.1`.
+  violations / min sep ≥8.64; control 0.3583, BC 0.2306); 0248 event-focused
+  nonlinear dynamics is mixed (9/11 gates; H7/H8 fail; test event hybrid MSE
+  0.009772 vs linear 0.151789 / copy 0.246273, event 0.020339 vs 0.241844;
+  shift-wind overall 0.038182 beats copy/linear but event ratio 0.314× misses
+  0.25×; shift-speed 0.107962 beats copy but loses to linear 0.091665 and
+  non-event 0.087028). All are outside frozen `drone-v0.1`.
 - Minimal read-only viewer/`DroneReplay` playback and human play recording are
   implemented (ADR 0099/ADR 0100); human play currently covers single-drone
   waypoint only.
