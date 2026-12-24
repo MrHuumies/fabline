@@ -2,16 +2,17 @@
 
 - **Status:** scope approved by owner 2026-12-25; draft package implemented
   (ADR 0133); formal fresh draft block passes 9/9 reference gates and
-  expected-summary check 0 mismatches; pre-freeze audit complete; **not
-  frozen**, no tag; explicit owner approval pending
+  expected-summary check 0 mismatches; pre-freeze audit complete; **frozen
+  2026-12-25 by ADR 0134** (tag `drone-v0.2`)
 - **Date:** 2026-12-25
 - **Related:** RFC 0046, RFC 0049, RFC 0050, RFC 0051, ADR 0067, ADR 0098,
   ADR 0101–0103, ADR 0131, ADR 0132, experiment 0248,
   [world card](../worlds/drone.md),
   [benchmark protocol](../benchmark.md), first full audit (2026-12-25,
   private report; AUD-006 fixed, AUD-007 accepted manual CI policy),
-  [ADR 0133](../decisions/0133-drone-benchmark-v0.2.md)
-- **Benchmark ID:** `drone-v0.2` (draft package; not frozen)
+  [ADR 0133](../decisions/0133-drone-benchmark-v0.2.md),
+  [ADR 0134](../decisions/0134-drone-v0.2-freeze.md)
+- **Benchmark ID:** `drone-v0.2` (frozen 2026-12-25; tag `drone-v0.2`)
 - **World:** `drone` world #2, world version `0.1.0`
 - **Isolation:** parallel to frozen `drone-v0.1` and the factory ladder; never
   mixed with either
@@ -132,5 +133,6 @@ Owner approved:
    approval.
 
 Implementation is tracked in ADR 0133 and
-`benchmarks/drone-v0.2/preregistration.md`; status remains draft until the
-formal fresh block, freeze audit, and explicit owner approval.
+`benchmarks/drone-v0.2/preregistration.md`; the formal fresh block, freeze
+audit, and explicit owner approval completed on 2026-12-25 (ADR 0134; frozen,
+tag `drone-v0.2`).

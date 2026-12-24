@@ -1,13 +1,13 @@
 # ADR 0133 — Package draft `drone-v0.2` three-task multi-agent benchmark
 
 - **Status:** accepted scope (RFC 0054 approved 2026-12-25); draft package
-  implemented; formal fresh draft test block on seeds 328000–328009 passes all
-  nine reference gates and exact replays; expected-summary check exits 0 with
-  0 mismatches; pre-freeze audit complete; **not frozen**, no tag; explicit
-  owner approval pending
+  implemented; formal fresh test block on seeds 328000–328009 passes all nine
+  reference gates and exact replays; expected-summary check 0 mismatches;
+  pre-freeze audit complete; **frozen 2026-12-25 by ADR 0134** (tag
+  `drone-v0.2`)
 - **Date:** 2026-12-25
 - **Related:** RFC 0054, RFC 0051, RFC 0050, ADR 0067, ADR 0098,
-  ADR 0101–0103, ADR 0131, ADR 0132,
+  ADR 0101–0103, ADR 0131, ADR 0132, ADR 0134,
   [benchmark pre-registration](../../benchmarks/drone-v0.2/preregistration.md),
   [benchmark.toml](../../benchmarks/drone-v0.2/benchmark.toml),
   [world card](../worlds/drone.md)
@@ -81,8 +81,8 @@ honestly; no gates/budgets/task contracts will be tuned after seeing it.
   smoke/links and frozen `drone-v0.1` + `factory-v0.19` expected checks pass;
   pre-freeze audit recorded in `docs/audits/2026-12-25-drone-v02-freeze-audit.md`.
 - Formal results and freeze-review evidence are recorded in
-  `benchmarks/drone-v0.2/`; `status` remains `draft` until explicit owner
-  approval; no tag until then.
+  `benchmarks/drone-v0.2/`; status remained `draft` until explicit owner
+  approval and was then frozen by ADR 0134 with tag `drone-v0.2`.
 - RFC 0054 exclusions (prediction tasks, crossing-swap task-layer separation,
   four-drone collision crossing, robustness sweeps, 3D) remain out of scope.
 - Audit follow-up AUD-006 was fixed docs-only; AUD-007 is accepted manual CI

@@ -1,7 +1,7 @@
 # drone-v0.2 benchmark specification
 
-- **Status:** **draft** — scope approved in RFC 0054 (2026-12-25); formal fresh
-  test block runs after pre-registration; **not frozen**; no tag
+- **Status:** **frozen** — owner approved 2026-12-25 (ADR 0134; tag
+  `drone-v0.2`); immutable benchmark release
 - **Version:** 0.2.0
 - **Date:** 2026-12-25
 - **World:** `drone` world #2, world version `0.1.0`
@@ -10,6 +10,7 @@
 - **Plan:** `drone-multiagent-v0.2`
 - **Scope RFC:** [RFC 0054](../../docs/rfcs/0054-drone-benchmark-v0.2.md)
 - **Packaging ADR:** [ADR 0133](../../docs/decisions/0133-drone-benchmark-v0.2.md)
+- **Freeze ADR:** [ADR 0134](../../docs/decisions/0134-drone-v0.2-freeze.md)
 - **Pre-registration:** [`preregistration.md`](preregistration.md)
 - **Runner:** `python -m fabline benchmark-drone-v02 --out results/drone-v0.2`
 - **Check:** `python -m fabline benchmark-drone-v02 --out results/drone-v0.2 --check-expected benchmarks/drone-v0.2/expected/summary.json`
@@ -86,7 +87,7 @@ exact.
 | H8 replay exact | all three tasks reproduce exact state hash on first test seed |
 | H9 splits valid | non-empty ordered disjoint ranges and valid digest |
 
-## Formal draft result (fresh test seeds 328000–328009)
+## Formal result (fresh test seeds 328000–328009)
 
 All nine reference gates pass; all three replays are exact; split digest
 `6b6caedf2a6832822dbedc4f1feaf666f661b40bbdb17b57f880b0d367ac9118`.
@@ -100,5 +101,6 @@ All nine reference gates pass; all three replays are exact; split digest
 Teacher and local DAgger have zero formation/corridor violations on the two
 formation tasks; independent PD collides 1.00 on all tasks; generic
 separation-aware avoidance fails formation/corridor constraints (0.00 task /
-1.00 violation). Learned values are reference evidence, not gates. Status
-stays `draft` until freeze audit and explicit owner approval; no tag.
+1.00 violation). Learned values are reference evidence, not gates. Status is `frozen`
+(2026-12-25; ADR 0134; tag `drone-v0.2`); the expected summary and all
+task/split/budget/gate definitions are immutable.

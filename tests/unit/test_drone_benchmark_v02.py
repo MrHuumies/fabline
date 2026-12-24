@@ -93,7 +93,7 @@ def test_committed_expected_summary_shape() -> None:
         _expected_path().read_text(encoding="utf-8")
     )
     assert summary["benchmark"] == "drone-v0.2"
-    assert summary["status"] == "draft"
+    assert summary["status"] == "frozen"
     assert summary["version"] == "0.2.0"
     assert summary["world"] == "drone"
     assert summary["world_version"] == "0.1.0"
@@ -155,7 +155,7 @@ def test_drone_v02_smoke_expected_summary_and_report(
     )
     report = run_drone_v02(tmp_path, cfg)
     assert report["benchmark"] == "drone-v0.2"
-    assert report["status"] == "draft"
+    assert report["status"] == "frozen"
     assert report["version"] == "0.2.0"
     assert set(report["tasks"]) == {
         "corridor-swap",
@@ -216,6 +216,6 @@ def test_drone_v02_smoke_expected_summary_and_report(
         tmp_path, report
     )
     text = report_path.read_text(encoding="utf-8")
-    assert "drone-v0.2 (draft)" in text
+    assert "drone-v0.2 (frozen)" in text
     assert "corridor-swap" in text
     assert "H8_replay_exact | pass" in text

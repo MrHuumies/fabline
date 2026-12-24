@@ -42,7 +42,7 @@ from fabline.harness.drone_waypoint import (
 BENCHMARK_ID = "drone-v0.2"
 BENCHMARK_VERSION = "0.2.0"
 BENCHMARK_DATE = "2026-12-25"
-BENCHMARK_STATUS = "draft"
+BENCHMARK_STATUS = "frozen"
 DRONE_WORLD_VERSION = "0.1.0"
 BENCHMARK_PLAN = "drone-multiagent-v0.2"
 

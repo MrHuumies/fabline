@@ -3,10 +3,11 @@
 Frozen benchmark releases live here as versioned specs and expected results.
 **Current factory benchmark:** [`factory-v0.19`](factory-v0.19/card.md)
 (hidden-node identity, standard).
-**Current frozen drone benchmark:** [`drone-v0.1`](drone-v0.1/card.md)
-(world #2; frozen 2026-12-16; separate, never mixed with the factory ladder).
-**Draft next drone benchmark:** [`drone-v0.2`](drone-v0.2/card.md) (not frozen;
-three four-drone formation/corridor tasks; awaiting freeze approval).
+**Current frozen drone benchmarks:** [`drone-v0.1`](drone-v0.1/card.md)
+(world #2; frozen 2026-12-16; tag `drone-v0.1`) and
+[`drone-v0.2`](drone-v0.2/card.md) (world #2; frozen 2026-12-25; tag
+`drone-v0.2`; three four-drone formation/corridor tasks); separate, never mixed
+with the factory ladder.
 
 ## Drone benchmark (frozen)
 
@@ -22,12 +23,13 @@ checks; ADR 0103 records owner approval and freeze (tag `drone-v0.1`). Learned
 baselines remain reported reference results. Drone scores never mix with the
 factory ladder.
 
-[`drone-v0.2`](drone-v0.2/card.md) is a **draft** three-task four-drone
-multi-agent/formation suite (corridor-swap, formation-convoy,
-moving-formation) approved in RFC 0054 / pre-registered in ADR 0133; its formal
-fresh draft block on test seeds `328000–328009` passes all nine reference
-gates and exact replays, but it is **not frozen** and has no tag until owner
-approval.
+[`drone-v0.2`](drone-v0.2/card.md) is the second **frozen** drone benchmark:
+a three-task four-drone multi-agent/formation suite (corridor-swap,
+formation-convoy, moving-formation) approved in RFC 0054 / pre-registered in
+ADR 0133 and frozen on 2026-12-25 (ADR 0134; tag `drone-v0.2`). Its formal
+fresh test block on seeds `328000–328009` passes all nine reference gates and
+all three exact replays; expected summary is immutable and changes require a
+new benchmark version.
 
 ## Rules
 
@@ -82,7 +84,7 @@ benchmarks/
     spec.md
     freeze-review.md
     expected/summary.json
-  drone-v0.2/             # draft 2026-12-25 (not frozen)
+  drone-v0.2/             # frozen 2026-12-25
     benchmark.toml
     preregistration.md
     card.md

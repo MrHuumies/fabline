@@ -1,9 +1,10 @@
 # drone-v0.2 benchmark specification.
-# Status is draft: not frozen; owner approval required before freeze/tag.
+# Status is frozen: immutable benchmark release (owner approval, ADR 0134).
+# Changes require a new benchmark version.
 
 [benchmark]
 name = "drone-v0.2"
-status = "draft"
+status = "frozen"
 world = "drone"
 world_version = "0.1.0"
 tier = "multi-agent-formation-corridor"

@@ -1,8 +1,8 @@
 # Benchmark card — drone-v0.2
 
-- **Status:** **draft** — not frozen; owner approval required before freeze/tag;
-  scope approved 2026-12-25 (RFC 0054); formal fresh draft test block passes
-  all nine reference gates
+- **Status:** **frozen** — owner approved 2026-12-25 (ADR 0134; tag
+  `drone-v0.2`); scope RFC 0054; formal fresh test block passes all nine
+  reference gates; immutable release
 - **Version:** 0.2.0
 - **Date:** 2026-12-25
 - **World:** `drone` world #2, world version `0.1.0`
@@ -11,6 +11,7 @@
 - **Plan:** `drone-multiagent-v0.2`
 - **Scope RFC:** [RFC 0054](../../docs/rfcs/0054-drone-benchmark-v0.2.md)
 - **Packaging ADR:** [ADR 0133](../../docs/decisions/0133-drone-benchmark-v0.2.md)
+- **Freeze ADR:** [ADR 0134](../../docs/decisions/0134-drone-v0.2-freeze.md)
 - **Pre-registration:** [`preregistration.md`](preregistration.md)
 - **Spec:** [`spec.md`](spec.md)
 - **Spec TOML:** [`benchmark.toml`](benchmark.toml)
@@ -47,7 +48,7 @@ Learned reference baselines use `StandardScaler + MLPRegressor(hidden=(64,
 range 60. They are reported reference results (including weak/negative BC and
 mixed robustness evidence), not method-specific freeze gates.
 
-## Formal draft result (fresh test seeds 328000–328009)
+## Formal result (fresh test seeds 328000–328009)
 
 All **nine reference gates pass**; all three replays are exact. Learned
 BC/DAgger values are reference evidence only.
@@ -93,9 +94,8 @@ BC/DAgger values are reference evidence only.
 
 ## Caveats
 
-- **Draft, not frozen.** No tag; owner approval after freeze audit is required.
-  Changes before freeze are allowed only as pre-registration corrections
-  recorded in ADR 0133; do not tune on test seeds.
+- **Frozen and immutable.** Tag `drone-v0.2`; changes require a new benchmark
+  version and pre-registration; do not tune on test seeds.
 - **Fixed default geometry only.** Geometry/range/wind/noise/delay/travel/
   velocity/offline-recovery robustness probes remain outside the core suite;
   mixed results (0222/0223, 0226, 0228/0229, 0230, 0233/0235/0238/0241/0244–
@@ -119,4 +119,7 @@ BC/DAgger values are reference evidence only.
 - 2026-12-25 — draft `drone-v0.2` package created after RFC 0054 approval;
   pre-registered splits/budgets/gates; formal fresh draft test block passes
   all nine reference gates; expected-summary check 0 mismatches; pre-freeze
-  audit complete; not frozen/no tag pending explicit owner approval.
+  audit complete.
+- 2026-12-25 — **frozen as `drone-v0.2`** after explicit owner approval
+  (ADR 0134); status/expected summary flipped to frozen and tag `drone-v0.2`
+  created in private and public repos.

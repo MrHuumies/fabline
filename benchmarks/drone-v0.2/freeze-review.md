@@ -1,13 +1,14 @@
 # drone-v0.2 freeze review
 
-- **Status:** **draft pre-freeze review** — scope approved 2026-12-25 (RFC 0054);
-  formal fresh draft test block passes all nine reference gates; **not frozen**,
-  no tag; explicit owner approval required before freeze
-- **Version:** 0.2.0 (draft 2026-12-25)
+- **Status:** **frozen** — owner approved 2026-12-25 (ADR 0134); formal fresh
+  test block passes all nine reference gates; expected-summary check 0
+  mismatches; tag `drone-v0.2`
+- **Version:** 0.2.0 (frozen 2026-12-25)
 - **Date:** 2026-12-25
 - **World:** `drone` world #2, version `0.1.0`
 - **Scope:** [RFC 0054](../../docs/rfcs/0054-drone-benchmark-v0.2.md),
   [ADR 0133](../../docs/decisions/0133-drone-benchmark-v0.2.md),
+  [ADR 0134](../../docs/decisions/0134-drone-v0.2-freeze.md),
   [preregistration](preregistration.md)
 - **Card/spec:** [card.md](card.md), [spec.md](spec.md)
 - **Expected summary:** [`expected/summary.json`](expected/summary.json)
@@ -16,13 +17,14 @@
 
 ## Decision summary
 
-`drone-v0.2` is packaged as a **draft** three-task four-drone
-multi-agent/formation benchmark after owner approval of RFC 0054 and the
-pinned pre-registration. Formal fresh test seeds `328000–328009` pass all
-**nine task-validity reference gates**, all three exact replay checks, and
-the expected-summary self-consistency check. Learned BC/DAgger values are
-reported reference results, not gates. Status remains draft until owner
-approval; no tag exists.
+`drone-v0.2` is **frozen** as a three-task four-drone multi-agent/formation
+benchmark after owner approval of RFC 0054, the pinned pre-registration, and
+explicit freeze approval (ADR 0134; tag `drone-v0.2`). Formal fresh test seeds
+`328000–328009` pass all **nine task-validity reference gates**, all three
+exact replay checks, and the expected-summary self-consistency check. Learned
+BC/DAgger values are reported reference results, not gates. The frozen
+expected summary and all task/split/budget/gate definitions are immutable;
+changes require a new benchmark version.
 
 ## Evidence
 
@@ -106,13 +108,14 @@ are reference evidence, not freeze gates.
 - [x] `drone-v0.1`, `factory-v0.19`, and frozen assets untouched.
 - [x] Public export/scrub clean after package sync.
 - [x] Pre-freeze audit completed and recorded (`docs/audits/2026-12-25-drone-v02-freeze-audit.md`).
-- [ ] Explicit owner approval of freeze recorded in ADR.
-- [ ] Status flipped to frozen, expected-summary check on frozen tree, tag
+- [x] Explicit owner approval of freeze recorded in ADR 0134.
+- [x] Status flipped to frozen, expected-summary check on frozen tree, tag
       `drone-v0.2` created in private and public repos.
 
 ## Risks
 
-- **Draft only.** No tag or immutable freeze; do not cite as frozen.
+- **Frozen and immutable.** Changes require a new benchmark version; do not
+  edit tasks, splits, seeds, budgets, gates, or expected summary.
 - **Fixed default geometry.** Geometry/range/wind/noise/delay/travel/velocity/
   offline robustness sweeps are outside v0.2 and include mixed/negative
   results; do not claim OOD robustness.
@@ -127,12 +130,16 @@ are reference evidence, not freeze gates.
   (audit AUD-007); local `audit_quick.py --full` and freeze audit are the
   release gate.
 
-## Freeze closeout (awaiting owner approval)
+## Freeze closeout (complete 2026-12-25)
 
-- Full expected-check rerun evidence: `results/drone-v0.2-check` exit 0,
-  0 mismatches, gates 9/9, draft=true, frozen=false, split digest
+- Full pre-freeze expected check: exit 0, 0 mismatches, gates 9/9,
+  `draft=true`, `frozen=false`, split digest
   `6b6caedf2a6832822dbedc4f1feaf666f661b40bbdb17b57f880b0d367ac9118`.
 - Pre-freeze audit evidence: `docs/audits/2026-12-25-drone-v02-freeze-audit.md`
   (complete; no blockers).
-- Owner approval / tag: **pending owner approval**; do not freeze or tag until
-  explicitly approved.
+- Owner approval: explicit owner approval 2026-12-25 (ADR 0134).
+- Frozen-tree expected check: rerun exits 0 with 0 mismatches and
+  `frozen=true` (see ADR 0134 / frozen-tree check log).
+- Tag: `drone-v0.2` created in private and public repos; frozen status recorded
+  in `benchmark.toml`, `card.md`, `spec.md`, `freeze-review.md`,
+  `expected/summary.json`, and runner constant.

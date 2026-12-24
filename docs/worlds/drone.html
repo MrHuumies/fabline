@@ -506,9 +506,9 @@
                 <td><span class="good">Frozen <code>drone-v0.1</code></span> (2026-12-16; ADR 0103; RFC 0051/ADR 0098/0101/0102): gap-waypoint, random-search, noisy-partial-report, collision-swap; runner + immutable expected summary + freeze review. Initial draft failed old learned gate H6 on retired test seeds; ADR 0102 uses task-validity/scripted/trivial gates and fresh test seeds 312000–312009, reporting learned baselines as reference results. <span class="good">Frozen test block passes all nine gates, all replay checks, and 0-mismatch expected check</span>; changes require a new benchmark version.</td>
               </tr>
               <tr>
-                <td><strong>Second benchmark draft</strong></td>
-                <td>What is the next drone benchmark candidate?</td>
-                <td><span class="warn">Draft <code>drone-v0.2</code></span> (RFC 0054/ADR 0133; scope approved 2026-12-25; <strong>not frozen</strong>, no tag): three fixed-geometry four-drone tasks — corridor-swap, formation-convoy, moving-formation — with fresh splits train [320000,324000), val 326000–326009, test 328000–328009. Formal fresh draft block passes all nine reference gates and exact replays: teacher/local DAgger 1.00 task/world / 0 collisions / 0 violations on all three; independent PD collides 1.00; generic avoidance fails formation/corridor constraints (0.00 task / 1.00 violation); local BC reference weak (corridor 0.00, formation 0.20, moving 0.00); hover/random 0.00; split digest <code>6b6caedf...</code>. Awaiting freeze audit and explicit owner approval.</td>
+                <td><strong>Second benchmark (frozen)</strong></td>
+                <td>What is the second frozen drone benchmark?</td>
+                <td><span class="good">Frozen <code>drone-v0.2</code></span> (2026-12-25; ADR 0134; tag <code>drone-v0.2</code>; RFC 0054/ADR 0133): three fixed-geometry four-drone tasks — corridor-swap, formation-convoy, moving-formation — with fresh splits train [320000,324000), val 326000–326009, test 328000–328009. Formal fresh block passes all nine reference gates and exact replays: teacher/local DAgger 1.00 task/world / 0 collisions / 0 violations on all three; independent PD collides 1.00; generic avoidance fails formation/corridor constraints (0.00 task / 1.00 violation); local BC reference weak (corridor 0.00, formation 0.20, moving 0.00); hover/random 0.00; split digest <code>6b6caedf...</code>; expected check 0 mismatches; immutable release.</td>
               </tr>
               <tr>
                 <td><strong>Viewer / replay / human data</strong></td>
@@ -893,14 +893,14 @@
               shift-wind overall 0.038182 beats copy/linear but event ratio
               0.314× misses 0.25×; shift-speed 0.107962 beats copy but loses to
               linear 0.091665 and non-event degrades to 0.087028. The approved
-              second drone benchmark scope and draft package
-              <code>drone-v0.2</code> (RFC 0054/ADR 0133) adds three fixed-
-              geometry four-drone tasks (corridor-swap, formation-convoy,
-              moving-formation); the formal fresh draft block on seeds
-              328000–328009 passes all nine reference gates and exact replays,
-              with teacher/local DAgger 1.00 and weak local BC references;
-              status is draft, not frozen, no tag, awaiting freeze audit and
-              explicit owner approval. Noise-history/
+              second drone benchmark <code>drone-v0.2</code> (RFC
+              0054/ADR 0133/0134) adds three fixed-geometry four-drone tasks
+              (corridor-swap, formation-convoy, moving-formation); the formal
+              fresh block on seeds 328000–328009 passes all nine reference gates
+              and exact replays, with teacher/local DAgger 1.00 and weak local
+              BC references; it was <strong>frozen on 2026-12-25 (tag
+              <code>drone-v0.2</code>)</strong> after explicit owner approval
+              and a pre-freeze audit. Noise-history/
               recurrent filtering, structured/alternative offline recovery
               algorithms, clean/noise curricula, model-based control, and
               assignment remain open.

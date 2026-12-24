@@ -63,9 +63,9 @@
   package/runner/expected summary (ADR 0101; revised task-validity gates and
   fresh test seeds ADR 0102; **frozen 2026-12-16 ADR 0103**) + minimal
   read-only viewer/replay player (ADR 0099) + human play recorder (ADR 0100);
-  first frozen drone benchmark `drone-v0.1` + approved scope and draft package
-  for second drone benchmark `drone-v0.2` (RFC 0054/ADR 0133; formal fresh
-  draft block passes all nine reference gates; **not frozen**, no tag)
+  first frozen drone benchmark `drone-v0.1` + second frozen drone benchmark
+  `drone-v0.2` (RFC 0054/ADR 0133/0134; formal fresh block passes all nine
+  reference gates; **frozen 2026-12-25**, tag `drone-v0.2`)
 - **RFC:** [`0046-drone-world.md`](../rfcs/0046-drone-world.md),
   [`0051-drone-benchmark-v0.1.md`](../rfcs/0051-drone-benchmark-v0.1.md)
 - **ADR:** [`0067-drone-world-mvp.md`](../decisions/0067-drone-world-mvp.md),
@@ -104,7 +104,8 @@
   [`0130-drone-moving-formation-flight-log-coverage-reverse.md`](../decisions/0130-drone-moving-formation-flight-log-coverage-reverse.md),
   [`0131-drone-crossing-swap-geometry-range.md`](../decisions/0131-drone-crossing-swap-geometry-range.md),
   [`0132-drone-event-dynamics.md`](../decisions/0132-drone-event-dynamics.md),
-  [`0133-drone-benchmark-v0.2.md`](../decisions/0133-drone-benchmark-v0.2.md)
+  [`0133-drone-benchmark-v0.2.md`](../decisions/0133-drone-benchmark-v0.2.md),
+  [`0134-drone-v0.2-freeze.md`](../decisions/0134-drone-v0.2-freeze.md)
 - **Related:** [testbed](../testbed.md), [coverage map](../coverage-map.md),
   [HTML overview](drone.html)
 
@@ -888,10 +889,10 @@ the four-drone collision crossing (0218/0219),
 delay/bouncing/cost-aware precision suites, geometry/range/wind sweeps,
 blocked/local scaffolds, and multi-target/assignment/formation/3D scope.
 
-## Second benchmark — `drone-v0.2` draft (RFC 0054 / ADR 0133)
+## Second benchmark — `drone-v0.2` frozen (RFC 0054 / ADR 0133 / ADR 0134)
 
-The second drone benchmark is packaged as a **draft** three-task four-drone
-multi-agent/formation suite: `world.drone.corridor-swap.v1` (v0.1.3),
+The second drone benchmark is **frozen** as a three-task four-drone
+multi-agent/formation suite (2026-12-25; ADR 0134; tag `drone-v0.2`): `world.drone.corridor-swap.v1` (v0.1.3),
 `world.drone.formation-convoy.v1` (v0.1.6), and
 `world.drone.moving-formation.v1` (v0.1.0), fixed at default geometry with
 canonical collision radius 1.0. Splits are train `[320000, 324000)`,
@@ -910,9 +911,9 @@ formation 471 actions hash
 `32f3f99202604960218310a13d99416aefe3c4f0e65c42df60dbf25fa5a84bad`; moving 384
 actions hash
 `6d027c66eaff5569d4f6fefd41b0ba2eb946beb5a5bade13ba7e3118d621e24e`.
-Robustness sweeps and prediction tasks remain outside v0.2; status is
-**draft**, no tag, and freeze requires owner approval after freeze audit.
-Artifacts live in `benchmarks/drone-v0.2/`; runner
+Robustness sweeps and prediction tasks remain outside v0.2. The benchmark is
+frozen and immutable (expected-summary check 0 mismatches); changes require a
+new benchmark version. Artifacts live in `benchmarks/drone-v0.2/`; runner
 `python -m fabline benchmark-drone-v02 --out results/drone-v0.2`. See
 [`benchmarks/drone-v0.2/card.md`](../../benchmarks/drone-v0.2/card.md).
 
@@ -1072,7 +1073,7 @@ Artifacts live in `benchmarks/drone-v0.2/`; runner
 55. combined geometry+range augmentation done for crossing-swap (0247; 0.9833 mean over 6×3 grid, all combos ≥0.95/0 violations); actuator-delay task, sensor-noise contract done; corridor/formation combined variants remain open;
 56. offline recovery-flight-log control done (0243; 1.00 zero-query recovery BC; clean log BC 0.00, row-matched 0.35); offline recovery-flight-log velocity coverage mixed (0244; H5/H6 fail; mean 0.5333); 2×-budget coverage mixed (0245; H5/H6 fail; mean 0.9000, six variants 1.00, reverse 0.55/0.60 and heldout vertical 0.05 corridor); reverse-weighted coverage negative/mixed (0246; mean 0.6111, reverse 0.10/0.00, fast/vertical 0.60); structured/alternative offline algorithms remain open;
 57. action-conditioned control-dynamics prediction task audit done (0242; linear-saturated); event-focused nonlinear dynamics done (0248; mixed: in-distribution event hybrid positive, shift-wind event ratio and shift-speed overall fail, 9/11 gates); model-based control remains open;
-58. second drone benchmark `drone-v0.2` scope approved and draft package implemented (RFC 0054/ADR 0133): three four-drone fixed-geometry tasks, formal fresh draft block 9/9 reference gates and exact replay; status draft, not frozen, no tag; awaiting freeze audit + explicit owner approval.
+58. second drone benchmark `drone-v0.2` frozen 2026-12-25 (RFC 0054/ADR 0133/0134; tag `drone-v0.2`): three four-drone fixed-geometry tasks, formal fresh block 9/9 reference gates, 3/3 exact replays, expected check 0 mismatches; pre-freeze audit complete; immutable.
 
 ## Non-goals
 
@@ -1311,7 +1312,7 @@ Artifacts live in `benchmarks/drone-v0.2/`; runner
   0.009772 vs linear 0.151789 / copy 0.246273, event 0.020339 vs 0.241844;
   shift-wind overall 0.038182 beats copy/linear but event ratio 0.314× misses
   0.25×; shift-speed 0.107962 beats copy but loses to linear 0.091665 and
-  non-event 0.087028). All are outside frozen `drone-v0.1`.
+  non-event 0.087028). All are outside frozen `drone-v0.1` / `drone-v0.2`.
 - Minimal read-only viewer/`DroneReplay` playback and human play recording are
   implemented (ADR 0099/ADR 0100); human play currently covers single-drone
   waypoint only.

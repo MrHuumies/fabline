@@ -53,9 +53,9 @@ historical research record.
 
 Separate isolated world #2: [`drone-v0.1`](benchmarks/drone-v0.1/card.md)
 (frozen 2026-12-16; four tasks; never mixed with factory ladder scores).
-Draft next world #2 benchmark: [`drone-v0.2`](benchmarks/drone-v0.2/card.md)
-(not frozen; three four-drone formation/corridor tasks; awaiting freeze
-approval).
+Frozen second world #2 benchmark: [`drone-v0.2`](benchmarks/drone-v0.2/card.md)
+(frozen 2026-12-25; three four-drone formation/corridor tasks; never mixed
+with factory ladder scores).
 
 `factory-v0.1`–`factory-v0.6` remain frozen for provenance. See
 [`benchmarks/README.md`](benchmarks/README.md) for the full ladder and
